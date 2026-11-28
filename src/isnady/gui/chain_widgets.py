@@ -113,7 +113,7 @@ def stop_note(chain: dict) -> str:
 
 # the terms with which a compiler names his own teacher: the chain begins with him
 _TO_US = {"haddathana", "haddathani", "akhbarana", "akhbarani", "anba'ana", "anba'ani", "sami'tu", "qara'tu 'ala",
-          "bare"}
+          "bare", "rawaytuhu"}
 
 
 class _Columns:
