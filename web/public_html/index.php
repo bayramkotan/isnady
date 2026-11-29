@@ -1,0 +1,47 @@
+<?php
+// isnady.net — one entry for every page (the paths come here through .htaccess).
+declare(strict_types=1);
+
+// php -S (local runs): the files under assets/ as they are; app/ stays closed as .htaccess keeps it on the server
+if (PHP_SAPI === 'cli-server') {
+    $file = __DIR__ . parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+    if (is_file($file) && !str_contains($file, '/app/') && !str_ends_with($file, '.php')) {
+        return false;
+    }
+}
+
+require __DIR__ . '/app/config.php';
+require __DIR__ . '/app/i18n.php';
+require __DIR__ . '/app/lib.php';
+require __DIR__ . '/app/layout.php';
+require __DIR__ . '/app/pages.php';
+
+lang();
+$path = trim(rawurldecode(strtok($_SERVER['REQUEST_URI'] ?? '/', '?')), '/');
+$parts = $path === '' ? [] : explode('/', $path);
+
+try {
+    if (!db() && ($parts[0] ?? '') !== 'download') {
+        [$title, $body, $active] = $parts ? page_not_ready() : page_home();
+    } else {
+        [$title, $body, $active] = match (true) {
+            $parts === [] => page_home(),
+            $parts === ['books'] => page_books(),
+            count($parts) === 2 && $parts[0] === 'book' => page_book($parts[1]),
+            count($parts) === 3 && $parts[0] === 'book' => page_section($parts[1], $parts[2]),
+            count($parts) === 3 && $parts[0] === 'hadith' => page_hadith($parts[1], $parts[2]),
+            count($parts) === 2 && $parts[0] === 'narrator' => page_narrator($parts[1]),
+            $parts === ['search'] => page_search(),
+            $parts === ['download'] => page_download(),
+            default => page_404(),
+        };
+    }
+} catch (Throwable $e) {
+    http_response_code(500);
+    error_log('isnady.net: ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
+    [$title, $body, $active] = ['500', '<section class="card"><h1>500</h1><p>' . h(t('not_found')) . '</p></section>', ''];
+}
+header('Content-Type: text/html; charset=utf-8');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+echo layout($title, $body, $active);

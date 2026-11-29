@@ -1,0 +1,13 @@
+<?php
+// isnady.net — where the data is. The ready database of isnady-data (isnady.db) and the site's own small index
+// (site.db, made by app/build_site_index.php) live OUTSIDE public_html, in isnady-db/ beside it, so nobody can
+// download them from the web; the download page points to isnady-data's Releases instead. Beside public_html is
+// ~/isnady-db on cPanel and ~/domains/isnady.net/isnady-db on Hostinger; ISNADY_WEB_DATA puts it anywhere else.
+declare(strict_types=1);
+
+define('ISNADY_DATA', getenv('ISNADY_WEB_DATA') ?: dirname(__DIR__, 2) . '/isnady-db');
+define('ISNADY_DB', ISNADY_DATA . '/isnady.db');
+define('SITE_DB', ISNADY_DATA . '/site.db');
+define('DATABASE_JSON', ISNADY_DATA . '/database.json');
+define('SITE_VERSION', '0.0.2');
+define('PAGE_SIZE', 50);
