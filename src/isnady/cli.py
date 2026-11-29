@@ -2014,6 +2014,8 @@ def cmd_common_link(args) -> int:
     from isnady.core import common_link
 
     conn = _connect()
+    if args.number is None:
+        return _common_link_book(conn, args.book)
     hid = core_isnad.hadith_id(conn, args.book, args.number)
     if hid is None:
         _no_number(conn, args.book, args.number)
@@ -2041,6 +2043,34 @@ def cmd_common_link(args) -> int:
     if found["partial"]:
         print("  partial common links: " + "; ".join(f"{p['name']} ({p['chains']} chains, {p['students']} students)"
                                                     for p in found["partial"]))
+    return 0
+
+
+def _common_link_book(conn, book: str) -> int:
+    """iy common-link BOOK (0.8.6): the common link over the whole book."""
+    from isnady.core import common_link
+
+    if conn.execute("SELECT 1 FROM collections WHERE key = ?", (book,)).fetchone() is None:
+        print(f"No book '{book}'. See: iy book")
+        conn.close()
+        return 1
+    core_isnad.ensure_isnads(conn)
+    core_narrators.link_narrators(conn)
+    s = common_link.book_summary(conn, book)
+    conn.close()
+    if not s["with_other"]:
+        print(f"{book}: no hadith with another narration of the same text (or not built yet: iy ai build).")
+        return 0
+    print(f"{book}: {s['with_other']:,} hadith with another narration of the same text; {s['with_chains']:,} of them "
+          "with two chains or more read and identified at their top")
+    if not s["with_chains"]:
+        return 0
+    print(f"  a common link (madar): {s['common_link']:,} ({100 * s['common_link'] / s['with_chains']:.1f}%); "
+          f"none: {s['with_chains'] - s['common_link']:,}")
+    if s["top"]:
+        print("  the narrators most often the common link:")
+        for t in s["top"]:
+            print(f"    {t['name']}: {t['hadith']:,}")
     return 0
 
 
@@ -2797,9 +2827,10 @@ def build_parser() -> argparse.ArgumentParser:
     tk.add_argument("number")
     tk.set_defaults(func=cmd_tahric)
     cl = sub.add_parser("common-link", help="where the chains of a hadith's narrations meet: the common link (madar) "
-                                            "and the partial common links (needs: iy ai build)")
+                                            "and the partial common links (needs: iy ai build); without a number, "
+                                            "over the whole book")
     cl.add_argument("book")
-    cl.add_argument("number")
+    cl.add_argument("number", nargs="?")
     cl.set_defaults(func=cmd_common_link)
     nr = sub.add_parser("narrator", help="look up a narrator: verdict, rank, tabaqa, death, books")
     nr.add_argument("words", nargs="*", help="part of the name, e.g. الزهري, 'سفيان بن عيينة', 'ابو هريرة', "

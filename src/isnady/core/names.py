@@ -51,15 +51,17 @@ def reading(name: str, language: str = "tr", max_words: int = 8) -> tuple[str, b
         pair = tuple(normalize(w) for w in parts[i:i + 2])
         if len(pair) == 2 and pair in compounds:
             word = compounds[pair][index]
-            if word.startswith("Ebû ") and out and out[-1] in ("b.", "bint"):
+            if word.startswith("Ebû ") and out and out[-1] in ("b.", "bint", "İbn"):
                 word = "Ebî " + word[4:]                # Ebû Bekr b. Ebî Şeybe
             out.append(word)
             i += 2
             continue
         if key in words:
             word = words[key][index]
-            if word == "Ebû" and out and out[-1] in ("b.", "bint"):
+            if word == "Ebû" and out and out[-1] in ("b.", "bint", "İbn"):
                 word = "Ebî"                    # after "b." the kunya is in the genitive: Mâlik b. Ebî Âmir
+            elif key == "ابن" and out:
+                word = "b."                     # "محمد ابن يعقوب" is "Muhammad b. Ya'qub"; "ابن أبي عمير" Ibn Abi Umayr
             out.append(word)
         else:
             word = spell(parts[i], language)
@@ -67,7 +69,7 @@ def reading(name: str, language: str = "tr", max_words: int = 8) -> tuple[str, b
                 out.append(word)
                 spelled = True
         i += 1
-    while out and out[-1] in ("b.", "bint", "Ebû", "Abu", "Abi", "Ümmü", "Umm", "Ebâ", "Aba"):
+    while out and out[-1] in ("b.", "bint", "Ebû", "Abu", "Abi", "Ümmü", "Umm", "Ebâ", "Aba", "İbn", "Ibn"):
         out.pop()
     text = " ".join(out)
     return (text[0].upper() + text[1:] if text else ""), spelled
@@ -141,15 +143,17 @@ def latin(name: str, language: str = "tr", max_words: int = 8) -> str | None:
         pair = tuple(normalize(w) for w in parts[i:i + 2])
         if len(pair) == 2 and pair in compounds:
             word = compounds[pair][index]
-            if word.startswith("Ebû ") and out and out[-1] in ("b.", "bint"):
+            if word.startswith("Ebû ") and out and out[-1] in ("b.", "bint", "İbn"):
                 word = "Ebî " + word[4:]                # Ebû Bekr b. Ebî Şeybe
             out.append(word)
             i, read = i + 2, read + 2
             continue
         if key in words:
             word = words[key][index]
-            if word == "Ebû" and out and out[-1] in ("b.", "bint"):
+            if word == "Ebû" and out and out[-1] in ("b.", "bint", "İbn"):
                 word = "Ebî"                    # after "b." the kunya is in the genitive: Mâlik b. Ebî Âmir
+            elif key == "ابن" and out:
+                word = "b."                     # "محمد ابن يعقوب" is "Muhammad b. Ya'qub"
             out.append(word)
             i, read = i + 1, read + 1
             continue
@@ -159,7 +163,7 @@ def latin(name: str, language: str = "tr", max_words: int = 8) -> str | None:
     needs_father = len(parts) > 2 and normalize(parts[1]) == "بن"
     if needs_father and read < 3:
         return None                             # "X b." with the father unknown: not given
-    while out and out[-1] in ("b.", "bint", "Ebû", "Abu", "Abi", "Ümmü", "Umm", "Ebâ", "Aba"):
+    while out and out[-1] in ("b.", "bint", "Ebû", "Abu", "Abi", "Ümmü", "Umm", "Ebâ", "Aba", "İbn", "Ibn"):
         out.pop()
     text = " ".join(out)
     return text[0].upper() + text[1:] if text else None

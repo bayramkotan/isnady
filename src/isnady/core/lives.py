@@ -173,8 +173,28 @@ def view(life: dict, lang: str | None = None) -> dict:
         "read": [{"kind": r.get("kind", "url"), "book": r.get("book"), "url": r.get("url"), "text": _in(r, lang)}
                  for r in life.get("read", [])],
         # the entries of the classical works it is summarised from, to be read in their own words (BIO2b)
-        "entries": _entries(life["id"], lang) + _hafiz_entry(life, lang),
+        "entries": _entries(life["id"], lang) + _companion_entries(life, lang) + _hafiz_entry(life, lang),
     }
+
+
+def _companion_entries(life: dict, lang: str | None) -> list[dict]:
+    """The life's man in al-Isaba and Usd al-Ghaba, when he is a Companion of the Taqrib tied to their entries
+    (tools/build_companions.py, 0.8.6)."""
+    from isnady.core import source_entries
+
+    have = {e["work"] for e in source_entries.of_life(life["id"])}
+    out = []
+    for work in source_entries.COMPANION_WORKS:
+        if work in have:
+            continue
+        for key in life.get("persons") or []:
+            where = source_entries.companion_of_key(work, key)
+            if where:
+                out.append({"work": work, "volume": where[0], "number": where[1],
+                            "title": source_entries.title(work, lang or language()),
+                            "where": t("no. {number}", number=where[1])})
+                break
+    return out
 
 
 def _hafiz_entry(life: dict, lang: str | None) -> list[dict]:
@@ -284,6 +304,14 @@ def read(conn: sqlite3.Connection, person_id: int) -> dict | None:
         entries.append({"work": "siyar", "volume": siyar[0], "number": siyar[1],
                         "title": source_entries.title("siyar", language()),
                         "where": t("vol. {volume}, no. {number}", volume=siyar[0], number=siyar[1])})
+    # a Companion's entries in the two books of the Companions (0.8.6), the same man by build_companions' rule
+    for work in () if shia else source_entries.COMPANION_WORKS:
+        where = source_entries.companion_of_key(work, who.get("key"))
+        if where:
+            sources.append(_in(SOURCES[work]))
+            entries.append({"work": work, "volume": where[0], "number": where[1],
+                            "title": source_entries.title(work, language()),
+                            "where": t("no. {number}", number=where[1])})
     hafiz = None if shia else huffaz.of_key(who.get("key"))
     if hafiz:
         # al-Dhahabi counts him among the huffaz (HFZ1): where, and the entry itself on request

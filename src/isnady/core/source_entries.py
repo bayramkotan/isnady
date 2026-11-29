@@ -42,7 +42,28 @@ WORKS = {
         "size_mb": 3,
         "numbered": "whole",          # one numbering for the whole work: every entry is kept as volume 0
     },
+    # 0.8.6: the two books of the Companions, numbered through the whole work; a Companion of the Taqrib tied to his
+    # entry by tools/build_companions.py (assets/sources/isaba.json, usd.json)
+    "isaba": {
+        "title": {"en": "Ibn Hajar, al-Isaba fi Tamyiz al-Sahaba", "tr": "İbn Hacer, el-İsâbe fî temyîzi's-sahâbe",
+                  "ar": "ابن حجر، الإصابة في تمييز الصحابة"},
+        "url": "https://raw.githubusercontent.com/OpenITI/0875AH/master/data/0852IbnHajarCasqalani/"
+               "0852IbnHajarCasqalani.IsabaFiTamyiz/0852IbnHajarCasqalani.IsabaFiTamyiz.JK000533-ara1.mARkdown",
+        "page": "https://github.com/OpenITI/0875AH/tree/master/data/0852IbnHajarCasqalani/"
+                "0852IbnHajarCasqalani.IsabaFiTamyiz",
+        "size_mb": 10,
+        "numbered": "whole",
+    },
+    "usd": {
+        "title": {"en": "Ibn al-Athir, Usd al-Ghaba", "tr": "İbnü'l-Esîr, Üsdü'l-gâbe", "ar": "ابن الأثير، أسد الغابة"},
+        "url": "https://raw.githubusercontent.com/OpenITI/0650AH/master/data/0630IbnAthirCizzDin/"
+               "0630IbnAthirCizzDin.UsdGhaba/0630IbnAthirCizzDin.UsdGhaba.Shamela0023700-ara1.completed",
+        "page": "https://github.com/OpenITI/0650AH/tree/master/data/0630IbnAthirCizzDin/0630IbnAthirCizzDin.UsdGhaba",
+        "size_mb": 9,
+        "numbered": "whole",
+    },
 }
+COMPANION_WORKS = ("isaba", "usd")
 _HEAD = re.compile(r"^### \$+ (\d+)\s*-?\s*(.*)$", re.M)          # "### $ 126 - heading" (Siyar), "### $ 16 ع heading"
 _PAGE = re.compile(r"PageV(\d+)P(\d+)")
 _MARKUP = re.compile(r"PageV\d+P\d+|ms\d+|^~~|^#+ ?\|*|^# ", re.M)
@@ -57,6 +78,21 @@ def _siyar_index() -> dict[str, tuple[int, int]]:
     except (FileNotFoundError, ValueError):
         return {}
     return {key: (volume, number) for key, volume, number in raw.get("taqrib", [])}
+
+
+@lru_cache(maxsize=4)
+def _companion_index(work: str) -> dict[str, tuple[int, int]]:
+    """{Taqrib key: (volume, number)} of al-Isaba or Usd al-Ghaba (tools/build_companions.py, 0.8.6)."""
+    try:
+        raw = json.loads(resources.files("isnady.assets").joinpath("sources", f"{work}.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return {}
+    return {key: (volume, number) for key, volume, number in raw.get("taqrib", [])}
+
+
+def companion_of_key(work: str, key: str | None) -> tuple[int, int] | None:
+    """(volume, number) of a Companion's entry in al-Isaba ("isaba") or Usd al-Ghaba ("usd"), when he is there."""
+    return _companion_index(work).get(key or "")
 
 
 def siyar_of_key(key: str | None) -> tuple[int, int] | None:

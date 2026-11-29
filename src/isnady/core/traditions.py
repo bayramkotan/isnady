@@ -164,6 +164,9 @@ for _book in ("tahdhib", "istibsar"):
         "الشيخ المفيد ابو عبد الله محمد بن محمد بن النعمان الحارثي البغدادي")}
     # "أحمد بن عبدون المعروف بابن الحاشر": the Ahmad b. Abdun he names elsewhere in the Mashyakha
     COMPILER_TEACHERS[_book]["احمد بن عبدون المعروف بابن الحاشر"] = "احمد بن عبدون"
+    # "الحسين بن عبيد الله" at the head of his road is al-Ghada'iri: of the men of that name al-Tusi says of him alone
+    # "سمعنا منه وأجاز لنا بجميع رواياته" (his Rijal), as of Ibn Abdun
+    COMPILER_TEACHERS[_book]["الحسين بن عبيد الله"] = "الحسين بن عبيد الله الغضائري"
 GROUP_FORMS = ("عده من اصحابنا", "جماعه من اصحابنا", "غير واحد من اصحابنا", "غير واحد")
 PREVIOUS_FORMS = ("عنه", "عنهم", "وعنه")
 VAGUE_FORMS = ("رجل", "رجل من اصحابنا", "بعض اصحابنا", "بعض اصحابه", "بعض اصحابهم", "من ذكره", "من حدثه",

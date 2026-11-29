@@ -296,6 +296,13 @@ WORDS = {
     "دثار": ("Disâr", "Dithar"), "الجوان": ("el-Cevvân", "al-Jawwan"),
     "عصمة": ("İsme", "Isma"), "الساعدي": ("es-Sâidî", "al-Sa'idi"), "المتوكل": ("el-Mütevekkil", "al-Mutawakkil"),
     "يثيع": ("Yüsey'", "Yuthay'"), "ناجد": ("Nâcid", "Najid"), "النابغة": ("en-Nâbiga", "al-Nabigha"),
+    # 0.8.6: the words of al-Tusi's roads (his Mashyakha); "ابن" inside a name is "b." (core.names)
+    "ابن": ("İbn", "Ibn"), "الشيخ": ("eş-Şeyh", "al-Shaykh"), "قولويه": ("Kûleveyh", "Qulawayh"),
+    "عبدون": ("Abdûn", "Abdun"), "جيد": ("Cîd", "Jid"), "العلوي": ("el-Alevî", "al-Alawi"),
+    "الحاشر": ("el-Hâşir", "al-Hashir"), "الأنباري": ("el-Enbârî", "al-Anbari"),
+    "التلعكبري": ("et-Tel'ukberî", "al-Tal'ukbari"), "الأحمري": ("el-Ahmerî", "al-Ahmari"), "مرار": ("Merrâr", "Marrar"),
+    "الحسيني": ("el-Hüseynî", "al-Husayni"), "الطبري": ("et-Taberî", "al-Tabari"),
+    "البزوفري": ("el-Bezevferî", "al-Bazawfari"), "غانم": ("Gânim", "Ghanim"), "الطاطري": ("et-Tâtarî", "al-Tatari"),
 }
 
 # words where a Latin name stops (notes, alternatives, "client of", reading notes): the name before them is complete

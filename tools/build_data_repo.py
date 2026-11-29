@@ -1013,6 +1013,27 @@ LIBRARY = [
      "edition": "",
      "description": "The 1,176 hadith masters (huffaz) from Abu Bakr to al-Dhahabi's teachers, in 21 generations; "
                     "the source of the Huffaz of the Scholars page."},
+    # 0.8.6: the two books of the Companions; a Companion's life card shows his entries (core.source_entries)
+    {"id": "al_isaba_fi_tamyiz_al_sahaba_ibn_hajar", "aliases": ["isaba"], "kind": "tabaqat", "category": "tabaqat",
+     "entries": "isaba",
+     "title": "al-Isaba fi Tamyiz al-Sahaba — Ibn Hajar", "title_ar": "الإصابة في تمييز الصحابة",
+     "compiler": "Ibn Hajar al-'Asqalani (d. 852)",
+     "location": "tabaqat/sunni/al_isaba_fi_tamyiz_al_sahaba_ibn_hajar.md",
+     "origin_location": f"{OPENITI_RAW}/0875AH/master/data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.IsabaFiTamyiz/"
+                        "0852IbnHajarCasqalani.IsabaFiTamyiz.JK000533-ara1.mARkdown",
+     "edition": "",
+     "description": "The Companions, letter by letter, each letter in four parts (those whose companionship is "
+                    "established, those born in the Prophet's lifetime, the mukhadramun, those counted among them by "
+                    "mistake) — 12,303 entries; the source beside a Companion's life."},
+    {"id": "usd_al_ghaba_ibn_al_athir", "aliases": ["usd"], "kind": "tabaqat", "category": "tabaqat", "entries": "usd",
+     "title": "Usd al-Ghaba — Ibn al-Athir", "title_ar": "أسد الغابة في معرفة الصحابة",
+     "compiler": "Ibn al-Athir (d. 630)",
+     "location": "tabaqat/sunni/usd_al_ghaba_ibn_al_athir.md",
+     "origin_location": f"{OPENITI_RAW}/0650AH/master/data/0630IbnAthirCizzDin/0630IbnAthirCizzDin.UsdGhaba/"
+                        "0630IbnAthirCizzDin.UsdGhaba.Shamela0023700-ara1.completed",
+     "edition": "",
+     "description": "The Companions, from the books of Ibn Manda, Abu Nu'aym, Ibn 'Abd al-Barr and Abu Musa, whose "
+                    "marks (ب د ع س) stand at each entry — 7,715 entries; the source beside a Companion's life."},
 ]
 
 
@@ -1295,7 +1316,8 @@ def readme(cat: dict) -> str:
          "├── sira/",
          "│   └── sunni/al_sira_al_nabawiyya_ibn_hisham.md",
          "├── tabaqat/",
-         "│   └── sunni/siyar_alam_al_nubala_al_dhahabi.md  tadhkirat_al_huffaz_al_dhahabi.md",
+         "│   └── sunni/siyar_alam_al_nubala_al_dhahabi.md  tadhkirat_al_huffaz_al_dhahabi.md  "
+         "al_isaba_fi_tamyiz_al_sahaba_ibn_hajar.md  usd_al_ghaba_ibn_al_athir.md",
          "├── rijal/",
          "│   ├── sunni/taqrib_al_tahdhib_ibn_hajar_al_asqalani.md",
          "│   └── shia/rijal_al_najashi_ahmad_ibn_ali_al_najashi.md  al_fihrist_muhammad_ibn_al_hasan_al_tusi.md  "
@@ -1366,11 +1388,13 @@ def readme(cat: dict) -> str:
         add(["", "## 📜 Sira and tabaqat", "",
              "The life of the Prophet ﷺ and the lives of the scholars, generation by generation — read in isnady's "
              "**Books** like the hadith collections, chapter by chapter; al-Dhahabi's two works also give the text "
-             "beside a narrator's written life and the Huffaz of the Scholars page. Folders: `sira/sunni/` and "
+             "beside a narrator's written life and the Huffaz of the Scholars page, Ibn Hajar's *al-Isaba* and Ibn "
+             "al-Athir's *Usd al-Ghaba* the entries of a Companion beside his life. Folders: `sira/sunni/` and "
              "`tabaqat/sunni/` (Sunni works; a Shia work would stand in `sira/shia/`, `tabaqat/shia/`).", "",
              "| Work | | Compiler | What it holds | Import id |", "|---|---|---|---|---|"])
         for e in works:
-            what = e["description"].split(". ", 1)[-1]
+            lead = f"Compiled by {e.get('compiler', '')}. "
+            what = e["description"][len(lead):] if e["description"].startswith(lead) else e["description"]
             add([f"| **{e['title'].split(' — ')[0]}** | {e['title_ar']} | {e.get('compiler', '')} | {what} | "
                  f"`{e['id']}` |"])
     sah = [e for e in cat.get("library", []) if e["kind"] == "sahifa"]
@@ -1462,7 +1486,8 @@ def readme(cat: dict) -> str:
          "| Riyad al-Salihin, al-Shama'il, Bulugh al-Maram, al-Adab al-Mufrad, Mishkat — text and English | sunnah.com, via AhmedBaset/hadith-json | not stated |",
          "| The Shia collections — text, English, grades | thaqalayn.net, via MohammedArab1/ThaqalaynAPI | not stated |",
          "| al-Saduq's Faqih, al-Tusi's Tahdhib and Istibsar; the Taqrib, al-Najashi's Rijal, al-Tusi's Rijal and "
-         "Fihrist, al-Kashshi's Ikhtiyar; Ibn Hisham's Sira; al-Dhahabi's Siyar and Tadhkira | the OpenITI corpus | "
+         "Fihrist, al-Kashshi's Ikhtiyar; Ibn Hisham's Sira; al-Dhahabi's Siyar and Tadhkira; Ibn Hajar's Isaba and Ibn "
+         "al-Athir's Usd al-Ghaba | the OpenITI corpus | "
          "not stated |",
          "| al-Tusi's Mashyakha of al-Tahdhib and al-Istibsar | the printed edition (Dar al-Kutub al-Islamiyya; "
          "al-Tahdhib with the Sharh al-Mashyakha of Hasan al-Musawi al-Kharsan), as "

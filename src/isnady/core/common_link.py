@@ -95,3 +95,27 @@ def analyse(conn: sqlite3.Connection, hadith_id: int) -> dict:
     out["partial"] = [{"id": pid, "name": _name(conn, pid), "students": len(students[pid]), "chains": through[pid]}
                       for pid in seen]
     return out
+
+
+def book_summary(conn: sqlite3.Connection, book: str, top: int = 10) -> dict:
+    """The common link over a whole book (ST7-L, 0.8.6): of its hadith with another narration of the same text, how
+    many have two chains or more read and identified at their top, how many of those a common link, and the
+    narrators most often the common link. Counted from the chains as they are read here, as `analyse`."""
+    rows = conn.execute(
+        """SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id
+           WHERE c.key = ? AND EXISTS (SELECT 1 FROM hadith_relations r WHERE r.kind = 'same'
+                                       AND (r.hadith_a = h.id OR r.hadith_b = h.id))
+           ORDER BY h.number_sort, h.id""", (book,)).fetchall()
+    with_chains = found = 0
+    by: dict[int, int] = {}
+    for (hid,) in rows:
+        a = analyse(conn, hid)
+        if a["chains"] < 2:
+            continue
+        with_chains += 1
+        if a["common_link"]:
+            found += 1
+            by[a["common_link"]["id"]] = by.get(a["common_link"]["id"], 0) + 1
+    best = sorted(by.items(), key=lambda kv: (-kv[1], kv[0]))[:top]
+    return {"method": METHOD_ID, "book": book, "with_other": len(rows), "with_chains": with_chains,
+            "common_link": found, "top": [{"id": pid, "name": _name(conn, pid), "hadith": n} for pid, n in best]}
