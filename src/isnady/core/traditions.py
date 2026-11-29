@@ -149,8 +149,15 @@ COMPILER_TEACHERS = {
 }
 # 0.7.6: al-Saduq opens a chain with "حدثنا أبي" (often "أبي ره", رحمه الله) — his father, 'Ali b. al-Husayn b. Musa b.
 # Babawayh (al-Najashi 684)
-for _book in ("uyun", "amali-saduq", "khisal", "tawhid", "maani", "thawab", "sifat-shia", "fadail-shia"):
+for _book in ("uyun", "amali-saduq", "khisal", "tawhid", "maani", "thawab", "sifat-shia", "fadail-shia", "faqih"):
     COMPILER_TEACHERS[_book] = {"ابي": "علي بن الحسين بن موسي بن بابويه"}
+# 0.8.5 (Bayram, 2026-11-29: "baba sabit"): in al-Faqih the same "أبي" heads al-Saduq's roads from his Mashyakha
+# (isnady-isnad-17), where he names himself "محمد بن علي بن الحسين بن موسى بن بابويه". al-Tusi heads his chains of
+# al-Tahdhib and al-Istibsar with "أخبرني الشيخ أيده الله" (al-Istibsar: "رحمه الله") — al-Mufid, his teacher, on whose
+# al-Muqni'a al-Tahdhib is built; "الشيخ أبو عبد الله" with his kunya (al-Najashi 1067)
+for _book in ("tahdhib", "istibsar"):
+    COMPILER_TEACHERS[_book] = {_form: "محمد بن محمد بن النعمان" for _form in (
+        "الشيخ", "الشيخ ايده الله", "الشيخ ايده الله تعالي", "الشيخ ايده تعالي", "الشيخ ابو عبد الله")}
 GROUP_FORMS = ("عده من اصحابنا", "جماعه من اصحابنا", "غير واحد من اصحابنا", "غير واحد")
 PREVIOUS_FORMS = ("عنه", "عنهم", "وعنه")
 VAGUE_FORMS = ("رجل", "رجل من اصحابنا", "بعض اصحابنا", "بعض اصحابه", "بعض اصحابهم", "من ذكره", "من حدثه",
