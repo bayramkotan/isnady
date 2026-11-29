@@ -623,6 +623,33 @@ class NarratorsPage(QWidget):
     def _pick_row(self, item) -> None:
         self.list.setCurrentItem(item)
 
+    def _verdict_line(self, v: dict) -> QLabel:
+        """One critic's words on a narrator, with his rank or the Imami terms."""
+        if v["rank_scheme"] == "shia":
+            dot = theme.rank_color(SHIA_COLOR.get(v["rank"]))
+            rank = (f"&nbsp;&nbsp;<span style='color:{dot}'>●</span> {html.escape(v['rank_label'])}" if v["rank"]
+                    else "&nbsp;&nbsp;<i>" + tr("no judgment in these words") + "</i>")
+            if v.get("madhhab_label"):
+                rank += "&nbsp;·&nbsp;" + tr("creed: {creed}", creed=html.escape(v["madhhab_label"]))
+        else:
+            dot = theme.rank_color(v["rank"])
+            rank = (f"&nbsp;&nbsp;<span style='color:{dot}'>●</span> "
+                    "<span style='text-decoration: underline dotted'>" + tr("rank {rank} of 12", rank=v["rank"])
+                    + "</span>: "
+                    f"{html.escape(v['rank_label'])}") if v["rank"] else ""
+        arabic = theme.script_font("arabic", factor=0.75)
+        line = _label(f"<b>{html.escape(tr(v['critic_name']))}</b>, <i>{html.escape(v['work'])}</i>:&nbsp; "
+                      f"<span style='font-family:\"{arabic.family()}\"; font-size:{arabic.pointSizeF():.1f}pt'>"
+                      f"{html.escape(v['phrase'])}</span>{i18n.mark()}{rank}", "NodeVerdict", rich=True)
+        from isnady.core import learn
+
+        if v["rank_scheme"] == "shia":
+            term = {1: "thiqa", 2: "mamduh", 3: "muwaththaq", 4: "daif_narrator"}.get(v["rank"])
+            line.setToolTip(learn.short(term) + ("\n\n" + learn.short("imami") if v.get("madhhab") else "") if term else "")
+        elif v["rank"]:
+            line.setToolTip(learn.short("rank"))
+        return line
+
     def show_person(self, person_id: int | None) -> None:
         conn = self.conn
         if conn is None or not person_id:
@@ -703,30 +730,7 @@ class NarratorsPage(QWidget):
             box.addLayout(row)
             box.addWidget(entry)
         for v in who["verdicts"]:
-            if v["rank_scheme"] == "shia":
-                dot = theme.rank_color(SHIA_COLOR.get(v["rank"]))
-                rank = (f"&nbsp;&nbsp;<span style='color:{dot}'>●</span> {html.escape(v['rank_label'])}" if v["rank"]
-                        else "&nbsp;&nbsp;<i>" + tr("no judgment in these words") + "</i>")
-                if v.get("madhhab_label"):
-                    rank += "&nbsp;·&nbsp;" + tr("creed: {creed}", creed=html.escape(v["madhhab_label"]))
-            else:
-                dot = theme.rank_color(v["rank"])
-                rank = (f"&nbsp;&nbsp;<span style='color:{dot}'>●</span> "
-                        "<span style='text-decoration: underline dotted'>" + tr("rank {rank} of 12", rank=v["rank"])
-                        + "</span>: "
-                        f"{html.escape(v['rank_label'])}") if v["rank"] else ""
-            arabic = theme.script_font("arabic", factor=0.75)
-            line = _label(f"<b>{html.escape(tr(v['critic_name']))}</b>, <i>{html.escape(v['work'])}</i>:&nbsp; "
-                          f"<span style='font-family:\"{arabic.family()}\"; font-size:{arabic.pointSizeF():.1f}pt'>"
-                          f"{html.escape(v['phrase'])}</span>{i18n.mark()}{rank}", "NodeVerdict", rich=True)
-            from isnady.core import learn
-
-            if v["rank_scheme"] == "shia":
-                term = {1: "thiqa", 2: "mamduh", 3: "muwaththaq", 4: "daif_narrator"}.get(v["rank"])
-                line.setToolTip(learn.short(term) + ("\n\n" + learn.short("imami") if v.get("madhhab") else "") if term else "")
-            elif v["rank"]:
-                line.setToolTip(learn.short("rank"))
-            box.addWidget(line)
+            box.addWidget(self._verdict_line(v))
         if not who["verdicts"]:
             box.addWidget(_label(tr("No verdict recorded."), "Caption"))
         facts = []
@@ -781,6 +785,22 @@ class NarratorsPage(QWidget):
                 flow.addWidget(chip)
             box.addWidget(_label(tr("Where his hadith appear (Ibn Hajar's marks)"), "Caption"))
             box.addWidget(marks)
+
+        # SR4: the same name in the other Shia rijal works, their words side by side (al-Najashi, al-Tusi, al-Kashshi)
+        others = core_narrators.same_name_elsewhere(conn, person_id) if shia else []
+        if others:
+            card, box = self._card(tr("The same name in the other rijal works"))
+            box.addWidget(_label(tr("The entries of al-Najashi, al-Tusi's Rijal and Fihrist and al-Kashshi that bear his "
+                                    "name: the man and his father, and his grandfather when both give him. isnady's "
+                                    "match by name, not the works' own words: no narrator of a chain is identified by "
+                                    "it."), "Caption", wrap=True))
+            for o in others:
+                head = _link(f"{o['display_name']}  ·  {o['source']}", lambda _c=False, i=o["id"]: self.show_person(i),
+                             tr("Open this entry"))
+                box.addWidget(head)
+                for v in o["verdicts"]:
+                    box.addWidget(self._verdict_line(v))
+                box.addSpacing(6)
 
         # teachers and students as the chains of his own tradition's books show them
         rel = core_narrators.relations(conn, person_id)

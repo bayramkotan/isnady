@@ -48,6 +48,22 @@ _PAGE = re.compile(r"PageV(\d+)P(\d+)")
 _MARKUP = re.compile(r"PageV\d+P\d+|ms\d+|^~~|^#+ ?\|*|^# ", re.M)
 
 
+@lru_cache(maxsize=1)
+def _siyar_index() -> dict[str, tuple[int, int]]:
+    """{Taqrib key: (volume, number)} of the Siyar (tools/build_siyar.py, BIO2b): the entry of the same man, by the rule of
+    the huffaz — name, father (and grandfather), the years of death within three years; nothing else guessed."""
+    try:
+        raw = json.loads(resources.files("isnady.assets").joinpath("sources", "siyar.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return {}
+    return {key: (volume, number) for key, volume, number in raw.get("taqrib", [])}
+
+
+def siyar_of_key(key: str | None) -> tuple[int, int] | None:
+    """(volume, number) of a Taqrib narrator's entry in al-Dhahabi's Siyar, when the same man is there."""
+    return _siyar_index().get(key or "")
+
+
 def _db_path(work: str) -> Path:
     return data_dir() / "sources" / f"{work}.db"
 

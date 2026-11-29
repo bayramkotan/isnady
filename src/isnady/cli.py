@@ -2009,6 +2009,41 @@ def cmd_tahric(args) -> int:
     return 0
 
 
+def cmd_common_link(args) -> int:
+    """iy common-link BOOK NUMBER (ST7-L): where the chains of a hadith's narrations meet."""
+    from isnady.core import common_link
+
+    conn = _connect()
+    hid = core_isnad.hadith_id(conn, args.book, args.number)
+    if hid is None:
+        _no_number(conn, args.book, args.number)
+        conn.close()
+        return 1
+    core_isnad.ensure_isnads(conn)
+    core_narrators.link_narrators(conn)
+    found = common_link.analyse(conn, hid)
+    conn.close()
+    if len(found["narrations"]) < 2:
+        print("No other narration found (or not built yet: iy ai build).")
+        return 0
+    print(f"{args.book} {args.number}: {len(found['narrations'])} narrations of the same text, "
+          f"{found['chains']} of them with a chain read and identified at its top")
+    for n in found["narrations"]:
+        print(f"  {n['book_name']} {n['number']}: {len(n['chain'])} narrators identified from the top")
+    cl = found["common_link"]
+    if cl:
+        print(f"  common link (madar): {cl['name']} — through all {cl['chains']} chains, {cl['students']} students "
+              "below him")
+        if found["strand"]:
+            print("  the single strand above him: " + " → ".join(s["name"] for s in found["strand"]))
+    elif found["chains"] >= 2:
+        print("  no common link: no narrator through whom every chain passes and below whom they part")
+    if found["partial"]:
+        print("  partial common links: " + "; ".join(f"{p['name']} ({p['chains']} chains, {p['students']} students)"
+                                                    for p in found["partial"]))
+    return 0
+
+
 def cmd_isnads(args) -> int:
     conn = _connect()
     stats = core_isnad.ensure_isnads(conn, progress=print, rebuild=args.rebuild)
@@ -2286,6 +2321,16 @@ def _famous_list(conn, tradition: str | None) -> int:
     return 0
 
 
+def _verdict_text(v: dict) -> str:
+    """One critic's words on a narrator, with his rank or the Imami terms (not a rank of Ibn Hajar's twelve, SK)."""
+    if v["rank_scheme"] == "shia":
+        rank = f"  {v['rank_label']}" + (f", {v['madhhab_label']}" if v.get("madhhab_label") else "") \
+            if v["rank"] else "  no judgment in these words"
+    else:
+        rank = f"  rank {v['rank']}: {v['rank_label']}" if v["rank"] else ""
+    return f"{v['critic_name']}, {v['work']}: {v['phrase']}{rank}"
+
+
 def cmd_narrator(args) -> int:
     conn = _connect()
     if args.famous:
@@ -2320,16 +2365,19 @@ def cmd_narrator(args) -> int:
         if who["death_year_ah"] or who["death_year_note"]:
             print(f"  death: {who['death_year_ah'] or '?'} AH" + (f"  ({who['death_year_note']})" if who["death_year_note"] else ""))
         for v in who["verdicts"]:
-            if v["rank_scheme"] == "shia":         # the Imami terms, not a rank of Ibn Hajar's twelve (SK)
-                rank = f"  {v['rank_label']}" + (f", {v['madhhab_label']}" if v.get("madhhab_label") else "") \
-                    if v["rank"] else "  no judgment in these words"
-            else:
-                rank = f"  rank {v['rank']}: {v['rank_label']}" if v["rank"] else ""
-            print(f"  {v['critic_name']}, {v['work']}: {v['phrase']}{rank}")
+            print(f"  {_verdict_text(v)}")
         if who["marks"]:
             print("  books: " + ", ".join(f"{m} {meaning}" for m, meaning in who["marks"]))
         print(f"  identified in {who['in_chains']} chain link{'s' if who['in_chains'] != 1 else ''} of the imported collections")
         if args.limit == 1 or len(found) == 1:
+            # SR4: the same name in the other Shia rijal works, their words side by side
+            others = core_narrators.same_name_elsewhere(conn, pid)
+            if others:
+                print("  the same name in the other rijal works (isnady's match by name, not the works' words):")
+                for o in others:
+                    print(f"    {o['display_name']}  ({o['source']})")
+                    for v in o["verdicts"]:
+                        print(f"      {_verdict_text(v)}")
             rel = core_narrators.relations(conn, pid, limit=8)
             if rel["teachers"]:
                 print("  narrates from: " + "; ".join(f"{r['name']} ({r['count']})" for r in rel["teachers"]))
@@ -2748,6 +2796,11 @@ def build_parser() -> argparse.ArgumentParser:
     tk.add_argument("book")
     tk.add_argument("number")
     tk.set_defaults(func=cmd_tahric)
+    cl = sub.add_parser("common-link", help="where the chains of a hadith's narrations meet: the common link (madar) "
+                                            "and the partial common links (needs: iy ai build)")
+    cl.add_argument("book")
+    cl.add_argument("number")
+    cl.set_defaults(func=cmd_common_link)
     nr = sub.add_parser("narrator", help="look up a narrator: verdict, rank, tabaqa, death, books")
     nr.add_argument("words", nargs="*", help="part of the name, e.g. الزهري, 'سفيان بن عيينة', 'ابو هريرة', "
                                              "'Ebu Bekir', 'Omer ibn Hattap'")

@@ -71,6 +71,13 @@ class IsnadPage(QWidget):
         self.book_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
         self.book_combo.currentIndexChanged.connect(lambda _i: self._book_changed())
         self.book_combo.setMinimumWidth(260)
+        # back to the overview of every book's chains from a chain shown (Bayram, 2026-11-28: "home")
+        self.home_button = QPushButton("⌂  " + tr("Home"))
+        self.home_button.setObjectName("Quiet")
+        self.home_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.home_button.setToolTip(tr("Back to the overview of every book's chains"))
+        self.home_button.clicked.connect(self._home)
+        self.home_button.setEnabled(False)
         self.random_button = QPushButton(tr("Random hadith"))
         self.random_button.setObjectName("Quiet")
         self.random_button.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -93,6 +100,8 @@ class IsnadPage(QWidget):
 
         row = QHBoxLayout()
         row.setSpacing(8)
+        row.addWidget(self.home_button)
+        row.addSpacing(8)
         row.addWidget(_label(tr("Book"), "FilterLabel"))
         row.addWidget(self.book_combo, 1)
         row.addSpacing(8)
@@ -231,6 +240,12 @@ class IsnadPage(QWidget):
             return
         self.show_hadith(hid)
 
+    def _home(self) -> None:
+        """The overview of every book's chains, as when the page is first opened."""
+        self._current = None
+        self.number_edit.clear()
+        self._show_overview()
+
     def _step(self, direction: str) -> None:
         if self._current and self._current.get(direction):
             self.show_hadith(self._current[direction])
@@ -238,6 +253,7 @@ class IsnadPage(QWidget):
     # --------------------------------------------------------------- views
     def _show_overview(self) -> None:
         self._clear()
+        self.home_button.setEnabled(False)
         self.prev_button.setEnabled(False)
         self.next_button.setEnabled(False)
         title = _label(tr("Chains of transmission"), "Hero")
@@ -322,6 +338,7 @@ class IsnadPage(QWidget):
             self._show_overview()
             return
         self._current = info
+        self.home_button.setEnabled(True)
         index = self.book_combo.findData(info["book"])
         if index >= 0:
             self.book_combo.blockSignals(True)
@@ -404,8 +421,51 @@ class IsnadPage(QWidget):
 
         if text:
             self.body_layout.addWidget(self._text_card(text, chain, drawn))
+        # ST7-L: where the chains of its narrations meet (when the takhrij is built and two chains are read)
+        from isnady.core import common_link
+
+        found = common_link.analyse(self.conn, hid)
+        if found["chains"] >= 2:
+            self.body_layout.addSpacing(14)
+            self.body_layout.addWidget(self._common_link_card(found))
         self.body_layout.addStretch(1)
         self.scroll.verticalScrollBar().setValue(0)
+
+    def _common_link_card(self, found: dict) -> QFrame:
+        """The common link (madar) of a hadith's narrations, the strand above him and the partial common links."""
+        card = QFrame()
+        card.setObjectName("Card")
+        box = QVBoxLayout(card)
+        box.setContentsMargins(26, 18, 26, 18)
+        box.setSpacing(6)
+        head = _label(tr("Where the chains of its narrations meet"), "CardTitle")
+        head.setFont(theme.reading_font(14, bold=True))
+        box.addWidget(head)
+        box.addWidget(_label(tr("{n} narrations of the same text (takhrij), {chains} of them with a chain read and "
+                                "identified at its top: {books}.", n=len(found["narrations"]), chains=found["chains"],
+                                books="; ".join(f"{x['book_name']} {x['number']}" for x in found["narrations"])),
+                             "Lead", wrap=True))
+        cl = found["common_link"]
+        if cl:
+            line = _label(tr("<b>Common link (madar):</b> {name} — every chain passes through him, and below him "
+                             "they part ({students} students).", name=html.escape(cl["name"]),
+                             students=cl["students"]), "Lead", wrap=True)
+            line.setTextFormat(Qt.TextFormat.RichText)
+            box.addWidget(line)
+            if found["strand"]:
+                box.addWidget(_label(tr("Above him the chains are one strand: {names}.",
+                                        names=" → ".join(x["name"] for x in found["strand"])), "Caption", wrap=True))
+        else:
+            box.addWidget(_label(tr("No common link: no narrator through whom every chain passes and below whom they "
+                                    "part."), "Lead", wrap=True))
+        if found["partial"]:
+            box.addWidget(_label(tr("Partial common links: {names}.", names="; ".join(
+                tr("{name} ({chains} chains, {students} students)", name=x["name"], chains=x["chains"],
+                   students=x["students"]) for x in found["partial"])), "Caption", wrap=True))
+        box.addWidget(_label(tr("Counted from the chains as they are read and identified here (a chain counts above its "
+                                "first unidentified narrator); no judgment on the hadith is drawn from it."),
+                             "Caption", wrap=True))
+        return card
 
     @staticmethod
     def _meeting_words(meeting: dict, links: list, i: int) -> str:

@@ -1527,6 +1527,61 @@ def describe(conn: sqlite3.Connection, person_id: int) -> dict | None:
             "in_chains": narrations}
 
 
+def _nasab(name: str) -> list[str]:
+    """The man and his fathers as a rijal work begins his entry: "زرارة بن أعين بن سنسن مولى …" → [زرارة, أعين, سنسن]."""
+    words = normalize(name or "").replace("،", " ").replace(",", " ").replace(".", " ").split()
+    if not words:
+        return []
+    first = 2 if words[0] in ("ابي", "ابو", "ابا", "ام", "عبد") and len(words) > 1 else 1
+    out, i = [" ".join(words[:first])], first
+    while i + 1 < len(words) and words[i] in ("بن", "ابن"):
+        # "بن أبي سارة", "بن عبد الله": a father named by his kunya or a compound name is one name
+        if words[i + 1] in ("ابي", "ابو", "ابا", "ام", "عبد") and i + 2 < len(words):
+            out.append(words[i + 1] + " " + words[i + 2])
+            i += 3
+        else:
+            out.append(words[i + 1])
+            i += 2
+    return out
+
+
+def _same_nasab(a: list[str], b: list[str]) -> bool:
+    """One name: the same man and the same father, and the same grandfather when both give him."""
+    if len(a) < 2 or len(b) < 2:
+        return False
+    return all(x == y for x, y in zip(a, b))
+
+
+def same_name_elsewhere(conn: sqlite3.Connection, person_id: int) -> list[dict]:
+    """SR4: the entries of the other Shia rijal works (al-Najashi, al-Tusi's Rijal and Fihrist, al-Kashshi) that bear
+    the same name as this one — the man and his father, and his grandfather when both entries give him — so the works'
+    words stand side by side. isnady's match by name, not the works' own words: nothing in a chain is identified by
+    it. An entry another man of this work's own (of a different name) also bears is left out."""
+    row = conn.execute("SELECT name_ar, tradition, source_id FROM persons WHERE id = ?", (person_id,)).fetchone()
+    if row is None or row["tradition"] != "shia" or row["source_id"] is None:
+        return []
+    mine = _nasab(row["name_ar"])
+    if len(mine) < 2:
+        return []
+    rows = [r for r in conn.execute("SELECT id, name_ar, source_id FROM persons WHERE tradition = 'shia' "
+                                    "AND source_id IS NOT NULL ORDER BY source_id, id") if _nasab(r["name_ar"])[:1] == mine[:1]]
+    own = [_nasab(r["name_ar"]) for r in rows if r["source_id"] == row["source_id"] and r["id"] != person_id]
+    out = []
+    for r in rows:
+        if r["source_id"] == row["source_id"]:
+            continue
+        theirs = _nasab(r["name_ar"])
+        if not _same_nasab(mine, theirs):
+            continue
+        if any(n != mine and _same_nasab(n, theirs) for n in own):
+            continue
+        who = describe(conn, r["id"])
+        if who:
+            out.append({"id": r["id"], "source": who["source"], "display_name": who["display_name"],
+                        "verdicts": who["verdicts"]})
+    return out
+
+
 # Latin letters → the consonant skeleton of an Arabic name, so "Abu Hurayra" finds أبو هريرة (b·hrr) and
 # "Bukhari" finds البخاري (bkhr). Vowels, long vowels (ا و ي), hamza, ʿayn and tā' marbūṭa are left out on
 # both sides; letters a Latin spelling does not tell apart are merged (ح ه → h, ص س → s, ط ت → t, ض د → d,

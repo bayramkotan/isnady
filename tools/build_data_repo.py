@@ -217,6 +217,11 @@ OI_HADITH = {   # key: (title, Arabic title, compiler, path in OpenITI, how its 
     "istibsar": ("al-Istibsar — al-Tusi", "الاستبصار", "al-Tusi (d. 460)",
                  ("0475AH/master/data/0460ShaykhTusi/0460ShaykhTusi.Istibsar/"
                   "0460ShaykhTusi.Istibsar.Shia001157Vols-ara1.completed"), "counted", True),
+    # the reports of al-Kashshi's book of men (0.8.4): the same file isnady-data keeps among the rijal works
+    "kashshi": ("Ikhtiyar Ma'rifat al-Rijal (its reports) — al-Kashshi", "اختيار معرفة الرجال (أخباره)",
+                "al-Kashshi (4th century), al-Tusi's selection (d. 460)",
+                ("0475AH/master/data/0460ShaykhTusi/0460ShaykhTusi.IkhtiyarMacrifatRijal/"
+                 "0460ShaykhTusi.IkhtiyarMacrifatRijal.Shia002932VolsBK1-ara1.mARkdown"), "named", False),
 }
 OI_HADITH_DESCRIPTION = {
     "faqih": "Compiled by al-Saduq (d. 381), who left out the chains but for the narrator he took the hadith from (his "
@@ -228,6 +233,9 @@ OI_HADITH_DESCRIPTION = {
     "istibsar": "Compiled by al-Tusi (d. 460): the hadith that seem to differ, each chapter with the way al-Tusi "
                 "reconciles them. Arabic, as the OpenITI corpus has it; 4 volumes, numbered volume:hadith in the "
                 "order of the edition; al-Tusi's own words kept in their places.",
+    "kashshi": "The reports of al-Kashshi's book of men (al-Tusi's selection), each with its chain, under the man it "
+               "is about: what the Imams and the companions said of the narrators. Arabic, as the OpenITI corpus has "
+               "it; numbered as the edition numbers them.",
 }
 
 # ------------------------------------------------------------------ OpenITI rijal (licence not stated there: C)
@@ -396,7 +404,7 @@ FOLDER = {
     "zuhd": "kitab_al_zuhd_al_husayn_ibn_said_al_ahwazi",
     "mujam-mutabara": "mujam_al_ahadith_al_mutabara_asif_al_muhsini",
     "faqih": "man_la_yahduruhu_al_faqih_al_shaykh_al_saduq", "tahdhib": "tahdhib_al_ahkam_al_shaykh_al_tusi",
-    "istibsar": "al_istibsar_al_shaykh_al_tusi",
+    "istibsar": "al_istibsar_al_shaykh_al_tusi", "kashshi": "akhbar_al_rijal_al_kashshi",
     "taqrib": "taqrib_al_tahdhib_ibn_hajar_al_asqalani", "najashi": "rijal_al_najashi_ahmad_ibn_ali_al_najashi",
 }
 
@@ -734,7 +742,8 @@ def _oi_text(parts: list[str]) -> str:
 def read_openiti_hadith(text: str, how: str, by_volume: bool) -> tuple[list[dict], dict, dict]:
     """A hadith collection of the OpenITI corpus: (hadiths for book.json, {number: Arabic text}, {section: title}).
 
-    how: "inline" — a hadith begins where the edition's number stands, "12 - " or "12 " (al-Faqih); "printed" — each hadith is
+    how: "inline" — a hadith begins where the edition's number stands, "12 - " or "12 " (al-Faqih); "named" — the same,
+    each heading a man's name taken whole (al-Kashshi); "printed" — each hadith is
     an entry ("### $") with the edition's number first, "(12) 3 - " (al-Tahdhib); "counted" — each hadith is an entry,
     numbered in the order of the volume (al-Istibsar, whose file keeps only the numbers within each chapter).
     An entry that begins with a verse in brackets is not a new hadith but the text going on. A number that does not
@@ -803,7 +812,8 @@ def read_openiti_hadith(text: str, how: str, by_volume: bool) -> tuple[list[dict
 
     for kind, raw, vol in paras:
         if kind.startswith("head"):
-            heading, rest, what = _oi_split_heading(raw)
+            # al-Kashshi's headings are the men's names, never a hadith: taken whole
+            heading, rest, what = (raw, "", "para") if how == "named" else _oi_split_heading(raw)
             title = _oi_heading(heading)
             if title:
                 section += 1
@@ -821,7 +831,7 @@ def read_openiti_hadith(text: str, how: str, by_volume: bool) -> tuple[list[dict
             printed = int(m.group(1)) if (m and how == "printed") else None
             start(next_number(printed), vol, _OI_LEAD.sub("", raw))
             continue
-        if how == "inline":
+        if how in ("inline", "named"):
             pieces = []
             for m in _OI_INLINE.finditer(raw):
                 number, cur = int(m.group(1)), last + len(pieces)
@@ -1551,7 +1561,7 @@ def main() -> int:
                                                     "isnady-data folder DIR")
     ap.add_argument("--readme", metavar="DIR", help="write only the README of the isnady-data folder DIR, from its catalog")
     ap.add_argument("--openiti-hadith", metavar="DIR", help="convert the Shia collections read from the OpenITI corpus "
-                                                             "(al-Faqih, al-Tahdhib, al-Istibsar) into the isnady-data "
+                                                             "(al-Faqih, al-Tahdhib, al-Istibsar, al-Kashshi's reports) into the isnady-data "
                                                              "folder DIR: hadith/shia/<book>/ (the catalog is not touched)")
     a = ap.parse_args()
     sys.path.insert(0, str(ROOT / "src"))          # this repository's isnady, not an installed one

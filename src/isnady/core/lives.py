@@ -275,8 +275,15 @@ def read(conn: sqlite3.Connection, person_id: int) -> dict | None:
     sources = [_in(SOURCES[work if shia and work in ("najashi", "tusi_fihrist", "tusi_rijal", "kashshi") else
                            "najashi" if shia else "taqrib"]), t("the chains of the books imported here")]
     entries = []
-    from isnady.core import huffaz
+    from isnady.core import huffaz, source_entries
 
+    # his entry in al-Dhahabi's Siyar (BIO2b), the same man by the rule of the huffaz: on request, in al-Dhahabi's words
+    siyar = None if shia else source_entries.siyar_of_key(who.get("key"))
+    if siyar:
+        sources.append(_in(SOURCES["siyar"]))
+        entries.append({"work": "siyar", "volume": siyar[0], "number": siyar[1],
+                        "title": source_entries.title("siyar", language()),
+                        "where": t("vol. {volume}, no. {number}", volume=siyar[0], number=siyar[1])})
     hafiz = None if shia else huffaz.of_key(who.get("key"))
     if hafiz:
         # al-Dhahabi counts him among the huffaz (HFZ1): where, and the entry itself on request
