@@ -42,7 +42,7 @@ from isnady.core.normalize import normalize_with_map
 from isnady.core.i18n import N_, t, tr
 from isnady.core.companions import is_companion_name
 
-PARSER_ID = "isnady-isnad-17"  # bump when rules change (7: tahwil split; 8: two narrators at a link, a chain kept as far as read;
+PARSER_ID = "isnady-isnad-18"  # bump when rules change (7: tahwil split; 8: two narrators at a link, a chain kept as far as read;
 #                                9: the Prophet by his kunya, the subject of a story, second roads after "وعن" / "وحدثنا")
 #                               10: one man named twice with a comma between, "أبو خيثمة، زهير بن حرب"
 #                               11: "- وهو ابن …-", an aside in dashes, "قال فلان أخبرنا", "قال قال ابن جريج أخبرني",
@@ -69,6 +69,9 @@ PARSER_ID = "isnady-isnad-17"  # bump when rules change (7: tahwil split; 8: two
 #                                   (0.8.2: "Kütüb-i Erbaa kalanı")
 #                               17: al-Saduq's road to the man he names, from his Mashyakha at the end of al-Faqih,
 #                                   drawn at the head of the chain (0.8.3: "Meşyeha")
+#                               18: al-Tusi's roads from his Mashyakha of al-Tahdhib and al-Istibsar (the printed text,
+#                                   assets/sources/mashyakha.json), "بهذه الأسانيد عن فلان", "أخبرني به فلان عنه", his
+#                                   next road when the first does not name the man (0.8.6: "Tûsî'nin Meşyehası")
 
 # normalised form -> term id; longer forms first so "حدثني" is not read as "حدث"
 TERMS = [
@@ -1826,9 +1829,12 @@ PARTIAL_UPGRADES = {
     # split change (10 split ones would gain a second Companion at the last link; a full rebuild gives them that)
     "isnady-isnad-6": "problem IS NOT NULL",
     "isnady-isnad-7": "problem IS NOT NULL",
-    # 17: al-Saduq's roads (Mashyakha) — only al-Faqih's chains read again
+    # 17: al-Saduq's roads (Mashyakha); 18: al-Tusi's, and al-Saduq's read the same way — only the three books'
+    # chains read again
     "isnady-isnad-16": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
-                       "WHERE c.key = 'faqih')",
+                       "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar'))",
+    "isnady-isnad-17": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
+                       "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar'))",
 }
 
 
@@ -2033,68 +2039,120 @@ def _borrow_previous(conn: sqlite3.Connection, hadith_ids: list[int], whole_ids:
 # حريز". Those roads are his words, so the chain of such a hadith is drawn whole: his road (the first he gives) and then
 # the hadith's own links, the man named in both once. The book's text is not changed; the first link of the road is
 # marked "rawaytuhu" (رويته عن) so the chain says where its head comes from.
-MASHYAKHA_BOOKS = ("faqih",)
+# 0.8.6: al-Tusi does the same in al-Tahdhib and al-Istibsar ("وما ذكرته عن محمد بن يعقوب الكليني فقد أخبرنا به الشيخ
+# … عن محمد بن يعقوب"); isnady-data's two books are their hadith alone, so his Mashyakha is read from the printed
+# edition, his own words (assets/sources/mashyakha.json, tools/build_mashyakha.py). "فقد رويته بهذه الأسانيد عن محمد
+# بن يعقوب عن علي بن إبراهيم" is his road to the first man named and then the men he names.
+MASHYAKHA_BOOKS = ("faqih", "tahdhib", "istibsar")
 ROAD_TERM = "rawaytuhu"
-_MASH_STMT_RE = re.compile(r"(?:^|(?<=[\s.،,]))(?:و)?(?:كذلك\s+)?(?:كل\s+)?ما\s+كان\s+(?:في\s+هذا\s+الكتاب|فيه)\s+(?:(?:عن|من)\s+)?")
-_MASH_SAID_RE = re.compile(r"[،,]?\s*(?:ف|و)?قد\s+(?:رويته|رويت|رويناه|روينا)(?!\w)")
-_MASH_SAME_RE = re.compile(r"\s*(?:ب|ف)?(?:هذا|بهذا)\s+ال[إا]سناد")
-_MASH_END_RE = re.compile(r"\.(?:\s|$)|[،,]?\s*و(?:قد\s+)?روي(?:ته|ت)(?!\w)")
+_MASH_STMT_RE = re.compile(r"(?:^|(?<=[\s.،,]))(?:(?:و)?(?:كذلك\s+)?(?:كل\s+)?ما\s+كان\s+(?:في\s+هذا\s+الكتاب|فيه)\s+(?:(?:عن|من)\s+)?"
+                            r"|(?:و|ف)?(?:من\s+جملة\s+)?ما\s+ذكر(?:ته|ناه|نا)\s+(?:(?:في|هي)\s+هذا\s+الكتاب\s+)?عن\s+)")
+_MASH_SAID_RE = re.compile(r"[،,]?\s*(?:ف|و)?قد\s+(?:رويته|رويت|رويناه|روينا)(?!\w)"
+                            r"|[،,]?\s*(?:ف|و)?قد\s+(?:أخبرنا|اخبرنا|أخبرني|اخبرني)\s+(?:به|بها)(?!\w)|\s+ما\s+رويته(?!\w)")
+_MASH_SAME_RE = re.compile(r"\s*(?:ب|ف)?(?:هذا|بهذا|هذه|بهذه)\s+ال(?:[إا]سناد|[أا]سانيد)")
+_MASH_END_RE = re.compile(r"\.(?:\s|$)|[،,]?\s*و(?:قد\s+)?روي(?:ته|ت)(?!\w)"
+                           r"|[،,]?\s*و(?:قد\s+)?(?:أخبرنا|اخبرنا|أخبرني|اخبرني)(?!\w)|[،,]?\s*ومن\s+جملة(?!\w)|\s+وروى(?!\w)")
 _MASH_BLESS_RE = re.compile(r"-?\s*(?:رض[يى] الله(?: عن(?:هما|هم|ه))?(?!\w)|الله عن(?:هما|هم|ه)(?!\w)|علي(?:ه|هما|هم) السلام|رحمه(?:ما|م)? الله(?: تعالى)?|رحمة الله عليه(?:ما|م)?)\s*-?"
-                            r"|\([^()]{0,40}\)|\[[^\[\]]{0,30}\]")
+                            r"|\([^()]{0,40}\)|\[[^\[\]]{0,30}\]|«[^«»]{0,40}»|\s(?:سماعا|سماعاً)(?:\s+منه)?(?:\s+و\s*(?:إجازة|اجازة))?(?!\w)")
 _MASH_MATTER_RE = re.compile(r"(?:^|\s)(?:في|فى|من|الى|إلى|جاء|قال|ان|أن)(?:\s|$)|[،,]\s*و")
 # two or three teachers at one link: "عن أبي، ومحمد بن الحسن", "عن سعد بن عبد الله، عبد الله بن جعفر", "عن أبي ومحمد
 # بن موسى بن المتوكل" (the first is stored; a comma inside a name, "النضر بن، سويد", is taken out before)
 _MASH_AND_RE = re.compile(r"\s*[،,]|\s+و(?=(?:محمد|أحمد|احمد|علي|الحسن|الحسين|عبد|سعد|جعفر|إبراهيم|ابراهيم|يعقوب|"
-                          r"أيوب|ايوب|صفوان|موسى|هارون|الحميري|ابن|أبي|ابي)(?:\s|$))")
+                          r"أيوب|ايوب|صفوان|موسى|هارون|الحميري|ابن|أبي|ابي|أبو|ابو|صالح)(?:\s|$))")
 _MASH_ROAD_START_RE = re.compile(r"\s*عن\s")
 _MASH_NAME_COMMA_RE = re.compile(r"(?<=\sبن)\s*،")
 _MASH_SPACES_RE = re.compile(r"\s+")
 _MASH_TRIM_RE = re.compile(r"^[\s،,.\-]+|[\s،,.\-]+$")
 _MASH_LINK_RE = re.compile(r"(?:^|(?<=[\s،,]))عن\s+|\s+قال:?\s*(?:حدثنا|حدثني|أخبرنا|أخبرني|اخبرنا|اخبرني)\s+")
 _MASH_ALL_RE = re.compile(r"\s+(?:جميعا|جميعاً|كلهم|جميعهم|و\s*غيره|و\s*غيرهما)$")
+# "فقد أخبرني به الشيخ أبو عبد الله عنه": from the man himself; "عن محمد بن الحسن بن محبوب ما أخذته من كتبه": his books
+_MASH_HIM_RE = re.compile(r"(?<!رض[يى] الله)\s+عن(?:ه|هما|هم)(?:\s+جميعا)?[\s،,.]*$")
+# al-Tusi's next road for the same man: "، وأخبرني به أيضا فلان عن …", "وأخبرني بجميع رواياته أيضا فلان"
+_MASH_ALSO_RE = re.compile(r"[،,]?\s*و(?:قد\s+)?(?:أخبرنا|اخبرنا|أخبرني|اخبرني)(?:\s+(?:به|بها|برواياته|بجميع\s+رواياته(?:\s+وكتبه)?)"
+                           r")?(?:\s+(?:أيضا|ايضا))?(?:\s+(?:به|بها|برواياته|بجميع\s+رواياته(?:\s+وكتبه)?))?\s+")
+_MASH_TAKEN_RE = re.compile(r"\s+(?:مما|ما|الذي)\s+(?:أخذته|اخذته).*$")
 
 
 def mashyakha_roads(text: str) -> dict[str, list[str]]:
     """The roads of a Mashyakha: {the man, normalised: the narrators from the compiler down to him, him left out}.
     The first road given for each man; "وكذلك ما كان فيه عن فلان فقد رويته بهذا الإسناد" is the road before as far as
-    him. A man whose road does not name him is left out."""
+    him, "فقد رويته بهذه الأسانيد عن محمد بن يعقوب عن فلان" the road to the first man named and then the men named. A
+    man whose road does not name him is left out."""
     starts = list(_MASH_STMT_RE.finditer(text or ""))
     out: dict[str, list[str]] = {}
     last: list[str] = []
     for i, m in enumerate(starts):
         body = text[m.end(): starts[i + 1].start() if i + 1 < len(starts) else len(text)]
+        if "جملة" in m.group(0):
+            continue  # "ومن جملة ما ذكرته عن فلان ما رويته …": a road to some of his hadith, not to which
         said = _MASH_SAID_RE.search(body)
-        same = said is not None and _MASH_SAME_RE.match(body, said.end()) is not None
+        same = _MASH_SAME_RE.match(body, said.end()) if said is not None else None
         if said is None:
             # "وكذلك ما كان فيه عن حماد بن عيسى." after "… بهذا الإسناد": the same road
             if not (last and "كذلك" in m.group(0)):
                 continue
-            same, subject = True, _trim(_MASH_BLESS_RE.sub(" ", body))
+            subject = _trim(_MASH_BLESS_RE.sub(" ", body))
+            names = last
         else:
-            subject = _trim(_MASH_BLESS_RE.sub(" ", body[:said.start()]))
+            subject = _trim(_MASH_TAKEN_RE.sub("", _trim(_MASH_BLESS_RE.sub(" ", body[:said.start()]))))
+            names = []
         # a man, not a matter ("جاء نفر من اليهود …") nor his words on one matter ("حريز بن عبد الله في الزكاة")
         if not subject or len(subject.split()) > 8 or _MASH_MATTER_RE.search(subject):
             continue
-        if same:
-            names = last
-        else:
-            rest = body[said.end():]
-            end = _MASH_END_RE.search(rest)
-            rest = _MASH_BLESS_RE.sub(" ", rest[:end.start()] if end else rest)
-            if not _MASH_ROAD_START_RE.match(rest):
+        if said is not None:
+            after = body[same.end() if same else said.end():]
+            own = _one_road(after, "خبر" in said.group(0), subject)
+            if not same and own and not any(_road_name_is(n, subject) for n in own[1:]):
+                # the first road does not name him: the next that does ("وأخبرني به أيضا فلان عن … عن الحسين بن
+                # سعيد")
+                also = next((r[:k + 1] for a in _MASH_ALSO_RE.finditer(after)
+                             for r in [_one_road(after[a.end():], True, subject)]
+                             for k in [next((k for k in range(1, len(r)) if _road_name_is(r[k], subject)), 0)] if k),
+                            None)
+                own = also or own
+            if same and (not own or any(_road_name_is(n, subject) for n in last[1:])):
+                names = last  # "بهذا الإسناد": the road before
+            elif same:
+                # "بهذه الأسانيد عن محمد بن يعقوب عن …": the road to the first man named, then the men named
+                road = _road_of(own[0], out)
+                at = next((k for k, n in enumerate(last) if _road_name_is(n, own[0])), None)
+                names = (road if road is not None else last[:at] if at is not None else []) + own
+                if road is None and at is None:
+                    continue
+                last = names
+            elif own:
+                names = last = own
+            else:
                 last = []
                 continue
-            names = []
-            for part in _MASH_LINK_RE.split(rest):
-                part = _trim(_MASH_ALL_RE.sub("", _trim(part)))
-                if part:
-                    names.append(_trim(_MASH_SPACES_RE.sub(" ", _MASH_AND_RE.split(_MASH_NAME_COMMA_RE.sub("", part))[0])))
-            last = names
         at = next((k for k in range(len(names) - 1, -1, -1) if _road_name_is(names[k], subject)), None)
         if at is None or at == 0:
             continue
         out.setdefault(normalize_name(subject), names[:at])
     return out
+
+
+def _one_road(after: str, akhbar: bool, subject: str) -> list[str]:
+    """One road of a Mashyakha, as far as its end ("." or the next road)."""
+    end = _MASH_END_RE.search(after)
+    rest = after[:end.start()] if end else after
+    him = _MASH_HIM_RE.search(rest)
+    if him and len(_MASH_LINK_RE.split(rest[:him.start()])[-1].split()) <= 12:
+        rest = rest[:him.start()] + " عن " + subject  # "… عن سعد بن عبد الله عنه": from the man himself
+    rest = _MASH_BLESS_RE.sub(" ", rest)
+    if akhbar:
+        rest = " عن " + rest  # "فقد أخبرني به فلان عن …"
+    return _road_names(rest) if _MASH_ROAD_START_RE.match(rest) else []
+
+
+def _road_names(rest: str) -> list[str]:
+    """The narrators of one road, "عن فلان عن فلان"; the first of two or three teachers at a link."""
+    names = []
+    for part in _MASH_LINK_RE.split(rest):
+        part = _trim(_MASH_ALL_RE.sub("", _trim(part)))
+        if part:
+            names.append(_trim(_MASH_SPACES_RE.sub(" ", _MASH_AND_RE.split(_MASH_NAME_COMMA_RE.sub("", part))[0])))
+    return names
 
 
 def _trim(text: str) -> str:
@@ -2103,7 +2161,8 @@ def _trim(text: str) -> str:
 
 def _road_words(name: str) -> list[str]:
     words = normalize_name(_MASH_BLESS_RE.sub(" ", name or "")).replace("،", " ").replace(",", " ").split()
-    return ["ابو" if w in ("ابي", "ابا") else w for w in words]
+    # "محمد ابن يعقوب" is "محمد بن يعقوب"
+    return ["ابو" if w in ("ابي", "ابا") else "بن" if w == "ابن" and k else w for k, w in enumerate(words)]
 
 
 def _road_name_is(short: str, full: str) -> bool:
@@ -2121,10 +2180,33 @@ def _road_name_is(short: str, full: str) -> bool:
     return all(w in it for w in a)
 
 
-def _road_of(name: str, roads: dict[str, list[str]]) -> list[str] | None:
-    """The road to the man a hadith begins with: only when one man of the Mashyakha is he."""
-    hits = [k for k in roads if _road_name_is(name, k)]
+def _road_of(name: str, roads: dict[str, list[str]], second: str = "") -> list[str] | None:
+    """The road to the man a hadith begins with: only when one man of the Mashyakha is he. A road given for one man
+    from another ("وما ذكرته عن محمد بن إسماعيل عن الفضل بن شاذان") is the road of a chain that names both."""
+    exact = roads.get(normalize_name(name))
+    if exact is not None:
+        return exact
+    hits = []
+    for k in roads:
+        head, _, tail = k.partition(" عن ")
+        if _road_name_is(name, head) and (not tail or _road_name_is(second, tail)):
+            hits.append(k)
     return roads[hits[0]] if len(hits) == 1 else None
+
+
+@functools.lru_cache(maxsize=1)
+def _printed_mashyakha() -> dict[str, str]:
+    """al-Tusi's Mashyakha of al-Tahdhib and al-Istibsar, his words from the printed edition (the books in
+    isnady-data are their hadith alone): {book: text}."""
+    import json
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parent.parent / "assets" / "sources" / "mashyakha.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {k: v["text"] for k, v in data.items() if isinstance(v, dict) and v.get("text")}
 
 
 def _apply_mashyakha(conn: sqlite3.Connection) -> int:
@@ -2132,7 +2214,8 @@ def _apply_mashyakha(conn: sqlite3.Connection) -> int:
     many chains were drawn whole."""
     done = 0
     for book in MASHYAKHA_BOOKS:
-        row = conn.execute(
+        printed = _printed_mashyakha().get(book)
+        row = (0, printed) if printed else conn.execute(
             """SELECT h.id, t.text FROM hadiths h JOIN collections c ON c.id = h.collection_id
                JOIN texts t ON t.hadith_id = h.id JOIN editions e ON e.id = t.edition_id
                WHERE c.key = ? AND e.language = 'Arabic' AND t.text LIKE '%ما كان في هذا الكتاب عن%'
@@ -2151,7 +2234,7 @@ def _apply_mashyakha(conn: sqlite3.Connection) -> int:
                                  "ORDER BY position", (isnad_id,)).fetchall()
             if not links or links[0][2] == ROAD_TERM:
                 continue
-            road = _road_of(links[0][1], roads)
+            road = _road_of(links[0][1], roads, links[1][1] if len(links) > 1 else "")
             if not road:
                 continue
             drawn = [(ROAD_TERM if k == 0 else "'an", n) for k, n in enumerate(road)] + \
