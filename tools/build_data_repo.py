@@ -229,10 +229,12 @@ OI_HADITH_DESCRIPTION = {
              "hadith numbered as the edition numbers them; al-Saduq's own words between them kept with them.",
     "tahdhib": "Compiled by al-Tusi (d. 460): al-Mufid's al-Muqni'a with the hadith for each of its rulings. Arabic, "
                "as the OpenITI corpus has it; 10 volumes, numbered volume:hadith as the edition numbers them; "
-               "al-Mufid's and al-Tusi's own words kept in their places.",
+               "al-Mufid's and al-Tusi's own words kept in their places. al-Tusi's Mashyakha, his roads to the men he "
+               "begins the hadith with, is beside it (mashyakha.json, from the printed edition).",
     "istibsar": "Compiled by al-Tusi (d. 460): the hadith that seem to differ, each chapter with the way al-Tusi "
                 "reconciles them. Arabic, as the OpenITI corpus has it; 4 volumes, numbered volume:hadith in the "
-                "order of the edition; al-Tusi's own words kept in their places.",
+                "order of the edition; al-Tusi's own words kept in their places. al-Tusi's Mashyakha, his roads to the "
+                "men he begins the hadith with, is beside it (mashyakha.json, from the printed edition).",
     "kashshi": "The reports of al-Kashshi's book of men (al-Tusi's selection), each with its chain, under the man it "
                "is about: what the Imams and the companions said of the narrators. Arabic, as the OpenITI corpus has "
                "it; numbered as the edition numbers them.",
@@ -1176,12 +1178,32 @@ LANG_NAMES = {"ara": "Arabic", "eng": "English", "tur": "Turkish", "urd": "Urdu"
               "ben": "Bengali", "fra": "French", "rus": "Russian", "tam": "Tamil"}
 
 
+# the README's columns where the catalog's description does not give them in so many words
+COMPILER_COLUMN = {"akhbar_al_rijal_al_kashshi": "al-Kashshi (4th century), al-Tusi's selection"}
+RIJAL_ENTRIES = {"ikhtiyar_marifat_al_rijal_al_kashshi": "498 men in 431 sections"}
+RIJAL_USES = {
+    "al_fihrist_muhammad_ibn_al_hasan_al_tusi": "the authors and al-Tusi's roads to their books; a name of the Shia "
+                                                "chains that al-Najashi does not have is looked up here (al-Hasan b. "
+                                                "Mahbub, al-Husayn b. Sa'id …)",
+    "rijal_al_tusi_muhammad_ibn_al_hasan_al_tusi": "the companions of the Prophet and of each Imam, and those who did "
+                                                   "not narrate from them; a name found in neither al-Najashi nor the "
+                                                   "Fihrist is looked up here. One man listed under two Imams is one "
+                                                   "narrator",
+    "ikhtiyar_marifat_al_rijal_al_kashshi": "al-Tusi's selection from al-Kashshi: the reports about each man, in their "
+                                            "order (al-Kashshi gives reports, not a grade); a name of the Shia chains "
+                                            "with its father that none of the three books above has is looked up here "
+                                            "last",
+}
+
+
 def readme(cat: dict) -> str:
     """The README of isnady-data: what it is, what it holds, its layout and formats, and how isnady uses it."""
     import re
 
     def compiler(e: dict) -> str:
-        m = re.match(r"Compiled by (.+?\))\.", e.get("description") or "") or \
+        if e["id"] in COMPILER_COLUMN:
+            return COMPILER_COLUMN[e["id"]]
+        m = re.match(r"Compiled by ([^,:(]+\([^)]*\))", e.get("description") or "") or \
             re.match(r"Compiled by (.+?)\. Arabic", e.get("description") or "")
         return m.group(1) if m else "—"
 
@@ -1190,7 +1212,8 @@ def readme(cat: dict) -> str:
     by = {t: [e for e in hadith if e["tradition"] == t] for t in ("sunni", "shia")}
     total = {t: sum(e.get("hadith") or 0 for e in by[t]) for t in by}
     langs = sorted({c for e in hadith for c in e.get("languages", [])}, key=lambda c: (c != "ara", c))
-    n_rijal = {e["id"]: (re.match(r"([\d,]+)", e.get("description") or "") or [None, "—"])[1] for e in rijal}
+    n_rijal = {e["id"]: RIJAL_ENTRIES.get(e["id"]) or (re.match(r"([\d,]+)", e.get("description") or "") or [None, "—"])[1]
+               for e in rijal}
     L = []
     add = L.extend
     add(['<h1 align="center">📚 isnady-data</h1>', "",
@@ -1262,7 +1285,10 @@ def readme(cat: dict) -> str:
          "│   │   │   └── eng.json  tur.json … one file per translation",
          "│   │   └── musnad_ahmad_ibn_hanbal/ …",
          "│   └── shia/",
-         "│       └── al_kafi_al_kulayni/ …",
+         "│       ├── al_kafi_al_kulayni/  man_la_yahduruhu_al_faqih_al_shaykh_al_saduq/  "
+         "tahdhib_al_ahkam_al_shaykh_al_tusi/  al_istibsar_al_shaykh_al_tusi/  akhbar_al_rijal_al_kashshi/ …",
+         "│       └── tahdhib_al_ahkam_al_shaykh_al_tusi/mashyakha.json   al-Tusi's roads (his Mashyakha), "
+         "and al_istibsar_…/mashyakha.json",
          "├── sahifa/                          the written sources (schema isnady-sahifa/1)",
          "│   ├── sunni/sahifat_hammam_ibn_munabbih.json …",
          "│   └── shia/kitab_ali_fi_al_kutub_al_shiiyya.json …",
@@ -1272,7 +1298,8 @@ def readme(cat: dict) -> str:
          "│   └── sunni/siyar_alam_al_nubala_al_dhahabi.md  tadhkirat_al_huffaz_al_dhahabi.md",
          "├── rijal/",
          "│   ├── sunni/taqrib_al_tahdhib_ibn_hajar_al_asqalani.md",
-         "│   └── shia/rijal_al_najashi_ahmad_ibn_ali_al_najashi.md",
+         "│   └── shia/rijal_al_najashi_ahmad_ibn_ali_al_najashi.md  al_fihrist_muhammad_ibn_al_hasan_al_tusi.md  "
+         "rijal_al_tusi_muhammad_ibn_al_hasan_al_tusi.md",
          "├── derived/                         computations already made (statistics, models …), as JSON",
          "└── database.json                    the ready database of the latest Release",
          "```", "",
@@ -1292,9 +1319,15 @@ def readme(cat: dict) -> str:
              "al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others where they graded them; Musnad Ahmad and "
              "Sunan al-Darimi in fully voweled Arabic; five more books in Arabic and English, by chapter."),
             ("shia", "📘 Shia hadith collections",
-             "al-Kafi in its eight volumes with al-Majlisi's grade on nearly every hadith (*Mir'at al-'Uqul*, "
-             "13,931) and al-Behbudi's selection (*Sahih al-Kafi*), and fifteen more works of al-Saduq, al-Mufid, Ibn Qulawayh, al-Nu'mani, al-Tusi, al-Ahwazi "
-             "and al-Muhsini, in Arabic and English.")):
+             "The Four Books: al-Kafi in its eight volumes with al-Majlisi's grade on nearly every hadith (*Mir'at "
+             "al-'Uqul*, 13,931) and al-Behbudi's selection (*Sahih al-Kafi*), al-Saduq's *Man La Yahduruhu al-Faqih* "
+             "and al-Tusi's *Tahdhib al-Ahkam* and *al-Istibsar* (in Arabic, from the OpenITI corpus); and fifteen "
+             "more works of al-Saduq, al-Mufid, Ibn Qulawayh, al-Nu'mani, al-Tusi, al-Ahwazi and al-Muhsini, in "
+             "Arabic and English.\n\nal-Saduq and al-Tusi name only the man they took a hadith from and give their "
+             "own road to him at the end of the book, in their *Mashyakha*: al-Saduq's is the last entry of al-Faqih; "
+             "al-Tusi's, which the OpenITI copies leave out, is beside each of his two books in `mashyakha.json` "
+             "(`isnady-mashyakha/1`), his words from the printed edition. isnady draws these roads at the head of "
+             "the chains (\"رويته عن\"); the books' texts are not changed.")):
         add([f"## {heading}", "", f"Folder: `hadith/{t}/`. " + note, "",
              "| Book | | Compiler | Hadith | Languages | Import id |", "|---|---|---|--:|---|---|"])
         for e in by[t]:
@@ -1309,7 +1342,7 @@ def readme(cat: dict) -> str:
                     "critic's own (Imami) terms — never on the Sunni scale"}
     for e in rijal:
         add([f"| **{e['title']}** | {e['title_ar']} | {e['tradition'].capitalize()} | {n_rijal[e['id']]} | "
-             f"{uses.get(e['tradition'], '')} | `{e['id']}` |"])
+             f"{RIJAL_USES.get(e['id']) or uses.get(e['tradition'], '')} | `{e['id']}` |"])
     q = cat.get("quran")
     if q:
         by_lang: dict[str, list] = {}
@@ -1395,12 +1428,26 @@ def readme(cat: dict) -> str:
          "numberings, `grades` every grade as `[scholar, grade]`, exactly as written. Each language file "
          "(`ara.json`, `eng.json` …) holds `{\"language\", \"sections\": {chapter: title}, \"texts\": {number: text}}`.",
          "", "</details>", "",
+         "<details>", "<summary><b>mashyakha.json — <code>isnady-mashyakha/1</code></b></summary>", "",
+         "```json",
+         "{",
+         '  "schema": "isnady-mashyakha/1", "book": "tahdhib",',
+         '  "title": "Mashyakha of Tahdhib al-Ahkam — al-Tusi", "title_ar": "مشيخة تهذيب الأحكام",',
+         '  "compiler": "al-Tusi (d. 460)", "edition": "…", "pages": "https://ar.lib.eshia.ir/27854/1/4",',
+         '  "text": "قال محمد بن الحسن بن علي الطوسي … فما ذكرنا في هذا الكتاب عن محمد بن يعقوب الكليني فقد أخبرنا به …"',
+         "}",
+         "```", "",
+         "The compiler's own text alone, as the printed edition gives it above the editor's line: the editor's notes, "
+         "their numbers and his brackets are left out, nothing else. isnady reads each road (\"وما ذكرته عن فلان "
+         "فقد أخبرني به …\") and draws it at the head of the chains of the book beside it.",
+         "", "</details>", "",
          "---", "",
          "## 🔄 How it is made", "",
          "Both are tools in the isnady repository:", "",
          "```bash",
          "python tools/build_data_repo.py --mirror ~/Github/isnady-data   # convert every source into this repository",
          "python tools/publish_database.py ~/Github/isnady-data           # a ready database for a Release, and derived/",
+         "python tools/build_mashyakha.py PAGES ~/Github/isnady-data      # al-Tusi's Mashyakha, from the edition's pages",
          "```", "",
          "`publish_database.py` copies the database compactly, leaves out everything imported from a user's own "
          "files (they never leave that computer), zips it for a Release (`db-<date>`) and copies the saved "
@@ -1414,7 +1461,12 @@ def readme(cat: dict) -> str:
          "| Musnad Ahmad, Sunan al-Darimi — voweled text | Open Hadith Data | ODbL 1.0 (a database made from it stays under the ODbL) |",
          "| Riyad al-Salihin, al-Shama'il, Bulugh al-Maram, al-Adab al-Mufrad, Mishkat — text and English | sunnah.com, via AhmedBaset/hadith-json | not stated |",
          "| The Shia collections — text, English, grades | thaqalayn.net, via MohammedArab1/ThaqalaynAPI | not stated |",
-         "| The Taqrib, al-Najashi's Rijal; Ibn Hisham's Sira; al-Dhahabi's Siyar and Tadhkira | the OpenITI corpus | not stated |",
+         "| al-Saduq's Faqih, al-Tusi's Tahdhib and Istibsar; the Taqrib, al-Najashi's Rijal, al-Tusi's Rijal and "
+         "Fihrist, al-Kashshi's Ikhtiyar; Ibn Hisham's Sira; al-Dhahabi's Siyar and Tadhkira | the OpenITI corpus | "
+         "not stated |",
+         "| al-Tusi's Mashyakha of al-Tahdhib and al-Istibsar | the printed edition (Dar al-Kutub al-Islamiyya; "
+         "al-Tahdhib with the Sharh al-Mashyakha of Hasan al-Musawi al-Kharsan), as "
+         "[lib.eshia.ir](https://lib.eshia.ir) gives it | not stated |",
          "| The Qur'an — the Arabic and the translations | fawazahmed0/quran-api; the Arabic from tanzil.net, the "
          "translations from Tanzil, QuranEnc and others, each named in catalog.json | The Unlicense (the collection); "
          "Tanzil's text verbatim, as its terms ask |", "",
