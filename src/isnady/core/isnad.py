@@ -42,7 +42,7 @@ from isnady.core.normalize import normalize_with_map
 from isnady.core.i18n import N_, t, tr
 from isnady.core.companions import is_companion_name
 
-PARSER_ID = "isnady-isnad-18"  # bump when rules change (7: tahwil split; 8: two narrators at a link, a chain kept as far as read;
+PARSER_ID = "isnady-isnad-19"  # bump when rules change (7: tahwil split; 8: two narrators at a link, a chain kept as far as read;
 #                                9: the Prophet by his kunya, the subject of a story, second roads after "وعن" / "وحدثنا")
 #                               10: one man named twice with a comma between, "أبو خيثمة، زهير بن حرب"
 #                               11: "- وهو ابن …-", an aside in dashes, "قال فلان أخبرنا", "قال قال ابن جريج أخبرني",
@@ -72,6 +72,9 @@ PARSER_ID = "isnady-isnad-18"  # bump when rules change (7: tahwil split; 8: two
 #                               18: al-Tusi's roads from his Mashyakha of al-Tahdhib and al-Istibsar (the printed text,
 #                                   assets/sources/mashyakha.json), "بهذه الأسانيد عن فلان", "أخبرني به فلان عنه", his
 #                                   next road when the first does not name the man (0.8.6: "Tûsî'nin Meşyehası")
+#                               19: "عنه عن …" / "وعنه عن …" at the head of a chain of al-Tusi's books is the man the
+#                                   hadith before began with, in the same chapter (0.8.7: his "from him", the man whose
+#                                   book he copies; his Mashyakha road follows)
 
 # normalised form -> term id; longer forms first so "حدثني" is not read as "حدث"
 TERMS = [
@@ -1835,6 +1838,10 @@ PARTIAL_UPGRADES = {
                        "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar'))",
     "isnady-isnad-17": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
                        "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar'))",
+    # 19: "عنه" at the head of al-Tusi's chains — his three books read again whole (the man before is read from the
+    # chains as the book gives them, before the Mashyakha's road is drawn)
+    "isnady-isnad-18": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
+                       "WHERE c.key IN ('tahdhib', 'istibsar', 'ghayba-tusi'))",
 }
 
 
@@ -2030,6 +2037,45 @@ def _borrow_previous(conn: sqlite3.Connection, hadith_ids: list[int], whole_ids:
         conn.executemany("INSERT INTO isnad_links (isnad_id, position, raw_name, transmission) VALUES (?, ?, ?, ?)",
                          [(mine[0], i, r[1], r[2]) for i, r in enumerate(links, 1)])
         done += 1
+    return done
+
+
+# ----------------------------------------------------------------- "عنه" at the head of al-Tusi's chains
+# al-Tusi copies a man's book hadith after hadith: "الحسين بن سعيد عن …", then "عنه عن …" / "وعنه عن …" — from him, the
+# man the hadith before began with. His word names that man, so the link is drawn with his name (the transmission
+# kept); a chain that itself began "عنه" passes on the man it was given. Only in the same chapter, and only from a chain
+# as the book gives it (one whose head is the Mashyakha's road is not read). Not al-Kafi: after "عدة من أصحابنا عن
+# أحمد بن محمد" al-Kulayni's "عنه" is the man after the group, which his words do not say.
+FROM_HIM_BOOKS = ("tahdhib", "istibsar", "ghayba-tusi")
+FROM_HIM_HEADS = ("عنه", "وعنه")
+
+
+def _from_him(conn: sqlite3.Connection, collection_ids: list[int]) -> int:
+    """"عنه" at the head of a chain named as the man the hadith before began with; how many were named."""
+    done = 0
+    for collection_id in collection_ids:
+        chains = conn.execute(
+            """SELECT i.id, h.section_number FROM hadiths h JOIN isnads i ON i.hadith_id = h.id
+               WHERE h.collection_id = ? AND i.ordinal = 1 ORDER BY h.number_sort, h.id""", (collection_id,)).fetchall()
+        head = None                                     # (the name, its chapter) the last chain began with
+        for isnad_id, section in chains:
+            first = conn.execute("SELECT position, raw_name, transmission FROM isnad_links WHERE isnad_id = ? "
+                                 "ORDER BY position LIMIT 1", (isnad_id,)).fetchone()
+            if first is None:
+                continue
+            if first[2] == ROAD_TERM:
+                head = None
+                continue
+            if first[1] in FROM_HIM_HEADS:
+                if head is None or head[1] != section:
+                    head = None
+                    continue
+                conn.execute("UPDATE isnad_links SET raw_name = ? WHERE isnad_id = ? AND position = ?",
+                             (head[0], isnad_id, first[0]))
+                done += 1
+                continue
+            # a group ("عدة من أصحابنا", "جماعة") is no one his "from him" could name
+            head = None if re.match(r"(?:عده|جماعه|بعض)(?!\w)", normalize_name(first[1])) else (first[1], section)
     return done
 
 
@@ -2390,6 +2436,7 @@ def _ensure_isnads(conn: sqlite3.Connection, progress: Callable[[str], None] | N
             stats["raw_only"] += 1
             stats["problems"][p.problem] = stats["problems"].get(p.problem, 0) + 1
     stats["borrowed"] = _borrow_previous(conn, sorted(no_links), continued, from_him)
+    stats["from_him"] = _from_him(conn, sorted({row[5] for row in todo if row[4] in FROM_HIM_BOOKS}))
     stats["mashyakha"] = _apply_mashyakha(conn)
     conn.commit()
     log.get("chains").info("✔ %s chains read by %s in %.1f s: %s with links, %s reaching the Prophet, %s kept whole",

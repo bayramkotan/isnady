@@ -15,8 +15,13 @@ the Taqrib imported. What is kept is an index — the Taqrib key and the number 
 The rule, nothing looser: a Companion of the Taqrib (Ibn Hajar's first rank) whose name gives the man and his father
 ("X b. Y", or more of his nasab); the entry's name, read from its start, gives the same nasab as far as both go; one
 entry of the book only has that nasab, and one Companion of the Taqrib only; when the two give no more than the man and
-his father, the Taqrib's first nisba ("الأنصاري", "الغفاري") is in the entry's first words too. A man known by his
-kunya alone ("أبو هريرة") is left out, as are the entries whose number the book gives twice.
+his father, the Taqrib's first nisba ("الأنصاري", "الغفاري") is in the entry's first words too. The entries whose number
+the book gives twice are left out.
+
+0.8.7 (Bayram, 2026-12-01: "sana bırakıyorum"): a man the Taqrib names by his kunya ("أبو هريرة الدوسي", "أم سلمة") is
+tied to the entry whose name begins with that kunya, when the book has one entry only that begins so and the Taqrib one
+Companion only with that kunya; the Taqrib's first nisba, when it gives one, is in the entry's first sixty words too (a
+kunya's entry gives the whole nasab first: "أبو هريرة بن عامر بن عبد ذي الشرى … الدوسي").
 """
 import json
 import re
@@ -93,9 +98,10 @@ def main(argv: list[str]) -> int:
         again = next((i for i in range(1, min(len(t), 16)) if t[i] == t[0]), None)
         if again is not None and len(nasab(t[again:])) > len(n) and same(n, nasab(t[again:])):
             n = nasab(t[again:])
-        read.append((number, n, t[:30]))
+        read.append((number, n, t[:30], t[:60]))
     by_first: dict[tuple, list] = {}
     for e in read:
+        e = e[:3]
         if len(e[1]) >= 2:
             by_first.setdefault(tuple(e[1][:2]), []).append(e)
     pfirst: dict[tuple, list] = {}
@@ -113,8 +119,29 @@ def main(argv: list[str]) -> int:
             continue
         seen[e[0]] = seen.get(e[0], 0) + 1
         out.append([key, 0, e[0]])
+    # a man known by his kunya: the one entry that begins with it, the one Companion that has it (0.8.7)
+    kunyas: dict[str, list] = {}
+    for key, name in conn.execute("""SELECT p.key, p.name_ar FROM persons p WHERE p.key LIKE 'taqrib:%' AND EXISTS
+                                     (SELECT 1 FROM verdicts v WHERE v.person_id = p.id AND v.rank = 1)"""):
+        t = tokens(name or "")
+        if t and t[0].startswith(("ابو_", "ام_")):
+            kunyas.setdefault(t[0], []).append((key, nisba(t, 1)))
+    by_kunya: dict[str, list] = {}
+    for number, _n, _t, t in read:
+        if t and t[0].startswith(("ابو_", "ام_")):
+            by_kunya.setdefault(t[0], []).append((number, t))
+    for k, who in kunyas.items():
+        ents = by_kunya.get(k, [])
+        if len(who) != 1 or len(ents) != 1:
+            continue
+        (key, nis), (number, t) = who[0], ents[0]
+        if nis is not None and nis not in t:
+            continue
+        seen[number] = seen.get(number, 0) + 1
+        out.append([key, 0, number])
     out = [o for o in out if seen[o[2]] == 1]
-    print(f"{len(entries)} entries, {len(people)} Companions of the Taqrib with their fathers, {len(out)} tied")
+    print(f"{len(entries)} entries, {len(people)} Companions of the Taqrib with their fathers, "
+          f"{len(kunyas)} kunyas, {len(out)} tied")
     path = ROOT / "src" / "isnady" / "assets" / "sources" / f"{work}.json"
     path.write_text(json.dumps({"work": WORKS[work], "taqrib": sorted(out)}, ensure_ascii=False,
                                separators=(",", ":")) + "\n", encoding="utf-8")

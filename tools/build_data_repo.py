@@ -36,6 +36,7 @@ import json
 import re
 import sys
 import urllib.request
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -694,27 +695,88 @@ _OI_IN_HEADING = re.compile(r"\s[\[(]?\d{1,4}[\])]?\s*\*?\s*(?:(?:-\s*)?\d{1,4}\
 
 
 # the compiler's words the corpus left on the heading line: "باب … قال الشيخ رحمه الله: …", "باب … قد بينا في كتاب …"
+# 0.8.7: the words with which al-Tusi begins his own explanation or quotes the Qur'an ("قال الله تعالى", "يدل على
+# ذلك", "اختلف أصحابنا"), the ziyarat's first words ("فإذا أردت"), and a chain the corpus left there ("علي بن الحسن بن
+# فضال عن …": a man with his father, then "عن")
 _OI_SAID_IN_HEADING = re.compile(r"\s(?:قال الشيخ|وقال الشيخ|قد بينا|هذه المسأله|هذه المسألة|اخبرني|أخبرني|وأخبرني|"
-                                 r"واخبرني|محمد بن يعقوب|الحسين بن سعيد|أحمد بن محمد|احمد بن محمد)(?!\w)")
+                                 r"واخبرني|محمد بن يعقوب|الحسين بن سعيد|أحمد بن محمد|احمد بن محمد|"
+                                 r"ذكر الشيخ|والذي يدل على ذلك|قال الله تعالى|قال الله عز وجل|ظاهر القرآن|ظاهر قوله تعالى|يدل على ذلك|"
+                                 r"وقد بينا|وقد ذكرنا|اختلف أصحابنا|يشتمل هذا الباب|الخبر الذي أوردناه|فإذا أردت|"
+                                 r"ثم حول وجهك|إذا ثبت بما قدمناه)(?!\w)"
+                                 r"|\s(?=[^\s\d]+(?:\s+(?:بن|ابن)\s+[^\s\d]+)+\s+عن\s)")
+_OI_OLD_CHAIN = re.compile(r"(?:و?(?:اخبرني|أخبرني)|محمد بن يعقوب|الحسين بن سعيد|أحمد بن محمد|احمد بن محمد)(?!\w)")
+# which of them begin a chain: the rest are the compiler's words
+_OI_CHAIN_IN_HEADING = re.compile(r"(?:و?(?:اخبرني|أخبرني)|محمد بن يعقوب|الحسين بن سعيد|أحمد بن محمد|احمد بن محمد|"
+                                  r"[^\s\d]+(?:\s+(?:بن|ابن)\s+[^\s\d]+)+\s+عن)(?!\w)")
+
+
+def _oi_plain(text: str) -> tuple[str, list[int]]:
+    """The text without its page and manuscript marks, each run of blanks one blank ("قال ms0017 الشيخ" → "قال
+    الشيخ"), and where each of its letters stands in the text."""
+    out, at, i = [], [], 0
+    for mark in list(_OI_MARK.finditer(text)) + [None]:
+        end = mark.start() if mark else len(text)
+        for j in range(i, end):
+            if text[j].isspace() and out and out[-1] == " ":
+                continue
+            out.append(" " if text[j].isspace() else text[j])
+            at.append(j)
+        if mark:
+            if not out or out[-1] != " ":
+                out.append(" ")
+                at.append(mark.start())
+            i = mark.end()
+    at.append(len(text))
+    return "".join(out), at
+
+
+@lru_cache(maxsize=1)
+def _oi_name_words() -> frozenset:
+    from isnady.core.isnad import _name_words
+    return frozenset(_name_words())
+
+
+def _oi_name_word(word: str) -> bool:
+    from isnady.core.normalize import normalize
+    return normalize(word) in _oi_name_words()
+
+
+def _oi_said_ok(plain: str, found) -> bool:
+    """A chain known by "X بن Y عن" alone begins with a name the read chains have ("علي بن الحسن بن فضال عن"), not a
+    word of the chapter's name ("في الافطار بن الحسن")."""
+    if found.group().strip():
+        return True
+    first = plain[found.end():].split()
+    return bool(first) and _oi_name_word(first[0])
 
 
 def _oi_split_heading(text: str) -> tuple[str, str, str]:
     """(the heading, what follows it on the same line or "", and what that is: "entry" — a hadith — or "para" — the
-    compiler's words)."""
-    lead = re.match(r"[\s\[(*]*\d+\s*-?\s*", text)
+    compiler's words). Looked for without the page and manuscript marks, cut where they stand in the text (0.8.7)."""
+    plain, where = _oi_plain(text)
+    lead = re.match(r"[\s\[(*]*\d+\s*-?\s*", plain)
     at = lead.end() if lead else 0
-    m = _OI_IN_HEADING.search(text, at)
-    said = _OI_SAID_IN_HEADING.search(text, at)
+    # a number that is the chapter's own ("(1) - 13 باب …") or has too little after it is no hadith (0.8.7: such a
+    # number before the chapter's name no longer hides the compiler's words after it)
+    m = next((k for k in _OI_IN_HEADING.finditer(plain, at) if len(plain[k.end():].split()) >= 3
+              and not plain[k.end():].lstrip().startswith("باب")), None)
+    said = next((k for k in _OI_SAID_IN_HEADING.finditer(plain, at) if _oi_said_ok(plain, k)), None)
     if said and (m is None or said.start() < m.start()):
-        rest = text[said.start():].strip()
-        words = re.match(r"(?:و?قال الشيخ|قد بينا|هذه المسأل[هة])(?!\w)", rest)
-        return text[:said.start()], rest, ("para" if words else "entry")   # al-Mufid's or al-Tusi's words, or a chain
+        start = said.start()
+        before = plain[:start].split()
+        if not said.group().strip() and len(before) > 2 and _oi_name_word(before[-1]):
+            # "… الزكاة الحسن علي بن محمد ابن الزبير عن …": the man's first name, before the one with his father
+            start = plain.rindex(before[-1], 0, start) - 1
+        cut = where[start]
+        rest = text[cut:].strip()
+        chain = _OI_CHAIN_IN_HEADING.match(plain[said.start():].strip())
+        # a chain, or al-Mufid's or al-Tusi's words; a chain known by "X بن Y عن" alone (0.8.7) is "chain": in a
+        # book numbered by counting (al-Istibsar) it is kept beside the hadith before it, so no number moves
+        return text[:cut], rest, ("para" if not chain else "entry" if _OI_OLD_CHAIN.match(chain.group()) else "chain")
     if m is None:
         return text, "", ""
-    rest = text[m.start():].strip()
-    if len(_OI_MARK.sub("", text[m.end():]).split()) < 3 or text[m.end():].lstrip().startswith("باب"):
-        return text, "", ""
-    return text[:m.start()], rest, "entry"
+    cut = where[m.start()]
+    return text[:cut], text[cut:].strip(), "entry"
 
 
 def _oi_heading(text: str) -> str:
@@ -822,7 +884,8 @@ def read_openiti_hadith(text: str, how: str, by_volume: bool) -> tuple[list[dict
                 sections[str(section)] = title
             if not rest:
                 continue
-            kind, raw = ("entry" if how in ("printed", "counted") and what == "entry" else "para"), rest
+            kind, raw = ("entry" if how in ("printed", "counted") and what == "entry"
+                         or how == "printed" and what == "chain" else "para"), rest
         if volume_changes(vol):
             last, last_vol, extra = 0, vol, 0
         if how in ("printed", "counted") and kind == "entry":
