@@ -223,7 +223,16 @@ OI_HADITH = {   # key: (title, Arabic title, compiler, path in OpenITI, how its 
                 "al-Kashshi (4th century), al-Tusi's selection (d. 460)",
                 ("0475AH/master/data/0460ShaykhTusi/0460ShaykhTusi.IkhtiyarMacrifatRijal/"
                  "0460ShaykhTusi.IkhtiyarMacrifatRijal.Shia002932VolsBK1-ara1.mARkdown"), "named", False),
+    # 0.8.8 ("büyük problemlerin hepsini çöz" → new books): al-Hakim's al-Mustadrak, the hadith he holds sound by the
+    # conditions of al-Bukhari and Muslim that they did not give, each with his own word on it
+    "mustadrak": ("al-Mustadrak 'ala al-Sahihayn", "المستدرك على الصحيحين", "al-Hakim al-Naysaburi (d. 405)",
+                  ("0425AH/master/data/0405HakimNaysaburi/0405HakimNaysaburi.Mustadrak/"
+                   "0405HakimNaysaburi.Mustadrak.JK000467-ara1"), "inline", False),
 }
+OI_TRADITION = {"mustadrak": "sunni"}       # the rest of OI_HADITH are Shia
+# the grader of the words a compiler says on each hadith, kept as its grade (al-Hakim's "صحيح على شرط الشيخين ولم
+# يخرجاه": his own verdict, as he wrote it)
+OI_GRADER = {"mustadrak": "al-Hakim (his own words)"}
 OI_HADITH_DESCRIPTION = {
     "faqih": "Compiled by al-Saduq (d. 381), who left out the chains but for the narrator he took the hadith from (his "
              "roads to them are at the end, in his Mashyakha). Arabic, as the OpenITI corpus has it; 4 volumes, the "
@@ -239,6 +248,10 @@ OI_HADITH_DESCRIPTION = {
     "kashshi": "The reports of al-Kashshi's book of men (al-Tusi's selection), each with its chain, under the man it "
                "is about: what the Imams and the companions said of the narrators. Arabic, as the OpenITI corpus has "
                "it; numbered as the edition numbers them.",
+    "mustadrak": "Compiled by al-Hakim al-Naysaburi (d. 405): the hadith he held sound by the conditions of al-Bukhari "
+                 "and Muslim, or sound in their chain, that the two did not give. Arabic, as the OpenITI corpus has it "
+                 "('Ata's edition); numbered as the edition numbers them; al-Hakim's own word on each hadith (\"هذا "
+                 "حديث صحيح على شرط الشيخين ولم يخرجاه\") kept in its text and as its grade.",
 }
 
 # ------------------------------------------------------------------ OpenITI rijal (licence not stated there: C)
@@ -408,6 +421,7 @@ FOLDER = {
     "mujam-mutabara": "mujam_al_ahadith_al_mutabara_asif_al_muhsini",
     "faqih": "man_la_yahduruhu_al_faqih_al_shaykh_al_saduq", "tahdhib": "tahdhib_al_ahkam_al_shaykh_al_tusi",
     "istibsar": "al_istibsar_al_shaykh_al_tusi", "kashshi": "akhbar_al_rijal_al_kashshi",
+    "mustadrak": "al_mustadrak_ala_al_sahihayn_al_hakim",
     "taqrib": "taqrib_al_tahdhib_ibn_hajar_al_asqalani", "najashi": "rijal_al_najashi_ahmad_ibn_ali_al_najashi",
 }
 
@@ -448,7 +462,7 @@ def own_entries(counts: dict | None = None, langs: dict | None = None) -> list[d
                                   if key == "kafi" else "")
                                + (f"; {len(files)} volumes, numbered volume:hadith" if len(files) > 1 else "") + "."))
     for key, (title, ar, *_rest) in OI_HADITH.items():
-        out.append(_book_entry("shia", key, title, ar, langs.get(key) or ["ara"], None, CREDIT["openiti"],
+        out.append(_book_entry(OI_TRADITION.get(key, "shia"), key, title, ar, langs.get(key) or ["ara"], None, CREDIT["openiti"],
                                counts.get(key), OI_HADITH_DESCRIPTION[key]))
     for e in rijal():
         e = dict(e)
@@ -933,12 +947,43 @@ def read_openiti_hadith(text: str, how: str, by_volume: bool) -> tuple[list[dict
     return hadiths, texts, {k: v for k, v in sections.items() if k in used}
 
 
+# al-Mustadrak's file marks its chapters "# | 1 ( 2 كتاب العلم )" (the volume, then the book's own count in brackets),
+# its text with "*" where the words of the Prophet begin and "@QB@ … @QE@" around a verse: read as the other books
+_OI_HASH_HEAD = re.compile(r"^# \| (?:\d+\s*)?\(?\s*(?:\d+\s+)?(.*?)\s*\)?\s*$", re.M)
+# al-Hakim's word on a hadith, as he says it after its text: "هذا حديث صحيح على شرط الشيخين ولم يخرجاه", "هذا حديث
+# صحيح الإسناد ولم يخرجاه", "صحيح على شرط مسلم" — up to "ولم يخرجاه" / "ولم يخرجه" or the end of the sentence
+_HAKIM_SAYS = re.compile(r"(?<!\S)هذا (?:حديث|إسناد|اسناد)(?: [^\s.]+){0,2} (?:صحيح|حسن|غريب|منكر|شاذ|مرسل|"
+                         r"تفرد|على شرط|لا تعرف|كثر)[^.]{0,120}?(?:ولم يخرجاه|ولم يخرجه|ولم يخرجا|ولم يخرج)"
+                         r"|(?<!\S)هذا (?:حديث|إسناد|اسناد)(?: [^\s.]+){0,2} (?:صحيح|حسن)(?: [^\s.]+){0,4}")
+
+
+def _oi_prepare(key: str, raw: str) -> str:
+    """The marks of a file read as the other books' (al-Mustadrak: its chapter headings, its "*" and verse marks)."""
+    if key != "mustadrak":
+        return raw
+    raw = _OI_HASH_HEAD.sub(lambda m: "### | " + m.group(1), raw)
+    raw = raw.replace("@QB@", "").replace("@QE@", "")
+    return re.sub(r"\s\*\s", " ", raw)
+
+
+def _oi_grades(key: str, texts: dict, hadiths: list[dict]) -> None:
+    """The compiler's own word on each hadith as its grade (al-Hakim), word for word from its text."""
+    grader = OI_GRADER.get(key)
+    if not grader:
+        return
+    for h in hadiths:
+        found = _HAKIM_SAYS.search(texts.get(h["n"], ""))
+        if found:
+            h["grades"] = [[grader, found.group().strip()]]
+
+
 def convert_oi(target: Path, key: str, local: Path | None = None):
     title, ar, compiler, path, how, by_volume = OI_HADITH[key]
     raw = (local.read_bytes() if local else fetch(f"{OI_HADITH_URL}/{path}")).decode("utf-8")
-    hadiths, texts, sections = read_openiti_hadith(raw, how, by_volume)
-    return write_book(target, "shia", key, title, ar, compiler, None, CREDIT["openiti"], hadiths,
-                      {"ara": {"texts": texts, "sections": sections}})
+    hadiths, texts, sections = read_openiti_hadith(_oi_prepare(key, raw), how, by_volume)
+    _oi_grades(key, texts, hadiths)
+    return write_book(target, OI_TRADITION.get(key, "shia"), key, title, ar, compiler, None, CREDIT["openiti"],
+                      hadiths, {"ara": {"texts": texts, "sections": sections}})
 
 
 # ------------------------------------------------------------------ the Qur'an (Q1b)
@@ -1402,7 +1447,8 @@ def readme(cat: dict) -> str:
             ("sunni", "📗 Sunni hadith collections",
              "The six books, the Muwatta and the Forties in Arabic and up to eight translations, with the grades of "
              "al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others where they graded them; Musnad Ahmad and "
-             "Sunan al-Darimi in fully voweled Arabic; five more books in Arabic and English, by chapter."),
+             "Sunan al-Darimi in fully voweled Arabic; five more books in Arabic and English, by chapter; al-Hakim's "
+             "al-Mustadrak in Arabic, with his own word on each hadith as its grade."),
             ("shia", "📘 Shia hadith collections",
              "The Four Books: al-Kafi in its eight volumes with al-Majlisi's grade on nearly every hadith (*Mir'at "
              "al-'Uqul*, 13,931) and al-Behbudi's selection (*Sahih al-Kafi*), al-Saduq's *Man La Yahduruhu al-Faqih* "
@@ -1548,7 +1594,7 @@ def readme(cat: dict) -> str:
          "| Musnad Ahmad, Sunan al-Darimi — voweled text | Open Hadith Data | ODbL 1.0 (a database made from it stays under the ODbL) |",
          "| Riyad al-Salihin, al-Shama'il, Bulugh al-Maram, al-Adab al-Mufrad, Mishkat — text and English | sunnah.com, via AhmedBaset/hadith-json | not stated |",
          "| The Shia collections — text, English, grades | thaqalayn.net, via MohammedArab1/ThaqalaynAPI | not stated |",
-         "| al-Saduq's Faqih, al-Tusi's Tahdhib and Istibsar; the Taqrib, al-Najashi's Rijal, al-Tusi's Rijal and "
+         "| al-Hakim's Mustadrak; al-Saduq's Faqih, al-Tusi's Tahdhib and Istibsar; the Taqrib, al-Najashi's Rijal, al-Tusi's Rijal and "
          "Fihrist, al-Kashshi's Ikhtiyar; Ibn Hisham's Sira; al-Dhahabi's Siyar and Tadhkira; Ibn Hajar's Isaba and Ibn "
          "al-Athir's Usd al-Ghaba | the OpenITI corpus | "
          "not stated |",
@@ -1672,6 +1718,25 @@ def add_hashes(target: Path) -> int:
     return n
 
 
+def oi_into_catalog(target: Path, key: str, n: int, codes: list[str]) -> None:
+    """A book of OI_HADITH new to isnady-data into its catalog (0.8.8: al-Mustadrak), after the last book of its
+    tradition, its count and fingerprint with it; the shipped copy and the README follow."""
+    title, ar, *_rest = OI_HADITH[key]
+    tradition = OI_TRADITION.get(key, "shia")
+    entry = _book_entry(tradition, key, title, ar, codes, None, CREDIT["openiti"], n, OI_HADITH_DESCRIPTION[key])
+    path = target / "catalog.json"
+    cat = json.loads(path.read_text(encoding="utf-8"))
+    entries = [e for e in cat["entries"] if e["id"] != entry["id"]]
+    last = max((i for i, e in enumerate(entries) if e.get("kind") == "hadith" and e.get("tradition") == tradition),
+               default=len(entries) - 1)
+    entries.insert(last + 1, entry)
+    cat["entries"] = entries
+    write_json(path, cat)
+    add_hashes(target)
+    write_json(BUNDLED / "isnady.json", json.loads(path.read_text(encoding="utf-8")))
+    print(f"  catalog.json: {entry['id']} ({n:,} hadith), its shipped copy and the README")
+
+
 def write_catalogs() -> None:
     """The catalogs shipped with isnady: the optional repositories (and isnady-data's, unless a mirror wrote it)."""
     if not (BUNDLED / "isnady.json").exists():
@@ -1703,6 +1768,7 @@ def main() -> int:
     ap.add_argument("--openiti-hadith", metavar="DIR", help="convert the Shia collections read from the OpenITI corpus "
                                                              "(al-Faqih, al-Tahdhib, al-Istibsar, al-Kashshi's reports) into the isnady-data "
                                                              "folder DIR: hadith/shia/<book>/ (the catalog is not touched)")
+    ap.add_argument("--only", metavar="KEYS", help="with --openiti-hadith: only these books (e.g. mustadrak)")
     a = ap.parse_args()
     sys.path.insert(0, str(ROOT / "src"))          # this repository's isnady, not an installed one
     if a.readme:
@@ -1710,8 +1776,10 @@ def main() -> int:
         return 0
     if a.openiti_hadith:
         target = Path(a.openiti_hadith).expanduser()
-        for key in OI_HADITH:
-            convert_oi(target, key)
+        for key in (a.only.split(",") if a.only else OI_HADITH):
+            n, codes = convert_oi(target, key)
+            if a.only:
+                oi_into_catalog(target, key, n, codes)
         return 0
     if a.hashes:
         target = Path(a.hashes).expanduser()

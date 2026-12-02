@@ -42,7 +42,7 @@ from isnady.core.normalize import normalize_with_map
 from isnady.core.i18n import N_, t, tr
 from isnady.core.companions import is_companion_name
 
-PARSER_ID = "isnady-isnad-19"  # bump when rules change (7: tahwil split; 8: two narrators at a link, a chain kept as far as read;
+PARSER_ID = "isnady-isnad-20"  # bump when rules change (7: tahwil split; 8: two narrators at a link, a chain kept as far as read;
 #                                9: the Prophet by his kunya, the subject of a story, second roads after "وعن" / "وحدثنا")
 #                               10: one man named twice with a comma between, "أبو خيثمة، زهير بن حرب"
 #                               11: "- وهو ابن …-", an aside in dashes, "قال فلان أخبرنا", "قال قال ابن جريج أخبرني",
@@ -75,6 +75,8 @@ PARSER_ID = "isnady-isnad-19"  # bump when rules change (7: tahwil split; 8: two
 #                               19: "عنه عن …" / "وعنه عن …" at the head of a chain of al-Tusi's books is the man the
 #                                   hadith before began with, in the same chapter (0.8.7: his "from him", the man whose
 #                                   book he copies; his Mashyakha road follows)
+#                               20: "قال عبد الله وسمعته أنا من ابن أبي شيبة" read as an aside whatever the name after
+#                                   "من", and a name ends before "بلغه" ("مالك بلغه": 0.8.8, "büyük problemlerin hepsini")
 
 # normalised form -> term id; longer forms first so "حدثني" is not read as "حدث"
 TERMS = [
@@ -223,7 +225,7 @@ _BLANK_RE = re.compile(r"(?<!\w)هذا ما(?=\s+حدثنا(?!\w))|-?[\s\u200f\u
                        r"(?<!\w)قراءه عليه(?:\s+وانا اسمع)?(?!\w)|(?<!\w)وانا اسمع(?!\w)|[{}]|(?<!\w)بخط يده(?!\w)|"
                        # Abd Allah b. Ahmad: "قال عبد الله وسمعته أنا من هارون" (he heard it from the teacher himself too);
                        # "قال سمعته يقول سمعت النعمان": the narrator heard him say
-                       r"(?<!\w)قال (?:عبد الله|ابو عبد الرحمن)(?: بن احمد)? وسمعته انا (?:منه|من \S+(?: بن \S+){0,3})(?: مثله سواء)?|"
+                       r"(?<!\w)قال (?:عبد الله|ابو عبد الرحمن)(?: بن احمد)? وسمعته انا (?:منه|من [^،,\-]{2,60}?)(?: مثله سواء)?(?=[\s،,]*(?:مثله|حدثنا|حدثني|اخبرنا|اخبرني|انبانا|عن|قال)(?!\w))|"
                        r"(?<!\w)(?:سمعته وحدي|مضروب عليه|سمعته منه)(?!\w)|(?<!\w)(?:سمعته|سمعتها) (?:يقول|يحدث|يذكر|تقول|تحدث)(?!\w)|"
                        # "- واللفظ له -" in Nasa'i without its dashes; "في حديثه عن", "غير مرة عن الزهري", "ثقة حدثنا"
                        r"(?:-[\s،,]*)?(?<!\w)واللفظ[\s،,]*(?:له|لها|لهما)(?!\w)(?:[\s،,]*-)?|(?<!\w)وذكر[\s،,]*اخر(?:\s+قبله)?(?!\w)|"
@@ -720,7 +722,7 @@ _ASIDE_RE = re.compile(r"[\s،,]*-\s*(?:و?قال|و?اللفظ|ولفظ|لفظ|
 # where a name ends when no comma closes it (the Musnad has none): "عن أبي بكر أنه سمعه حين …", "عن عائشة أنها كانت
 # تقول", "سمعت سليم بن عامر رجلا من أهل حمص وكان قد أدرك …" (2026-10-25)
 _NAME_STOP_RE = re.compile(r"(?<!\w)(?<!عمن )(?:بهذا|بمثله|بمثل|بنحوه|نحوه|مثله|باسناد\w*|قال|قالت|قالا|يقول|تقول|انه|انها|انهما|انهم|كان|كانت|كنا|كنت|وكان|وكانت|يحدث|يخبر|"
-                           r"حدثه|حدثها|حدثهم|اخبره|اخبرها|اخبرهم|فقال|فقالت|رجلا من|وهو من|وكان من|وقد|في|بخط|او|يساله|يسالها|يامره|اني|فكتب|يخبرني|حديث|وهما|فانه|فانها|يزعم|يذكر|ساله|سالها|وساله|فقلت|قلت|قلنا|سيل|سيلت|يبلغ|يرفعه|رفعه|يرويه)(?!\w)|\s-|\s*[:؛(]")
+                           r"حدثه|حدثها|حدثهم|اخبره|اخبرها|اخبرهم|فقال|فقالت|رجلا من|وهو من|وكان من|وقد|في|بخط|او|يساله|يسالها|يامره|اني|فكتب|يخبرني|حديث|وهما|فانه|فانها|يزعم|يذكر|ساله|سالها|وساله|فقلت|قلت|قلنا|سيل|سيلت|يبلغ|بلغه|يرفعه|رفعه|يرويه)(?!\w)|\s-|\s*[:؛(]")
 # names that begin with "و" (not "and"): "وكيع", "وهب", "أبو وائل" …
 _WAW_NAMES = {"وكيع", "وهب", "وهيب", "وايل", "واثله", "وداعه", "ورقاء", "وبره", "وحشي", "وابصه", "واقد", "وردان", "وضاح",
               "وهبان", "وعله", "وراد", "ورقه", "واصل", "وازع", "وقاص", "وقدان", "وكيل", "وهبه", "وليد", "ولاد", "وجزه",
@@ -1835,13 +1837,17 @@ PARTIAL_UPGRADES = {
     # 17: al-Saduq's roads (Mashyakha); 18: al-Tusi's, and al-Saduq's read the same way — only the three books'
     # chains read again
     "isnady-isnad-16": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
-                       "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar'))",
+                       "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat'))",
     "isnady-isnad-17": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
-                       "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar'))",
+                       "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat'))",
     # 19: "عنه" at the head of al-Tusi's chains — his three books read again whole (the man before is read from the
     # chains as the book gives them, before the Mashyakha's road is drawn)
     "isnady-isnad-18": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
-                       "WHERE c.key IN ('tahdhib', 'istibsar', 'ghayba-tusi'))",
+                       "WHERE c.key IN ('tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat'))",
+    # 20: "قال عبد الله وسمعته أنا من ابن أبي شيبة" (Abd Allah b. Ahmad heard it from the teacher too) and "مالك بلغه"
+    # (the name ends before "بلغه") — the Musnad and the Mishkat read again
+    "isnady-isnad-19": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
+                       "WHERE c.key IN ('ahmad', 'mishkat'))",
 }
 
 

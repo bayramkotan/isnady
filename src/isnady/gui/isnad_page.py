@@ -428,6 +428,13 @@ class IsnadPage(QWidget):
         if found["chains"] >= 2:
             self.body_layout.addSpacing(14)
             self.body_layout.addWidget(self._common_link_card(found))
+        # 0.8.8: gharib, aziz, mashhur by the count of its roads; mutawatir where al-Kattani says
+        from isnady.core import turuq
+
+        roads = turuq.classify(self.conn, hid)
+        if roads["mutawatir"] or roads["kind"]:
+            self.body_layout.addSpacing(14)
+            self.body_layout.addWidget(self._turuq_card(roads))
         self.body_layout.addStretch(1)
         self.scroll.verticalScrollBar().setValue(0)
 
@@ -465,6 +472,44 @@ class IsnadPage(QWidget):
         box.addWidget(_label(tr("Counted from the chains as they are read and identified here (a chain counts above its "
                                 "first unidentified narrator); no judgment on the hadith is drawn from it."),
                              "Caption", wrap=True))
+        return card
+
+    def _turuq_card(self, roads: dict) -> QFrame:
+        """How many roads the hadith has: gharib, aziz or mashhur by the count; mutawatir where al-Kattani says."""
+        card = QFrame()
+        card.setObjectName("Card")
+        box = QVBoxLayout(card)
+        box.setContentsMargins(26, 18, 26, 18)
+        box.setSpacing(6)
+        head = _label(tr("The number of its roads"), "CardTitle")
+        head.setFont(theme.reading_font(14, bold=True))
+        box.addWidget(head)
+        m = roads["mutawatir"]
+        if m:
+            line = _label(tr("<b>Mutawatir</b> — al-Kattani counts it so in his Nazm al-mutanathir (no. {n}, {chapter}).",
+                             n=m["n"], chapter=html.escape(m["chapter"])), "Lead", wrap=True)
+            line.setTextFormat(Qt.TextFormat.RichText)
+            box.addWidget(line)
+            said = _label(m["said"], "Caption", wrap=True)
+            said.setFont(theme.script_font("arabic", factor=0.6))
+            said.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
+            box.addWidget(said)
+        if roads["kind"]:
+            words = {"gharib": tr("<b>Gharib</b> (غريب): one narrator alone at some place of the chain."),
+                     "aziz": tr("<b>Aziz</b> (عزيز): never fewer than two narrators at any place of the chain."),
+                     "mashhur": tr("<b>Mashhur</b> (مشهور): more than two narrators at every place of the chain.")}
+            line = _label(words[roads["kind"]], "Lead", wrap=True)
+            line.setTextFormat(Qt.TextFormat.RichText)
+            box.addWidget(line)
+            box.addWidget(_label(tr("Narrators at each place of the chain, from the top: {counts}.", counts=", ".join(
+                f"{p['place']}: {p['count']}" for p in roads["places"])), "Caption", wrap=True))
+            if roads["alone"]:
+                box.addWidget(_label(tr("Alone at place {place}: {name}.", place=roads["alone"]["place"],
+                                        name=roads["alone"]["name"]), "Caption", wrap=True))
+            box.addWidget(_label(tr("Counted over {n} narrations of the same text and their {chains} chains read at "
+                                    "their top, in the imported books and with the identified narrators only (Ibn "
+                                    "Hajar's division; tawatur is not a number, it is said only where a scholar said "
+                                    "it).", n=roads["narrations"], chains=roads["chains"]), "Caption", wrap=True))
         return card
 
     @staticmethod

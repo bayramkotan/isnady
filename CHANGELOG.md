@@ -3,6 +3,29 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.8] — 2026-12-02
+
+- **Gharib, aziz, mashhur — and mutawatir where a scholar said it (Bayram, 2026-12-02: "büyük problemlerin hepsini
+  çöz").** A hadith's roads are counted as Ibn Hajar divides them in Nukhbat al-fikar: its chains and those of its other
+  narrations in the imported books (the takhrij, `iy ai build`), each read from its top — the Companion, or the Imam —
+  down as far as its narrators are identified; at each place every counted chain reaches, the different narrators are
+  counted, and the fewest gives the division: one alone at some place, gharib; never fewer than two, aziz; more than two
+  at every place, mashhur (`core/turuq.py`, isnady-turuq-1). Tawatur is not a number, and isnady does not count it into
+  being: a hadith is called mutawatir only where Muhammad b. Ja'far al-Kattani's Nazm al-mutanathir names it, his words
+  found in its text (`assets/sources/mutanathir.json`, 306 entries, 228 with the words of a hadith, from the OpenITI
+  text; `tools/build_mutanathir.py`). The Isnad Chains page has a card "The number of its roads"; `iy turuq BOOK
+  [NUMBER]`. On the full isnady-data, al-Bukhari: 6,453 of 7,590 hadith counted — 5,192 gharib, 826 aziz, 435 mashhur —
+  and 234 named by al-Kattani. What is counted is only what the imported books and the identified narrators show.
+- **al-Hakim's al-Mustadrak in isnady-data.** 8,855 hadith in Arabic, from the OpenITI corpus ('Ata's edition), its
+  chapters and numbers as the edition has them; al-Hakim's own word on a hadith ("هذا حديث صحيح على شرط الشيخين ولم
+  يخرجاه") kept in its text and as its grade (4,592 hadith). Its chains are read as the other Sunni books' (10,472
+  chains read; the men of al-Hakim's own generation are mostly not in the Taqrib). `tools/build_data_repo.py
+  --openiti-hadith DIR --only mustadrak` writes it and its entry in the catalog.
+- **Chains read further (isnady-isnad-20).** "قال عبد الله وسمعته أنا من ابن أبي شيبة" in the Musnad — Abd Allah b. Ahmad
+  heard it from the teacher too — is an aside whatever the name after "من" (20 chains of the Musnad kept a whole
+  sentence as a name), and a name ends before "بلغه" ("مالك بلغه", "ابن عمر بلغه": 6 of the Mishkat). An older
+  database reads only the Musnad and the Mishkat again.
+
 ## [0.8.7] — 2026-12-01
 
 - **"عنه" at the head of al-Tusi's chains (Bayram, 2026-12-01: "sana bırakıyorum").** al-Tusi copies a man's book

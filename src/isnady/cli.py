@@ -2046,6 +2046,61 @@ def cmd_common_link(args) -> int:
     return 0
 
 
+KIND_WORDS = {"gharib": "gharib (غريب): one narrator alone at some place of the chain",
+              "aziz": "aziz (عزيز): never fewer than two",
+              "mashhur": "mashhur (مشهور): more than two at every place"}
+
+
+def cmd_turuq(args) -> int:
+    """iy turuq BOOK [NUMBER] (0.8.8): gharib, aziz, mashhur by the count of the roads; mutawatir where al-Kattani says."""
+    from isnady.core import turuq
+
+    conn = _connect()
+    if conn.execute("SELECT 1 FROM collections WHERE key = ?", (args.book,)).fetchone() is None:
+        print(f"No book '{args.book}'. See: iy book")
+        conn.close()
+        return 1
+    core_isnad.ensure_isnads(conn)
+    core_narrators.link_narrators(conn)
+    if args.number is None:
+        s = turuq.book_summary(conn, args.book)
+        conn.close()
+        print(f"{args.book}: {s['hadith']:,} hadith")
+        if not s["takhrij"]:
+            print("  the roads are counted over the takhrij, not built yet: iy ai build")
+        else:
+            print(f"  counted (a chain read at its top): {s['counted']:,}")
+            for k in turuq.KINDS:
+                print(f"    {KIND_WORDS[k]}: {s[k]:,}")
+        print(f"  mutawatir by al-Kattani's Nazm al-mutanathir: {s['mutawatir']:,}")
+        return 0
+    hid = core_isnad.hadith_id(conn, args.book, args.number)
+    if hid is None:
+        _no_number(conn, args.book, args.number)
+        conn.close()
+        return 1
+    found = turuq.classify(conn, hid)
+    conn.close()
+    print(f"{args.book} {args.number}: {found['narrations']} narration(s) of the same text, {found['chains']} chain(s) "
+          "read at their top")
+    if found["mutawatir"]:
+        m = found["mutawatir"]
+        print(f"  mutawatir: al-Kattani, Nazm al-mutanathir no. {m['n']} ({m['chapter']}): «{m['words']}»")
+        print(f"    {m['said']}")
+    if not found["takhrij"]:
+        print("  the roads are counted over the takhrij, not built yet: iy ai build")
+        return 0
+    if not found["kind"]:
+        print("  no chain read and identified at its top: nothing to count")
+        return 0
+    print("  narrators at each place, from the top: " + ", ".join(f"{p['place']}: {p['count']}" for p in found["places"]))
+    print(f"  {KIND_WORDS[found['kind']]}")
+    if found["alone"]:
+        print(f"  alone at place {found['alone']['place']}: {found['alone']['name']}")
+    print("  counted over the imported books and the identified narrators only")
+    return 0
+
+
 def _common_link_book(conn, book: str) -> int:
     """iy common-link BOOK (0.8.6): the common link over the whole book."""
     from isnady.core import common_link
@@ -2832,6 +2887,11 @@ def build_parser() -> argparse.ArgumentParser:
     cl.add_argument("book")
     cl.add_argument("number", nargs="?")
     cl.set_defaults(func=cmd_common_link)
+    tq = sub.add_parser("turuq", help="gharib, aziz or mashhur by the count of a hadith's roads (needs: iy ai build), "
+                                      "mutawatir where al-Kattani's Nazm al-mutanathir says; without a number, the book")
+    tq.add_argument("book")
+    tq.add_argument("number", nargs="?")
+    tq.set_defaults(func=cmd_turuq)
     nr = sub.add_parser("narrator", help="look up a narrator: verdict, rank, tabaqa, death, books")
     nr.add_argument("words", nargs="*", help="part of the name, e.g. الزهري, 'سفيان بن عيينة', 'ابو هريرة', "
                                              "'Ebu Bekir', 'Omer ibn Hattap'")

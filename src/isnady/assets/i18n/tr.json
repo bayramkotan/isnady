@@ -2376,5 +2376,13 @@
  "The text of the Qur'an and its translations are downloaded once, on request: the Arabic (Tanzil's text) with a translation in the interface language, about 3 MB; more translations in 98 languages can be added afterwards. Source: fawazahmed0/quran-api (Unlicense), each edition with its own source.": "Kur'an metni ve mealleri istenince bir kez indirilir: Arapça (Tanzil metni) ve arayüz dilinde bir meal, yaklaşık 3 MB; 98 dilde başka mealler sonra eklenebilir. Kaynak: fawazahmed0/quran-api (Unlicense), her baskı kendi kaynağıyla.",
  "Follow system (Lapis / Lapis Night)": "Sistemi izle (Lapis / Lapis Gece)",
  "Lapis by day, Lapis Night by night — as the system is set": "Gündüz Lapis, gece Lapis Gece — sistem nasıl ayarlıysa",
- "Remove a marker": "Bir ayracı kaldır"
+ "Remove a marker": "Bir ayracı kaldır",
+ "The number of its roads": "Tariklerinin sayısı",
+ "<b>Mutawatir</b> — al-Kattani counts it so in his Nazm al-mutanathir (no. {n}, {chapter}).": "<b>Mütevâtir</b> — Kettânî Nazmü'l-mütenâsir'de böyle sayar (no. {n}, {chapter}).",
+ "<b>Gharib</b> (غريب): one narrator alone at some place of the chain.": "<b>Garîb</b> (غريب): senedin bir yerinde tek râvi.",
+ "<b>Aziz</b> (عزيز): never fewer than two narrators at any place of the chain.": "<b>Azîz</b> (عزيز): senedin hiçbir yerinde ikiden az râvi yok.",
+ "<b>Mashhur</b> (مشهور): more than two narrators at every place of the chain.": "<b>Meşhûr</b> (مشهور): senedin her yerinde ikiden çok râvi.",
+ "Narrators at each place of the chain, from the top: {counts}.": "Senedin her yerindeki râvi sayısı, yukarıdan: {counts}.",
+ "Alone at place {place}: {name}.": "{place}. yerde tek: {name}.",
+ "Counted over {n} narrations of the same text and their {chains} chains read at their top, in the imported books and with the identified narrators only (Ibn Hajar's division; tawatur is not a number, it is said only where a scholar said it).": "Aynı metnin {n} rivayeti ve yukarısından okunan {chains} senedi üzerinden, yalnız içe aktarılan kitaplarda ve tanınan râvilerle sayıldı (İbn Hacer'in taksimi; tevâtür bir sayı değildir, yalnız bir âlimin dediği yerde söylenir)."
 }

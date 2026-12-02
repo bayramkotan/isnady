@@ -2376,5 +2376,13 @@
  "The text of the Qur'an and its translations are downloaded once, on request: the Arabic (Tanzil's text) with a translation in the interface language, about 3 MB; more translations in 98 languages can be added afterwards. Source: fawazahmed0/quran-api (Unlicense), each edition with its own source.": "يُنزَّل نص القرآن وترجماته مرة واحدة عند الطلب: العربية (نص تنزيل) مع ترجمة بلغة الواجهة، نحو 3 ميغابايت؛ ويمكن إضافة ترجمات بـ98 لغة بعد ذلك. المصدر: fawazahmed0/quran-api (Unlicense)، ولكل طبعة مصدرها.",
  "Follow system (Lapis / Lapis Night)": "اتباع النظام (لازورد / لازورد ليلي)",
  "Lapis by day, Lapis Night by night — as the system is set": "لازورد نهارًا، لازورد ليلي ليلًا — بحسب إعداد النظام",
- "Remove a marker": "احذف فاصلًا"
+ "Remove a marker": "احذف فاصلًا",
+ "The number of its roads": "عدد طرقه",
+ "<b>Mutawatir</b> — al-Kattani counts it so in his Nazm al-mutanathir (no. {n}, {chapter}).": "<b>متواتر</b> — عدّه الكتاني كذلك في نظم المتناثر (رقم {n}، {chapter}).",
+ "<b>Gharib</b> (غريب): one narrator alone at some place of the chain.": "<b>غريب</b>: ينفرد به راوٍ واحد في موضع من السند.",
+ "<b>Aziz</b> (عزيز): never fewer than two narrators at any place of the chain.": "<b>عزيز</b>: لا يقل رواته عن اثنين في أي موضع من السند.",
+ "<b>Mashhur</b> (مشهور): more than two narrators at every place of the chain.": "<b>مشهور</b>: له أكثر من اثنين في كل موضع من السند.",
+ "Narrators at each place of the chain, from the top: {counts}.": "عدد الرواة في كل موضع من السند من أعلاه: {counts}.",
+ "Alone at place {place}: {name}.": "تفرّد في الموضع {place}: {name}.",
+ "Counted over {n} narrations of the same text and their {chains} chains read at their top, in the imported books and with the identified narrators only (Ibn Hajar's division; tawatur is not a number, it is said only where a scholar said it).": "عُدّ على {n} رواية للنص نفسه وأسانيدها {chains} المقروءة من أعلاها، في الكتب المستوردة وبالرواة المعروفين فقط (تقسيم ابن حجر؛ التواتر ليس عددًا، ولا يقال إلا حيث قاله عالم)."
 }
