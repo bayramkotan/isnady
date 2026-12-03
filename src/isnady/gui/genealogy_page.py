@@ -38,7 +38,11 @@ KIND_STYLE = {"prophet": ("#F6E7BF", "#A47E24"), "caliph": ("#DCE7F5", "#1D4777"
 KIND_NAMES = {"prophet": N_("prophet"), "caliph": N_("caliph"), "imam": N_("Imam"), "narrator": N_("narrator"),
               "person": N_("person")}
 VIEWS = (("prophets", N_("The prophets")), ("quraysh", N_("Quraysh and the Prophet's family")),
-         ("family", N_("A narrator's family")), ("learning", N_("A narrator's line of learning")))
+         ("family", N_("A narrator's family")), ("learning", N_("A narrator's line of learning")),
+         ("seyyid", N_("Seyyid lineages")))
+# SEY1: a seyyid lineage's link proven by a document (green, whole) and a claim with no document (gold, dashed)
+PROVEN, CLAIM = "#2E7D5B", "#B8860B"
+TREES = (*core.WRITTEN, "seyyid")      # the trees drawn whole, found in by name
 
 
 def _layout(tree: core.Tree, start: str, direction: int, x0: float = 0.0) -> dict[str, QPointF]:
@@ -74,7 +78,9 @@ class _NodeItem(QGraphicsPathItem):
             fill_c = QColor(t.surface) if node.kind in ("narrator", "person") else fill_c.darker(330)
         self.setBrush(QBrush(fill_c))
         pen = QPen(QColor(border), 2.2 if node.kind != "narrator" else 1.2)
-        if node.disputed:
+        if node.lineage:
+            pen = QPen(QColor(CLAIM if node.claim else PROVEN), 2.2)
+        if node.disputed or node.claim:
             pen.setStyle(Qt.PenStyle.DashLine)
         self.setPen(pen)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -104,6 +110,9 @@ class _NodeItem(QGraphicsPathItem):
             tip.append(tr("Disputed: {note}", note=node.text("disputed")))
         if node.note:
             tip.append(node.text("note"))
+        if node.lineage:
+            tip.append(tr("A claim: no document was given for this link (dashed).") if node.claim else
+                       tr("Proven by {n} document(s).", n=len(node.proofs or [])))
         self.setToolTip("\n".join(tip))
 
     def paint(self, painter, option, widget=None) -> None:  # noqa: D102
@@ -173,7 +182,12 @@ class TreeView(QGraphicsView):
             path.lineTo(ax, mid)
             path.lineTo(bx, mid)
             path.lineTo(bx, by)
-            edge = scene.addPath(path, dashed if node.gap else line)
+            if node.lineage:            # SEY1: a proven link green and whole, a claim gold and dashed
+                pen = QPen(QColor(CLAIM if node.claim else PROVEN), 2.0,
+                           Qt.PenStyle.DashLine if node.claim else Qt.PenStyle.SolidLine)
+            else:
+                pen = dashed if node.gap else line
+            edge = scene.addPath(path, pen)
             edge.setZValue(-1)
         for node_id, p in pos.items():
             item = _NodeItem(tree.nodes[node_id], self)
@@ -328,6 +342,9 @@ class GenealogyPage(QWidget):
         if person_id is not None:
             self.person_id = person_id
         self.results.hide()
+        if key == "seyyid":
+            self._show_seyyid()
+            return
         t = theme.current()
         legend = (f"<span style='color:{KIND_STYLE['prophet'][1]}'>■</span> {tr('prophet')} &nbsp; "
                   f"<span style='color:{KIND_STYLE['caliph'][1]}'>■</span> {tr('caliph')} &nbsp; "
@@ -447,6 +464,8 @@ class GenealogyPage(QWidget):
             if len(line) > 1:
                 widgets.append(_label(tr("{n} generations from {root}", n=len(line) - 1,
                                          root=html.escape(line[0].name())), "Caption", rich=True))
+        if node.lineage:
+            widgets.extend(self._seyyid_node(node))
         if node.note:
             widgets.append(_label(html.escape(node.text("note")), "Lead", rich=True))
         if node.disputed:
@@ -618,9 +637,106 @@ class GenealogyPage(QWidget):
                           "Caption"))
         return out
 
+    # ------------------------------------------------------------------ seyyid lineages (SEY1)
+    def _show_seyyid(self) -> None:
+        """The seyyid lineages kept here, under the Prophet ﷺ, Fatima, al-Hasan and al-Husayn: a link proven by an
+        archive's document green, a claim gold and dashed."""
+        from isnady.core import seyyid
+
+        self.find.setPlaceholderText(tr("Find in the lineages: a name"))
+        self.famous_button.hide()
+        lineages = seyyid.load()
+        self.tree = core.seyyid(lineages)
+        self.view.show_tree(self.tree, "fatima")
+        self.caption.setText(
+            f"<span style='color:{PROVEN}'>━</span> {tr('proven by a document of the archives')} &nbsp; "
+            f"<span style='color:{CLAIM}'>╌</span> {tr('a claim: no document given')}<br>"
+            + tr("Each link of a lineage is proven only by a document that can be found again: its archive and its "
+                 "place there — the Ottoman Archive's fond, dosya and gömlek, or a register and its page — or its "
+                 "picture. A lineage reaches the Prophet ﷺ by documents only when every link is proven. Lineages are "
+                 "added with their documents on isnady.net and published once they are looked at."))
+        whole = sum(1 for x in lineages if seyyid.summary(x)["whole"])
+        lead = (tr("{n} lineage(s) here, {k} of them proven by documents in every link.", n=len(lineages), k=whole)
+                if lineages else tr("No seyyid lineage here yet: download the approved ones from isnady.net."))
+        self._side([_label(tr("Seyyid lineages"), "CardTitle"), _label(lead, "Lead"), self._seyyid_buttons()])
+
+    def _seyyid_buttons(self) -> QWidget:
+        holder = QWidget()
+        row = QVBoxLayout(holder)
+        row.setContentsMargins(0, 4, 0, 0)
+        row.setSpacing(6)
+        update = QPushButton(tr("Download the approved lineages from isnady.net"))
+        update.setObjectName("Primary")
+        update.setCursor(Qt.CursorShape.PointingHandCursor)
+        update.clicked.connect(lambda: self._seyyid_update(update))
+        add = QPushButton(tr("Add a lineage with its documents on isnady.net"))
+        add.setObjectName("Link")
+        add.setCursor(Qt.CursorShape.PointingHandCursor)
+        add.clicked.connect(lambda: __import__("webbrowser").open("https://isnady.net/seyyid/add"))
+        row.addWidget(update, 0, Qt.AlignmentFlag.AlignLeft)
+        row.addWidget(add, 0, Qt.AlignmentFlag.AlignLeft)
+        return holder
+
+    def _seyyid_update(self, button: QPushButton) -> None:
+        """isnady.net's export downloaded away from the window; the tree drawn again when it has come."""
+        from concurrent.futures import ThreadPoolExecutor
+
+        from isnady.core import seyyid
+
+        button.setEnabled(False)
+        button.setText(tr("Downloading…"))
+        future = ThreadPoolExecutor(max_workers=1).submit(seyyid.update)
+
+        def done() -> None:
+            if not future.done():
+                QTimer.singleShot(200, done)
+                return
+            try:
+                count = future.result()
+                note = tr("{n} lineage(s) downloaded.", n=count)
+            except Exception as exc:  # noqa: BLE001 — the network or the site, said as it is
+                note = tr("Could not download: {error}", error=str(exc))
+            if self.view_key == "seyyid":
+                self._show_seyyid()
+                self.side_box.insertWidget(2, _label(note, "Caption"))
+
+        QTimer.singleShot(200, done)
+
+    def _seyyid_node(self, node: core.Node) -> list:
+        """A person of a lineage: his father in it and the documents that prove the link, or that none was given."""
+        from isnady.core import seyyid
+
+        out = []
+        if self.tree is not None and node.parent in self.tree.nodes:
+            out.append(_label(tr("Son of {parent}", parent=html.escape(self.tree.nodes[node.parent].name())), "Lead",
+                              rich=True))
+        if node.claim:
+            box = _label("╌ " + tr("A claim: no document was given for this link. It is not shown as proven."),
+                         "Lead", rich=True)
+            box.setStyleSheet(f"color: {CLAIM};")
+            out.append(box)
+            return out
+        out.append(_label(f"<b style='color:{PROVEN}'>━ {html.escape(tr('Proven by a document of the archives'))}</b>",
+                          "Lead", rich=True))
+        for d in node.proofs or []:
+            lines = [f"<b>{html.escape(seyyid.proof_ref(d))}</b>"]
+            if d.get("date"):
+                lines.append(html.escape(tr("Date: {date}", date=" ".join(str(d['date']).split()))))
+            if d.get("kind") in seyyid.KIND_NAMES:
+                lines.append(html.escape(tr(seyyid.KIND_NAMES[d["kind"]])))
+            if d.get("note"):
+                lines.append(f"<i>{html.escape(str(d['note']))}</i>")
+            if d.get("image"):
+                lines.append(f"<a href='{html.escape(str(d['image']))}'>{html.escape(tr('See the document'))}</a>")
+            card = _label("<br>".join(lines), "Caption", rich=True)
+            card.setOpenExternalLinks(True)
+            card.setStyleSheet(f"border-left: 3px solid {PROVEN}; padding: 4px 8px;")
+            out.append(card)
+        return out
+
     # ------------------------------------------------------------------ finding
     def _find_live(self) -> None:
-        if self.view_key in core.WRITTEN and self.tree is not None and len(self.find.text().strip()) >= 2:
+        if self.view_key in TREES and self.tree is not None and len(self.find.text().strip()) >= 2:
             hits = core.find(self.tree, self.find.text())
             if hits:
                 self.view.centre(hits[0].id)
@@ -629,7 +745,7 @@ class GenealogyPage(QWidget):
         text = self.find.text().strip()
         if not text:
             return
-        if self.view_key in core.WRITTEN and self.tree is not None:
+        if self.view_key in TREES and self.tree is not None:
             hits = core.find(self.tree, text)
             if hits:
                 self.view.centre(hits[0].id)

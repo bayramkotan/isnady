@@ -15,13 +15,17 @@ require __DIR__ . '/app/i18n.php';
 require __DIR__ . '/app/lib.php';
 require __DIR__ . '/app/layout.php';
 require __DIR__ . '/app/pages.php';
+require __DIR__ . '/app/seyyid.php';
 
 lang();
 $path = trim(rawurldecode(strtok($_SERVER['REQUEST_URI'] ?? '/', '?')), '/');
 $parts = $path === '' ? [] : explode('/', $path);
 
 try {
-    if (!db() && ($parts[0] ?? '') !== 'download') {
+    $seyyid = seyyid_route($parts);          // the seyyid lineages need no database (app/seyyid.php)
+    if ($seyyid !== null) {
+        [$title, $body, $active] = $seyyid;
+    } elseif (!db() && ($parts[0] ?? '') !== 'download') {
         [$title, $body, $active] = $parts ? page_not_ready() : page_home();
     } else {
         [$title, $body, $active] = match (true) {

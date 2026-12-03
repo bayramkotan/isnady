@@ -18,6 +18,8 @@ isnady-db/              beside public_html, outside the web root
     isnady.db           the ready database (from isnady-data)
     database.json       its description (date, size, sha256, url)
     site.db             the site's small index (names, counts), built by app/build_site_index.php
+    seyyid/             the seyyid lineages sent from /seyyid/add: pending/, approved/, files/ (their documents'
+                        pictures), admin.hash (the review password's hash)
 ~/isnady-web/deploy/    update_site.sh, update_db.sh
 ```
 
@@ -38,6 +40,21 @@ bash ~/isnady-web/deploy/update_db.sh
    If `php -v` over SSH is older than 8.1, give the scripts a newer PHP, e.g. on cPanel
    `PHP=/opt/cpanel/ea-php82/root/usr/bin/php bash ~/isnady-web/deploy/update_db.sh`.
 3. HTTPS: Hostinger installs the certificate itself once the domain points there; on cPanel, SSL/TLS Status → AutoSSL.
+
+## Seyyid lineages (/seyyid)
+
+Anyone can send a seyyid's lineage from **/seyyid/add**: the people from him up to al-Hasan or al-Husayn, each with
+the documents of his link to his father — the archive and its place there (the Ottoman Archive's fond, dosya and
+gömlek, or a register and its page) and/or the document's picture (JPG, PNG, WebP or PDF, 8 MB at most). A link with
+no document is published as a claim, never as proven. What is sent waits in `isnady-db/seyyid/pending/` until it is
+looked at in **/seyyid/review**; published ones are on **/seyyid** and in **/seyyid/export.json** (isnady-seyyid-1),
+which the apps download (`iy seyyid update`, Genealogies → Seyyid lineages). The submitter's e-mail is never published.
+
+The review password is set once over SSH (asked, not shown; only its hash is kept):
+
+```bash
+bash ~/isnady-web/deploy/seyyid_password.sh
+```
 
 ## Updating
 

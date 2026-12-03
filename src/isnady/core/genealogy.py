@@ -40,6 +40,9 @@ class Node:
     person_id: int | None = None    # a narrator in the database
     count: int | None = None        # how often (teacher / student links)
     children: list[str] = field(default_factory=list)
+    claim: bool = False             # a seyyid lineage's link with no document (SEY1): drawn dashed, never "proven"
+    proofs: list | None = None      # a seyyid lineage's documents for the link to the parent (SEY1)
+    lineage: str | None = None      # the seyyid lineage the node belongs to (SEY1)
 
     def name(self, lang: str | None = None) -> str:
         code = lang or i18n.language()
@@ -93,6 +96,45 @@ def written(key: str, lang: str | None = None) -> Tree:
             nodes[n.parent].children.append(n.id)
     title = d["title"].get(code) or d["title"]["en"]
     return Tree(key, title, d["root"], nodes)
+
+
+def seyyid(lineages: list[dict], lang: str | None = None) -> Tree:
+    """The seyyid lineages (SEY1) as one tree: the Prophet ﷺ, Fatima al-Zahra', al-Hasan and al-Husayn from the
+    Quraysh tree, and under them each lineage from its first ancestor down to its descendant; a link with no
+    document is a claim."""
+    from isnady.core import seyyid as sey
+
+    code = lang or i18n.language()
+    q = {x["id"]: x for x in _data()["trees"]["quraysh"]["nodes"]}
+    nodes: dict[str, Node] = {}
+    for key, parent, kind in (("muhammad", None, "prophet"), ("fatima", "muhammad", "person"),
+                              ("hasan", "fatima", "imam"), ("husayn", "fatima", "imam")):
+        x = q[key]
+        nodes[key] = Node(key, {"en": x["en"], "tr": x["tr"], "ar": x["ar"]}, kind, parent)
+    nodes["hasan"].note = nodes["husayn"].note = {
+        "en": "Son of 'Ali b. Abi Talib and Fatima al-Zahra', daughter of the Prophet ﷺ.",
+        "tr": "Ali b. Ebî Tâlib ile Hz. Peygamber'in ﷺ kızı Fâtımatü'z-Zehrâ'nın oğlu.",
+        "ar": "ابن علي بن أبي طالب وفاطمة الزهراء بنت رسول الله ﷺ."}
+    for lin in lineages:
+        parent = lin["line"]
+        people = lin["people"]
+        for k in range(len(people) - 1, -1, -1):
+            p = people[k]
+            nid = f"s:{lin.get('id', '')}:{k}"
+            good = [d for d in p.get("proofs") or [] if sey.proof_ok(d)]
+            place, died = " ".join(str(p.get("place") or "").split()), " ".join(str(p.get("died") or "").split())
+            note = {c: ", ".join(x for x in (place, (w + " " + died) if died else "") if x)
+                    for c, w in (("en", "d."), ("tr", "v."), ("ar", "ت"))}
+            nodes[nid] = Node(nid, {"en": sey.person_name(p, "en"), "tr": sey.person_name(p, "en"),
+                                    "ar": " ".join(str(p.get("name_ar") or "").split())},
+                              "person", parent, note=note if note["en"] else None,
+                              claim=not good, proofs=good, lineage=lin.get("id"))
+            parent = nid
+    for n in nodes.values():
+        if n.parent:
+            nodes[n.parent].children.append(n.id)
+    titles = {"en": "Seyyid lineages", "tr": "Seyyid şecereleri", "ar": "أنساب السادة"}
+    return Tree("seyyid", titles.get(code, titles["en"]), "muhammad", nodes)
 
 
 def sources() -> str:

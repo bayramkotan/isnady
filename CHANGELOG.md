@@ -3,6 +3,26 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [Unreleased]
+
+- **Seyyid lineages proven by the archives' documents (SEY1; Bayram, 2026-11-28: "Bu çok önemli ---> seyyid
+  şecereleri ---> Osmanlı arşivinden ispatla koyabilsin online olarak!!!!").** A lineage (format isnady-seyyid-1)
+  runs from a seyyid up, person by person, to al-Hasan or al-Husayn, where the Quraysh tree takes it on to 'Ali,
+  Fatima and the Prophet ﷺ. Each link carries the documents that prove it; a document proves it only when it can be
+  found again — its archive and its place there (the Ottoman Archive's fond, dosya and gömlek, or a register and its
+  page) or its picture. A link with no such document is a claim and is drawn dashed, never as proven; a lineage
+  reaches the Prophet ﷺ by documents only when every link is proven (`core/seyyid.py`).
+  - **isnady.net/seyyid**: anyone adds a lineage with its documents (their pictures uploaded or linked); it waits
+    until it is looked at (/seyyid/review, a password set with `web/deploy/seyyid_password.sh`) and is then
+    published, on the site and at /seyyid/export.json. Sent with a token, a hidden trap field and five a day from
+    one address; the pictures are checked by their content, served only once published; e-mail never published.
+  - **Genealogies → Seyyid lineages**: the published lineages under the Prophet ﷺ, Fatima, al-Hasan and al-Husayn,
+    a proven link green, a claim gold and dashed; a person's box shows his documents (where, when, what kind, the
+    picture); "Download the approved lineages from isnady.net".
+  - **`iy seyyid`** (list), `iy seyyid show ID|NAME`, `iy seyyid check FILE` (a lineage file read and checked),
+    `iy seyyid update` (isnady.net's export downloaded).
+- isnady.net 0.0.3: the Seyyid lineages pages in the menu.
+
 ## [0.8.8] — 2026-12-02
 
 - **Gharib, aziz, mashhur — and mutawatir where a scholar said it (Bayram, 2026-12-02: "büyük problemlerin hepsini

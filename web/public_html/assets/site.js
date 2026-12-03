@@ -5,3 +5,30 @@ function isnadyTheme() {
   d.dataset.theme = dark ? 'light' : 'dark';
   try { localStorage.setItem('theme', d.dataset.theme); } catch (e) {}
 }
+
+// seyyid lineages (SEY1): one more father, one more document — copied from the page's templates
+(function () {
+  var people = document.getElementById('sy-people');
+  if (!people) return;
+  var pt = document.getElementById('sy-person-t'), dt = document.getElementById('sy-doc-t');
+  var np = people.querySelectorAll('.sy-p').length;
+  function bindDocs(p) {
+    var b = p.querySelector('[data-add-doc]');
+    if (!b) return;
+    b.onclick = function () {
+      var box = p.querySelector('.sy-docs'), n = box.querySelectorAll('.sy-doc').length;
+      if (n >= 6) return;
+      box.insertAdjacentHTML('beforeend', dt.innerHTML.split('__P__').join(p.dataset.p).split('__D__').join(String(n)));
+    };
+  }
+  people.querySelectorAll('.sy-p').forEach(bindDocs);
+  document.getElementById('sy-add-person').onclick = function () {
+    if (np >= 60) return;
+    people.insertAdjacentHTML('beforeend', pt.innerHTML.split('__P__').join(String(np)));
+    var p = people.lastElementChild;
+    np++;
+    bindDocs(p);
+    var first = p.querySelector('input');
+    if (first) first.focus();
+  };
+})();

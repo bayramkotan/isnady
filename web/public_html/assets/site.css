@@ -169,6 +169,78 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
 .chip { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: .88rem; }
 .links { margin: 0; padding-inline-start: 18px; }
 
+/* seyyid lineages (SEY1): a proven link green and whole, a claim gold and dashed */
+.sy-hero { padding: 20px 0 4px; }
+.sy-hero h1 { margin-bottom: 6px; }
+.sy-hero .lead { max-width: 760px; color: var(--muted); }
+.sy-tabs { display: flex; gap: 6px; margin: 14px 0 4px; flex-wrap: wrap; }
+.sy-tabs a { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); font-weight: 500; }
+.sy-tabs a.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.sy-tabs a:hover { text-decoration: none; border-color: var(--brand); }
+.sy-legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: .9rem; margin: 14px 0; }
+.sy-key { display: inline-block; width: 26px; height: 0; border-top: 3px solid var(--good); }
+.sy-key.claim { border-top: 3px dashed var(--gold); margin-inline-start: 10px; }
+.sy-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.sy-card { display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 1px solid var(--line);
+           border-radius: var(--radius); padding: 16px; color: var(--ink); box-shadow: var(--shadow); transition: border-color .15s, transform .15s; }
+.sy-card:hover { text-decoration: none; border-color: var(--brand); transform: translateY(-1px); }
+.sy-card .sy-name { font-weight: 700; font-size: 1.1rem; }
+.sy-bar { display: flex; gap: 3px; margin: 4px 0; }
+.sy-bar i { flex: 1; height: 6px; border-radius: 3px; background: var(--good); }
+.sy-bar i.claim { background: repeating-linear-gradient(90deg, var(--gold) 0 5px, transparent 5px 8px); }
+.sy-bar i.top { flex: .5; background: var(--brand); }
+.sy-whole { display: inline-flex; align-self: flex-start; gap: 6px; align-items: center; color: var(--good); font-weight: 600; font-size: .88rem; }
+.sy-whole::before { content: "✓"; }
+.sy-whole.big { font-size: 1rem; margin-top: 0; }
+.sy-empty { text-align: center; }
+.sy-line { list-style: none; margin: 8px 0 0; padding: 0; }
+.sy-line > li { position: relative; padding: 0 0 18px 34px; }
+[dir="rtl"] .sy-line > li { padding: 0 34px 18px 0; }
+.sy-line > li::before { content: ""; position: absolute; inset-inline-start: 8px; top: 8px; width: 14px; height: 14px; border-radius: 50%;
+                        background: var(--good); box-shadow: 0 0 0 4px color-mix(in srgb, var(--good) 20%, transparent); }
+.sy-line > li::after { content: ""; position: absolute; inset-inline-start: 14px; top: 26px; bottom: 0; width: 3px; border-radius: 2px; background: var(--good); }
+.sy-line > li.claim::before { background: var(--panel); border: 3px solid var(--gold); box-shadow: none; width: 15px; height: 15px; }
+.sy-line > li.claim::after { background: repeating-linear-gradient(var(--gold) 0 6px, transparent 6px 10px); }
+.sy-line > li.top::before { background: var(--brand); width: 18px; height: 18px; inset-inline-start: 6px; }
+.sy-line > li.top::after { display: none; }
+.sy-person { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.sy-person .sy-name { font-weight: 700; font-size: 1.12rem; }
+.sy-person .ar { font-size: 1.25rem; }
+.sy-facts { font-size: .9rem; }
+.sy-link { margin-top: 4px; }
+.sy-son { color: var(--muted); font-size: .92rem; }
+.sy-proofs { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.sy-proofs li { background: var(--bg); border-inline-start: 3px solid var(--good); border-radius: 8px; padding: 8px 12px; font-size: .95rem; }
+.sy-proofs .tag { margin-inline-start: 6px; }
+.sy-noproof { color: var(--gold); margin: 6px 0 0; font-size: .92rem; }
+.sy-form fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 14px; }
+.sy-form legend { font-weight: 700; padding: 0 6px; }
+.sy-form .sy-doc { background: var(--bg); border-style: dashed; }
+.sy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 12px; }
+.sy-grid label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
+.sy-grid label.wide { grid-column: 1 / -1; }
+.sy-form input:not([type=radio]):not([type=checkbox]):not([type=file]), .sy-form select, .sy-form textarea, .sy-login input {
+  font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; width: 100%; }
+.sy-form input:focus, .sy-form select:focus, .sy-form textarea:focus, .sy-login input:focus { outline: 2px solid var(--brand); outline-offset: 0; border-color: transparent; }
+.sy-form .hint { text-align: start; }
+.sy-choice { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 600; }
+.sy-consent { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; }
+.sy-form button, .sy-login button, .sy-actions button, .sy-list button, form.inline button { font: inherit; font-weight: 600; padding: 10px 20px; border: 0;
+  border-radius: 999px; background: var(--brand); color: #fff; cursor: pointer; }
+.sy-form button.ghost, button.ghost { background: transparent; color: var(--brand); border: 1px dashed var(--brand); margin: 0 0 14px; padding: 8px 16px; }
+button.danger { color: var(--weak); border-color: var(--weak); }
+.sy-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.sy-err { color: var(--weak); background: color-mix(in srgb, var(--weak) 10%, var(--panel)); border-radius: 10px; padding: 10px 14px 10px 30px; }
+p.sy-err { padding-inline-start: 14px; }
+.sy-ok { color: var(--good); font-weight: 600; }
+.sy-login { max-width: 360px; display: flex; flex-direction: column; gap: 12px; }
+.sy-login label { display: flex; flex-direction: column; gap: 4px; }
+.sy-actions { display: flex; gap: 10px; margin-top: 12px; }
+form.inline { display: inline; }
+.sy-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.sy-list > div { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.sy-list button { padding: 4px 12px; margin: 0; font-size: .85rem; }
+
 .foot { border-top: 1px solid var(--line); margin-top: 30px; padding: 18px 0; font-size: .9rem; }
 .foot .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 

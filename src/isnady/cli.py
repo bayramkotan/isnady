@@ -1297,6 +1297,61 @@ def cmd_tree(args) -> int:
     return 0
 
 
+def cmd_seyyid(args) -> int:
+    """Seyyid lineages, each link proven by an archive's document (SEY1): list, show, check, update."""
+    import json as _json
+    from pathlib import Path
+
+    from isnady.core import seyyid
+
+    if args.action == "check":
+        if not args.what:
+            print("Give a lineage file: iy seyyid check FILE.json", file=sys.stderr)
+            return 2
+        try:
+            lineage = _json.loads(Path(args.what).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            print(f"Cannot read {args.what}: {exc}", file=sys.stderr)
+            return 1
+        found = seyyid.problems(lineage)
+        if found:
+            for x in found:
+                print(f"  {x}")
+            return 1
+        print(seyyid.as_text(lineage))
+        return 0
+    if args.action == "update":
+        try:
+            count = seyyid.update(args.what or seyyid.EXPORT_URL)
+        except Exception as exc:  # noqa: BLE001 — the network or the site: said as it is
+            print(f"Could not update: {exc}", file=sys.stderr)
+            return 1
+        print(f"{count} lineage(s) from {args.what or seyyid.EXPORT_URL} → {seyyid.store_path()}")
+        return 0
+    lineages = seyyid.load()
+    if args.action == "show":
+        if not args.what:
+            print("Give a lineage: iy seyyid show ID (or a word of the name)", file=sys.stderr)
+            return 2
+        found = seyyid.find(lineages, args.what)
+        if found is None:
+            print(f"No lineage '{args.what}'. See: iy seyyid", file=sys.stderr)
+            return 1
+        print(seyyid.as_text(found))
+        return 0
+    if not lineages:
+        print("No seyyid lineage here yet. Download the approved ones: iy seyyid update\n"
+              "Add one, with its documents: https://isnady.net/seyyid/add")
+        return 0
+    print(f"{len(lineages)} seyyid lineage(s) ({seyyid.store_path()}):")
+    for x in lineages:
+        s = seyyid.summary(x)
+        print(f"  {x.get('id', '')}  {seyyid.person_name(x['people'][0])} — al-{x['line'].capitalize()}, "
+              f"{s['generations']} generation(s), {s['proven']} proven, {s['claims']} claim(s)"
+              + (" — reaches the Prophet by documents" if s["whole"] else ""))
+    return 0
+
+
 def cmd_cache(args) -> int:
     """The cache (core.cache): what is kept so pages open without reading the whole database again."""
     from isnady.core import cache
@@ -2798,6 +2853,11 @@ def build_parser() -> argparse.ArgumentParser:
     tr_.add_argument("--hadith", action="store_true", help="prophets: the hadith that speak of the prophet found "
                                                            "(e.g. iy tree prophets Musa --hadith)")
     tr_.set_defaults(func=cmd_tree)
+    sy = sub.add_parser("seyyid", help="seyyid lineages proven by archive documents (BOA): list, show, check, update")
+    sy.add_argument("action", nargs="?", choices=["list", "show", "check", "update"], default="list")
+    sy.add_argument("what", nargs="?", help="show: a lineage's id or a word of the name; check: a lineage file; "
+                                            "update: another export address")
+    sy.set_defaults(func=cmd_seyyid)
     ca = sub.add_parser("cache", help="the cache that keeps the counts of books, narrators, scholars …: info, clear")
     ca.add_argument("action", nargs="?", choices=["info", "clear"], default="info")
     ca.set_defaults(func=cmd_cache)
