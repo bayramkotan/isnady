@@ -50,6 +50,10 @@ no document is published as a claim, never as proven. What is sent waits in `isn
 looked at in **/seyyid/review**; published ones are on **/seyyid** and in **/seyyid/export.json** (isnady-seyyid-1),
 which the apps download (`iy seyyid update`, Genealogies → Seyyid lineages). The submitter's e-mail is never published.
 
+**Closed for now** (Bayram, 2026-12-03): /seyyid is a missing page and out of the menu until the file
+`isnady-db/seyyid/open` exists — `touch ~/domains/isnady.net/isnady-db/seyyid/open` opens it, deleting the file
+closes it again.
+
 The review password is set once over SSH (asked, not shown; only its hash is kept):
 
 ```bash

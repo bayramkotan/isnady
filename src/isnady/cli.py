@@ -1304,6 +1304,9 @@ def cmd_seyyid(args) -> int:
 
     from isnady.core import seyyid
 
+    if not seyyid.OPEN:
+        print("Seyyid lineages are not open yet.")
+        return 1
     if args.action == "check":
         if not args.what:
             print("Give a lineage file: iy seyyid check FILE.json", file=sys.stderr)
@@ -2853,7 +2856,7 @@ def build_parser() -> argparse.ArgumentParser:
     tr_.add_argument("--hadith", action="store_true", help="prophets: the hadith that speak of the prophet found "
                                                            "(e.g. iy tree prophets Musa --hadith)")
     tr_.set_defaults(func=cmd_tree)
-    sy = sub.add_parser("seyyid", help="seyyid lineages proven by archive documents (BOA): list, show, check, update")
+    sy = sub.add_parser("seyyid")                      # closed until opened (core.seyyid.OPEN): not in the help
     sy.add_argument("action", nargs="?", choices=["list", "show", "check", "update"], default="list")
     sy.add_argument("what", nargs="?", help="show: a lineage's id or a word of the name; check: a lineage file; "
                                             "update: another export address")

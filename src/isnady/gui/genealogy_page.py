@@ -37,9 +37,12 @@ KIND_STYLE = {"prophet": ("#F6E7BF", "#A47E24"), "caliph": ("#DCE7F5", "#1D4777"
               "narrator": ("#FFFFFF", "#8A97A8"), "person": ("#F3F5F8", "#8A97A8")}
 KIND_NAMES = {"prophet": N_("prophet"), "caliph": N_("caliph"), "imam": N_("Imam"), "narrator": N_("narrator"),
               "person": N_("person")}
+from isnady.core.seyyid import OPEN as seyyid_open  # noqa: E402 — the Seyyid view shown only once opened
 VIEWS = (("prophets", N_("The prophets")), ("quraysh", N_("Quraysh and the Prophet's family")),
          ("family", N_("A narrator's family")), ("learning", N_("A narrator's line of learning")),
          ("seyyid", N_("Seyyid lineages")))
+if not seyyid_open:                     # closed until Bayram opens it (core.seyyid.OPEN)
+    VIEWS = tuple(v for v in VIEWS if v[0] != "seyyid")
 # SEY1: a seyyid lineage's link proven by a document (green, whole) and a claim with no document (gold, dashed)
 PROVEN, CLAIM = "#2E7D5B", "#B8860B"
 TREES = (*core.WRITTEN, "seyyid")      # the trees drawn whole, found in by name

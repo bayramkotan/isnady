@@ -30,6 +30,10 @@ import json
 import re
 from pathlib import Path
 
+# Closed until Bayram opens it (2026-12-03: "seyyid şecereleri şimdilik kapalı kalsın. Ben ne zaman açalım dersem
+# açarız"): no Genealogies view, `iy seyyid` says so; isnady.net keeps /seyyid shut until isnady-db/seyyid/open exists.
+OPEN = False
+
 FORMAT = "isnady-seyyid-1"
 EXPORT_URL = "https://isnady.net/seyyid/export.json"
 LINES = ("hasan", "husayn")

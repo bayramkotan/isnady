@@ -564,9 +564,16 @@ function seyyid_export(): void
 }
 
 // /seyyid…: the pages, the export and the documents' files; null when the path is not one of them
+// closed until Bayram opens it (2026-12-03): /seyyid is a missing page and out of the menu until the file
+// isnady-db/seyyid/open exists (touch it on the server to open, delete it to close again)
+function seyyid_open(): bool
+{
+    return is_file(ISNADY_DATA . '/seyyid/open');
+}
+
 function seyyid_route(array $parts): ?array
 {
-    if (($parts[0] ?? '') !== 'seyyid') {
+    if (($parts[0] ?? '') !== 'seyyid' || !seyyid_open()) {
         return null;
     }
     $rest = array_slice($parts, 1);

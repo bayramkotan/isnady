@@ -7,7 +7,11 @@ function layout(string $title, string $body, string $active = ''): string
     $lang = lang();
     $dir = LANGS[$lang][2];
     $nav = '';
-    foreach (['/' => 'home', '/books' => 'books', '/search' => 'search', '/seyyid' => 'seyyid', '/download' => 'download'] as $href => $key) {
+    $menu = ['/' => 'home', '/books' => 'books', '/search' => 'search', '/seyyid' => 'seyyid', '/download' => 'download'];
+    if (!seyyid_open()) {
+        unset($menu['/seyyid']);                    // closed until opened (app/seyyid.php)
+    }
+    foreach ($menu as $href => $key) {
         $cls = $active === $key ? ' class="on"' : '';
         $nav .= '<a href="' . h($href) . '"' . $cls . '>' . h(t($key)) . '</a>';
     }

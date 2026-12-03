@@ -22,6 +22,10 @@ is taken from its section here.
   - **`iy seyyid`** (list), `iy seyyid show ID|NAME`, `iy seyyid check FILE` (a lineage file read and checked),
     `iy seyyid update` (isnady.net's export downloaded).
 - isnady.net 0.0.3: the Seyyid lineages pages in the menu.
+- **Seyyid lineages closed for now** (Bayram, 2026-12-03: "seyyid şecereleri şimdilik kapalı kalsın. Ben ne zaman
+  açalım dersem açarız"): `core.seyyid.OPEN = False` — no Genealogies view, `iy seyyid` says they are not open yet and
+  is out of the help; isnady.net 0.0.4 answers /seyyid as a missing page and leaves it out of the menu until the file
+  `isnady-db/seyyid/open` exists on the server. Everything stays in the code, ready to be opened.
 
 ## [0.8.8] — 2026-12-02
 
