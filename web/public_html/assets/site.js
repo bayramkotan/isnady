@@ -6,6 +6,15 @@ function isnadyTheme() {
   try { localStorage.setItem('theme', d.dataset.theme); } catch (e) {}
 }
 
+// the install commands: copy one with a click
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.dataset.copy, was = b.textContent;
+    function done() { b.textContent = b.dataset.done || was; setTimeout(function () { b.textContent = was; }, 1600); }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+  });
+});
+
 // seyyid lineages (SEY1): one more father, one more document — copied from the page's templates
 (function () {
   var people = document.getElementById('sy-people');

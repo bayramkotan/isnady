@@ -38,77 +38,132 @@ function search_form(string $q = '', string $book = '', string $mode = 'hadith',
     $m1 = $mode === 'hadith' ? ' checked' : '';
     $m2 = $mode === 'narrator' ? ' checked' : '';
     $cls = $big ? 'search big' : 'search';
-    return '<form class="' . $cls . '" action="/search" method="get">'
-         . '<div class="row"><input type="search" name="q" value="' . h($q) . '" placeholder="' . h(t('search_hadith'))
-         . '" autofocus dir="auto"><button type="submit">' . h(t('search')) . '</button></div>'
-         . '<div class="row opts"><label><input type="radio" name="mode" value="hadith"' . $m1 . '> ' . h(t('hadith')) . '</label>'
-         . '<label><input type="radio" name="mode" value="narrator"' . $m2 . '> ' . h(t('narrators')) . '</label>'
-         . '<select name="book">' . $opts . '</select></div>'
+    $icon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    return '<form class="' . $cls . '" action="/search" method="get" role="search">'
+         . '<div class="field">' . $icon . '<input type="search" name="q" value="' . h($q) . '" placeholder="' . h(t('search_hadith'))
+         . '" aria-label="' . h(t('search')) . '"' . ($big ? '' : ' autofocus') . ' dir="auto"><button type="submit">' . h(t('search')) . '</button></div>'
+         . '<div class="opts"><span class="seg"><label><input type="radio" name="mode" value="hadith"' . $m1 . '><span>' . h(t('hadith')) . '</span></label>'
+         . '<label><input type="radio" name="mode" value="narrator"' . $m2 . '><span>' . h(t('narrators')) . '</span></label></span>'
+         . '<select name="book" aria-label="' . h(t('books')) . '">' . $opts . '</select></div>'
          . '<p class="hint">' . h(t('search_hint')) . '</p></form>';
 }
+
+/** Bukhari 1 — or the first hadith with a chain — for the home page: one chain, link by link. */
+function sample_chain(): string
+{
+    $hd = q1("SELECT h.id, h.number, c.key, c.name, c.tradition FROM hadiths h JOIN collections c ON c.id = h.collection_id
+              WHERE c.key = 'bukhari' AND h.number = '1'")
+        ?: q1('SELECT h.id, h.number, c.key, c.name, c.tradition FROM isnads i JOIN hadiths h ON h.id = i.hadith_id
+               JOIN collections c ON c.id = h.collection_id ORDER BY i.id LIMIT 1');
+    if (!$hd) {
+        return '';
+    }
+    $is = q1('SELECT id, reaches_prophet FROM isnads WHERE hadith_id = ? ORDER BY ordinal LIMIT 1', [$hd['id']]);
+    if (!$is) {
+        return '';
+    }
+    $thread = thread_html((int) $is['id'], (bool) $is['reaches_prophet'], $hd['tradition'], false);
+    if ($thread === '') {
+        return '';
+    }
+    $href = h(url("hadith/{$hd['key']}/{$hd['number']}"));
+    return '<aside class="specimen" aria-label="' . h(t('sample_chain')) . '">'
+         . '<header><span>' . h(t('sample_chain')) . '</span><a href="' . $href . '">' . h($hd['name']) . ' ' . h($hd['number']) . '</a></header>'
+         . $thread
+         . '<footer><a class="go" href="' . $href . '">' . h(t('read_hadith')) . '</a></footer></aside>';
+}
+
+/** Line icons for what isnady does (drawn, not emoji). */
+const ICONS = [
+    'f_books' => '<path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 4.5l3.6 1 -3.9 14.5 -3.6-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+    'f_chains' => '<circle cx="12" cy="4.5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="19.5" r="2" fill="currentColor"/><path d="M12 6.5v3.5M12 14v3.5" stroke="currentColor" stroke-width="1.6"/>',
+    'f_narrators' => '<circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    'f_two' => '<path d="M12 4v16M6 20h12M4 9l2.5-5L9 9a2.5 2.5 0 0 1-5 0zM15 9l2.5-5L20 9a2.5 2.5 0 0 1-5 0zM6.5 4h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+];
 
 function page_home(): array
 {
     $m = db() ? meta_counts() : [];
-    $stats = '';
-    foreach (['books' => t('books'), 'hadith' => t('hadiths'), 'texts' => t('texts'), 'narrators' => t('narrators')] as $k => $label) {
+    $figs = '';
+    foreach (['hadith' => t('hadiths'), 'narrators' => t('narrators'), 'books' => t('books')] as $k => $label) {
         if (isset($m[$k])) {
-            $stats .= '<div class="stat"><b>' . n($m[$k]) . '</b><span>' . h($label) . '</span></div>';
+            $figs .= '<div><dd>' . n($m[$k]) . '</dd><dt>' . h($label) . '</dt></div>';
         }
     }
     if (isset($m['links'], $m['identified']) && (int) $m['links'] > 0) {
         $pct = number_format(100 * (int) $m['identified'] / (int) $m['links'], 1, lang() === 'en' ? '.' : ',', '');
-        $stats .= '<div class="stat"><b>%' . $pct . '</b><span>' . h(t('chains')) . ': ' . h(t('narrator')) . ' ✓</span></div>';
+        $figs .= '<div><dd>%' . $pct . '</dd><dt>' . h(t('identified_share')) . '</dt></div>';
     }
     $features = '';
-    foreach (['f_books' => '📚', 'f_chains' => '🔗', 'f_narrators' => '👤', 'f_two' => '⚖️'] as $k => $icon) {
-        $features .= '<div class="feature"><span class="ico">' . $icon . '</span><p>' . h(t($k)) . '</p></div>';
+    foreach (ICONS as $k => $svg) {
+        $features .= '<li><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">' . $svg . '</svg><p>' . h(t($k)) . '</p></li>';
     }
     $html = '<section class="hero">'
-          . '<h1><span class="ar">إسنادي</span> isnady</h1>'
-          . '<p class="tagline">' . h(t('tagline')) . '</p>'
+          . '<div class="hero-copy">'
+          . '<p class="mark" lang="ar" dir="rtl" aria-hidden="true">إسنادي</p>'
+          . '<h1>' . h(t('tagline')) . '</h1>'
           . search_form('', '', 'hadith', true)
-          . ($stats ? '<div class="stats">' . $stats . '</div>' : '')
+          . ($figs ? '<dl class="figures">' . $figs . '</dl>' : '')
+          . '</div>'
+          . (db() ? sample_chain() : '')
           . '</section>'
-          . '<section class="card"><p class="lead">' . h(t('intro')) . '</p><div class="features">' . $features . '</div></section>'
-          . install_block()
-          . '<p class="note">' . h(t('site_note')) . '</p>';
+          . '<section class="about"><h2>' . h(t('how_title')) . '</h2><p class="lead">' . h(t('intro')) . '</p>'
+          . '<ul class="does">' . $features . '</ul></section>'
+          . (db() ? '<section class="shelf-wrap"><div class="sec-head"><h2>' . h(t('books')) . '</h2><a href="/books">' . h(t('all_books')) . '</a></div>'
+                  . shelves(6) . '</section>' : '')
+          . install_block();
     return ['', $html, 'home'];
 }
 
 function install_block(): string
 {
-    return '<section class="card"><h2>' . h(t('install')) . '</h2>'
-         . '<div class="installs">'
-         . '<div><h3>Python</h3><pre><code>pip install isnady</code></pre><p class="muted">isnady · iy</p></div>'
-         . '<div><h3>Rust</h3><pre><code>cargo install isnady-gui</code></pre><p class="muted">isnady-rs · iy-rs</p></div>'
-         . '<div><h3>npm</h3><pre><code>npm install isnady</code></pre><p class="muted">JavaScript</p></div>'
+    $cmd = function (string $title, string $code, string $sub): string {
+        return '<div class="cmd"><h3>' . h($title) . '</h3><div class="code"><code>' . h($code) . '</code>'
+             . '<button type="button" class="copy" data-copy="' . h($code) . '" data-done="' . h(t('copied')) . '">' . h(t('copy')) . '</button></div>'
+             . '<p>' . h($sub) . '</p></div>';
+    };
+    return '<section class="install"><div class="install-in"><h2>' . h(t('install')) . '</h2>'
+         . '<div class="cmds">'
+         . $cmd('Python', 'pip install isnady', 'isnady · iy')
+         . $cmd('Rust', 'cargo install isnady-gui', 'isnady-rs · iy-rs')
+         . $cmd('npm', 'npm install isnady', 'JavaScript')
          . '</div>'
-         . '<p>' . h(t('portable')) . ': <a href="https://github.com/bayramkotan/isnady/releases/latest">isnady</a> · '
-         . '<a href="https://github.com/bayramkotan/isnady-rs/releases/latest">isnady-rs</a></p></section>';
+         . '<p class="portable">' . h(t('portable')) . ': <a href="https://github.com/bayramkotan/isnady/releases/latest">isnady</a>'
+         . ' <a href="https://github.com/bayramkotan/isnady-rs/releases/latest">isnady-rs</a></p></div></section>';
 }
 
-function page_books(): array
+/** The books of both roads as shelves: a row per book, its bar as long as its share of the road's largest. */
+function shelves(int $limit = 0): string
 {
     $rows = q("SELECT c.id, c.key, c.name, c.tradition, coalesce(b.hadith, 0) AS hadith
                FROM collections c " . (has_site_index() ? 'LEFT JOIN site.book_stats b ON b.collection_id = c.id' :
                'LEFT JOIN (SELECT collection_id, count(*) AS hadith FROM hadiths GROUP BY collection_id) b ON b.collection_id = c.id')
              . " ORDER BY " . BOOK_ORDER);
-    $html = '<h1>' . h(t('books')) . '</h1>';
+    $out = '<div class="shelves">';
     foreach (['sunni', 'shia'] as $road) {
-        $cards = '';
-        foreach ($rows as $r) {
-            if ($r['tradition'] !== $road || (int) $r['hadith'] === 0) {
-                continue;
-            }
-            $cards .= '<a class="book ' . $road . '" href="' . h(url('book/' . $r['key'])) . '"><b>' . h($r['name']) . '</b>'
-                    . '<span>' . n($r['hadith']) . ' ' . h(t('hadiths')) . '</span></a>';
+        $mine = array_values(array_filter($rows, fn ($r) => $r['tradition'] === $road && (int) $r['hadith'] > 0));
+        if (!$mine) {
+            continue;
         }
-        if ($cards) {
-            $html .= '<h2>' . h(t($road)) . '</h2><div class="books">' . $cards . '</div>';
+        $max = max(array_map(fn ($r) => (int) $r['hadith'], $mine));
+        $total = array_sum(array_map(fn ($r) => (int) $r['hadith'], $mine));
+        $list = '';
+        foreach ($limit ? array_slice($mine, 0, $limit) : $mine as $r) {
+            $w = max(1.5, round(100 * (int) $r['hadith'] / $max, 1));
+            $list .= '<li><a href="' . h(url('book/' . $r['key'])) . '"><span class="nm">' . h($r['name']) . '</span>'
+                   . '<span class="ct">' . n($r['hadith']) . '</span><span class="meter"><i style="width:' . $w . '%"></i></span></a></li>';
         }
+        $more = $limit && count($mine) > $limit ? '<p class="more"><a href="/books">' . h(t('more_books', ['n' => count($mine) - $limit])) . '</a></p>' : '';
+        $out .= '<section class="shelf ' . $road . '"><h3>' . h(t($road)) . '<span>' . h(t('n_books', ['n' => n(count($mine))])) . ', '
+              . h(t('n_hadith', ['n' => n($total)])) . '</span></h3><ol>' . $list . '</ol>' . $more . '</section>';
     }
-    return [t('books'), $html, 'books'];
+    return $out . '</div>';
+}
+
+function page_books(): array
+{
+    return [t('books'), '<header class="page-head"><h1>' . h(t('books')) . '</h1><p class="lead">' . h(t('f_two')) . '</p></header>'
+                       . shelves(), 'books'];
 }
 
 function book_row(string $key): ?array
@@ -141,7 +196,8 @@ function page_book(string $key): array
     $titles = section_titles((int) $b['id']);
     $rows = q('SELECT section_number AS s, count(*) AS n, min(number_sort) AS first FROM hadiths WHERE collection_id = ?
                GROUP BY section_number ORDER BY first', [$b['id']]);
-    $html = '<p class="crumbs"><a href="/books">' . h(t('books')) . '</a></p><h1>' . h($b['name']) . '</h1>';
+    $html = '<header class="page-head"><p class="crumbs"><a href="/books">' . h(t('books')) . '</a></p><h1>' . h($b['name']) . '</h1>'
+          . '<p class="lead">' . h(t($b['tradition'] . '_short')) . '</p></header>';
     if (count($rows) <= 1) {
         return [$b['name'], $html . hadith_list((int) $b['id'], $key, null), 'books'];
     }
@@ -247,7 +303,8 @@ function page_hadith(string $key, string $number): array
     $sec = $hd['section_number'] === null ? null : (int) $hd['section_number'];
     $crumb = '<p class="crumbs"><a href="/books">' . h(t('books')) . '</a> › <a href="' . h(url("book/$key")) . '">' . h($b['name']) . '</a>'
            . ($sec !== null && isset($titles[$sec]) ? ' › <a href="' . h(url("book/$key/$sec")) . '">' . h($titles[$sec][0]) . '</a>' : '') . '</p>';
-    $html = $crumb . '<h1>' . h($b['name']) . ' · ' . h($hd['number']) . '</h1>';
+    $head = '<header class="hd-head">' . $crumb . '<h1><span class="no">' . h($hd['number']) . '</span><span class="bk">' . h($b['name']) . '</span></h1></header>';
+    $main = '';
     $shown = 0;
     $rest = '';
     foreach ($texts as $tx) {
@@ -256,69 +313,100 @@ function page_hadith(string $key, string $number): array
         $block = '<article class="' . $cls . '" dir="' . $dir . '"><div class="lang">' . h(language_name($tx['language']))
                . ($tx['author'] ? ' · ' . h($tx['author']) : '') . '</div><p>' . nl2br(h($tx['text'])) . '</p></article>';
         if ($shown < 2 && ($tx['language'] === 'Arabic' || $tx['language'] === $want)) {
-            $html .= $block;
+            $main .= $block;
             $shown++;
         } else {
             $rest .= $block;
         }
     }
     if ($rest !== '') {
-        $html .= '<details class="others"><summary>' . h(t('other_texts', ['n' => count($texts) - $shown])) . '</summary>' . $rest . '</details>';
+        $main .= '<details class="others"><summary>' . h(t('other_texts', ['n' => count($texts) - $shown])) . '</summary>' . $rest . '</details>';
     }
     $grades = q('SELECT grade, grader_name FROM grades WHERE hadith_id = ? ORDER BY id', [$hd['id']]);
     if ($grades) {
         $g = '';
         foreach ($grades as $r) {
-            $g .= '<li><b>' . h($r['grade']) . '</b>' . ($r['grader_name'] ? ' — ' . h($r['grader_name']) : '') . '</li>';
+            $g .= '<li><b>' . h($r['grade']) . '</b>' . ($r['grader_name'] ? '<span>' . h($r['grader_name']) . '</span>' : '') . '</li>';
         }
-        $html .= '<section class="card"><h2>' . h(t('grades')) . '</h2><ul class="grades">' . $g . '</ul></section>';
+        $main .= '<section class="grades-box"><h2>' . h(t('grades')) . '</h2><ul class="grades">' . $g . '</ul></section>';
     }
-    $html .= chains_html((int) $hd['id'], $b['tradition']);
+    $chains = chains_html((int) $hd['id'], $b['tradition']);
+    $html = $head . '<div class="hd-grid' . ($chains ? '' : ' solo') . '"><div class="hd-main">' . $main . '</div>'
+          . ($chains ? '<aside class="hd-side">' . $chains . '</aside>' : '') . '</div>';
     $prev = q1('SELECT number FROM hadiths WHERE collection_id = ? AND (number_sort < ? OR (number_sort = ? AND number < ?))
                 ORDER BY number_sort DESC, number DESC LIMIT 1', [$b['id'], $hd['number_sort'], $hd['number_sort'], $hd['number']]);
     $next = q1('SELECT number FROM hadiths WHERE collection_id = ? AND (number_sort > ? OR (number_sort = ? AND number > ?))
                 ORDER BY number_sort, number LIMIT 1', [$b['id'], $hd['number_sort'], $hd['number_sort'], $hd['number']]);
-    $html .= '<nav class="pager">' . ($prev ? '<a href="' . h(url("hadith/$key/{$prev['number']}")) . '">‹ ' . h(t('prev_hadith')) . '</a>' : '<span></span>')
-           . ($next ? '<a href="' . h(url("hadith/$key/{$next['number']}")) . '">' . h(t('next_hadith')) . ' ›</a>' : '') . '</nav>';
+    $html .= '<nav class="turn">'
+           . ($prev ? '<a class="prev" href="' . h(url("hadith/$key/{$prev['number']}")) . '"><span>' . h(t('prev_hadith')) . '</span><b>' . h($prev['number']) . '</b></a>' : '<span></span>')
+           . ($next ? '<a class="next" href="' . h(url("hadith/$key/{$next['number']}")) . '"><span>' . h(t('next_hadith')) . '</span><b>' . h($next['number']) . '</b></a>' : '')
+           . '</nav>';
     return [$b['name'] . ' ' . $hd['number'], $html, 'books'];
+}
+
+/**
+ * One chain as a thread of knots, from the compiler's teacher down to the Prophet ﷺ: each knot the word of
+ * transmission, the narrator as the book names him, his death and the verdict of his road; an unknown name hollow.
+ */
+function thread_html(int $isnad, bool $reaches, string $road, bool $full = true): string
+{
+    $links = q('SELECT l.position, l.raw_name, l.transmission, l.person_id, p.name_ar, p.death_year_ah
+                FROM isnad_links l LEFT JOIN persons p ON p.id = l.person_id WHERE l.isnad_id = ? ORDER BY l.position', [$isnad]);
+    if (!$links) {
+        return '';
+    }
+    $badges = verdict_badges(array_values(array_unique(array_filter(array_column($links, 'person_id')))), $road);
+    $items = '';
+    $k = 0;
+    foreach ($links as $l) {
+        $word = TRANSMISSION[$l['transmission']] ?? '';
+        $road_mark = $l['transmission'] === 'rawaytuhu' ? '<span class="tag">' . h(t('compiler_road')) . '</span>' : '';
+        $tone = 'none';
+        $meta = [];
+        if ($l['death_year_ah']) {
+            $meta[] = '<span class="d">† ' . (int) $l['death_year_ah'] . '</span>';
+        }
+        if ($l['person_id']) {
+            $tone = 'plain';
+            if (isset($badges[$l['person_id']])) {
+                [$scheme, $rank] = $badges[$l['person_id']];
+                $tone = rank_class($scheme, $rank) ?: 'plain';
+                $meta[] = '<span class="rank ' . $tone . '">' . h(rank_label($scheme, $rank)) . '</span>';
+            }
+            $who = '<a href="' . h(url('narrator/' . $l['person_id'])) . '" class="who">' . h($l['raw_name']) . '</a>';
+            if ($full && $l['name_ar'] && $l['name_ar'] !== $l['raw_name']) {
+                $meta[] = '<span class="full">' . h(mb_strimwidth($l['name_ar'], 0, 90, '…')) . '</span>';
+            }
+        } else {
+            $who = '<span class="who">' . h($l['raw_name']) . '</span>';
+            $meta[] = '<span class="tag dim">' . h(t('unidentified')) . '</span>';
+        }
+        $items .= '<li class="knot ' . $tone . '" style="--i:' . $k++ . '">' . ($word !== '' ? '<span class="word">' . h($word) . '</span>' : '')
+                . $who . $road_mark . ($meta ? '<span class="meta">' . implode('', $meta) . '</span>' : '') . '</li>';
+    }
+    if ($reaches) {
+        $items .= '<li class="knot end" style="--i:' . $k . '"><span class="who">النبي ﷺ</span>'
+                . '<span class="meta"><span dir="' . LANGS[lang()][2] . '">' . h(t('reaches_prophet')) . '</span></span></li>';
+    }
+    return '<ol class="thread" dir="rtl">' . $items . '</ol>';
 }
 
 function chains_html(int $hadith, string $road): string
 {
     $isnads = q('SELECT id, ordinal, reaches_prophet FROM isnads WHERE hadith_id = ? ORDER BY ordinal', [$hadith]);
-    if (!$isnads) {
+    $out = '';
+    foreach ($isnads as $is) {
+        $thread = thread_html((int) $is['id'], (bool) $is['reaches_prophet'], $road);
+        if ($thread !== '') {
+            $out .= (count($isnads) > 1 ? '<h3>' . h(t('chain')) . ' ' . (int) $is['ordinal'] . '</h3>' : '') . $thread;
+        }
+    }
+    if ($out === '') {
         return '';
     }
-    $out = '<section class="card"><h2>' . h(count($isnads) > 1 ? t('chains') : t('chain')) . '</h2>';
-    foreach ($isnads as $is) {
-        $links = q('SELECT l.position, l.raw_name, l.transmission, l.person_id, p.name_ar, p.death_year_ah
-                    FROM isnad_links l LEFT JOIN persons p ON p.id = l.person_id WHERE l.isnad_id = ? ORDER BY l.position', [$is['id']]);
-        if (!$links) {
-            continue;
-        }
-        $badges = verdict_badges(array_values(array_unique(array_filter(array_column($links, 'person_id')))), $road);
-        $items = '';
-        foreach ($links as $l) {
-            $word = TRANSMISSION[$l['transmission']] ?? '';
-            $road_mark = $l['transmission'] === 'rawaytuhu' ? ' <span class="tag">' . h(t('compiler_road')) . '</span>' : '';
-            if ($l['person_id']) {
-                $badge = '';
-                if (isset($badges[$l['person_id']])) {
-                    [$scheme, $rank] = $badges[$l['person_id']];
-                    $badge = '<span class="rank ' . rank_class($scheme, $rank) . '">' . h(rank_label($scheme, $rank)) . '</span>';
-                }
-                $who = '<a href="' . h(url('narrator/' . $l['person_id'])) . '" class="who">' . h($l['raw_name']) . '</a>' . $badge
-                     . ($l['name_ar'] && $l['name_ar'] !== $l['raw_name'] ? '<span class="full">' . h(mb_strimwidth($l['name_ar'], 0, 90, '…')) . '</span>' : '');
-            } else {
-                $who = '<span class="who none">' . h($l['raw_name']) . '</span><span class="tag dim">' . h(t('unidentified')) . '</span>';
-            }
-            $items .= '<li><span class="word">' . h($word) . '</span>' . $who . $road_mark . '</li>';
-        }
-        $end = $is['reaches_prophet'] ? '<li class="end"><span dir="' . LANGS[lang()][2] . '">' . h(t('reaches_prophet')) . '</span></li>' : '';
-        $out .= (count($isnads) > 1 ? '<h3>' . h(t('chain')) . ' ' . (int) $is['ordinal'] . '</h3>' : '')
-              . '<ol class="chain" dir="rtl">' . $items . $end . '</ol>';
-    }
-    return $out . '</section>';
+    $legend = '<p class="legend"><i class="good"></i>' . h(t('legend_good')) . '<i class="fair"></i>' . h(t('legend_fair'))
+            . '<i class="weak"></i>' . h(t('legend_weak')) . '<i class="none"></i>' . h(t('unidentified')) . '</p>';
+    return '<section class="chains"><h2>' . h(count($isnads) > 1 ? t('chains') : t('chain')) . '</h2>' . $out . $legend . '</section>';
 }
 
 function page_search(): array
@@ -326,7 +414,7 @@ function page_search(): array
     $qtext = trim((string) ($_GET['q'] ?? ''));
     $book = (string) ($_GET['book'] ?? '');
     $mode = ($_GET['mode'] ?? 'hadith') === 'narrator' ? 'narrator' : 'hadith';
-    $html = '<h1>' . h(t('search')) . '</h1>' . search_form($qtext, $book, $mode);
+    $html = '<header class="page-head"><h1>' . h(t('search')) . '</h1></header>' . search_form($qtext, $book, $mode);
     if ($qtext === '') {
         return [t('search'), $html, 'search'];
     }
@@ -426,8 +514,8 @@ function page_narrator(string $id): array
         return page_404();
     }
     $pid = (int) $p['id'];
-    $html = '<p class="crumbs"><a href="' . h(url('search', ['mode' => 'narrator'])) . '">' . h(t('narrators')) . '</a></p>'
-          . '<h1 class="ar">' . h($p['name_ar']) . '</h1>';
+    $html = '<header class="page-head person-head"><p class="crumbs"><a href="' . h(url('search', ['mode' => 'narrator'])) . '">' . h(t('narrators')) . '</a></p>'
+          . '<h1 class="ar" dir="rtl">' . h($p['name_ar']) . '</h1>';
     $facts = '';
     foreach (['kunya' => $p['kunya'], 'nisba' => $p['nisba'], 'died' => $p['death_year_ah'] ? $p['death_year_ah'] . ' AH' . ($p['death_year_note'] ? ' (' . $p['death_year_note'] . ')' : '') : null,
               'tabaqa' => $p['tabaqa'], 'tradition' => t($p['tradition'] . '_short')] as $k => $v) {
@@ -435,7 +523,7 @@ function page_narrator(string $id): array
             $facts .= '<div><dt>' . h(t($k)) . '</dt><dd>' . h($v) . '</dd></div>';
         }
     }
-    $html .= '<dl class="facts">' . $facts . '</dl>';
+    $html .= '<dl class="facts">' . $facts . '</dl></header>';
     $verdicts = q('SELECT critic_name, work, phrase, rank_scheme, rank FROM verdicts WHERE person_id = ? ORDER BY id', [$pid]);
     if ($verdicts) {
         $v = '';
@@ -502,7 +590,7 @@ function neighbours(int $pid): string
 function page_download(): array
 {
     $d = database_info();
-    $html = '<h1>' . h(t('download')) . '</h1>' . install_block()
+    $html = '<header class="page-head"><h1>' . h(t('download')) . '</h1><p class="lead">' . h(t('portable')) . '</p></header>' . install_block()
           . '<section class="card"><h2>' . h(t('ready_db')) . '</h2><p>' . h(t('ready_db_text')) . '</p>';
     if ($d) {
         $mb = number_format(($d['size'] ?? 0) / 1048576, 0, ',', '.');

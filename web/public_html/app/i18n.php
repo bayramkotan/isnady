@@ -5,6 +5,22 @@ declare(strict_types=1);
 const LANGS = ['tr' => ['Türkçe', '🇹🇷', 'ltr'], 'en' => ['English', '🇬🇧', 'ltr'], 'ar' => ['العربية', '🇸🇦', 'rtl']];
 
 const T = [
+    'sample_chain' => ['tr' => 'Bir senet, halka halka', 'en' => 'One chain, link by link', 'ar' => 'إسناد، حلقةً حلقة'],
+    'read_hadith' => ['tr' => 'Hadisi oku', 'en' => 'Read the hadith', 'ar' => 'اقرأ الحديث'],
+    'identified_share' => ['tr' => 'halkanın râvisi tanındı', 'en' => 'of the links name a known narrator', 'ar' => 'من الحلقات راويها معروف'],
+    'how_title' => ['tr' => 'isnady ne yapar', 'en' => 'What isnady does', 'ar' => 'ماذا يصنع إسنادي'],
+    'more_books' => ['tr' => '{n} kitap daha', 'en' => '{n} more books', 'ar' => '{n} كتب أخرى'],
+    'n_books' => ['tr' => '{n} kitap', 'en' => '{n} books', 'ar' => '{n} كتابًا'],
+    'n_hadith' => ['tr' => '{n} hadis', 'en' => '{n} hadith', 'ar' => '{n} حديثًا'],
+    'copy' => ['tr' => 'Kopyala', 'en' => 'Copy', 'ar' => 'انسخ'],
+    'copied' => ['tr' => 'Kopyalandı', 'en' => 'Copied', 'ar' => 'نُسخ'],
+    'legend_good' => ['tr' => 'güvenilir', 'en' => 'reliable', 'ar' => 'مقبول'],
+    'legend_fair' => ['tr' => 'orta', 'en' => 'middling', 'ar' => 'وسط'],
+    'legend_weak' => ['tr' => 'zayıf', 'en' => 'weak', 'ar' => 'ضعيف'],
+    'apps' => ['tr' => 'Uygulamalar', 'en' => 'Apps', 'ar' => 'التطبيقات'],
+    'data' => ['tr' => 'Veri', 'en' => 'Data', 'ar' => 'البيانات'],
+    'language' => ['tr' => 'Dil', 'en' => 'Language', 'ar' => 'اللغة'],
+    'skip' => ['tr' => 'İçeriğe geç', 'en' => 'Skip to content', 'ar' => 'انتقل إلى المحتوى'],
     'other_texts' => ['tr' => '{n} dilde daha', 'en' => '{n} more languages', 'ar' => '{n} لغات أخرى'],
     'tagline' => ['tr' => 'Hadisler, senetleri ve râvileri — hadis ilminin kendi ölçüleriyle',
                   'en' => 'Hadith, their chains and their narrators — by the measures of hadith science itself',
