@@ -472,7 +472,32 @@ class IsnadPage(QWidget):
         box.addWidget(_label(tr("Counted from the chains as they are read and identified here (a chain counts above its "
                                 "first unidentified narrator); no judgment on the hadith is drawn from it."),
                              "Caption", wrap=True))
+        # 0.8.9: the same chains as one tree from the top, kept as a picture (iy isnad-tree)
+        save = QPushButton(tr("Save the isnad tree (SVG)…"))
+        save.setToolTip(tr("Every narration's chain as one tree from the top, the Prophet ﷺ and the Companion down to "
+                           "the book and its number, where they part and where they meet"))
+        first = found["narrations"][0]
+        save.clicked.connect(lambda: self._save_tree(first["hadith_id"], f"{first['book']} {first['number']}"))
+        row = QHBoxLayout()
+        row.addWidget(save)
+        row.addStretch(1)
+        box.addLayout(row)
         return card
+
+    def _save_tree(self, hadith_id: int, title: str) -> None:
+        """The isnad tree of the hadith as an SVG file (core.isnad_tree)."""
+        from PySide6.QtWidgets import QFileDialog
+
+        from isnady.core import isnad_tree
+
+        safe = "".join(ch if ch.isalnum() else "-" for ch in title)
+        path, _f = QFileDialog.getSaveFileName(self, tr("Save the isnad tree (SVG)…"), f"isnad-tree-{safe}.svg",
+                                               "SVG (*.svg)")
+        if not path:
+            return
+        tree = isnad_tree.build(self.conn, hadith_id)
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(isnad_tree.svg(tree, title))
 
     def _turuq_card(self, roads: dict) -> QFrame:
         """How many roads the hadith has: gharib, aziz or mashhur by the count; mutawatir where al-Kattani says."""

@@ -42,7 +42,7 @@ from isnady.core.normalize import normalize_with_map
 from isnady.core.i18n import N_, t, tr
 from isnady.core.companions import is_companion_name
 
-PARSER_ID = "isnady-isnad-20"  # bump when rules change (7: tahwil split; 8: two narrators at a link, a chain kept as far as read;
+PARSER_ID = "isnady-isnad-21"  # bump when rules change (7: tahwil split; 8: two narrators at a link, a chain kept as far as read;
 #                                9: the Prophet by his kunya, the subject of a story, second roads after "وعن" / "وحدثنا")
 #                               10: one man named twice with a comma between, "أبو خيثمة، زهير بن حرب"
 #                               11: "- وهو ابن …-", an aside in dashes, "قال فلان أخبرنا", "قال قال ابن جريج أخبرني",
@@ -77,6 +77,9 @@ PARSER_ID = "isnady-isnad-20"  # bump when rules change (7: tahwil split; 8: two
 #                                   book he copies; his Mashyakha road follows)
 #                               20: "قال عبد الله وسمعته أنا من ابن أبي شيبة" read as an aside whatever the name after
 #                                   "من", and a name ends before "بلغه" ("مالك بلغه": 0.8.8, "büyük problemlerin hepsini")
+#                               21: the abbreviated words of hearing of the books that write them so ("نا" for حدثنا,
+#                                   "أنا" for أخبرنا, "أنبأ" for أنبأنا): al-Mustadrak and the great collections of
+#                                   0.8.9 only — elsewhere "أنا" is "I" ("دخلت أنا ومسروق"), never a word of hearing
 
 # normalised form -> term id; longer forms first so "حدثني" is not read as "حدث"
 TERMS = [
@@ -93,10 +96,16 @@ TERMS = [
 _TERM_RE = re.compile(r"(?<!\w)(?:و|ف(?=(?:حدثنا|حدثني|اخبرنا|اخبرني|سمعت)(?!\w)))?(" + "|".join(t for t, _ in TERMS) + r")(?!\w)")
 # the Shia books are read with the terms they were read with before isnady-isnad-12 (the new forms are the Sunni
 # books' own: "سمعوا", "كتب إلي", "وجدت في كتاب" …, which al-Saduq's and al-Kulayni's chains say otherwise)
+# 21: the abbreviations of hearing that only the books of ABBREVIATING_BOOKS write (read with _TERM_ABBR_RE)
+ABBREVIATIONS = [("نا", "haddathana"), ("انا", "akhbarana"), ("انبا", "anba'ana"), ("ابنا", "anba'ana")]
+ABBREVIATING_BOOKS = {"mustadrak", "sunan-kubra", "musannaf-ibn-abi-shayba", "musannaf-abd-al-razzaq", "ibn-khuzayma",
+                      "tabarani-kabir"}
+_TERM_ABBR_RE = re.compile(r"(?<!\w)(?:و|ف(?=(?:حدثنا|حدثني|اخبرنا|اخبرني|سمعت)(?!\w)))?("
+                           + "|".join(t for t, _ in TERMS[:-3] + ABBREVIATIONS + TERMS[-3:]) + r")(?!\w)")
 _SHIA_TERMS = ["حدثناه", "حدثنيه", "حدثنا", "حدثني", "ثنا", "اخبرنا", "اخبرني", "انبانا", "انباني", "سمعت", "سمع",
                "قرات علي", "قري علي", "زعم", "عن", "ان"]
 _SHIA_TERM_RE = re.compile(r"(?<!\w)و?(" + "|".join(_SHIA_TERMS) + r")(?!\w)")
-_TERM_ID = dict(TERMS)
+_TERM_ID = dict(TERMS + ABBREVIATIONS)
 
 # words that sit between a name and the next term and belong to neither
 _FILLER_WORDS = ("قالوا", "قالت", "قالا", "قال", "يقولان", "يقول", "تقول", "انهما", "انها", "انه",
@@ -346,13 +355,21 @@ def _same_narrator(a: str, b: str) -> bool:
         and not long_.startswith(short + " بنت ")
 
 
-def parse_all(text: str, tradition: str | None = None) -> list[ParsedIsnad]:
+def parse_all(text: str, tradition: str | None = None, book: str | None = None) -> list[ParsedIsnad]:
     """Every chain at the head of the text: one, or several when a tahwil (ح) joins a second road to the first.
     The first is the road written first, completed with the links the roads share (2026-10-13; before, such a
-    hadith had no chain at all — 1,599 of the full isnady-data)."""
+    hadith had no chain at all — 1,599 of the full isnady-data). A book of ABBREVIATING_BOOKS is read with its
+    abbreviated words of hearing (21)."""
     if tradition == "shia":
         first = _parse_shia(text)
         return [first] + first.others
+    if book in ABBREVIATING_BOOKS:
+        global _TERM_RE
+        plain, _TERM_RE = _TERM_RE, _TERM_ABBR_RE
+        try:
+            return parse_all_sunni(text)
+        finally:
+            _TERM_RE = plain
     return parse_all_sunni(text)
 
 
@@ -1837,17 +1854,21 @@ PARTIAL_UPGRADES = {
     # 17: al-Saduq's roads (Mashyakha); 18: al-Tusi's, and al-Saduq's read the same way — only the three books'
     # chains read again
     "isnady-isnad-16": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
-                       "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat'))",
+                       "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat', 'mustadrak'))",
     "isnady-isnad-17": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
-                       "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat'))",
+                       "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat', 'mustadrak'))",
     # 19: "عنه" at the head of al-Tusi's chains — his three books read again whole (the man before is read from the
     # chains as the book gives them, before the Mashyakha's road is drawn)
     "isnady-isnad-18": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
-                       "WHERE c.key IN ('tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat'))",
+                       "WHERE c.key IN ('tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat', 'mustadrak'))",
     # 20: "قال عبد الله وسمعته أنا من ابن أبي شيبة" (Abd Allah b. Ahmad heard it from the teacher too) and "مالك بلغه"
     # (the name ends before "بلغه") — the Musnad and the Mishkat read again
     "isnady-isnad-19": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
-                       "WHERE c.key IN ('ahmad', 'mishkat'))",
+                       "WHERE c.key IN ('ahmad', 'mishkat', 'mustadrak'))",
+    # 21: the abbreviated words of hearing — al-Mustadrak read again (the other books of ABBREVIATING_BOOKS are new
+    # in 0.8.9: imported, they are read whole)
+    "isnady-isnad-20": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
+                       "WHERE c.key IN ('mustadrak'))",
 }
 
 
@@ -2366,7 +2387,7 @@ def _ensure_isnads(conn: sqlite3.Connection, progress: Callable[[str], None] | N
     from_him: set[int] = set()
     before: dict = {}                                   # the last whole chain read in each book (Sunni)
     for hadith_id, text, source_id, tradition, book_key, collection_id in todo:
-        chains = parse_all(text, tradition)
+        chains = parse_all(text, tradition, book_key)
         if tradition != "shia":
             _complete_from_before(chains, text or "", before.get(collection_id))
             whole = next((c for c in chains if c.links and not c.problem and (c.reaches_prophet or c.ends_with

@@ -660,7 +660,7 @@ def match_chain(index: Index, links: list[dict], collection: str, reaches_prophe
             continue
         toks, _how = name_tokens(link["raw_name"], previous, after_father)
         after_father = _how == "father of the previous narrator"
-        if index.tradition == "shia" and link["position"] == 1:
+        if link["position"] == 1 and (index.tradition == "shia" or collection in traditions.COMPILER_TEACHERS):
             fuller = traditions.teacher_name(collection, link["raw_name"])
             if fuller:
                 toks = tokens(fuller)                  # the compiler's own teacher, as the rijal works name him

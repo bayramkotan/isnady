@@ -2104,6 +2104,74 @@ def cmd_common_link(args) -> int:
     return 0
 
 
+def cmd_isnad_tree(args) -> int:
+    """iy isnad-tree BOOK NUMBER [-o FILE] (0.8.9): the chains of a hadith's narrations as one tree, as SVG."""
+    from isnady.core import isnad_tree
+
+    conn = _connect()
+    hid = core_isnad.hadith_id(conn, args.book, args.number)
+    if hid is None:
+        _no_number(conn, args.book, args.number)
+        conn.close()
+        return 1
+    core_isnad.ensure_isnads(conn)
+    core_narrators.link_narrators(conn)
+    tree = isnad_tree.build(conn, hid)
+    conn.close()
+    if not tree["nodes"]:
+        print("No chain read for this hadith.")
+        return 1
+    picture = isnad_tree.svg(tree, f"{args.book} {args.number}")
+    if not args.output:
+        sys.stdout.write(picture)
+        return 0
+    with open(args.output, "w", encoding="utf-8", newline="\n") as f:
+        f.write(picture)
+    knots = sum(1 for n in tree["nodes"] if n["kind"] in ("narrator", "unread"))
+    print(f"{args.output}: {tree['narrations']} narration(s), {knots} narrator knots "
+          "(the others of the same text need: iy ai build)")
+    return 0
+
+
+def cmd_compare(args) -> int:
+    """iy compare A B [--json] (0.8.9): two books side by side."""
+    from isnady.core import compare as core_compare
+
+    conn = _connect()
+    core_isnad.ensure_isnads(conn)
+    core_narrators.link_narrators(conn)
+    found = core_compare.compare(conn, args.a, args.b, args.top)
+    conn.close()
+    if found is None:
+        missing = [k for k in (args.a, args.b)]
+        print(f"Not both imported: {', '.join(missing)} (iy book lists the imported books)")
+        return 1
+    if args.json:
+        print(json.dumps(found, ensure_ascii=False, indent=1))
+        return 0
+    a, b = found["books"]
+    rows = [("hadith", f"{a['hadith']:,}", f"{b['hadith']:,}"),
+            ("chains read", f"{a['chains']:,}", f"{b['chains']:,}"),
+            ("narrators a chain, on average", core_compare.hundredths(a["mean_length_hundredths"]),
+             core_compare.hundredths(b["mean_length_hundredths"])),
+            ("links naming a known narrator", f"{a['identified']:,} ({core_compare.tenths(a['identified_tenths'])}%)",
+             f"{b['identified']:,} ({core_compare.tenths(b['identified_tenths'])}%)"),
+            ("chains reaching the Prophet", f"{a['reaches']:,} ({core_compare.tenths(a['reaches_tenths'])}%)",
+             f"{b['reaches']:,} ({core_compare.tenths(b['reaches_tenths'])}%)"),
+            ("narrators", f"{a['narrators']:,}", f"{b['narrators']:,}"),
+            ("hadith with a grade", f"{a['graded']:,}", f"{b['graded']:,}")]
+    w0 = max(len(r[0]) for r in rows)
+    w1 = max(len(a["title"]), *(len(r[1]) for r in rows))
+    print(f"{'':{w0}}  {a['title']:{w1}}  {b['title']}")
+    for label, x, y in rows:
+        print(f"{label:{w0}}  {x:{w1}}  {y}")
+    print(f"\nnarrators in both: {found['shared']:,} (only in the first: {found['only_a']:,}; only in the second: "
+          f"{found['only_b']:,})")
+    for i, p in enumerate(found["top"], 1):
+        print(f"  {i:2}. {p['name']} — {p['a']:,} / {p['b']:,} links")
+    return 0
+
+
 KIND_WORDS = {"gharib": "gharib (غريب): one narrator alone at some place of the chain",
               "aziz": "aziz (عزيز): never fewer than two",
               "mashhur": "mashhur (مشهور): more than two at every place"}
@@ -2950,6 +3018,19 @@ def build_parser() -> argparse.ArgumentParser:
     cl.add_argument("book")
     cl.add_argument("number", nargs="?")
     cl.set_defaults(func=cmd_common_link)
+    it = sub.add_parser("isnad-tree", help="the chains of a hadith and of its other narrations of the same text as one "
+                                           "tree from the top, as SVG (the others need: iy ai build)")
+    it.add_argument("book")
+    it.add_argument("number")
+    it.add_argument("-o", "--output", help="write the SVG to this file (without it, to the screen)")
+    it.set_defaults(func=cmd_isnad_tree)
+    cp = sub.add_parser("compare", help="two books side by side: their hadith, chains, identified links, narrators, "
+                                        "and the narrators they share")
+    cp.add_argument("a")
+    cp.add_argument("b")
+    cp.add_argument("--top", type=int, default=15, help="how many of the shared narrators to list (15)")
+    cp.add_argument("--json", action="store_true", help="the figures as JSON")
+    cp.set_defaults(func=cmd_compare)
     tq = sub.add_parser("turuq", help="gharib, aziz or mashhur by the count of a hadith's roads (needs: iy ai build), "
                                       "mutawatir where al-Kattani's Nazm al-mutanathir says; without a number, the book")
     tq.add_argument("book")

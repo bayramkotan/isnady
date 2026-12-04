@@ -3,7 +3,30 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
-## [Unreleased]
+## [0.8.9] — 2026-12-04
+
+- **Five great collections in isnady-data (Bayram, 2026-12-04: "isnady'nin 10 büyük problemini çöz").** From the
+  OpenITI corpus, Arabic, numbered as their editions number them, nothing of their text changed: al-Bayhaqi's
+  al-Sunan al-Kubra (22,008 hadith), Ibn Abi Shayba's al-Musannaf (37,862), 'Abd al-Razzaq's al-Musannaf (21,056),
+  Ibn Khuzayma's Sahih (3,069, under his long chapter headings) and al-Tabarani's al-Mu'jam al-Kabir (22,051, each
+  Companion's hadith under his name; its lost volumes 13-16 and 21 are not there). Catalog → Hadith.
+- **Their words of hearing as they write them (isnady-isnad-21).** "نا" for حدثنا, "أنا" for أخبرنا, "أنبأ" for أنبأنا —
+  read in al-Mustadrak and these five only (elsewhere "أنا" is "I": "دخلت أنا ومسروق"). Ibn Khuzayma's chains, cut at
+  the first "نا" before, are read whole; al-Mustadrak is read again on the first start.
+- **The men at the head of their copies.** In Ibn Abi Shayba's Musannaf "حدثنا أبو بكر" is Ibn Abi Shayba himself; in
+  Ibn Khuzayma's Sahih "أخبرنا أبو طاهر" is his grandson who transmits the book, no longer taken for another Abu
+  Tahir of the Taqrib.
+- **Two books side by side.** `iy compare A B` and Statistics → Two books: their hadith, the chains read, narrators a
+  chain on average, the links naming a known narrator, the chains reaching the Prophet ﷺ, their narrators, and the
+  narrators they share — those most often in both first (`core/compare.py`).
+- **The isnad tree.** `iy isnad-tree BOOK NUMBER [-o FILE]` and Isnad Chains → Save the isnad tree (SVG)…: the chains
+  of a hadith and of its other narrations of the same text as one tree from the top — the Prophet ﷺ, the Companion,
+  each narrator down to the book and its number — branching where they part, a narrator not identified dashed
+  (`core/isnad_tree.py`).
+- **Scholars:** al-Hakim (his own words on al-Mustadrak's hadith are his grades), al-Bayhaqi, Ibn Abi Shayba, 'Abd
+  al-Razzaq, Ibn Khuzayma and al-Tabarani, each with his book.
+- **"بن عباس" is Ibn 'Abbas.** A name that begins with "ابن" written without its alif, as these books write it, reads
+  "İbn Abbâs" / "Ibn Abbas", no longer "B. Abbas"; "أبو طاهر" is "Abu Tahir".
 
 - **Seyyid lineages proven by the archives' documents (SEY1; Bayram, 2026-11-28: "Bu çok önemli ---> seyyid
   şecereleri ---> Osmanlı arşivinden ispatla koyabilsin online olarak!!!!").** A lineage (format isnady-seyyid-1)

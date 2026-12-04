@@ -228,8 +228,26 @@ OI_HADITH = {   # key: (title, Arabic title, compiler, path in OpenITI, how its 
     "mustadrak": ("al-Mustadrak 'ala al-Sahihayn", "المستدرك على الصحيحين", "al-Hakim al-Naysaburi (d. 405)",
                   ("0425AH/master/data/0405HakimNaysaburi/0405HakimNaysaburi.Mustadrak/"
                    "0405HakimNaysaburi.Mustadrak.JK000467-ara1"), "inline", False),
+    # 0.8.9 ("isnady'nin 10 büyük problemini çöz"): the great collections after the Six, as the corpus marks them
+    # (the same marks as al-Mustadrak: "# 12 …" for a hadith, "# | 1 ( 3 باب … )" for a chapter)
+    "sunan-kubra": ("al-Sunan al-Kubra — al-Bayhaqi", "السنن الكبرى", "al-Bayhaqi (d. 458)",
+                    ("0475AH/master/data/0458Bayhaqi/0458Bayhaqi.SunanKubra/0458Bayhaqi.SunanKubra.JK000484-ara1"),
+                    "inline-gaps", False),
+    "musannaf-ibn-abi-shayba": ("al-Musannaf — Ibn Abi Shayba", "المصنف", "Ibn Abi Shayba (d. 235)",
+                                ("0250AH/master/data/0235IbnAbiShayba/0235IbnAbiShayba.Musannaf/"
+                                 "0235IbnAbiShayba.Musannaf.JK000786-ara1.completed"), "inline-gaps", False),
+    "musannaf-abd-al-razzaq": ("al-Musannaf — 'Abd al-Razzaq", "المصنف", "'Abd al-Razzaq al-San'ani (d. 211)",
+                               ("0225AH/master/data/0211CabdRazzaqSancani/0211CabdRazzaqSancani.Musannaf/"
+                                "0211CabdRazzaqSancani.Musannaf.JK000785-ara1.completed"), "inline-gaps", False),
+    "ibn-khuzayma": ("Sahih Ibn Khuzayma", "صحيح ابن خزيمة", "Ibn Khuzayma (d. 311)",
+                     ("0325AH/master/data/0311IbnKhuzaymaNaysaburi/0311IbnKhuzaymaNaysaburi.Sahih/"
+                      "0311IbnKhuzaymaNaysaburi.Sahih.JK000132-ara1"), "inline-gaps+heads", False),
+    "tabarani-kabir": ("al-Mu'jam al-Kabir — al-Tabarani", "المعجم الكبير", "al-Tabarani (d. 360)",
+                       ("0375AH/master/data/0360Tabarani/0360Tabarani.MucjamKabir/"
+                        "0360Tabarani.MucjamKabir.JK000474-ara1"), "inline-gaps", True),
 }
-OI_TRADITION = {"mustadrak": "sunni"}       # the rest of OI_HADITH are Shia
+OI_NEW = ("sunan-kubra", "musannaf-ibn-abi-shayba", "musannaf-abd-al-razzaq", "ibn-khuzayma", "tabarani-kabir")
+OI_TRADITION = {"mustadrak": "sunni", **{k: "sunni" for k in OI_NEW}}       # the rest of OI_HADITH are Shia
 # the grader of the words a compiler says on each hadith, kept as its grade (al-Hakim's "صحيح على شرط الشيخين ولم
 # يخرجاه": his own verdict, as he wrote it)
 OI_GRADER = {"mustadrak": "al-Hakim (his own words)"}
@@ -252,6 +270,20 @@ OI_HADITH_DESCRIPTION = {
                  "and Muslim, or sound in their chain, that the two did not give. Arabic, as the OpenITI corpus has it "
                  "('Ata's edition); numbered as the edition numbers them; al-Hakim's own word on each hadith (\"هذا "
                  "حديث صحيح على شرط الشيخين ولم يخرجاه\") kept in its text and as its grade.",
+    "sunan-kubra": "Compiled by al-Bayhaqi (d. 458): the hadith of the rulings, chapter by chapter, with his chains and "
+                   "his words on them. Arabic, as the OpenITI corpus has it; numbered as the edition numbers them.",
+    "musannaf-ibn-abi-shayba": "Compiled by Abu Bakr Ibn Abi Shayba (d. 235): the hadith and the words of the "
+                               "Companions and the Followers, chapter by chapter. Arabic, as the OpenITI corpus has "
+                               "it; numbered as the edition numbers them.",
+    "musannaf-abd-al-razzaq": "Compiled by 'Abd al-Razzaq al-San'ani (d. 211): the hadith and the words of the "
+                              "Companions and the Followers, chapter by chapter. Arabic, as the OpenITI corpus has it; "
+                              "numbered as the edition numbers them.",
+    "ibn-khuzayma": "Compiled by Ibn Khuzayma (d. 311), the hadith he held sound, under his long chapter headings. "
+                    "Arabic, as the OpenITI corpus has it (the copy of his grandson Abu Tahir); numbered as the edition "
+                    "numbers them; his own words kept in their places.",
+    "tabarani-kabir": "Compiled by al-Tabarani (d. 360): the hadith ordered by the Companions who narrate them, each "
+                      "under his name. Arabic, as the OpenITI corpus has it; numbered volume:hadith as the edition "
+                      "numbers them (its volumes 13-16 and 21 are lost).",
 }
 
 # ------------------------------------------------------------------ OpenITI rijal (licence not stated there: C)
@@ -421,7 +453,9 @@ FOLDER = {
     "mujam-mutabara": "mujam_al_ahadith_al_mutabara_asif_al_muhsini",
     "faqih": "man_la_yahduruhu_al_faqih_al_shaykh_al_saduq", "tahdhib": "tahdhib_al_ahkam_al_shaykh_al_tusi",
     "istibsar": "al_istibsar_al_shaykh_al_tusi", "kashshi": "akhbar_al_rijal_al_kashshi",
-    "mustadrak": "al_mustadrak_ala_al_sahihayn_al_hakim",
+    "mustadrak": "al_mustadrak_ala_al_sahihayn_al_hakim", "sunan-kubra": "al_sunan_al_kubra_al_bayhaqi",
+    "musannaf-ibn-abi-shayba": "al_musannaf_ibn_abi_shayba", "musannaf-abd-al-razzaq": "al_musannaf_abd_al_razzaq",
+    "ibn-khuzayma": "sahih_ibn_khuzayma", "tabarani-kabir": "al_mujam_al_kabir_al_tabarani",
     "taqrib": "taqrib_al_tahdhib_ibn_hajar_al_asqalani", "najashi": "rijal_al_najashi_ahmad_ibn_ali_al_najashi",
 }
 
@@ -699,7 +733,10 @@ _OI_PAGE = re.compile(r"PageV(\d+)P\d+")
 _OI_MARK = re.compile(r"PageV\d+P\d+|\bms\d+\b")
 _OI_FOOTNOTE = re.compile(r"\s*\(\s*\d{1,3}\s*\)")
 _OI_LEAD = re.compile(r"^[\s()*\-–0-9]+")
-_OI_INLINE = re.compile(r"(?:^|(?<=\s))(\d{1,4})(\s*-\s+|\s+)(?=[^\s\d\-])")
+_OI_HEADNUM = re.compile(r"^\s*(\d{1,9})\s*-?\s+(.*)$", re.S)
+_OI_VARIANT = re.compile(r"^\d{1,3}\s+\d{1,3}\s+")           # "49 1" after "491491": the variant's own numbers
+_OI_TELLS = re.compile(r"^(?:و?حدثن[اي]|و?أخبرن[اي]|و?اخبرن[اي]|و?ثنا|و?نا|و?أنا|و?أنبأ(?:نا)?|و?سمعت|و?قال|عن)\s")
+_OI_INLINE = re.compile(r"(?:^|(?<=\s))(\d{1,5})(\s*-\s+|\s+)(?=[^\s\d\-])")
 
 
 # a hadith the corpus left on its chapter's heading line ("باب التيمم (1263) 1 محمد بن علي …", "باب … 89 - 1 أخبرني
@@ -910,6 +947,31 @@ def read_openiti_hadith(text: str, how: str, by_volume: bool) -> tuple[list[dict
             printed = int(m.group(1)) if (m and how == "printed") else None
             start(next_number(printed), vol, _OI_LEAD.sub("", raw))
             continue
+        if how.startswith("inline-gaps"):
+            # 0.8.9: the great collections number every hadith at the head of its paragraph; where volumes are lost
+            # (al-Tabarani's 13-16 and 21) the numbers jump, and a number the file wrote twice over ("491491 49 1",
+            # the variants of 49) is the hadith before or the next one
+            m = _OI_HEADNUM.match(raw)
+            if m:
+                printed, text = m.group(1), m.group(2)
+                number = int(printed)
+                if last < number <= last + 40 or (number > last and len(printed) < 6 and _OI_TELLS.match(text)):
+                    start(number, vol, text)
+                    continue
+                if len(printed) > len(str(last + 1)) + 1 and printed.startswith(str(last + 1)):
+                    start(last + 1, vol, _OI_VARIANT.sub("", text))
+                    continue
+                if last and len(printed) > len(str(last)) + 1 and printed.startswith(str(last)):
+                    items.append({"n": f"{last}", "sort": float(last), "s": section or None,
+                                  "parts": [_OI_VARIANT.sub("", text)]})
+                    continue
+            if (how.endswith("+heads") and section and items and items[-1]["s"] != section
+                    and str(section) in sections):
+                # Ibn Khuzayma's long chapter headings go on in the next paragraph: still the heading
+                sections[str(section)] = (sections[str(section)] + " " + _OI_MARK.sub("", raw)).strip()
+                continue
+            prose(raw, vol)
+            continue
         if how in ("inline", "named"):
             pieces = []
             for m in _OI_INLINE.finditer(raw):
@@ -957,10 +1019,33 @@ _HAKIM_SAYS = re.compile(r"(?<!\S)هذا (?:حديث|إسناد|اسناد)(?: [
                          r"|(?<!\S)هذا (?:حديث|إسناد|اسناد)(?: [^\s.]+){0,2} (?:صحيح|حسن)(?: [^\s.]+){0,4}")
 
 
+_OI_NUM_PARA = re.compile(r"^# (\d+) (.*)$")
+
+
+def _oi_companions(raw: str) -> str:
+    """al-Tabarani's al-Mu'jam al-Kabir is ordered by the companions; the file gives each companion's name a number
+    of its own ("# 123 بيحرة بن عامر" between hadith 1239 and 1240): a short line that is no chain, its number far
+    below the hadith around it, is the companion's heading."""
+    lines, prev = raw.split("\n"), 0
+    for i, line in enumerate(lines):
+        m = _OI_NUM_PARA.match(line)
+        if not m:
+            continue
+        number, text = int(m.group(1)), m.group(2)
+        if prev and number < prev - 40 and len(text.split()) <= 14 and not _OI_TELLS.match(text):
+            lines[i] = "### | " + _OI_MARK.sub("", text).strip()
+            continue
+        if number < 10 ** 5:
+            prev = number
+    return "\n".join(lines)
+
+
 def _oi_prepare(key: str, raw: str) -> str:
     """The marks of a file read as the other books' (al-Mustadrak: its chapter headings, its "*" and verse marks)."""
-    if key != "mustadrak":
+    if key != "mustadrak" and key not in OI_NEW:
         return raw
+    if key == "tabarani-kabir":
+        raw = _oi_companions(raw)
     raw = _OI_HASH_HEAD.sub(lambda m: "### | " + m.group(1), raw)
     raw = raw.replace("@QB@", "").replace("@QE@", "")
     return re.sub(r"\s\*\s", " ", raw)
@@ -978,6 +1063,8 @@ def _oi_grades(key: str, texts: dict, hadiths: list[dict]) -> None:
 
 
 def convert_oi(target: Path, key: str, local: Path | None = None):
+    if local is not None and local.is_dir():                      # a folder of files already downloaded
+        local = local / OI_HADITH[key][3].rsplit("/", 1)[-1]
     title, ar, compiler, path, how, by_volume = OI_HADITH[key]
     raw = (local.read_bytes() if local else fetch(f"{OI_HADITH_URL}/{path}")).decode("utf-8")
     hadiths, texts, sections = read_openiti_hadith(_oi_prepare(key, raw), how, by_volume)
@@ -1769,6 +1856,8 @@ def main() -> int:
                                                              "(al-Faqih, al-Tahdhib, al-Istibsar, al-Kashshi's reports) into the isnady-data "
                                                              "folder DIR: hadith/shia/<book>/ (the catalog is not touched)")
     ap.add_argument("--only", metavar="KEYS", help="with --openiti-hadith: only these books (e.g. mustadrak)")
+    ap.add_argument("--local", metavar="DIR", help="with --openiti-hadith: read the OpenITI files from DIR, where they "
+                                                   "were downloaded under their own names")
     a = ap.parse_args()
     sys.path.insert(0, str(ROOT / "src"))          # this repository's isnady, not an installed one
     if a.readme:
@@ -1777,7 +1866,7 @@ def main() -> int:
     if a.openiti_hadith:
         target = Path(a.openiti_hadith).expanduser()
         for key in (a.only.split(",") if a.only else OI_HADITH):
-            n, codes = convert_oi(target, key)
+            n, codes = convert_oi(target, key, Path(a.local).expanduser() if a.local else None)
             if a.only:
                 oi_into_catalog(target, key, n, codes)
         return 0

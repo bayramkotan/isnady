@@ -66,6 +66,8 @@ SECTIONS = [
     ("model", N_("The hadith model"), N_("what a scholar's grade follows")),
     ("lab", N_("Correlations and tests"), N_("what goes with what, and is it real")),
     ("books", N_("Books"), N_("the books compared")),
+    # 0.8.9 ("isnady'nin 10 büyük problemi"): two books chosen, side by side (core.compare, iy compare)
+    ("compare", N_("Two books"), N_("side by side, and the narrators they share")),
     ("graders", N_("Graders"), N_("the scholars who graded")),
     # every measure of the page in plain words (ST-EXP1, Bayram: "istatistik bilmeyenlerde anlayacak sekilde")
     ("terms", N_("Terms explained"), N_("every measure in plain words")),
@@ -268,6 +270,9 @@ class StatisticsPage(QWidget):
             if key == "graders":
                 self.stack.addWidget(self._graders_section())
                 continue
+            if key == "compare":
+                self.stack.addWidget(self._compare_section())
+                continue
             page = QWidget()
             page.setObjectName("Page")
             box = QVBoxLayout(page)
@@ -282,6 +287,7 @@ class StatisticsPage(QWidget):
             self._boxes[key] = box
         self._fill_terms()
         self.rail.currentRowChanged.connect(self.stack.setCurrentIndex)
+        self.rail.currentRowChanged.connect(self._compare_shown)
         self.rail.setCurrentRow(0)
         body.addWidget(self.rail)
         body.addWidget(self.stack, 1)
@@ -429,6 +435,8 @@ class StatisticsPage(QWidget):
         key = self.rail.item(row).data(Qt.ItemDataRole.UserRole) if 0 <= row < self.rail.count() else None
         if key == "graders":
             return self.body
+        if key == "compare":
+            return self._cmp_body
         box = self._boxes.get(key)
         return box.parentWidget() if box is not None else None
 
@@ -1834,6 +1842,115 @@ class StatisticsPage(QWidget):
         scroll.setWidget(self.body)
         gl.addWidget(scroll, 1)
         return graders
+
+    # ------------------------------------------------------------------ two books side by side (0.8.9)
+    def _compare_section(self) -> QWidget:
+        page = QWidget()
+        lay = QVBoxLayout(page)
+        lay.setContentsMargins(0, 0, 0, 0)
+        bar = QHBoxLayout()
+        self._cmp_a, self._cmp_b = QComboBox(), QComboBox()
+        for title, combo in ((tr("First book"), self._cmp_a), (tr("Second book"), self._cmp_b)):
+            bar.addWidget(_label(title, "FilterTitle"))
+            combo.setObjectName("FilterCombo")
+            combo.currentIndexChanged.connect(self._compare)
+            bar.addWidget(combo)
+        bar.addStretch(1)
+        lay.addLayout(bar)
+        self._cmp_body = QWidget()
+        self._cmp_body.setObjectName("Page")
+        self._cmp_box = QVBoxLayout(self._cmp_body)
+        self._cmp_box.setContentsMargins(0, 6, 8, 16)
+        self._cmp_box.setSpacing(14)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setWidget(self._cmp_body)
+        lay.addWidget(scroll, 1)
+        self._cmp_filled = False
+        return page
+
+    def _compare_shown(self, row: int) -> None:
+        """The books are listed when the section is first opened (and the two largest chosen)."""
+        if self.rail.item(row) is None or self.rail.item(row).data(Qt.ItemDataRole.UserRole) != "compare":
+            return
+        if self._cmp_filled or self.conn is None:
+            return
+        self._cmp_filled = True
+        books = self.conn.execute(
+            """SELECT c.key, c.name, count(h.id) FROM collections c JOIN hadiths h ON h.collection_id = c.id
+               GROUP BY c.id ORDER BY count(h.id) DESC, c.key""").fetchall()
+        for combo in (self._cmp_a, self._cmp_b):
+            combo.blockSignals(True)
+            for key, name, _n in books:
+                combo.addItem(titles.book(key, name), key)
+            combo.blockSignals(False)
+        if len(books) > 1:
+            self._cmp_b.setCurrentIndex(1)
+        self._compare()
+
+    def _compare(self) -> None:
+        from isnady.core import compare as core_compare
+
+        while self._cmp_box.count():
+            w = self._cmp_box.takeAt(0).widget()
+            if w is not None:
+                w.setParent(None)
+                w.deleteLater()
+        a, b = self._cmp_a.currentData(), self._cmp_b.currentData()
+        if not a or not b or self.conn is None:
+            return
+        found = core_compare.compare(self.conn, a, b)
+        if found is None:
+            return
+        x, y = found["books"]
+        rows = [(tr("Hadith"), f"{x['hadith']:,}", f"{y['hadith']:,}"),
+                (tr("Chains read"), f"{x['chains']:,}", f"{y['chains']:,}"),
+                (tr("Narrators a chain, on average"), core_compare.hundredths(x["mean_length_hundredths"]),
+                 core_compare.hundredths(y["mean_length_hundredths"])),
+                (tr("Links naming a known narrator"), f"{x['identified']:,} ({core_compare.tenths(x['identified_tenths'])}%)",
+                 f"{y['identified']:,} ({core_compare.tenths(y['identified_tenths'])}%)"),
+                (tr("Chains reaching the Prophet ﷺ"), f"{x['reaches']:,} ({core_compare.tenths(x['reaches_tenths'])}%)",
+                 f"{y['reaches']:,} ({core_compare.tenths(y['reaches_tenths'])}%)"),
+                (tr("Narrators"), f"{x['narrators']:,}", f"{y['narrators']:,}"),
+                (tr("Hadith with a grade"), f"{x['graded']:,}", f"{y['graded']:,}")]
+        card = self._cmp_card(tr("{a} and {b}", a=x["title"], b=y["title"]))
+        table = QTableWidget(len(rows), 3)
+        table.setHorizontalHeaderLabels(["", x["title"], y["title"]])
+        for i, row in enumerate(rows):
+            for j, v in enumerate(row):
+                table.setItem(i, j, QTableWidgetItem(v))
+        table.verticalHeader().setVisible(False)
+        table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        table.setFixedHeight(36 + 30 * len(rows))
+        card.layout().addWidget(table)
+        card.layout().addWidget(_label(tr("Counted from the books as they are imported and read here; a link names a "
+                                          "known narrator when it is identified in the rijal works."), "Caption"))
+        self._cmp_box.addWidget(card)
+        shared = self._cmp_card(tr("The narrators they share"))
+        shared.layout().addWidget(_label(tr("{n} narrators are in both books; {a} only in the first, {b} only in the "
+                                            "second. Those most often in both:", n=f"{found['shared']:,}",
+                                            a=f"{found['only_a']:,}", b=f"{found['only_b']:,}"), "Lead"))
+        t2 = QTableWidget(len(found["top"]), 3)
+        t2.setHorizontalHeaderLabels([tr("Narrator"), x["title"], y["title"]])
+        for i, p in enumerate(found["top"]):
+            for j, v in enumerate((p["name"], f"{p['a']:,}", f"{p['b']:,}")):
+                t2.setItem(i, j, QTableWidgetItem(v))
+        t2.verticalHeader().setVisible(False)
+        t2.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        t2.setFixedHeight(36 + 30 * max(len(found["top"]), 1))
+        shared.layout().addWidget(t2)
+        self._cmp_box.addWidget(shared)
+        self._cmp_box.addStretch(1)
+
+    def _cmp_card(self, title: str) -> QFrame:
+        card = QFrame()
+        card.setObjectName("Card")
+        lay = QVBoxLayout(card)
+        lay.setContentsMargins(22, 16, 22, 16)
+        lay.setSpacing(8)
+        lay.addWidget(_label(title, "CardTitle"))
+        return card
 
     def _card(self, title: str = "") -> QFrame:
         card = QFrame()

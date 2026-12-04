@@ -167,6 +167,12 @@ for _book in ("tahdhib", "istibsar"):
     # "الحسين بن عبيد الله" at the head of his road is al-Ghada'iri: of the men of that name al-Tusi says of him alone
     # "سمعنا منه وأجاز لنا بجميع رواياته" (his Rijal), as of Ibn Abdun
     COMPILER_TEACHERS[_book]["الحسين بن عبيد الله"] = "الحسين بن عبيد الله الغضائري"
+# 0.8.9: the men who head the chains of the great collections as their copies give them — the compiler, as his
+# transmitter names him ("حدثنا أبو بكر قال نا أبو معاوية": Abu Bakr Ibn Abi Shayba, whose book it is), and the
+# transmitter of the copy of Ibn Khuzayma's Sahih, which opens "أخبرنا أبو طاهر نا أبو بكر" (his grandson Abu Tahir
+# Muhammad b. al-Fadl, d. 387, and Ibn Khuzayma himself) — so that neither is taken for another man of his name
+COMPILER_TEACHERS["musannaf-ibn-abi-shayba"] = {"ابو بكر": "عبد الله بن محمد بن ابي شيبه"}
+COMPILER_TEACHERS["ibn-khuzayma"] = {"ابو طاهر": "محمد بن الفضل بن محمد بن اسحاق بن خزيمه"}
 GROUP_FORMS = ("عده من اصحابنا", "جماعه من اصحابنا", "غير واحد من اصحابنا", "غير واحد")
 PREVIOUS_FORMS = ("عنه", "عنهم", "وعنه")
 VAGUE_FORMS = ("رجل", "رجل من اصحابنا", "بعض اصحابنا", "بعض اصحابه", "بعض اصحابهم", "من ذكره", "من حدثه",

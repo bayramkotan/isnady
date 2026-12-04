@@ -46,6 +46,28 @@ SCHOLARS = [
     {"id": "darimi", "known_ar": "الدارمي", "tr": "Dârimî", "name": "al-Darimi", "full": "'Abd Allah b. 'Abd al-Rahman al-Darimi",
      "arabic": "عبد الله بن عبد الرحمن الدارمي", "dates": "181–255 AH (797–869 CE)", "works": ["al-Sunan"],
      "compiler_of": ["darimi"], "taqrib": "عبد الله بن عبد الرحمن بن الفضل"},
+    # 0.8.8-0.8.9: al-Mustadrak and the great collections after the Six (their compilers; the two of them in the
+    # Taqrib by its own heading, the others not in it)
+    {"id": "abdalrazzaq", "known_ar": "عبد الرزاق", "tr": "Abdürrezzâk es-San'ânî", "name": "'Abd al-Razzaq",
+     "full": "'Abd al-Razzaq b. Hammam al-San'ani", "arabic": "عبد الرزاق بن همام الصنعاني", "dates": "126–211 AH (744–827 CE)",
+     "works": ["al-Musannaf"], "compiler_of": ["musannaf-abd-al-razzaq"], "taqrib": "عبد الرزاق بن همام بن نافع"},
+    {"id": "ibnabishayba", "known_ar": "ابن أبي شيبة", "tr": "Ebû Bekir b. Ebî Şeybe", "name": "Ibn Abi Shayba",
+     "full": "Abu Bakr 'Abd Allah b. Muhammad Ibn Abi Shayba", "arabic": "عبد الله بن محمد بن أبي شيبة",
+     "dates": "159–235 AH (776–849 CE)", "works": ["al-Musannaf", "al-Musnad"],
+     "compiler_of": ["musannaf-ibn-abi-shayba"], "taqrib": "عبد الله بن محمد بن أبي شيبة"},
+    {"id": "ibnkhuzayma", "known_ar": "ابن خزيمة", "tr": "İbn Huzeyme", "name": "Ibn Khuzayma",
+     "full": "Muhammad b. Ishaq Ibn Khuzayma al-Naysaburi", "arabic": "محمد بن إسحاق بن خزيمة النيسابوري",
+     "dates": "223–311 AH (838–924 CE)", "works": ["al-Sahih", "Kitab al-Tawhid"], "compiler_of": ["ibn-khuzayma"]},
+    {"id": "tabarani", "known_ar": "الطبراني", "tr": "Taberânî", "name": "al-Tabarani",
+     "full": "Sulayman b. Ahmad al-Tabarani", "arabic": "سليمان بن أحمد الطبراني", "dates": "260–360 AH (873–971 CE)",
+     "works": ["al-Mu'jam al-Kabir", "al-Mu'jam al-Awsat", "al-Mu'jam al-Saghir"], "compiler_of": ["tabarani-kabir"]},
+    {"id": "hakim", "known_ar": "الحاكم", "tr": "Hâkim en-Nîsâbûrî", "name": "al-Hakim al-Naysaburi",
+     "full": "Abu 'Abd Allah Muhammad b. 'Abd Allah al-Hakim al-Naysaburi", "arabic": "محمد بن عبد الله الحاكم النيسابوري",
+     "dates": "321–405 AH (933–1014 CE)", "works": ["al-Mustadrak 'ala al-Sahihayn", "Ma'rifat 'Ulum al-Hadith"],
+     "compiler_of": ["mustadrak"], "grader_names": ["al-Hakim (his own words)"]},
+    {"id": "bayhaqi", "known_ar": "البيهقي", "tr": "Beyhakî", "name": "al-Bayhaqi",
+     "full": "Abu Bakr Ahmad b. al-Husayn al-Bayhaqi", "arabic": "أحمد بن الحسين البيهقي", "dates": "384–458 AH (994–1066 CE)",
+     "works": ["al-Sunan al-Kubra", "Shu'ab al-Iman", "Dala'il al-Nubuwwa"], "compiler_of": ["sunan-kubra"]},
     {"id": "nawawi", "known_ar": "النووي", "tr": "Nevevî", "name": "al-Nawawi", "full": "Yahya b. Sharaf al-Nawawi", "arabic": "يحيى بن شرف النووي",
      "dates": "631–676 AH (1233–1277 CE)", "works": ["al-Arba'un", "Riyad al-Salihin", "Sharh Sahih Muslim"],
      "compiler_of": ["nawawi", "riyad"]},
@@ -155,7 +177,7 @@ def tradition_of(scholar: dict) -> str:
 
 
 # the short name of a scholar in Turkish (the Arabic is "known_ar"): what headers and charts show
-SHORT_TR = {"albani": "Elbânî", "arnaut": "Arnaût", "zubairalizai": "Zübeyr Ali Zaî", "muhyialdin": "Muhyiddin",
+SHORT_TR = {"hakim": "Hâkim", "albani": "Elbânî", "arnaut": "Arnaût", "zubairalizai": "Zübeyr Ali Zaî", "muhyialdin": "Muhyiddin",
             "muhsini": "Muhsinî", "majlisi": "Meclisî", "behbudi": "Behbûdî", "bukhari": "Buhârî", "muslim": "Müslim",
             "abudawud": "Ebû Dâvûd", "tirmidhi": "Tirmizî", "nasai": "Nesâî", "ibnmajah": "İbn Mâce", "malik": "Mâlik",
             "nawawi": "Nevevî", "ibnhajar": "İbn Hacer", "kulayni": "Küleynî", "saduq": "Sadûk", "mufid": "Müfîd",

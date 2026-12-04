@@ -69,7 +69,7 @@ WORDS = {
     "حمزة": ("Hamza", "Hamza"), "جبير": ("Cübeyr", "Jubayr"), "أيوب": ("Eyyûb", "Ayyub"), "الحسين": ("el-Hüseyin", "al-Husayn"),
     "ميمون": ("Meymûn", "Maymun"), "عون": ("Avn", "Awn"), "جرير": ("Cerîr", "Jarir"), "عمير": ("Umeyr", "Umayr"),
     "حازم": ("Hâzim", "Hazim"), "كريب": ("Kureyb", "Kurayb"), "أسامة": ("Üsâme", "Usama"), "البراء": ("el-Berâ", "al-Bara'"),
-    "حصين": ("Husayn", "Husayn"), "العاص": ("el-Âs", "al-As"), "طلحة": ("Talha", "Talha"), "ميسرة": ("Meysere", "Maysara"),
+    "حصين": ("Husayn", "Husayn"), "العاص": ("el-Âs", "al-As"), "طلحة": ("Talha", "Talha"), "طاهر": ("Tâhir", "Tahir"), "ميسرة": ("Meysere", "Maysara"),
     "حسان": ("Hassân", "Hassan"), "عازب": ("Âzib", "Azib"), "الأسود": ("el-Esved", "al-Aswad"), "أمية": ("Ümeyye", "Umayya"),
     "مسعود": ("Mes'ûd", "Mas'ud"), "حكيم": ("Hakîm", "Hakim"), "مروان": ("Mervân", "Marwan"), "جبلة": ("Cebele", "Jabala"),
     "منصور": ("Mansûr", "Mansur"), "سويد": ("Süveyd", "Suwayd"), "أوس": ("Evs", "Aws"), "مسروق": ("Mesrûk", "Masruq"),

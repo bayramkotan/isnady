@@ -62,6 +62,10 @@ def reading(name: str, language: str = "tr", max_words: int = 8) -> tuple[str, b
                 word = "Ebî"                    # after "b." the kunya is in the genitive: Mâlik b. Ebî Âmir
             elif key == "ابن" and out:
                 word = "b."                     # "محمد ابن يعقوب" is "Muhammad b. Ya'qub"; "ابن أبي عمير" Ibn Abi Umayr
+            elif key == "بن" and not out:
+                # the books that write "ابن" without its alif at the head of a name ("عن بن عباس", al-Mustadrak,
+                # the great collections): Ibn 'Abbas, not "B. Abbas" (0.8.9)
+                word = "İbn" if index == 0 else "Ibn"
             out.append(word)
         else:
             word = spell(parts[i], language)
@@ -154,6 +158,10 @@ def latin(name: str, language: str = "tr", max_words: int = 8) -> str | None:
                 word = "Ebî"                    # after "b." the kunya is in the genitive: Mâlik b. Ebî Âmir
             elif key == "ابن" and out:
                 word = "b."                     # "محمد ابن يعقوب" is "Muhammad b. Ya'qub"
+            elif key == "بن" and not out:
+                # the books that write "ابن" without its alif at the head of a name ("عن بن عباس", al-Mustadrak,
+                # the great collections): Ibn 'Abbas, not "B. Abbas" (0.8.9)
+                word = "İbn" if index == 0 else "Ibn"
             out.append(word)
             i, read = i + 1, read + 1
             continue
