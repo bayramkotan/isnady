@@ -3,6 +3,23 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.10] — 2026-12-05
+
+- **al-Hakim's "he told it to us" (isnady-isnad-22; Bayram, 2026-12-05: "todo'da ne varsa hepsini çöz").** A word of
+  hearing with "it" — "فحدثناه", "أخبرناه", "فأخبرناه", "أخبرنيه", "أنبأناه" — is a word of hearing, no longer read
+  into the name of the man after it ("فحدثناه علي بن حمشاذ" was one narrator): 313 links of al-Mustadrak, and the
+  few such words in the Musnad, Muslim, al-Nasa'i, Ibn Majah, al-Darimi and Ibn Khuzayma's Sahih. Where al-Hakim
+  begins "كما حدثناه …" the chain begins at the word of hearing; 122 of his hadith that had no chain read have one.
+- **Two roads meeting at "بن X".** "عن بن عجلان" (ibn written without its alif, as the OpenITI texts write it) is the
+  same man as "محمد بن عجلان" where a second road joins ("وحدثنا أبو بكر بن إسحاق …"), so each road is drawn whole
+  from the compiler's teacher, not grafted onto the first.
+- **al-Kafi's "عنه" where the road is the same.** "محمد بن يحيى عن أحمد بن محمد …", then "عنه عن أحمد بن محمد …": the
+  next man is the second man of the chain before, written as there, so "عنه" is the man that chain began with and is
+  drawn with his name (the word kept as the transmission). Anywhere else — another next man ("عنه عن ابن محبوب"), a
+  chain before beginning with a group, another chapter — "عنه" stays as written: whom it means is not said.
+- The books where these are written are read again on the first start (al-Mustadrak, the five great collections,
+  the Musnad, Muslim, al-Nasa'i, Ibn Majah, al-Darimi, al-Kafi); the others are not.
+
 ## [0.8.9] — 2026-12-04
 
 - **Five great collections in isnady-data (Bayram, 2026-12-04: "isnady'nin 10 büyük problemini çöz").** From the

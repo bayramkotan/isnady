@@ -42,7 +42,7 @@ from isnady.core.normalize import normalize_with_map
 from isnady.core.i18n import N_, t, tr
 from isnady.core.companions import is_companion_name
 
-PARSER_ID = "isnady-isnad-21"  # bump when rules change (7: tahwil split; 8: two narrators at a link, a chain kept as far as read;
+PARSER_ID = "isnady-isnad-22"  # bump when rules change (7: tahwil split; 8: two narrators at a link, a chain kept as far as read;
 #                                9: the Prophet by his kunya, the subject of a story, second roads after "وعن" / "وحدثنا")
 #                               10: one man named twice with a comma between, "أبو خيثمة، زهير بن حرب"
 #                               11: "- وهو ابن …-", an aside in dashes, "قال فلان أخبرنا", "قال قال ابن جريج أخبرني",
@@ -80,11 +80,16 @@ PARSER_ID = "isnady-isnad-21"  # bump when rules change (7: tahwil split; 8: two
 #                               21: the abbreviated words of hearing of the books that write them so ("نا" for حدثنا,
 #                                   "أنا" for أخبرنا, "أنبأ" for أنبأنا): al-Mustadrak and the great collections of
 #                                   0.8.9 only — elsewhere "أنا" is "I" ("دخلت أنا ومسروق"), never a word of hearing
+#                               22: the word of hearing with "it" ("فحدثناه", "أخبرناه", "أخبرنيه", "أنبأناه": he told
+#                                   it to us) no longer read into the name; "كما حدثناه" at the head; "بن عجلان" (ibn
+#                                   without its alif) the same man as "ابن عجلان" where two roads meet; al-Kafi's
+#                                   "عنه" named where the road is the same (SAME_ROAD_BOOKS)
 
 # normalised form -> term id; longer forms first so "حدثني" is not read as "حدث"
 TERMS = [
     ("حدثناه", "haddathana"), ("حدثنيه", "haddathani"), ("حدثنا", "haddathana"), ("حدثني", "haddathani"), ("ثنا", "haddathana"),
     ("حدثتنا", "haddathana"), ("حدثتني", "haddathani"), ("اخبرتنا", "akhbarana"), ("اخبرتني", "akhbarani"),
+    ("اخبرناه", "akhbarana"), ("اخبرنيه", "akhbarani"), ("انباناه", "anba'ana"),
     ("اخبرنا", "akhbarana"), ("اخبرني", "akhbarani"), ("انبانا", "anba'ana"), ("انباني", "anba'ani"),
     ("سمعت", "sami'tu"), ("سمعا", "sami'a"), ("سمعوا", "sami'a"), ("سمعه من", "sami'a"), ("سمعته من", "sami'a"), ("سمعها من", "sami'a"), ("سمع", "sami'a"), ("قرات علي", "qara'tu 'ala"), ("قري علي", "quri'a 'ala"),
     ("وجدت في كتابي عن", "wajadtu"), ("وجدت في كتاب", "wajadtu"), ("وجدت هذا الحديث في كتاب", "wajadtu"), ("كتب الي", "kataba"), ("كتب الينا", "kataba"),
@@ -93,14 +98,14 @@ TERMS = [
     ("اخبرك", "akhbarana"), ("بلغه عن", "balagha"), ("بلغني عن", "balagha"), ("بلغنا عن", "balagha"),
     ("زعم", "za'ama"), ("عن", "'an"), ("ان", "anna"),
 ]
-_TERM_RE = re.compile(r"(?<!\w)(?:و|ف(?=(?:حدثنا|حدثني|اخبرنا|اخبرني|سمعت)(?!\w)))?(" + "|".join(t for t, _ in TERMS) + r")(?!\w)")
+_TERM_RE = re.compile(r"(?<!\w)(?:و|ف(?=(?:حدثناه|حدثنيه|اخبرناه|اخبرنيه|حدثنا|حدثني|اخبرنا|اخبرني|سمعت)(?!\w)))?(" + "|".join(t for t, _ in TERMS) + r")(?!\w)")
 # the Shia books are read with the terms they were read with before isnady-isnad-12 (the new forms are the Sunni
 # books' own: "سمعوا", "كتب إلي", "وجدت في كتاب" …, which al-Saduq's and al-Kulayni's chains say otherwise)
 # 21: the abbreviations of hearing that only the books of ABBREVIATING_BOOKS write (read with _TERM_ABBR_RE)
 ABBREVIATIONS = [("نا", "haddathana"), ("انا", "akhbarana"), ("انبا", "anba'ana"), ("ابنا", "anba'ana")]
 ABBREVIATING_BOOKS = {"mustadrak", "sunan-kubra", "musannaf-ibn-abi-shayba", "musannaf-abd-al-razzaq", "ibn-khuzayma",
                       "tabarani-kabir"}
-_TERM_ABBR_RE = re.compile(r"(?<!\w)(?:و|ف(?=(?:حدثنا|حدثني|اخبرنا|اخبرني|سمعت)(?!\w)))?("
+_TERM_ABBR_RE = re.compile(r"(?<!\w)(?:و|ف(?=(?:حدثناه|حدثنيه|اخبرناه|اخبرنيه|حدثنا|حدثني|اخبرنا|اخبرني|سمعت)(?!\w)))?("
                            + "|".join(t for t, _ in TERMS[:-3] + ABBREVIATIONS + TERMS[-3:]) + r")(?!\w)")
 _SHIA_TERMS = ["حدثناه", "حدثنيه", "حدثنا", "حدثني", "ثنا", "اخبرنا", "اخبرني", "انبانا", "انباني", "سمعت", "سمع",
                "قرات علي", "قري علي", "زعم", "عن", "ان"]
@@ -324,6 +329,7 @@ def _name_key(raw: str) -> str:
     name = normalize_name(raw)
     name = _JOINED_RE.sub(" ", name)
     name = re.sub(r"(?<!\w)(?:ابن)(?=\s)", "ابن", name)
+    name = re.sub(r"^بن(?=\s)", "ابن", name)      # "عن بن عجلان" (ibn without its alif at the head, 22)
     return " ".join(name.replace("،", " ").replace(",", " ").split())
 
 
@@ -355,6 +361,9 @@ def _same_narrator(a: str, b: str) -> bool:
         and not long_.startswith(short + " بنت ")
 
 
+_AS_HE_TOLD_RE = re.compile(r"^\s*كما\s+(?=(?:حدثن|أخبرن|اخبرن|أنبأن|انبان))")
+
+
 def parse_all(text: str, tradition: str | None = None, book: str | None = None) -> list[ParsedIsnad]:
     """Every chain at the head of the text: one, or several when a tahwil (ح) joins a second road to the first.
     The first is the road written first, completed with the links the roads share (2026-10-13; before, such a
@@ -363,6 +372,9 @@ def parse_all(text: str, tradition: str | None = None, book: str | None = None) 
     if tradition == "shia":
         first = _parse_shia(text)
         return [first] + first.others
+    as_ = _AS_HE_TOLD_RE.match(text)
+    if as_:
+        text = text[as_.end():]          # "كما حدثناه …" (al-Hakim: "as … told it to us"), 22
     if book in ABBREVIATING_BOOKS:
         global _TERM_RE
         plain, _TERM_RE = _TERM_RE, _TERM_ABBR_RE
@@ -1846,6 +1858,9 @@ def _parse_shia(text: str) -> ParsedIsnad:
 
 # ------------------------------------------------------------------ storage
 # the parser a database was read with → the chains the new rules can change (the others stay as they are)
+_REREAD_22 = ", ".join(f"'{k}'" for k in sorted(
+    {"mustadrak", "sunan-kubra", "musannaf-ibn-abi-shayba", "musannaf-abd-al-razzaq", "ibn-khuzayma", "tabarani-kabir",
+     "ahmad", "muslim", "nasai", "ibnmajah", "darimi", "muslim-lk", "nasai-lk", "ibnmajah-lk", "kafi"}))
 PARTIAL_UPGRADES = {
     # 8: two narrators at a link, a chain kept as far as read, "وعنه" / "بهذا الإسناد" — only chains that were not
     # split change (10 split ones would gain a second Companion at the last link; a full rebuild gives them that)
@@ -1854,21 +1869,25 @@ PARTIAL_UPGRADES = {
     # 17: al-Saduq's roads (Mashyakha); 18: al-Tusi's, and al-Saduq's read the same way — only the three books'
     # chains read again
     "isnady-isnad-16": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
-                       "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat', 'mustadrak'))",
+                       "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat', 'mustadrak', " + _REREAD_22 + "))",
     "isnady-isnad-17": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
-                       "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat', 'mustadrak'))",
+                       "WHERE c.key IN ('faqih', 'tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat', 'mustadrak', " + _REREAD_22 + "))",
     # 19: "عنه" at the head of al-Tusi's chains — his three books read again whole (the man before is read from the
     # chains as the book gives them, before the Mashyakha's road is drawn)
     "isnady-isnad-18": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
-                       "WHERE c.key IN ('tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat', 'mustadrak'))",
+                       "WHERE c.key IN ('tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat', 'mustadrak', " + _REREAD_22 + "))",
     # 20: "قال عبد الله وسمعته أنا من ابن أبي شيبة" (Abd Allah b. Ahmad heard it from the teacher too) and "مالك بلغه"
     # (the name ends before "بلغه") — the Musnad and the Mishkat read again
     "isnady-isnad-19": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
-                       "WHERE c.key IN ('ahmad', 'mishkat', 'mustadrak'))",
+                       "WHERE c.key IN ('ahmad', 'mishkat', 'mustadrak', " + _REREAD_22 + "))",
     # 21: the abbreviated words of hearing — al-Mustadrak read again (the other books of ABBREVIATING_BOOKS are new
     # in 0.8.9: imported, they are read whole)
     "isnady-isnad-20": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
-                       "WHERE c.key IN ('mustadrak'))",
+                       "WHERE c.key IN ('mustadrak', " + _REREAD_22 + "))",
+    # 22: the books where a word of hearing with "it", "كما" or "بن X" at a meeting is written (every chain of the
+    # full isnady-data read with 21 and 22: only these change), and al-Kafi ("عنه" on the same road)
+    "isnady-isnad-21": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id "
+                       "WHERE c.key IN (" + _REREAD_22 + "))",
 }
 
 
@@ -2072,7 +2091,8 @@ def _borrow_previous(conn: sqlite3.Connection, hadith_ids: list[int], whole_ids:
 # man the hadith before began with. His word names that man, so the link is drawn with his name (the transmission
 # kept); a chain that itself began "عنه" passes on the man it was given. Only in the same chapter, and only from a chain
 # as the book gives it (one whose head is the Mashyakha's road is not read). Not al-Kafi: after "عدة من أصحابنا عن
-# أحمد بن محمد" al-Kulayni's "عنه" is the man after the group, which his words do not say.
+# أحمد بن محمد" al-Kulayni's "عنه" is the man after the group, which his words do not say (22: named only where
+# the road is the same, _from_him_same_road).
 FROM_HIM_BOOKS = ("tahdhib", "istibsar", "ghayba-tusi")
 FROM_HIM_HEADS = ("عنه", "وعنه")
 
@@ -2103,6 +2123,39 @@ def _from_him(conn: sqlite3.Connection, collection_ids: list[int]) -> int:
                 continue
             # a group ("عدة من أصحابنا", "جماعة") is no one his "from him" could name
             head = None if re.match(r"(?:عده|جماعه|بعض)(?!\w)", normalize_name(first[1])) else (first[1], section)
+    return done
+
+
+# 22: al-Kafi's "عنه" where the road says whom it means. "محمد بن يحيى عن أحمد بن محمد عن …", then "عنه عن أحمد بن
+# محمد عن …": the next man is the same second man of the chain before, written as it is there, so the road is the same
+# and "عنه" is the man it began with. Only that: where the next man is another ("عنه عن ابن محبوب"), or the chain
+# before began with a group or with "عنه", or another chapter, "عنه" stays as written (whom it means is not said).
+SAME_ROAD_BOOKS = ("kafi",)
+
+
+def _from_him_same_road(conn: sqlite3.Connection, collection_ids: list[int]) -> int:
+    """"عنه" at the head of al-Kafi's chain named where the road is the same; how many were named."""
+    done = 0
+    for collection_id in collection_ids:
+        chains = conn.execute(
+            """SELECT i.id, h.section_number FROM hadiths h JOIN isnads i ON i.hadith_id = h.id
+               WHERE h.collection_id = ? AND i.ordinal = 1 ORDER BY h.number_sort, h.id""", (collection_id,)).fetchall()
+        before = None                                   # (first man, second man, chapter) of the chain before
+        for isnad_id, section in chains:
+            two = conn.execute("SELECT position, raw_name FROM isnad_links WHERE isnad_id = ? ORDER BY position LIMIT 2",
+                               (isnad_id,)).fetchall()
+            if not two:
+                continue
+            if two[0][1] in FROM_HIM_HEADS:
+                if before is not None and before[2] == section and len(two) == 2 \
+                        and normalize_name(two[1][1]) == normalize_name(before[1]):
+                    conn.execute("UPDATE isnad_links SET raw_name = ? WHERE isnad_id = ? AND position = ?",
+                                 (before[0], isnad_id, two[0][0]))
+                    done += 1
+                before = None
+                continue
+            group = re.match(r"(?:عده|جماعه|بعض)(?!\w)", normalize_name(two[0][1]))
+            before = None if group or len(two) < 2 else (two[0][1], two[1][1], section)
     return done
 
 
@@ -2464,6 +2517,7 @@ def _ensure_isnads(conn: sqlite3.Connection, progress: Callable[[str], None] | N
             stats["problems"][p.problem] = stats["problems"].get(p.problem, 0) + 1
     stats["borrowed"] = _borrow_previous(conn, sorted(no_links), continued, from_him)
     stats["from_him"] = _from_him(conn, sorted({row[5] for row in todo if row[4] in FROM_HIM_BOOKS}))
+    stats["from_him"] += _from_him_same_road(conn, sorted({row[5] for row in todo if row[4] in SAME_ROAD_BOOKS}))
     stats["mashyakha"] = _apply_mashyakha(conn)
     conn.commit()
     log.get("chains").info("✔ %s chains read by %s in %.1f s: %s with links, %s reaching the Prophet, %s kept whole",
