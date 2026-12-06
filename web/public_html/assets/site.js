@@ -15,6 +15,15 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
   });
 });
 
+// the app's screens: light or dark
+document.querySelectorAll('.seg-tabs [data-show]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var want = b.dataset.show;
+    b.parentNode.querySelectorAll('[data-show]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+    document.querySelectorAll('.strip[data-scheme]').forEach(function (s) { s.hidden = s.dataset.scheme !== want; });
+  });
+});
+
 // seyyid lineages (SEY1): one more father, one more document — copied from the page's templates
 (function () {
   var people = document.getElementById('sy-people');

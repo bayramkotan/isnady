@@ -73,46 +73,175 @@ function sample_chain(): string
          . '<footer><a class="go" href="' . $href . '">' . h(t('read_hadith')) . '</a></footer></aside>';
 }
 
-/** Line icons for what isnady does (drawn, not emoji). */
-const ICONS = [
-    'f_books' => '<path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 4.5l3.6 1 -3.9 14.5 -3.6-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
-    'f_chains' => '<circle cx="12" cy="4.5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="19.5" r="2" fill="currentColor"/><path d="M12 6.5v3.5M12 14v3.5" stroke="currentColor" stroke-width="1.6"/>',
-    'f_narrators' => '<circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
-    'f_two' => '<path d="M12 4v16M6 20h12M4 9l2.5-5L9 9a2.5 2.5 0 0 1-5 0zM15 9l2.5-5L20 9a2.5 2.5 0 0 1-5 0zM6.5 4h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+/** The site's own glyphs: drawn in the app icon's manner — a gilt eight-pointed star on deep green, a sign inside. */
+const GLYPHS = [
+    'chain' => '<circle cx="24" cy="15" r="2.6" fill="currentColor"/><circle cx="24" cy="24" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="24" cy="33" r="2.6" fill="currentColor"/><path d="M24 17.6v3.8M24 26.6v3.8" stroke="currentColor" stroke-width="1.8"/>',
+    'narrator' => '<circle cx="24" cy="20" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 32c1-4.4 4-6.8 7.5-6.8s6.5 2.4 7.5 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    'books' => '<path d="M16 15h5v18h-5zM22.5 15h5v18h-5zM29.4 15.6l4.2 1.1-4.6 16.6-4.2-1.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+    'search' => '<circle cx="22.5" cy="22.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m27.4 27.4 5.1 5.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+    'offline' => '<rect x="18" y="13" width="12" height="22" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m21 24 2.2 2.2L27.4 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    'private' => '<path d="M24 13.5 31.5 16v6.6c0 5-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.4-7.5-10.4V16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    'untouched' => '<path d="M17 14.5h10l4 4V33.5H17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M20.5 22h7M20.5 26h7M20.5 30h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    'open' => '<path d="M17 29.5c-2.6 0-4.5-1.9-4.5-4.4 0-2.3 1.7-4.1 3.9-4.4.6-3.3 3.4-5.7 6.7-5.7 2.8 0 5.2 1.7 6.2 4.2 3.1.1 5.6 2.6 5.6 5.6s-2.5 4.7-5.6 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M24 23v11m-3.2-3.2L24 34l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+    'stats' => '<path d="M15 33h18M18 30v-6M23 30V16M28 30v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    'compare' => '<rect x="14" y="15" width="8.5" height="18" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="25.5" y="15" width="8.5" height="18" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M22.5 24h3" stroke="currentColor" stroke-width="1.7"/>',
+    'tree' => '<circle cx="24" cy="14.5" r="2.4" fill="currentColor"/><circle cx="17" cy="33" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="33" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="31" cy="33" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M24 17v6M17 30.6V26h14v4.6M24 23v7.6" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+    'lineage' => '<circle cx="24" cy="14.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="24" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="30" cy="24" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="33.5" r="2.6" fill="currentColor"/><path d="M22.6 16.7 19.4 21.8M25.4 16.7l3.2 5.1M18 26.6v4.3" stroke="currentColor" stroke-width="1.7"/>',
+    'scroll' => '<path d="M16.5 15.5h13a2.5 2.5 0 0 1 2.5 2.5v12.5a3 3 0 0 1-3 3H19a2.5 2.5 0 0 1-2.5-2.5zM16.5 15.5a2.5 2.5 0 0 0-2.5 2.5v2h2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M20.5 21h7.5M20.5 25h7.5M20.5 29h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+    'terminal' => '<rect x="13.5" y="15" width="21" height="18" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m18 21 3.6 3-3.6 3M23.5 28h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
 ];
+
+/** A glyph as a tile: the star of the app icon behind, faint, the sign in gold. */
+function glyph(string $name, int $size = 48): string
+{
+    $star = '<path d="M24 3.5 30 9.5h8.5V18L44.5 24 38.5 30v8.5H30L24 44.5 18 38.5H9.5V30L3.5 24 9.5 18V9.5H18z" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/>';
+    return '<span class="glyph" aria-hidden="true"><svg viewBox="0 0 48 48" width="' . $size . '" height="' . $size . '">'
+         . $star . (GLYPHS[$name] ?? '') . '</svg></span>';
+}
+
+/** One phone screenshot in a phone's frame; the screens are the app's own, in the reader's language. */
+function phone(string $page, string $scheme = 'light', string $cls = '', ?string $lang = null, bool $lazy = true): string
+{
+    $lang = $lang ?? lang();
+    $src = "/assets/shots/m-$lang-$scheme-$page.webp";
+    $alt = 'isnady — ' . t('sc_' . $page);
+    return '<span class="phone ' . h($cls) . '"><img src="' . h($src) . '" alt="' . h($alt) . '" width="390" height="844"'
+         . ($lazy ? ' loading="lazy"' : ' fetchpriority="high"') . ' decoding="async"></span>';
+}
+
+/** A desktop screenshot in a window's frame (the Turkish window for Turkish readers, else the English one). */
+function window_shot(string $page, string $caption = '', bool $lazy = true): string
+{
+    $lang = lang() === 'tr' ? 'tr' : 'en';
+    $src = "/assets/shots/d-$lang-py-$page.webp";
+    return '<figure class="window"><span class="win-bar" aria-hidden="true"><b>isnady</b></span>'
+         . '<img src="' . h($src) . '" alt="' . h($caption ?: 'isnady') . '" width="1440" height="900"' . ($lazy ? ' loading="lazy"' : '') . ' decoding="async">'
+         . ($caption !== '' ? '<figcaption>' . h($caption) . '</figcaption>' : '') . '</figure>';
+}
+
+/** The two stores, both "coming soon": our own buttons (the stores' badges are theirs to give once the app is in). */
+function store_buttons(): string
+{
+    $phone = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    $tablet = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 3.5h10l3 3v14H4v-17z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m10 9.5 5 3-5 3z" fill="currentColor"/></svg>';
+    $one = fn (string $icon, string $where, string $store) => '<span class="store" role="img" aria-label="' . h($store . ' — ' . t('soon')) . '">' . $icon
+         . '<span><small>' . h(t('soon')) . '</small><b>' . h($store) . '</b></span></span>';
+    return '<div class="stores">' . $one($phone, 'on_appstore', 'App Store') . $one($tablet, 'on_play', 'Google Play') . '</div>';
+}
 
 function page_home(): array
 {
     $m = db() ? meta_counts() : [];
     $figs = '';
-    foreach (['hadith' => t('hadiths'), 'narrators' => t('narrators'), 'books' => t('books')] as $k => $label) {
+    foreach (['hadith' => 'fig_hadith', 'narrators' => 'fig_narrators', 'books' => 'fig_books'] as $k => $label) {
         if (isset($m[$k])) {
-            $figs .= '<div><dd>' . n($m[$k]) . '</dd><dt>' . h($label) . '</dt></div>';
+            $figs .= '<div><dd>' . n($m[$k]) . '</dd><dt>' . h(t($label)) . '</dt></div>';
         }
     }
-    if (isset($m['links'], $m['identified']) && (int) $m['links'] > 0) {
-        $pct = number_format(100 * (int) $m['identified'] / (int) $m['links'], 1, lang() === 'en' ? '.' : ',', '');
-        $figs .= '<div><dd>%' . $pct . '</dd><dt>' . h(t('identified_share')) . '</dt></div>';
+    $figs .= '<div><dd>3</dd><dt>' . h(t('fig_langs')) . '</dt></div>';
+    $books = isset($m['books']) ? n($m['books']) : '40';
+
+    $feature = function (string $glyph, string $title, string $text, string $shot, array $points = [], bool $flip = false): string {
+        $li = '';
+        foreach ($points as $p) {
+            $li .= '<li>' . h(t($p)) . '</li>';
+        }
+        return '<section class="feature' . ($flip ? ' flip' : '') . '"><div class="wrap feature-in">'
+             . '<div class="feature-copy">' . glyph($glyph, 56) . '<h2>' . h($title) . '</h2><p>' . h($text) . '</p>'
+             . ($li ? '<ul class="ticks">' . $li . '</ul>' : '') . '</div>'
+             . '<div class="feature-shot">' . $shot . '</div></div></section>';
+    };
+
+    // the gallery: every screen, light and dark
+    $strip = function (string $scheme, array $pages): string {
+        $out = '';
+        foreach ($pages as $p) {
+            $out .= '<figure>' . phone($p, $scheme, 'sm') . '<figcaption>' . h(t('sc_' . $p)) . '</figcaption></figure>';
+        }
+        return $out;
+    };
+    $light = ['home', 'results', 'hadith', 'chain', 'sheet', 'narrator', 'books', 'book', 'settings'];
+    $dark = ['home', 'hadith', 'chain', 'narrator', 'books'];
+
+    $promise = '';
+    foreach (['offline' => 'p_offline', 'private' => 'p_private', 'untouched' => 'p_books', 'open' => 'p_open'] as $g => $k) {
+        $promise .= '<li>' . glyph($g, 40) . '<div><h3>' . h(t($k)) . '</h3><p>' . h(t($k . '_t')) . '</p></div></li>';
     }
-    $features = '';
-    foreach (ICONS as $k => $svg) {
-        $features .= '<li><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">' . $svg . '</svg><p>' . h(t($k)) . '</p></li>';
+    $faq = '';
+    foreach (range(1, 5) as $i) {
+        $faq .= '<details><summary>' . h(t("q$i")) . '</summary><p>' . h(t("a$i")) . '</p></details>';
     }
-    $html = '<section class="hero">'
+    $langs_row = '';
+    foreach (['tr' => 'Türkçe', 'en' => 'English', 'ar' => 'العربية'] as $code => $name) {
+        $langs_row .= '<figure>' . phone('home', 'light', 'sm', $code) . '<figcaption lang="' . $code . '">' . h($name) . '</figcaption></figure>';
+    }
+
+    $html = '<section class="hero"><div class="wrap hero-in">'
           . '<div class="hero-copy">'
           . '<p class="mark" lang="ar" dir="rtl" aria-hidden="true">إسنادي</p>'
-          . '<h1>' . h(t('tagline')) . '</h1>'
-          . search_form('', '', 'hadith', true)
-          . ($figs ? '<dl class="figures">' . $figs . '</dl>' : '')
+          . '<h1>' . h(t('hero_title')) . '</h1>'
+          . '<p class="hero-text">' . h(t('hero_text')) . '</p>'
+          . store_buttons()
+          . '<p class="hero-desk"><a href="/desktop">' . h(t('desktop_now')) . '</a></p>'
           . '</div>'
-          . (db() ? sample_chain() : '')
+          . '<div class="hero-phones" aria-hidden="false">'
+          . phone('narrator', 'light', 'back l', null, false) . phone('home', 'light', 'front', null, false) . phone('chain', 'dark', 'back r', null, false)
+          . '</div></div></section>'
+          . '<section class="figband"><div class="wrap"><dl class="figures">' . $figs . '</dl></div></section>'
+          . $feature('chain', t('f1_title'), t('f1_text'), phone('chain'), ['f1_b1', 'f1_b2', 'f1_b3'])
+          . $feature('narrator', t('f2_title'), t('f2_text'), phone('sheet'), [], true)
+          . $feature('books', t('f3_title', ['n' => $books]), t('f3_text'), phone('books'))
+          . $feature('search', t('f4_title'), t('f4_text'), phone('results'), [], true)
+          . '<section class="screens" id="screens"><div class="wrap">'
+          . '<div class="sec-head"><div><h2>' . h(t('screens_title')) . '</h2><p>' . h(t('screens_text')) . '</p></div>'
+          . '<div class="seg-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-show="light">' . h(t('theme_light'))
+          . '</button><button type="button" role="tab" aria-selected="false" data-show="dark">' . h(t('theme_dark')) . '</button></div></div></div>'
+          . '<div class="strip" data-scheme="light">' . $strip('light', $light) . '</div>'
+          . '<div class="strip" data-scheme="dark" hidden>' . $strip('dark', $dark) . '</div>'
           . '</section>'
-          . '<section class="about"><h2>' . h(t('how_title')) . '</h2><p class="lead">' . h(t('intro')) . '</p>'
-          . '<ul class="does">' . $features . '</ul></section>'
-          . (db() ? '<section class="shelf-wrap"><div class="sec-head"><h2>' . h(t('books')) . '</h2><a href="/books">' . h(t('all_books')) . '</a></div>'
-                  . shelves(6) . '</section>' : '')
-          . install_block();
+          . '<section class="langs-sec"><div class="wrap langs-in"><div class="langs-copy"><h2>' . h(t('langs_title')) . '</h2><p>' . h(t('langs_text')) . '</p></div>'
+          . '<div class="langs-phones">' . $langs_row . '</div></div></section>'
+          . '<section class="promises"><div class="wrap"><ul>' . $promise . '</ul></div></section>'
+          . '<section class="desk-teaser"><div class="wrap desk-in"><div class="desk-copy"><h2>' . h(t('dt_title')) . '</h2><p>' . h(t('dt_text')) . '</p>'
+          . '<p><a class="btn" href="/desktop">' . h(t('dt_go')) . '</a></p></div>' . window_shot('stats') . '</div></section>'
+          . '<section class="store-sec" id="store"><div class="wrap store-in"><img src="/assets/icon-192.png" alt="" width="96" height="96" class="app-icon" loading="lazy">'
+          . '<h2>' . h(t('store_title')) . '</h2><p>' . h(t('store_text')) . '</p>' . store_buttons() . '</div></section>'
+          . '<section class="faq" id="faq"><div class="wrap faq-in"><h2>' . h(t('faq_title')) . '</h2><div class="qa">' . $faq . '</div></div></section>';
     return ['', $html, 'home'];
+}
+
+function page_desktop(): array
+{
+    $cmd = function (string $code): string {
+        return '<div class="code"><code>' . h($code) . '</code><button type="button" class="copy" data-copy="' . h($code) . '" data-done="'
+             . h(t('copied')) . '">' . h(t('copy')) . '</button></div>';
+    };
+    $edition = function (string $name, string $tech, string $text, string $install, string $repo, string $pkg, string $pkgName) use ($cmd): string {
+        return '<article class="edition"><header><h2>' . h($name) . '</h2><span class="tech">' . h($tech) . '</span><span class="free">' . h(t('free')) . ' · MIT</span></header>'
+             . '<p>' . h($text) . '</p><h3>' . h(t('install_cmd')) . '</h3>' . $cmd($install)
+             . '<ul class="ed-links"><li><a href="' . h($repo) . '/releases/latest">' . h(t('portable_dl')) . '</a></li>'
+             . '<li><a href="' . h($repo) . '">' . h(t('source')) . '</a></li><li><a href="' . h($pkg) . '">' . h($pkgName) . '</a></li></ul></article>';
+    };
+    $gallery = '';
+    foreach (['stats' => 'ds_stats', 'books' => 'ds_books', 'gen' => 'ds_gen', 'home' => 'ds_home'] as $p => $k) {
+        $gallery .= window_shot($p, t($k));
+    }
+    $more = '';
+    foreach (['stats' => 'dk1', 'compare' => 'dk2', 'tree' => 'dk3', 'lineage' => 'dk4', 'scroll' => 'dk5', 'terminal' => 'dk6'] as $g => $k) {
+        $more .= '<li>' . glyph($g, 40) . '<div><h3>' . h(t($k)) . '</h3><p>' . h(t($k . '_t')) . '</p></div></li>';
+    }
+    $html = '<section class="desk-hero"><div class="wrap"><div class="desk-head"><h1>' . h(t('desk_title')) . '</h1><p class="lead">' . h(t('desk_lead')) . '</p></div>'
+          . window_shot('chain', t('ds_chain'), false) . '</div></section>'
+          . '<section class="editions"><div class="wrap ed-grid">'
+          . $edition('isnady', 'Python · PySide6', t('ed_py'), 'pip install isnady', 'https://github.com/bayramkotan/isnady', 'https://pypi.org/project/isnady/', 'PyPI')
+          . $edition('isnady-rs', 'Rust · Tauri', t('ed_rs'), 'cargo install isnady-gui', 'https://github.com/bayramkotan/isnady-rs', 'https://crates.io/crates/isnady-gui', 'crates.io')
+          . '</div></section>'
+          . '<section class="promises desk-more"><div class="wrap"><h2>' . h(t('desk_more')) . '</h2><ul>' . $more . '</ul></div></section>'
+          . '<section class="desk-gallery"><div class="wrap"><h2>' . h(t('desk_screens')) . '</h2><p class="muted">' . h(t('same_window')) . '</p>'
+          . '<div class="wgrid">' . $gallery . '</div></div></section>'
+          . '<section class="desk-data"><div class="wrap data-in">' . glyph('open') . '<div><h2>' . h(t('data_ready')) . '</h2><p>' . h(t('data_ready_t')) . '</p></div>'
+          . '<a class="btn" href="/download">' . h(t('download')) . '</a></div></section>';
+    return [t('desk_title'), $html, 'desktop'];
 }
 
 function install_block(): string

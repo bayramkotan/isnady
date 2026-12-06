@@ -1,42 +1,54 @@
 <?php
-// isnady.net — the page around every page.
+// isnady.net — the page around every page: the language bar on top, the tabs (the phone app, the desktop editions,
+// the library), and the footer.
 declare(strict_types=1);
+
+/** The links to this page in each language (the language bar and the footer). */
+function lang_links(bool $long): string
+{
+    $out = '';
+    $here = strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+    $query = $_GET;
+    foreach (LANGS as $code => [$name]) {
+        $query['lang'] = $code;
+        $cur = $code === lang() ? ' aria-current="true"' : '';
+        $label = $long ? $name : strtoupper($code);
+        $out .= '<a href="' . h($here . '?' . http_build_query($query)) . '" hreflang="' . $code . '" lang="' . $code . '"'
+              . ' dir="' . LANGS[$code][2] . '"' . $cur . '>' . h($label) . '</a>';
+    }
+    return $out;
+}
 
 function layout(string $title, string $body, string $active = ''): string
 {
     $lang = lang();
     $dir = LANGS[$lang][2];
-    $nav = '';
-    $menu = ['/' => 'home', '/books' => 'books', '/search' => 'search', '/seyyid' => 'seyyid', '/download' => 'download'];
+    $tabs = '';
+    $menu = ['/' => ['home', 'nav_app'], '/desktop' => ['desktop', 'nav_desktop'], '/books' => ['books', 'nav_library'],
+             '/search' => ['search', 'search'], '/seyyid' => ['seyyid', 'seyyid'], '/download' => ['download', 'data']];
     if (!seyyid_open()) {
         unset($menu['/seyyid']);                    // closed until opened (app/seyyid.php)
     }
-    foreach ($menu as $href => $key) {
+    foreach ($menu as $href => [$key, $label]) {
         $cls = $active === $key ? ' aria-current="page"' : '';
-        $nav .= '<a href="' . h($href) . '"' . $cls . '>' . h(t($key)) . '</a>';
+        $tabs .= '<a href="' . h($href) . '"' . $cls . '>' . h(t($label)) . '</a>';
     }
-    $langs = '';
-    $here = strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
-    $query = $_GET;
-    foreach (LANGS as $code => [$name]) {
-        $query['lang'] = $code;
-        $cur = $code === $lang ? ' aria-current="true"' : '';
-        $langs .= '<a href="' . h($here . '?' . http_build_query($query)) . '" title="' . h($name) . '" lang="' . $code . '"'
-                . $cur . '>' . strtoupper($code) . '</a>';
-    }
-    $full = $title === '' ? 'isnady — ' . t('tagline') : $title . ' — isnady';
+    $full = $title === '' ? 'isnady — ' . t('hero_title') : $title . ' — isnady';
     $year = date('Y');
     $version = SITE_VERSION;
-    $desc = h(t('tagline'));
+    $desc = h(t('hero_text'));
     $skip = h(t('skip'));
     $theme = h(t('theme'));
-    $note = h(t('site_note'));
-    $apps = h(t('apps'));
-    $data = h(t('data'));
+    $note = h(t('tagline'));
+    $made = h(t('made_by'));
+    $langbar = h(t('lang_bar'));
     $language = h(t('language'));
-    $dl = h(t('download'));
-    $books = h(t('books'));
+    $long = lang_links(true);
+    $short = lang_links(false);
+    $get = h(t('get_app'));
     $full = h($full);
+    $c = fn (string $k) => h(t($k));
+    $globe = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 5.8 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
     return <<<HTML
 <!doctype html>
 <html lang="{$lang}" dir="{$dir}">
@@ -45,49 +57,68 @@ function layout(string $title, string $body, string $active = ''): string
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{$full}</title>
 <meta name="description" content="{$desc}">
-<meta name="theme-color" content="#0d5c50">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b3d35">
+<meta property="og:title" content="{$full}">
+<meta property="og:description" content="{$desc}">
+<meta property="og:image" content="https://isnady.net/assets/icon-192.png">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="alternate" hreflang="tr" href="https://isnady.net/?lang=tr">
+<link rel="alternate" hreflang="en" href="https://isnady.net/?lang=en">
+<link rel="alternate" hreflang="ar" href="https://isnady.net/?lang=ar">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Naskh+Arabic:wght@400;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={$version}">
 <script>try{var m=localStorage.getItem('theme');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">{$skip}</a>
+<div class="langbar">
+  <div class="wrap langbar-in">
+    <span class="langbar-label">{$globe}<span>{$langbar}</span></span>
+    <nav class="lang-switch" aria-label="{$langbar}">{$long}</nav>
+  </div>
+</div>
 <header class="masthead">
   <div class="wrap mast">
-    <a class="brand" href="/" aria-label="isnady"><img src="/assets/icon.svg" alt="" width="32" height="32"><span class="wm">isnady</span><span class="wm-ar" lang="ar">إسنادي</span></a>
-    <nav class="nav" aria-label="isnady">{$nav}</nav>
+    <a class="brand" href="/" aria-label="isnady"><img src="/assets/logo.png" alt="" width="40" height="40"><span class="wm">isnady</span><span class="wm-ar" lang="ar">إسنادي</span></a>
+    <nav class="tabs" aria-label="isnady">{$tabs}</nav>
     <div class="tools">
-      <span class="langs" aria-label="{$language}">{$langs}</span>
       <button class="theme" type="button" aria-label="{$theme}" title="{$theme}" onclick="isnadyTheme()"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <a class="get" href="/#store">{$get}</a>
     </div>
   </div>
 </header>
-<main id="main" class="wrap">
+<main id="main">
 {$body}
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">
     <div class="foot-about">
-      <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28"><span class="wm">isnady</span><span class="wm-ar" lang="ar">إسنادي</span></a>
+      <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="36" height="36"><span class="wm">isnady</span><span class="wm-ar" lang="ar">إسنادي</span></a>
       <p>{$note}</p>
+      <p class="made">{$made}</p>
     </div>
-    <div><h2>{$apps}</h2><ul>
+    <div><h2>{$c('nav_app')}</h2><ul>
+      <li><a href="/#screens">{$c('screens_title')}</a></li>
+      <li><a href="/#store">{$c('store_title')}</a></li>
+      <li><a href="/#faq">{$c('faq_title')}</a></li>
+    </ul></div>
+    <div><h2>{$c('nav_desktop')}</h2><ul>
+      <li><a href="/desktop">{$c('desk_title')}</a></li>
       <li><a href="https://github.com/bayramkotan/isnady">isnady · Python</a></li>
       <li><a href="https://github.com/bayramkotan/isnady-rs">isnady-rs · Rust</a></li>
-      <li><a href="https://pypi.org/project/isnady/">PyPI</a></li>
-      <li><a href="https://crates.io/crates/isnady-gui">crates.io</a></li>
     </ul></div>
-    <div><h2>{$data}</h2><ul>
-      <li><a href="/books">{$books}</a></li>
-      <li><a href="/download">{$dl}</a></li>
+    <div><h2>{$c('nav_library')}</h2><ul>
+      <li><a href="/books">{$c('books')}</a></li>
+      <li><a href="/search">{$c('search')}</a></li>
+      <li><a href="/download">{$c('data_ready')}</a></li>
       <li><a href="https://github.com/bayramkotan/isnady-data">isnady-data</a></li>
     </ul></div>
-    <div><h2>{$language}</h2><p class="langs">{$langs}</p></div>
   </div>
-  <div class="wrap foot-base"><span>© {$year} isnady</span><span>isnady.net {$version}</span></div>
+  <div class="wrap foot-base"><span>© {$year} Bayram Kotan</span><span class="langs" aria-label="{$language}">{$short}</span><span>isnady.net {$version}</span></div>
 </footer>
 <script src="/assets/site.js?v={$version}"></script>
 </body>
