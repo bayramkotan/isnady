@@ -551,7 +551,10 @@ form.inline { display: inline; }
 .sy-list > div { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .sy-list button { padding: 4px 12px; margin: 0; font-size: .85rem; }
 
-/* the terms and the privacy policy */
+/* the terms and the privacy policy: under the store buttons, and their pages */
+.hero-legal { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 0; font-size: .88rem; }
+.hero-legal a { color: var(--on-deep2); text-decoration: underline; text-decoration-color: rgba(232, 242, 238, .3); text-underline-offset: 3px; }
+.hero-legal a:hover { color: #fff; text-decoration-color: currentColor; }
 .legal { max-width: 68ch; margin: 0 auto; padding: 8px 0 56px; }
 .legal h1 { margin: 24px 0 4px; }
 .legal-date { color: var(--muted); font-size: .9rem; margin: 0 0 8px; }

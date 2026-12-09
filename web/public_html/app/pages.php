@@ -197,6 +197,7 @@ function page_home(): array
           . '<h1>' . h(t('hero_title')) . '</h1>'
           . '<p class="hero-text">' . h(t('hero_text')) . '</p>'
           . store_buttons()
+          . '<p class="hero-legal"><a href="/privacy">' . h(t('privacy')) . '</a><a href="/terms">' . h(t('terms_of_service')) . '</a></p>'
           . '<p class="hero-desk"><a href="/desktop">' . h(t('desktop_now')) . '</a></p>'
           . '</div>'
           . '<div class="hero-phones" aria-hidden="false">'
