@@ -99,10 +99,19 @@ function glyph(string $name, int $size = 48): string
          . $star . (GLYPHS[$name] ?? '') . '</svg></span>';
 }
 
+/** The language of the books' translations that each interface language asks for first. */
+const WANT_LANGUAGE = ['tr' => 'Turkish', 'en' => 'English', 'ar' => 'Arabic', 'fr' => 'French', 'de' => 'German',
+    'es' => 'Spanish', 'id' => 'Indonesian', 'ms' => 'Malay', 'ru' => 'Russian', 'kk' => 'Kazakh', 'tt' => 'Tatar',
+    'az' => 'Azerbaijani', 'uz' => 'Uzbek', 'bs' => 'Bosnian', 'sq' => 'Albanian', 'fa' => 'Persian', 'ur' => 'Urdu',
+    'bn' => 'Bengali', 'ta' => 'Tamil'];
+
 /** One phone screenshot in a phone's frame; the screens are the app's own, in the reader's language. */
 function phone(string $page, string $scheme = 'light', string $cls = '', ?string $lang = null, bool $lazy = true): string
 {
     $lang = $lang ?? lang();
+    if (!in_array($lang, ['tr', 'en', 'ar'], true)) {
+        $lang = LANGS[$lang][2] === 'rtl' ? 'ar' : 'en';     // the screens are shot in three of the nineteen
+    }
     $src = "/assets/shots/m-$lang-$scheme-$page.webp";
     $alt = 'isnady — ' . t('sc_' . $page);
     return '<span class="phone ' . h($cls) . '"><img src="' . h($src) . '" alt="' . h($alt) . '" width="390" height="844"'
@@ -138,7 +147,7 @@ function page_home(): array
             $figs .= '<div><dd>' . n($m[$k]) . '</dd><dt>' . h(t($label)) . '</dt></div>';
         }
     }
-    $figs .= '<div><dd>3</dd><dt>' . h(t('fig_langs')) . '</dt></div>';
+    $figs .= '<div><dd>' . count(LANGS) . '</dd><dt>' . h(t('fig_langs')) . '</dt></div>';
     $books = isset($m['books']) ? n($m['books']) : '40';
 
     $feature = function (string $glyph, string $title, string $text, string $shot, array $points = [], bool $flip = false): string {
@@ -172,7 +181,13 @@ function page_home(): array
         $faq .= '<details><summary>' . h(t("q$i")) . '</summary><p>' . h(t("a$i")) . '</p></details>';
     }
     $langs_row = '';
-    foreach (['tr' => 'Türkçe', 'en' => 'English', 'ar' => 'العربية'] as $code => $name) {
+    $three = ['tr' => 'Türkçe', 'en' => 'English', 'ar' => 'العربية'];
+    if (!isset($three[lang()])) {
+        $shown = LANGS[lang()][2] === 'rtl' ? 'ar' : 'en';  // the reader's own language first, on that screen
+        unset($three[$shown]);
+        $three = [lang() => LANGS[lang()][0]] + $three;
+    }
+    foreach ($three as $code => $name) {
         $langs_row .= '<figure>' . phone('home', 'light', 'sm', $code) . '<figcaption lang="' . $code . '">' . h($name) . '</figcaption></figure>';
     }
 
@@ -233,8 +248,8 @@ function page_desktop(): array
     $html = '<section class="desk-hero"><div class="wrap"><div class="desk-head"><h1>' . h(t('desk_title')) . '</h1><p class="lead">' . h(t('desk_lead')) . '</p></div>'
           . window_shot('chain', t('ds_chain'), false) . '</div></section>'
           . '<section class="editions"><div class="wrap ed-grid">'
-          . $edition('isnady', 'Python · PySide6', t('ed_py'), 'pip install isnady', 'https://github.com/bayramkotan/isnady', 'https://pypi.org/project/isnady/', 'PyPI')
-          . $edition('isnady-rs', 'Rust · Tauri', t('ed_rs'), 'cargo install isnady-gui', 'https://github.com/bayramkotan/isnady-rs', 'https://crates.io/crates/isnady-gui', 'crates.io')
+          . $edition('isnady', 'Python · PySide6', t('ed_py'), 'pip install isnady', 'https://github.com/kotan-tech/isnady', 'https://pypi.org/project/isnady/', 'PyPI')
+          . $edition('isnady-rs', 'Rust · Tauri', t('ed_rs'), 'cargo install isnady-gui', 'https://github.com/kotan-tech/isnady-rs', 'https://crates.io/crates/isnady-gui', 'crates.io')
           . '</div></section>'
           . '<section class="promises desk-more"><div class="wrap"><h2>' . h(t('desk_more')) . '</h2><ul>' . $more . '</ul></div></section>'
           . '<section class="desk-gallery"><div class="wrap"><h2>' . h(t('desk_screens')) . '</h2><p class="muted">' . h(t('same_window')) . '</p>'
@@ -257,8 +272,8 @@ function install_block(): string
          . $cmd('Rust', 'cargo install isnady-gui', 'isnady-rs · iy-rs')
          . $cmd('npm', 'npm install isnady', 'JavaScript')
          . '</div>'
-         . '<p class="portable">' . h(t('portable')) . ': <a href="https://github.com/bayramkotan/isnady/releases/latest">isnady</a>'
-         . ' <a href="https://github.com/bayramkotan/isnady-rs/releases/latest">isnady-rs</a></p></div></section>';
+         . '<p class="portable">' . h(t('portable')) . ': <a href="https://github.com/kotan-tech/isnady/releases/latest">isnady</a>'
+         . ' <a href="https://github.com/kotan-tech/isnady-rs/releases/latest">isnady-rs</a></p></div></section>';
 }
 
 /** The books of both roads as shelves: a row per book, its bar as long as its share of the road's largest. */
@@ -303,7 +318,7 @@ function book_row(string $key): ?array
 /** The title of a section in the interface language when an edition gives it, else in English or Arabic. */
 function section_titles(int $collection): array
 {
-    $want = ['tr' => 'Turkish', 'en' => 'English', 'ar' => 'Arabic'][lang()];
+    $want = WANT_LANGUAGE[lang()] ?? 'English';
     $out = [];
     foreach (q("SELECT s.number, e.language, st.title FROM sections s JOIN section_titles st ON st.section_id = s.id
                 JOIN editions e ON e.id = st.edition_id WHERE s.collection_id = ?", [$collection]) as $r) {
@@ -425,7 +440,7 @@ function page_hadith(string $key, string $number): array
     if (!$hd) {
         return page_404();
     }
-    $want = ['tr' => 'Turkish', 'en' => 'English', 'ar' => 'Arabic'][lang()];
+    $want = WANT_LANGUAGE[lang()] ?? 'English';
     $texts = q("SELECT t.text, e.language, e.direction, e.author FROM texts t JOIN editions e ON e.id = t.edition_id
                 WHERE t.hadith_id = ? ORDER BY e.language <> 'Arabic', e.language <> ?, e.id", [$hd['id'], $want]);
     $titles = section_titles((int) $b['id']);
@@ -728,15 +743,15 @@ function page_download(): array
                . '<div><dt>' . h(t('books')) . '</dt><dd>' . n($d['books'] ?? 0) . '</dd></div>'
                . '<div><dt>' . h(t('hadiths')) . '</dt><dd>' . n($d['hadith'] ?? 0) . '</dd></div>'
                . '<div><dt>' . h(t('narrators')) . '</dt><dd>' . n($d['narrators'] ?? 0) . '</dd></div></dl>'
-               . '<p><a class="button" href="' . h($d['url'] ?? 'https://github.com/bayramkotan/isnady-data/releases') . '">⬇ ' . h($d['file'] ?? t('download')) . '</a></p>'
+               . '<p><a class="button" href="' . h($d['url'] ?? 'https://github.com/kotan-tech/isnady-data/releases') . '">⬇ ' . h($d['file'] ?? t('download')) . '</a></p>'
                . '<p class="muted mono">sha256 ' . h($d['sha256'] ?? '') . '</p>';
     } else {
-        $html .= '<p><a class="button" href="https://github.com/bayramkotan/isnady-data/releases">⬇ isnady-data Releases</a></p>';
+        $html .= '<p><a class="button" href="https://github.com/kotan-tech/isnady-data/releases">⬇ isnady-data Releases</a></p>';
     }
     $html .= '<p>' . h(t('or_in_app')) . ':</p><pre><code>iy database download</code></pre></section>'
            . '<section class="card"><h2>' . h(t('source_code')) . '</h2><ul class="links">'
-           . '<li><a href="https://github.com/bayramkotan/isnady">github.com/bayramkotan/isnady</a> — Python</li>'
-           . '<li><a href="https://github.com/bayramkotan/isnady-rs">github.com/bayramkotan/isnady-rs</a> — Rust</li>'
-           . '<li><a href="https://github.com/bayramkotan/isnady-data">github.com/bayramkotan/isnady-data</a> — data</li></ul></section>';
+           . '<li><a href="https://github.com/kotan-tech/isnady">github.com/kotan-tech/isnady</a> — Python</li>'
+           . '<li><a href="https://github.com/kotan-tech/isnady-rs">github.com/kotan-tech/isnady-rs</a> — Rust</li>'
+           . '<li><a href="https://github.com/kotan-tech/isnady-data">github.com/kotan-tech/isnady-data</a> — data</li></ul></section>';
     return [t('download'), $html, 'download'];
 }

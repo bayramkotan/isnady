@@ -44,7 +44,12 @@ function layout(string $title, string $body, string $active = ''): string
     $langbar = h(t('lang_bar'));
     $language = h(t('language'));
     $long = lang_links(true);
-    $short = lang_links(false);
+    $current = h(LANGS[$lang][0]);
+    $alternates = '';
+    foreach (array_keys(LANGS) as $code) {
+        $alternates .= '<link rel="alternate" hreflang="' . $code . '" href="https://isnady.net/?lang=' . $code . "\">\n";
+    }
+    $alternates .= "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://isnady.net/\">\n";
     $get = h(t('get_app'));
     $full = h($full);
     $c = fn (string $k) => h(t($k));
@@ -64,10 +69,7 @@ function layout(string $title, string $body, string $active = ''): string
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="alternate" hreflang="tr" href="https://isnady.net/?lang=tr">
-<link rel="alternate" hreflang="en" href="https://isnady.net/?lang=en">
-<link rel="alternate" hreflang="ar" href="https://isnady.net/?lang=ar">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+{$alternates}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={$version}">
@@ -78,7 +80,10 @@ function layout(string $title, string $body, string $active = ''): string
 <div class="langbar">
   <div class="wrap langbar-in">
     <span class="langbar-label">{$globe}<span>{$langbar}</span></span>
-    <nav class="lang-switch" aria-label="{$langbar}">{$long}</nav>
+    <details class="lang-pick">
+      <summary aria-label="{$langbar}"><span lang="{$lang}" dir="{$dir}">{$current}</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <nav class="lang-switch" aria-label="{$langbar}">{$long}</nav>
+    </details>
   </div>
 </div>
 <header class="masthead">
@@ -99,7 +104,7 @@ function layout(string $title, string $body, string $active = ''): string
     <div class="foot-about">
       <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="36" height="36"><span class="wm">isnady</span><span class="wm-ar" lang="ar">إسنادي</span></a>
       <p>{$note}</p>
-      <p class="made">{$made}</p>
+      <p class="made"><a href="https://kotan.tech">{$made}</a></p>
     </div>
     <div><h2>{$c('nav_app')}</h2><ul>
       <li><a href="/#screens">{$c('screens_title')}</a></li>
@@ -108,17 +113,17 @@ function layout(string $title, string $body, string $active = ''): string
     </ul></div>
     <div><h2>{$c('nav_desktop')}</h2><ul>
       <li><a href="/desktop">{$c('desk_title')}</a></li>
-      <li><a href="https://github.com/bayramkotan/isnady">isnady · Python</a></li>
-      <li><a href="https://github.com/bayramkotan/isnady-rs">isnady-rs · Rust</a></li>
+      <li><a href="https://github.com/kotan-tech/isnady">isnady · Python</a></li>
+      <li><a href="https://github.com/kotan-tech/isnady-rs">isnady-rs · Rust</a></li>
     </ul></div>
     <div><h2>{$c('nav_library')}</h2><ul>
       <li><a href="/books">{$c('books')}</a></li>
       <li><a href="/search">{$c('search')}</a></li>
       <li><a href="/download">{$c('data_ready')}</a></li>
-      <li><a href="https://github.com/bayramkotan/isnady-data">isnady-data</a></li>
+      <li><a href="https://github.com/kotan-tech/isnady-data">isnady-data</a></li>
     </ul></div>
   </div>
-  <div class="wrap foot-base"><span>© {$year} Bayram Kotan</span><span class="langs" aria-label="{$language}">{$short}</span><span>isnady.net {$version}</span></div>
+  <div class="wrap foot-base"><span>© {$year} <a href="https://kotan.tech">Kotan Tech</a></span><span class="legal-links"><a href="https://kotan.tech/privacy/isnady.html">{$c('privacy')}</a><a href="https://kotan.tech/terms/isnady.html">{$c('terms_of_service')}</a></span><span>isnady.net {$version}</span></div>
 </footer>
 <script src="/assets/site.js?v={$version}"></script>
 </body>

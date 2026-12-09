@@ -1,8 +1,16 @@
 <?php
-// isnady.net — the interface in Turkish, English and Arabic (the words of isnady's own catalogs where it has them).
+// isnady.net — the interface in the app's nineteen languages: Turkish, English and Arabic here, the other sixteen in
+// app/i18n_more.php (the words of isnady's own catalogs where it has them).
 declare(strict_types=1);
 
-const LANGS = ['tr' => ['Türkçe', '🇹🇷', 'ltr'], 'en' => ['English', '🇬🇧', 'ltr'], 'ar' => ['العربية', '🇸🇦', 'rtl']];
+const LANGS = [
+    'tr' => ['Türkçe', '🇹🇷', 'ltr'], 'en' => ['English', '🇬🇧', 'ltr'], 'ar' => ['العربية', '🇸🇦', 'rtl'],
+    'fr' => ['Français', '🇫🇷', 'ltr'], 'de' => ['Deutsch', '🇩🇪', 'ltr'], 'es' => ['Español', '🇪🇸', 'ltr'],
+    'id' => ['Bahasa Indonesia', '🇮🇩', 'ltr'], 'ms' => ['Bahasa Melayu', '🇲🇾', 'ltr'], 'ru' => ['Русский', '🇷🇺', 'ltr'],
+    'kk' => ['Қазақша', '🇰🇿', 'ltr'], 'tt' => ['Татарча', '🏳', 'ltr'], 'az' => ['Azərbaycanca', '🇦🇿', 'ltr'],
+    'uz' => ['Oʻzbekcha', '🇺🇿', 'ltr'], 'bs' => ['Bosanski', '🇧🇦', 'ltr'], 'sq' => ['Shqip', '🇦🇱', 'ltr'],
+    'fa' => ['فارسی', '🇮🇷', 'rtl'], 'ur' => ['اردو', '🇵🇰', 'rtl'], 'bn' => ['বাংলা', '🇧🇩', 'ltr'], 'ta' => ['தமிழ்', '🇮🇳', 'ltr'],
+];
 
 const T = [
     // 0.0.6: the site of the phone app (home), the desktop editions (/desktop), the language bar on top
@@ -56,10 +64,10 @@ const T = [
     'sc_books' => ['tr' => 'Kitaplar', 'en' => 'Books', 'ar' => 'الكتب'],
     'sc_book' => ['tr' => 'Bölümler', 'en' => 'Chapters', 'ar' => 'الأبواب'],
     'sc_settings' => ['tr' => 'Ayarlar', 'en' => 'Settings', 'ar' => 'الإعدادات'],
-    'langs_title' => ['tr' => 'Üç dilde — Arapçada sağdan sola', 'en' => 'In three languages — right to left in Arabic', 'ar' => 'بثلاث لغات — ومن اليمين إلى اليسار بالعربية'],
-    'langs_text' => ['tr' => 'Arayüz Türkçe, İngilizce ve Arapça. Arapça seçildiğinde bütün uygulama sağdan sola döner; hangi tercümelerin görüneceğini siz seçersiniz.',
-                     'en' => 'The interface speaks Turkish, English and Arabic. Choose Arabic and the whole app turns right to left; you choose which translations to show.',
-                     'ar' => 'الواجهة بالتركية والإنجليزية والعربية؛ وإذا اخترت العربية صار التطبيق كله من اليمين إلى اليسار، وأنت تختار الترجمات التي تظهر.'],
+    'langs_title' => ['tr' => 'On dokuz dilde — Arapça, Farsça ve Urducada sağdan sola', 'en' => 'In nineteen languages — right to left in Arabic, Persian and Urdu', 'ar' => 'بتسع عشرة لغة — ومن اليمين إلى اليسار بالعربية والفارسية والأردية'],
+    'langs_text' => ['tr' => 'Arayüz on dokuz dilde. Arapça, Farsça ya da Urduca seçildiğinde bütün uygulama sağdan sola döner; hangi tercümelerin görüneceğini siz seçersiniz.',
+                     'en' => 'The interface speaks nineteen languages. Choose Arabic, Persian or Urdu and the whole app turns right to left; you choose which translations to show.',
+                     'ar' => 'الواجهة بتسع عشرة لغة؛ وإذا اخترت العربية أو الفارسية أو الأردية صار التطبيق كله من اليمين إلى اليسار، وأنت تختار الترجمات التي تظهر.'],
     'p_offline' => ['tr' => 'İnternetsiz çalışır', 'en' => 'Works offline', 'ar' => 'يعمل دون إنترنت'],
     'p_offline_t' => ['tr' => 'Kitaplar bir kez iner; sonra her şey telefonda.', 'en' => 'The books download once; then everything is on the phone.', 'ar' => 'تُنزَّل الكتب مرة واحدة، ثم يكون كل شيء على الهاتف.'],
     'p_private' => ['tr' => 'Reklam yok, izleme yok', 'en' => 'No ads, no tracking', 'ar' => 'لا إعلانات ولا تتبّع'],
@@ -92,7 +100,9 @@ const T = [
                  'ar' => 'تشترك في نواة واحدة وبيانات واحدة؛ الهاتف للقراءة والبحث، وسطح المكتب يحمل أيضًا أدوات الدرس: الإحصاءات والأنساب والمقارنة والتصدير.'],
     'q5' => ['tr' => 'Sitede arama yapabilir miyim?', 'en' => 'Can I search on this site?', 'ar' => 'هل أستطيع البحث في هذا الموقع؟'],
     'a5' => ['tr' => 'Evet, Kütüphane ve Ara sayfalarında. Uygulamadaki gibi ayrıntılı bir arama yakında gelecek.', 'en' => 'Yes, in the Library and Search pages. A search as detailed as the app\'s is on its way.', 'ar' => 'نعم، في صفحتي المكتبة والبحث، وبحث مفصّل كالذي في التطبيق قادم.'],
-    'made_by' => ['tr' => 'Ankara\'da Bayram Kotan yapıyor', 'en' => 'Made in Ankara by Bayram Kotan', 'ar' => 'صنعه بيرم كوتان في أنقرة'],
+    'made_by' => ['tr' => 'Kotan Tech uygulaması', 'en' => 'An app by Kotan Tech', 'ar' => 'تطبيق من Kotan Tech'],
+    'privacy' => ['tr' => 'Gizlilik Politikası', 'en' => 'Privacy Policy', 'ar' => 'سياسة الخصوصية'],
+    'terms_of_service' => ['tr' => 'Kullanım Koşulları', 'en' => 'Terms of Service', 'ar' => 'شروط الخدمة'],
     'desk_title' => ['tr' => 'Masaüstü sürümleri', 'en' => 'The desktop editions', 'ar' => 'نسخ سطح المكتب'],
     'desk_lead' => ['tr' => 'Ücretsiz ve açık kaynak (MIT). Windows, macOS ve Linux\'ta; hadisleri, senetleri ve râvileri çalışmak için bütün araçlarla.',
                     'en' => 'Free and open source (MIT). On Windows, macOS and Linux, with every tool for studying hadith, chains and narrators.',
@@ -364,7 +374,7 @@ function lang(): string
 
 function t(string $key, array $vars = []): string
 {
-    $s = T[$key][lang()] ?? T[$key]['en'] ?? $key;
+    $s = T[$key][lang()] ?? T_MORE[lang()][$key] ?? T[$key]['en'] ?? $key;
     foreach ($vars as $k => $v) {
         $s = str_replace('{' . $k . '}', (string) $v, $s);
     }
@@ -376,5 +386,7 @@ function rank_label(?string $scheme, $rank): string
     if ($scheme === null || $rank === null) {
         return '';
     }
-    return RANKS[$scheme][(int) $rank][lang()] ?? '';
+    return RANKS[$scheme][(int) $rank][lang()] ?? RANKS[$scheme][(int) $rank]['en'] ?? '';
 }
+
+require_once __DIR__ . '/i18n_more.php';

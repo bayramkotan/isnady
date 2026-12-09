@@ -50,3 +50,13 @@ document.querySelectorAll('.seg-tabs [data-show]').forEach(function (b) {
     if (first) first.focus();
   };
 })();
+
+// the language picker closes on a click outside it and on Escape
+(function () {
+  var pick = document.querySelector('.lang-pick');
+  if (!pick) return;
+  document.addEventListener('click', function (e) { if (pick.open && !pick.contains(e.target)) pick.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && pick.open) { pick.open = false; pick.querySelector('summary').focus(); }
+  });
+})();
