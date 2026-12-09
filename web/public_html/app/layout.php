@@ -123,7 +123,7 @@ function layout(string $title, string $body, string $active = ''): string
       <li><a href="https://github.com/kotan-tech/isnady-data">isnady-data</a></li>
     </ul></div>
   </div>
-  <div class="wrap foot-base"><span>© {$year} <a href="https://kotan.tech">Kotan Tech</a></span><span class="legal-links"><a href="https://kotan.tech/privacy/isnady.html">{$c('privacy')}</a><a href="https://kotan.tech/terms/isnady.html">{$c('terms_of_service')}</a></span><span>isnady.net {$version}</span></div>
+  <div class="wrap foot-base"><span>© {$year} <a href="https://kotan.tech">Kotan Tech</a></span><span class="legal-links"><a href="/privacy">{$c('privacy')}</a><a href="/terms">{$c('terms_of_service')}</a></span><span>isnady.net {$version}</span></div>
 </footer>
 <script src="/assets/site.js?v={$version}"></script>
 </body>

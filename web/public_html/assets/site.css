@@ -551,6 +551,15 @@ form.inline { display: inline; }
 .sy-list > div { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .sy-list button { padding: 4px 12px; margin: 0; font-size: .85rem; }
 
+/* the terms and the privacy policy */
+.legal { max-width: 68ch; margin: 0 auto; padding: 8px 0 56px; }
+.legal h1 { margin: 24px 0 4px; }
+.legal-date { color: var(--muted); font-size: .9rem; margin: 0 0 8px; }
+.legal section { padding-top: 6px; }
+.legal h2 { font-size: 1.15rem; margin: 26px 0 8px; color: var(--brand); }
+.legal p { line-height: 1.7; margin: 0 0 12px; }
+.legal-more { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .92rem; }
+
 /* footer */
 .foot { margin-top: 0; background: var(--deeper); color: var(--on-deep2); font-size: .92rem; }
 .foot-grid { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 56px; padding-bottom: 40px; }

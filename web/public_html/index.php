@@ -16,6 +16,7 @@ require __DIR__ . '/app/lib.php';
 require __DIR__ . '/app/layout.php';
 require __DIR__ . '/app/pages.php';
 require __DIR__ . '/app/seyyid.php';
+require __DIR__ . '/app/legal.php';
 
 lang();
 $path = trim(rawurldecode(strtok($_SERVER['REQUEST_URI'] ?? '/', '?')), '/');
@@ -25,6 +26,8 @@ try {
     $seyyid = seyyid_route($parts);          // the seyyid lineages need no database (app/seyyid.php)
     if ($seyyid !== null) {
         [$title, $body, $active] = $seyyid;
+    } elseif (in_array($parts, [['privacy'], ['terms'], ['privacy.html'], ['terms.html']], true)) {
+        [$title, $body, $active] = page_legal(str_starts_with($parts[0], 'privacy') ? 'privacy' : 'terms');   // no database
     } elseif ($parts === ['desktop']) {
         [$title, $body, $active] = page_desktop();        // the desktop editions need no database
     } elseif (!db() && ($parts[0] ?? '') !== 'download') {
