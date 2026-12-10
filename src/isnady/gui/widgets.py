@@ -415,8 +415,9 @@ class BookPicker(QWidget):
 class GradePicker(QWidget):
     """Choose the grades of the hadith to search (GR-FLT, 2026-10-27: "sadece sahih ya da hasen arayabilirim, ya da
     her ikisi, ya da daha fazlasi"): every grade, or any few ticked — the Sunni grades and the Shia (Imami) ones
-    apart, each in its own scale, never matched to each other. Two choices with them: every grader agrees (else one
-    grader is enough), and al-Bukhari's and Muslim's own hadith counted as sahih (said so on each of them).
+    apart, each in its own scale, never matched to each other. Two choices with them: the hadith the graders differ on
+    taken too (by default every grade a hadith was given is among those ticked, GR-HEAD 0.8.11), and al-Bukhari's and
+    Muslim's own hadith counted as sahih (said so on each of them).
     selected() is [] for every grade."""
 
     changed = Signal()
@@ -426,7 +427,8 @@ class GradePicker(QWidget):
 
         super().__init__(parent)
         self._chosen: set[str] = set()                   # empty: every grade
-        self.every = False
+        # the graders agree (GR-HEAD, 0.8.11): a "da'if" search found hadith another grader called sahih
+        self.every = True
         self.sahihayn = True
         self.button = QPushButton(tr("All grades"))
         self.button.setObjectName("BookPicker")
@@ -443,7 +445,7 @@ class GradePicker(QWidget):
 
     def reset(self) -> None:
         self._chosen = set()
-        self.every = False
+        self.every = True
         self.sahihayn = True
         self._label()
 
@@ -496,11 +498,13 @@ class GradePicker(QWidget):
                 item.setCheckState(0, Qt.CheckState.Checked if code in self._chosen else Qt.CheckState.Unchecked)
             head.setExpanded(True)
         lay.addWidget(tree)
-        every = QCheckBox(tr("Every grader agrees"))
-        every.setChecked(self.every)
-        every.setToolTip(tr("Off: a hadith is found when one of its graders gave a grade ticked.\nOn: only when every "
-                            "grade it was given is among those ticked."))
-        lay.addWidget(every)
+        # ticked: the hadith the graders differ on come too (one grade ticked is enough); else every grade a hadith
+        # was given is among those ticked (GR-HEAD, 0.8.11)
+        differ = QCheckBox(tr("Also the hadith the graders differ on"))
+        differ.setChecked(not self.every)
+        differ.setToolTip(tr("Off: a hadith is found when every grade its graders gave is among those ticked.\nOn: also "
+                             "when only one of its graders gave a grade ticked and another graded it otherwise."))
+        lay.addWidget(differ)
         sahihayn = QCheckBox(tr("Count al-Bukhari's and Muslim's hadith as sahih"))
         sahihayn.setChecked(self.sahihayn)
         sahihayn.setToolTip(tr("No grader grades the hadith of the two Sahihs: they are sahih by their compiler's "
@@ -541,7 +545,7 @@ class GradePicker(QWidget):
                     c = head.child(j)
                     if c.checkState(0) == Qt.CheckState.Checked:
                         picked.add(c.data(0, Qt.ItemDataRole.UserRole))
-            new = (picked, every.isChecked(), sahihayn.isChecked())
+            new = (picked, not differ.isChecked(), sahihayn.isChecked())
             popup.close()
             if new != (self._chosen, self.every, self.sahihayn):
                 self._chosen, self.every, self.sahihayn = new

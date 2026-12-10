@@ -131,7 +131,78 @@ def allowed_ids(conn, wanted, every: bool = False, sahihayn: bool = True) -> set
     return cache.memo(conn, "grade-allowed", (tuple(sorted(wanted)), every, sahihayn), count)
 
 
-def describe_choice(wanted, every: bool = False) -> str:
+# ------------------------------------------------------------------ the grade at the head of a hadith (GR-HEAD, 0.8.11)
+# Bayram, 2026-12-10 (isnady-mobile 0.3.5, then here): "Zayıf hadis aradım, çıkanlardan baktım sahih duruyordu? …
+# Hadisin başında sahih, hasen … olduğu belirtilsin … desktop edition'da da aynı strateji olacak." A hadith is read by
+# what its graders said, each grade of its own road's scale once, the soundest first; when they gave more than one
+# grade it says that they differ, and a search by grade keeps to the hadith whose graders agree unless asked otherwise.
+_ORDER = {code: i for i, (code, _g, _l) in enumerate(SUNNI_FILTERS + SHIA_FILTERS)}
+
+
+def verdict(grades, tradition: str | None, book: str) -> dict:
+    """{"codes": the filter codes of the grades given, each once, soundest first; "differ": more than one;
+    "condition": al-Bukhari's or Muslim's own, which no grader grades (sahih by its compiler's condition);
+    "shia": the Imami scale}. grades: [(grader, grade)] or [grade]."""
+    shia = (tradition or "sunni") == "shia"
+    words = [g[1] if isinstance(g, (tuple, list)) else g for g in grades or []]
+    codes: list[str] = []
+    for w in words:
+        c = code_of(w, tradition)
+        if c and c not in codes:
+            codes.append(c)
+    codes.sort(key=lambda c: _ORDER.get(c, 99))
+    condition = not words and not shia and book in SAHIHAYN
+    if condition:
+        codes = ["sahih"]
+    return {"codes": codes, "differ": len(codes) > 1, "condition": condition, "shia": shia}
+
+
+def verdict_label(v: dict) -> str:
+    """"sahih", "sahih, da'if — the graders differ", "sahih — by its compiler's condition", "not graded"."""
+    from isnady.core.i18n import tr
+
+    labels = {c: l for c, _g, l in SUNNI_FILTERS + SHIA_FILTERS}
+    if not v["codes"]:
+        return tr("not graded")
+    text = ", ".join(tr(labels[c]) for c in v["codes"])
+    if v["differ"]:
+        text += " — " + tr("the graders differ")
+    elif v["condition"]:
+        text += " — " + tr("by its compiler's condition")
+    return text
+
+
+def tradition_of(conn, key: str) -> str:
+    row = conn.execute("SELECT COALESCE(tradition, 'sunni') FROM collections WHERE key = ?", (key,)).fetchone()
+    return row[0] if row else "sunni"
+
+
+def counts(conn) -> dict:
+    """How many hadith of each grade, each road on its own scale: {"sunni": {code: n, "differ": n, "total": n},
+    "shia": {…}} — a hadith counts under its grade when its graders agree, under "differ" when they do not,
+    "ungraded" / "imami-ungraded" when none graded it; al-Bukhari's and Muslim's are sahih by their condition."""
+    from isnady.core import cache
+
+    def count(c):
+        given: dict = {}
+        for hid, grade in c.execute("SELECT hadith_id, grade FROM grades"):
+            given.setdefault(hid, []).append(grade or "")
+        out: dict = {}
+        for hid, key, tradition in c.execute(
+                "SELECT h.id, c.key, COALESCE(c.tradition, 'sunni') FROM hadiths h JOIN collections c ON c.id = h.collection_id"):
+            v = verdict(given.get(hid, []), tradition, key)
+            road = "shia" if v["shia"] else "sunni"
+            what = ("imami-ungraded" if v["shia"] else "ungraded") if not v["codes"] else \
+                v["codes"][0] if len(v["codes"]) == 1 else "differ"
+            box = out.setdefault(road, {})
+            box[what] = box.get(what, 0) + 1
+            box["total"] = box.get("total", 0) + 1
+        return out
+
+    return cache.kept(conn, "grade-counts", count)
+
+
+def describe_choice(wanted, every: bool = True) -> str:
     """"sahih, hasan (Sunni) · sahih (Shia)" — the choice in words."""
     from isnady.core.i18n import tr
 
@@ -142,4 +213,5 @@ def describe_choice(wanted, every: bool = False) -> str:
         if names:
             parts.append(f"{', '.join(names)} ({tr(road)})")
     text = " · ".join(parts)
-    return text + (" — " + tr("every grader agrees") if every and parts else "")
+    # the graders agreeing is the rule (GR-HEAD, 0.8.11); said only when the hadith they differ on are taken too
+    return text + (" — " + tr("also where the graders differ") if not every and parts else "")

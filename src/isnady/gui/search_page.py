@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
 
 from isnady import config
 from isnady.core import books as core_books
+from isnady.core import grades as core_grades
 from isnady.core import isnad as core_isnad
 from isnady.core import narrators as core_narrators
 from isnady.core import recent as core_recent
@@ -108,7 +109,7 @@ class ResultCard(QFrame):
                  people: dict | None = None, score: float | None = None, related: list | None = None,
                  open_book=None, folded: list | None = None, chains: list | None = None,
                  on_person=None, on_name=None, on_end=None, on_languages=None, on_export=None,
-                 verses: list | None = None, on_verse=None) -> None:
+                 verses: list | None = None, on_verse=None, verdict: dict | None = None) -> None:
         super().__init__()
         self.setObjectName("Card")
         # kept for the right-click menu (CTX1): the same actions as the links of the card
@@ -166,6 +167,11 @@ class ResultCard(QFrame):
             view.clicked.connect(lambda: open_chain(result.hadith_id))
             head.addWidget(view)
         box.addLayout(head)
+        if verdict is not None:
+            # what its graders said, at the head of the hadith (GR-HEAD, 0.8.11)
+            from isnady.gui.grade_band import VerdictBand
+
+            box.addWidget(VerdictBand(verdict))
         if related:
             # other narrations of the same hadith (YZ2, takhrij); each number opens that hadith's chain
             groups: dict = {}
@@ -231,18 +237,6 @@ class ResultCard(QFrame):
                 pills.addWidget(pill)
             box.addLayout(pills)
             box.addSpacing(4)
-        elif result.collection_key in ("bukhari", "muslim"):
-            # no grader grades the two Sahihs: their place is said as the rule it is, never as a grader's grade
-            pills = FlowLayout(spacing=6)
-            pill = _label(tr("In the Sahihayn: <b>sahih</b> by its compiler's condition"), "Pill")
-            pill.setTextFormat(Qt.TextFormat.RichText)
-            pill.setToolTip(tr("No grader grades the hadith of the two Sahihs: they are sahih by their compiler's "
-                               "condition and by the community's acceptance of the two books. This is the rule of "
-                               "hadith science, not a grader's grade; each such hadith says so."))
-            pills.addWidget(pill)
-            box.addLayout(pills)
-            box.addSpacing(4)
-
         for text in result.texts:
             self._add_text(box, text, t)
         # the languages shown, chosen where the card is (Bayram, 2026-10-24: "Dil Ayarlar")
@@ -1021,6 +1015,15 @@ class SearchPage(QWidget):
             box.addSpacing(4)
             box.addLayout(examples)
             self._add_recent(box)
+            if kind == "hadith" and hadith:
+                # how many hadith of each grade, each road on its own scale (GR-HEAD, 0.8.11)
+                try:
+                    from isnady.gui.grade_band import GradeCounts
+
+                    box.addSpacing(18)
+                    box.addWidget(GradeCounts(core_grades.counts(self._conn)))
+                except Exception:  # noqa: BLE001 — the start page is drawn without it
+                    pass
         self.body_layout.addWidget(hero)
         self.body_layout.addStretch(1)
 
@@ -1332,7 +1335,10 @@ class SearchPage(QWidget):
                           on_person=self.open_narrator.emit, on_name=self.find_narrator.emit,
                           on_end=lambda node: self.open_tree.emit("quraysh", node),
                           on_languages=self.wants_languages.emit, on_export=self.wants_export.emit,
-                          verses=verses, on_verse=self.open_verse.emit)
+                          verses=verses, on_verse=self.open_verse.emit,
+                          verdict=core_grades.verdict(result.grades,
+                                                      core_grades.tradition_of(self._conn, result.collection_key),
+                                                      result.collection_key))
         card.setProperty("hadith_id", result.hadith_id)
         return card
 

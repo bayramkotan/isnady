@@ -75,8 +75,11 @@ jobs:
           name: app-${{ matrix.os }}
           path: dist-app/*
 
+  # PyPI and npm only from bayramkotan/isnady (2026-12-10): the Kotan Tech mirror builds and makes its own GitHub
+  # Release, and publishes nothing
   publish:
     needs: [python, desktop]
+    if: github.repository_owner == 'bayramkotan'
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
@@ -89,7 +92,9 @@ jobs:
       - uses: pypa/gh-action-pypi-publish@release/v1
 
   github-release:
-    needs: publish
+    needs: [python, desktop, publish]
+    # after PyPI on bayramkotan; on the mirror, where nothing is published, after the builds
+    if: ${{ !cancelled() && needs.python.result == 'success' && needs.desktop.result == 'success' && (needs.publish.result == 'success' || (needs.publish.result == 'skipped' && github.repository_owner != 'bayramkotan')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -114,7 +119,7 @@ jobs:
   npm:
     # after PyPI, so npm never carries a version PyPI does not; alone when the workflow is run by hand
     needs: publish
-    if: ${{ always() && (github.event_name == 'workflow_dispatch' || needs.publish.result == 'success') }}
+    if: ${{ always() && github.repository_owner == 'bayramkotan' && (github.event_name == 'workflow_dispatch' || needs.publish.result == 'success') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

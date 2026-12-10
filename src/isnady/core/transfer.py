@@ -284,7 +284,7 @@ def search_method(conn: sqlite3.Connection, query: str, filters: dict | None) ->
     out = {"words": query, "match": f.get("mode") or "all", "whole_words": bool(f.get("whole_words")),
            "books": f.get("collections") or "all", "languages": f.get("languages") or "all"}
     if f.get("grades"):
-        out["grades"] = core_grades.describe_choice(f["grades"], f.get("every_grader", False))
+        out["grades"] = core_grades.describe_choice(f["grades"], f.get("every_grader", True))
         out["sahihayn_counted_sahih"] = bool(f.get("sahihayn", True)) and "sahih" in f["grades"]
     if f.get("chapters"):
         names = []

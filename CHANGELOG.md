@@ -3,6 +3,25 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.11] — 2026-12-11
+
+- **The grade at the head of every hadith (GR-HEAD; Bayram, 2026-12-10: "Zayıf hadis aradım, çıkanlardan baktım
+  sahih duruyordu? … Hadisin başında sahih, hasen … olduğu belirtilsin … desktop edition'da da aynı strateji
+  olacak").** Each card — Search, Books, Companions, Written sources — begins with what its graders said: one pill per
+  grade of its road's scale, the soundest first, in the colours of the Statistics page, with "the graders differ"
+  when they gave more than one grade, "sahih by its compiler's condition" on al-Bukhari's and Muslim's own, and
+  "Imami scale" on the Shia books. Each grader's own words stay under the chain. `core.grades.verdict`,
+  `verdict_label`; `iy search` prints a "grade:" line under each hadith.
+- **A grade chosen is the grade the graders give it.** A search for da'if found every hadith one grader called da'if,
+  also the 6,104 Sunni hadith another grader called sahih or hasan. Now every grade a hadith was given must be among
+  those chosen (`SearchQuery.every_grader` is True by default); "Also the hadith the graders differ on" in the Grade
+  list (`iy search --differ`, `iy export --differ`) brings those back. `--every-grader` stays for old scripts.
+- **How many hadith of each grade.** The Search page's start shows, for the Sunni books and for the Shia books on the
+  Imami scale, how many hadith are sahih, hasan, da'if …, how many the graders differ on and how many are not graded,
+  in a bar and in numbers with their share (`core.grades.counts`, kept while the database is unchanged).
+- **PyPI and npm only from bayramkotan/isnady.** The release workflow publishes only there; the Kotan Tech mirror
+  builds the applications and makes its own GitHub Release, and publishes nothing.
+
 ## [0.8.10] — 2026-12-05
 
 - **al-Hakim's "he told it to us" (isnady-isnad-22; Bayram, 2026-12-05: "todo'da ne varsa hepsini çöz").** A word of

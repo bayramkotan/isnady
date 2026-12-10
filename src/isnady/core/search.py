@@ -210,7 +210,8 @@ class SearchQuery:
     collections: list[str] = field(default_factory=list)   # collection keys; empty = all
     languages: list[str] = field(default_factory=list)     # language names; empty = all
     grades: list[str] = field(default_factory=list)        # grade codes (core.grades.FILTER_CODES); empty = all
-    every_grader: bool = False            # with grades: each grade the hadith was given among those chosen
+    every_grader: bool = True             # with grades: each grade the hadith was given among those chosen (the
+                                          # graders agree, GR-HEAD 0.8.11); False also takes those they differ on
     sahihayn: bool = True                 # with grades: al-Bukhari's and Muslim's own hadith count as sahih
     chapters: list[int] = field(default_factory=list)      # chapter ids (work_nodes): only the hadith in them
     limit: int = 25

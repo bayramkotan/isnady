@@ -1052,7 +1052,7 @@ def cmd_search(args) -> int:
     q = core_search.SearchQuery(
         text=" ".join(args.words), mode=args.mode, whole_words=args.whole_words,
         collections=args.book or [], languages=args.language or [], limit=args.limit, offset=args.offset,
-        grades=args.grade or [], every_grader=args.every_grader, sahihayn=not args.no_sahihayn,
+        grades=args.grade or [], every_grader=not args.differ, sahihayn=not args.no_sahihayn,
     )
     chapters = _chapters(conn, args.chapter)
     if chapters is None:
@@ -1062,20 +1062,24 @@ def cmd_search(args) -> int:
     if chapters and not q.collections:
         q.collections = sorted({c["book"] for c in chapters})
     page = core_search.search(conn, q)
+    from isnady.core import grades as core_grades
+
+    # what the graders said of each hadith, at its head (GR-HEAD, 0.8.11)
+    verdicts = {r.hadith_id: core_grades.verdict(r.grades, core_grades.tradition_of(conn, r.collection_key),
+                                                 r.collection_key) for r in page.results}
     conn.close()
     print(f"{page.total} hadith found in {page.elapsed_ms} ms"
           f"{'' if page.used_index else ' (no FTS5 index available; slower scan)'}")
     for c in chapters:
         print(f"in: {c['book']} › {c['label'] + '. ' if c['label'] else ''}{c['title']}")
     if q.grades:
-        from isnady.core import grades as core_grades
-
         print(f"grades: {core_grades.describe_choice(q.grades, q.every_grader)} — "
               f"{page.before_grades} found by the words in all")
     if page.spellings:
         print(f"near spellings: {core_search.spellings_text(page.spellings)}")
     for r in page.results:
         print(f"\n{r.collection_name} #{r.number}")
+        print("  grade: " + core_grades.verdict_label(verdicts[r.hadith_id]))
         if r.grades:
             print("  grades: " + "; ".join(f"{g}: {v}" for g, v in r.grades))
         elif q.grades and q.sahihayn and r.collection_key in ("bukhari", "muslim"):
@@ -1117,7 +1121,7 @@ def _search_meaning(conn, args) -> int:
 
     q = core_search.SearchQuery(text=" ".join(args.words), collections=args.book or [],
                                 languages=args.language or [], limit=args.limit, offset=args.offset,
-                                grades=args.grade or [], every_grader=args.every_grader,
+                                grades=args.grade or [], every_grader=not args.differ,
                                 sahihayn=not args.no_sahihayn)
     chapters = _chapters(conn, args.chapter)
     if chapters is None:
@@ -2639,7 +2643,7 @@ def cmd_export(args) -> int:
             return 1
         search_filters = {"collections": args.search_book or sorted({c["book"] for c in chapters}),
                           "languages": args.language or [], "grades": args.grade or [],
-                          "every_grader": args.every_grader, "sahihayn": not args.no_sahihayn,
+                          "every_grader": not args.differ, "sahihayn": not args.no_sahihayn,
                           "chapters": [c["id"] for c in chapters]}
     try:
         several = kind in ("book", "network", "profile") and len(args.target) > 1 or \
@@ -2862,10 +2866,12 @@ def build_parser() -> argparse.ArgumentParser:
     se.add_argument("--grade", action="append", choices=FILTER_CODES, metavar="GRADE",
                     help="only hadith of this grade (repeatable: --grade sahih --grade hasan). Sunni books: sahih, "
                          "hasan, daif, very-weak, fabricated, ungraded. Shia books, in their own scale: imami-sahih, "
-                         "imami-hasan, muwaththaq, imami-daif, imami-ungraded. A hadith passes when one of its "
-                         "graders gave a grade chosen")
+                         "imami-hasan, muwaththaq, imami-daif, imami-ungraded. A hadith passes when every grade "
+                         "its graders gave is among those chosen")
+    se.add_argument("--differ", action="store_true",
+                    help="with --grade: also the hadith whose graders differ (one of its grades chosen is enough)")
     se.add_argument("--every-grader", action="store_true",
-                    help="with --grade: only when every grade the hadith was given is among those chosen")
+                    help="with --grade: every grade among those chosen (the default since 0.8.11; kept for old scripts)")
     se.add_argument("--no-sahihayn", action="store_true",
                     help="with --grade sahih: leave out the hadith of al-Bukhari and Muslim, which no grader grades "
                          "(by default they count as sahih: by their compiler's condition and the community's "
@@ -3066,7 +3072,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     ex.add_argument("--grade", action="append", choices=_GRADES, metavar="GRADE",
                     help="search: only hadith of this grade, as iy search --grade (repeatable)")
-    ex.add_argument("--every-grader", action="store_true", help="search: every grade among those chosen")
+    ex.add_argument("--differ", action="store_true", help="search: also the hadith whose graders differ")
+    ex.add_argument("--every-grader", action="store_true", help="search: every grade among those chosen (the default)")
     ex.add_argument("--no-sahihayn", action="store_true", help="search: al-Bukhari's and Muslim's not counted sahih")
     ex.add_argument("--in-chapter", action="append", metavar="BOOK:CHAPTER",
                     help="search: only in this chapter, as iy search --chapter (repeatable)")
