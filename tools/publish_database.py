@@ -11,6 +11,10 @@
     repository, so they are kept with the data and never computed again for the same data;
   * database.json describes the zip: date, schema, size, sha256, books, hadith, texts, narrators.
 
+Every hadith book and rijal work of the catalog must be in the database first (Bayram, 2026-12-10: the ready
+database of 2026-11-29 held 36 books, the catalog 43 and 5 rijal works, and the phone showed the others as
+missing). The missing ones are named with the command that imports each; --allow-missing publishes without them.
+
 Settings, window state and your list of sources and repositories are personal and are not copied.
 """
 
@@ -37,10 +41,27 @@ def _own_keys(repo: Path) -> set[str]:
     return {entry_from_catalog(raw, own, "").source_key for raw in cat.get("entries", []) + cat.get("library", [])}
 
 
+def _missing(repo: Path, keys: set[str]) -> list[tuple[str, str]]:
+    """The catalog's hadith books and rijal works not in this database: (catalog id, title)."""
+    from isnady.core import repositories
+    from isnady.core.catalog import entry_from_catalog
+
+    cat = json.loads((repo / "catalog.json").read_text(encoding="utf-8"))
+    own = repositories.find(repositories.DEFAULT_ID)
+    out = []
+    for raw in cat.get("entries", []):
+        e = entry_from_catalog(raw, own, "")
+        if e.kind in ("hadith", "rijal") and e.source_key not in keys:
+            out.append((e.id, e.title))
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("repo", help="the isnady-data folder (a git clone)")
     ap.add_argument("--data", help="isnady's data folder (default: the one isnady uses on this computer)")
+    ap.add_argument("--allow-missing", action="store_true",
+                    help="publish even when books or rijal works of the catalog are not in the database")
     a = ap.parse_args()
     sys.path.insert(0, str(ROOT / "src"))
     from isnady.data import db
@@ -52,6 +73,17 @@ def main() -> int:
     if not source.exists():
         print(f"No database in {data}", file=sys.stderr)
         return 1
+    # every book of the catalog first: a ready database without some of them looks to the apps like a list with holes
+    have = sqlite3.connect(source)
+    keys = {k for (k,) in have.execute("SELECT key FROM sources")}
+    have.close()
+    gaps = _missing(repo, keys)
+    if gaps and not a.allow_missing:
+        print(f"{len(gaps)} source(s) of the catalog are not in {source}; import them first:", file=sys.stderr)
+        for entry_id, title in gaps:
+            print(f"  iy catalog import {entry_id}    # {title}", file=sys.stderr)
+        print("or publish without them: --allow-missing", file=sys.stderr)
+        return 3
     release = repo / "release"
     release.mkdir(parents=True, exist_ok=True)
     stamp = date.today().isoformat()
