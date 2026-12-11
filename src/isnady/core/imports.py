@@ -109,11 +109,19 @@ def run_import(conn: sqlite3.Connection, request: ImportRequest,
             _running([request.name or request.location]):
         report = importer.run(conn, source, request.options, progress=say)
         t.note = f"{getattr(report, 'hadith', '')} hadith, {getattr(report, 'texts', '')} texts".strip(", ")
+    from isnady.core import packs
+
+    packs.forget(conn)                  # read here: the database no longer has the packs' ids alone
+    return report, finish(conn, say)
+
+
+def finish(conn: sqlite3.Connection, progress: Callable[[str], None] | None = None) -> dict:
+    """The derived tables brought up to date after an import (of raw files or of packs). Returns narrator stats."""
+    say = progress or (lambda _m: None)
     db.cleanup(conn)
     core_search.ensure_index(conn, progress=say)
     core_isnad.ensure_isnads(conn, progress=say)
-    narrators = core_narrators.link_narrators(conn, progress=say)
-    return report, narrators
+    return core_narrators.link_narrators(conn, progress=say)
 
 
 def remove_source(conn: sqlite3.Connection, key: str) -> bool:
@@ -144,11 +152,11 @@ def run_many(conn: sqlite3.Connection, requests: list[tuple[str, ImportRequest]]
         fetch.forget_prefetched()
     for label, why in failed:
         log.get("import").warning("⚠ %s: %s", label, why)
-    db.cleanup(conn)
-    core_search.ensure_index(conn, progress=say)
-    core_isnad.ensure_isnads(conn, progress=say)
-    narrators = core_narrators.link_narrators(conn, progress=say)
-    return imported, failed, narrators
+    if imported:
+        from isnady.core import packs
+
+        packs.forget(conn)
+    return imported, failed, finish(conn, say)
 
 
 AHEAD = 3          # books downloaded ahead of the one being written (their files are held in memory until then)

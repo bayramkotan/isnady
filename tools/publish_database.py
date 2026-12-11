@@ -62,6 +62,30 @@ def _missing(repo: Path, keys: set[str]) -> list[tuple[str, str]]:
     return out
 
 
+def _missing_languages(repo: Path, conn: sqlite3.Connection) -> dict[str, list[str]]:
+    """The translations the catalog offers for each hadith book that this database lacks: {language code: [books]}.
+    The packs carry only what the database has (2026-12-11: most books with three languages of nine)."""
+    from isnady.core import repositories
+    from isnady.core.catalog import code_for, entry_from_catalog
+
+    cat = json.loads((repo / "catalog.json").read_text(encoding="utf-8"))
+    own = repositories.find(repositories.DEFAULT_ID)
+    out: dict[str, list[str]] = {}
+    for raw in cat.get("entries", []):
+        e = entry_from_catalog(raw, own, "")
+        if e.kind != "hadith" or not e.book or not e.languages:
+            continue
+        have = {code_for(lang) for (lang,) in conn.execute(
+            "SELECT DISTINCT e.language FROM editions e JOIN collections c ON c.id = e.collection_id "
+            "JOIN sources s ON s.id = e.source_id WHERE c.key = ? AND s.key = ?", (e.book, e.source_key))}
+        if not have:
+            continue
+        for code in e.languages:
+            if code_for(code) not in have:
+                out.setdefault(code, []).append(e.book)
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("repo", help="the isnady-data folder (a git clone)")
@@ -91,6 +115,17 @@ def main() -> int:
             print(f"  iy catalog import {entry_id}    # {title}", file=sys.stderr)
         print("or publish without them: --allow-missing", file=sys.stderr)
         return 3
+    # the translations: published only when they are in the database (a warning, not a stop)
+    have = sqlite3.connect(source)
+    lacking = _missing_languages(repo, have)
+    have.close()
+    if lacking:
+        n = sum(len(v) for v in lacking.values())
+        print(f"WARNING: {n} translation(s) the catalog offers are not in {source}; the packs and the ready database "
+              "will not have them. To add them first:", file=sys.stderr)
+        print(f"  iy catalog languages add {' '.join(sorted(lacking))}", file=sys.stderr)
+        for code in sorted(lacking):
+            print(f"    {code}: {', '.join(lacking[code])}", file=sys.stderr)
     release = repo / "release"
     release.mkdir(parents=True, exist_ok=True)
     stamp = date.today().isoformat()

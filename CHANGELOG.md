@@ -3,7 +3,26 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
-## [Unreleased]
+## [0.8.12] — 2026-12-11
+
+- **Books as prepared packs (PACKS; Bayram, 2026-12-11: "default olarak işlenmiş bilgi olsun, tabi ayarlar altında
+  olsun, kullanıcı mobile'daki gibi değiştirebilsin").** A hadith book of isnady-data now comes as the pack
+  tools/build_packs.py cut from the ready database: its chains already split and its narrators already identified on
+  the publisher's computer. This computer only adds the rows — Sahih al-Bukhari with its Turkish translation in 4
+  seconds instead of minutes. Settings → Data sources → How the books come: Prepared packs (fast), the default, or
+  Raw books, read on this computer, as before (`iy config set sources.fetch raw`). core.packs: an empty database, or
+  one made from packs of the same date, takes the rows with their own ids; a database read here from raw files gets
+  them matched by key (sources, narrators, books, hadith by book and number, translations by source and key) under
+  its own ids, the chains only for hadith that have none. When the narrators would be found otherwise here (another
+  matcher, the guesses on, rules of one's own, a narrator this database lacks) the new chains' narrators are looked
+  for here. A book of another repository, your own file, a translation not packed or a book update is read from its
+  files as before; after that the database no longer has the packs' ids (core_meta pack_build goes) and later packs
+  are matched by key. Import all, a single book and Add a language to every book all use the packs.
+- **publish_database warns about missing translations:** the translations the catalog offers that the database
+  lacks are listed, with the `iy catalog languages add …` that brings them, since the packs carry only what the
+  database has.
+- **Kotan Tech as the author:** LICENSE, the package's author and the About window name Kotan Tech (Bayram, 2026-12-11:
+  "Kotan Tech olsun"). Eight new words, and the About line, in the 26 languages of the interface.
 
 - **Packs: the ready database cut into one pack for the narrators, one for each book and one for each translation
   (tools/build_packs.py; Bayram, 2026-12-11: "o işlenmiş data serverda olsa her bir kitap için ve topyekûn toplam

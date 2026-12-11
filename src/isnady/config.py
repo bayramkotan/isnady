@@ -81,6 +81,7 @@ def defaults() -> dict:
          "view.content_languages": "",        # the hadith texts shown, by language, comma-separated; empty: all
          "view.language_order": "",           # the languages after Arabic, in the order chosen; empty: A to Z
          "sources.repository": "",            # the data repository chosen (core.repositories); empty: isnady's own
+         "sources.fetch": "packs",            # how the books come: "packs" (prepared, core.packs) or "raw" (read here)
          "books.disabled": "",                # collections switched off (core.books), comma-separated keys
          "books.enabled": "",                 # second editions switched on (core.books), comma-separated keys
          "view.other_languages": "fold",      # texts in languages not chosen: "fold" behind an arrow, or "omit"
@@ -179,6 +180,11 @@ def validate(key: str, value):
     if key == "view.other_languages":
         if value not in ("fold", "omit"):
             raise ConfigError("view.other_languages must be fold or omit")
+        return value
+    if key == "sources.fetch":
+        value = str(value).strip().lower()
+        if value not in ("packs", "raw"):
+            raise ConfigError("sources.fetch is packs or raw")
         return value
     if key == "sources.repository":
         return re.sub(r"[^a-z0-9._-]", "", str(value).strip().lower())

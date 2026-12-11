@@ -17,9 +17,11 @@ import sqlite3
 import uuid
 from dataclasses import asdict, dataclass, field
 
-from isnady.core.imports import ImportRequest, remove_source, run_import, run_many
+from isnady.core import packs
+from isnady.core.imports import ImportRequest, finish, remove_source, run_import, run_many
 from isnady.data import db
 from isnady.data.fetch import Auth, ResourceError
+from isnady.data.importers.base import ImportReport
 from isnady.data.paths import data_dir
 from isnady.core.i18n import N_, tr
 
@@ -273,11 +275,25 @@ def import_all(conn: sqlite3.Connection, languages: dict[str, list[str]] | list[
     everything = builtin_entries()
     entries = sorted([e for e in everything if e.kind != "quran"], key=lambda e: KIND_ORDER.index(e.kind)
                      if e.kind in KIND_ORDER else len(KIND_ORDER))
+    def langs_of(e):
+        return languages.get(e.id) if isinstance(languages, dict) else languages
+
+    plans = [p for p in (packs.plan(e, langs_of(e)) for e in entries) if p is not None]
+    imported, _failed_packs, core_added = packs.import_books(conn, plans, progress) if plans else ([], [], False)
+    by_packs = {label for label, _r in imported}
     requests = []
     for e in entries:
-        langs = languages.get(e.id) if isinstance(languages, dict) else languages
-        requests.append((e.title, request_for(e, langs)))
-    imported, failed, narrators = run_many(conn, requests, progress)
+        if e.title in by_packs:
+            continue
+        if core_added and e.kind != "hadith" and status(conn, e)["imported"]:
+            imported.append((e.title, ImportReport(source_key=e.source_key)))     # it came with the narrators
+            continue
+        requests.append((e.title, request_for(e, langs_of(e))))
+    if requests:
+        more, failed, narrators = run_many(conn, requests, progress)
+        imported += more
+    else:
+        failed, narrators = [], finish(conn, progress)
     # a repository's own copy not reachable (not published yet, offline mirror): the origin, once more
     by_title = {e.title: e for e in entries}
     retry = [(label, request_for(by_title[label], languages.get(by_title[label].id) if isinstance(languages, dict)
@@ -306,6 +322,14 @@ def import_entry(conn: sqlite3.Connection, entry: Entry, languages: list[str] | 
                  auth: Auth | None = None, progress=None):
     if entry.kind == "quran":
         return _import_quran(languages, progress)
+    plan = packs.plan(entry, languages)
+    if plan is not None:                      # prepared on the publisher's computer (sources.fetch = packs)
+        done, _failed, _core = packs.import_books(conn, [plan], progress)
+        if done:
+            narrators = finish(conn, progress)
+            _set_tradition(conn, entry)
+            remember(conn, [entry])
+            return done[0][1], narrators
     # a user's own file: its language comes from the file itself, never from our defaults (request_for)
     try:
         try:
@@ -549,19 +573,27 @@ def language_overview(conn: sqlite3.Connection) -> list[dict]:
 def add_languages(conn: sqlite3.Connection, codes: list[str], progress=None):
     """Import these languages in every imported book of the repository that offers them; the languages a book has
     stay. Returns run_many's (imported, failed, narrators)."""
-    requests = []
+    asked = []
     for e in builtin_entries():
         if e.kind != "hadith" or not e.book or not e.languages or not status(conn, e)["imported"]:
             continue
         wanted = [c for c in codes if c in e.languages]
         if wanted:
-            requests.append((e.title, request_for(e, wanted)))
-    if not requests:
+            asked.append((e, wanted))
+    if not asked:
         return [], [], {}
-    result = run_many(conn, requests, progress)
+    plans = [p for p in (packs.plan(e, w) for e, w in asked) if p is not None]
+    imported, _f, _c = packs.import_books(conn, plans, progress) if plans else ([], [], False)
+    by_packs = {label for label, _r in imported}
+    requests = [(e.title, request_for(e, w)) for e, w in asked if e.title not in by_packs]
+    if requests:
+        more, failed, narrators = run_many(conn, requests, progress)
+        imported += more
+    else:
+        failed, narrators = [], finish(conn, progress)
     for e in builtin_entries():
         _set_tradition(conn, e)
-    return result
+    return imported, failed, narrators
 
 
 def remove_languages(conn: sqlite3.Connection, codes: list[str]) -> int:

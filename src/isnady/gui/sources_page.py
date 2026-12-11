@@ -11,6 +11,7 @@ reads chains and identifies narrators afterwards, exactly as `iy catalog import`
 
 from PySide6.QtCore import QThread, Qt, Signal
 from PySide6.QtWidgets import (
+    QButtonGroup,
     QCheckBox,
     QComboBox,
     QDialog,
@@ -25,6 +26,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QProgressBar,
     QPushButton,
+    QRadioButton,
     QVBoxLayout,
     QWidget,
 )
@@ -308,6 +310,7 @@ class SourcesPage(QWidget):
             intro.setWordWrap(True)
             self.box.addWidget(intro)
             self.box.addWidget(self._repo_card())
+            self.box.addWidget(self._fetch_card())
             self.box.addWidget(self.bar)
             self.box.addWidget(self.status)
             try:
@@ -610,6 +613,45 @@ class SourcesPage(QWidget):
             row.addWidget(b)
             self._buttons.append(b)
         box.addWidget(bar)
+        return card
+
+    def _fetch_card(self) -> QFrame:
+        """How the books come (0.8.12): prepared packs, or the raw files read and processed here (sources.fetch;
+        Bayram, 2026-12-11: "default olarak işlenmiş bilgi olsun, tabi ayarlar altında olsun")."""
+        from isnady import config
+        from isnady.core import packs
+
+        card = QFrame()
+        card.setObjectName("Card")
+        box = QVBoxLayout(card)
+        box.setContentsMargins(18, 12, 18, 12)
+        box.setSpacing(6)
+        title = QLabel(tr("How the books come"))
+        title.setObjectName("CardTitle")
+        title.setFont(theme.reading_font(13.5, bold=True))
+        box.addWidget(title)
+        group = QButtonGroup(card)
+        now = packs.mode()
+        for value, label, sub in (
+                ("packs", tr("Prepared packs (fast)"),
+                 tr("Each book comes prepared by isnady-data: its chains read, its narrators identified. This "
+                    "computer only adds it — seconds, not minutes. Other repositories and your own files are still "
+                    "read here.")),
+                ("raw", tr("Raw books, read on this computer"),
+                 tr("Each book is read on this computer: its chains split and its narrators identified here. "
+                    "Slower; the same result."))):
+            radio = QRadioButton(label)
+            radio.setChecked(now == value)
+            radio.setCursor(Qt.CursorShape.PointingHandCursor)
+            radio.toggled.connect(lambda on, v=value: on and config.set("sources.fetch", v))
+            group.addButton(radio)
+            box.addWidget(radio)
+            note = QLabel(sub)
+            note.setObjectName("Caption")
+            note.setWordWrap(True)
+            note.setContentsMargins(26, 0, 0, 4)
+            box.addWidget(note)
+        self._fetch_group = group
         return card
 
     def _card(self, conn, entry: catalog.Entry) -> QFrame:

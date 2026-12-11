@@ -125,7 +125,7 @@ def about(parent) -> InfoDialog:
     return InfoDialog(parent, tr("About isnady"), f"""
 <p><span style='font-size:15pt'>isnady {__version__}</span><br>
 {tr("Hadith search built around the isnad, the chain of transmission.")}</p>
-<p>{tr("By Bayram Kotan.")} <a href="{REPO_URL}">GitHub</a>, <a href="{PYPI_URL}">PyPI</a>,
+<p>{tr("By Kotan Tech.")} <a href="{REPO_URL}">GitHub</a>, <a href="{PYPI_URL}">PyPI</a>,
 <a href="{ISSUES_URL}">{tr("report an issue")}</a>.</p>
 <table>
 <tr><td {cell}>Python</td><td>{platform.python_version()} ({html.escape(sys.platform)})</td></tr>
