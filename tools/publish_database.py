@@ -9,7 +9,13 @@
     file (GitHub takes at most 100 MB a file), so it is published as a Release of isnady-data;
   * every saved computation (derived/*.json: statistics, models, laboratory …) is copied into derived/ of the
     repository, so they are kept with the data and never computed again for the same data;
-  * database.json describes the zip: date, schema, size, sha256, books, hadith, texts, narrators.
+  * database.json describes the zip: date, schema, size, sha256, books, hadith, texts, narrators;
+  * the same database cut into packs (tools/build_packs.py): one for the narrators, one for each book, one for each
+    translation of a book — the apps add a book's rows instead of reading the book again (Bayram, 2026-12-11:
+    "o işlenmiş data serverda olsa her bir kitap için ve topyekûn toplam için ayrı bir data"); release/packs/ and
+    packs.json, checked against the database before anything is zipped. The ready database carries the date of
+    its packs (core_meta "pack_build"): a phone with it can add a book's translation as a pack. --no-packs leaves
+    them out.
 
 Every hadith book and rijal work of the catalog must be in the database first (Bayram, 2026-12-10: the ready
 database of 2026-11-29 held 36 books, the catalog 43 and 5 rijal works, and the phone showed the others as
@@ -62,6 +68,7 @@ def main() -> int:
     ap.add_argument("--data", help="isnady's data folder (default: the one isnady uses on this computer)")
     ap.add_argument("--allow-missing", action="store_true",
                     help="publish even when books or rijal works of the catalog are not in the database")
+    ap.add_argument("--no-packs", action="store_true", help="the ready database alone, without the packs")
     a = ap.parse_args()
     sys.path.insert(0, str(ROOT / "src"))
     from isnady.data import db
@@ -117,7 +124,31 @@ def main() -> int:
             "hadith": one("SELECT COUNT(*) FROM hadiths"), "texts": one("SELECT COUNT(*) FROM texts"),
             "narrators": one("SELECT COUNT(*) FROM persons"), "grades": one("SELECT COUNT(*) FROM grades"),
             "sources": [k for (k,) in conn.execute("SELECT key FROM sources ORDER BY key")]}
+    # the date of the packs cut from this database: they fit it, and only it
+    conn.execute("INSERT OR REPLACE INTO core_meta (key, value) VALUES ('pack_build', ?)", (stamp,))
+    conn.commit()
     conn.close()
+
+    if not a.no_packs:
+        sys.path.insert(0, str(ROOT / "tools"))
+        import build_packs
+
+        base = f"https://github.com/bayramkotan/isnady-data/releases/download/db-{stamp}/"
+        print("Cutting it into packs …")
+        packs = build_packs.build(copy, release / "packs", stamp, base)
+        print("Checking the packs against the database …")
+        first = next(iter(packs["books"]), None)
+        if not build_packs.check(copy, release / "packs") or (first and not build_packs.check(copy, release / "packs",
+                                                                                             [first])):
+            print("The packs do not give the same database; nothing is published", file=sys.stderr)
+            return 4
+        packs["mirrors"] = {"kotan-tech": f"https://github.com/kotan-tech/isnady-data/releases/download/db-{stamp}/",
+                            "isnady.net": "https://isnady.net/data/packs/"}
+        (repo / "packs.json").write_text(json.dumps(packs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        size = packs["core"]["size"] + sum(b["size"] + sum(x["size"] for x in b["languages"].values())
+                                           for b in packs["books"].values())
+        print(f"packs: {1 + sum(1 + len(b['languages']) for b in packs['books'].values())} files, "
+              f"{size / 1e6:,.0f} MB in all (release/packs/, packs.json)")
 
     target = release / f"isnady-db-{stamp}.zip"
     print(f"Zipping {copy.stat().st_size / 1e6:,.0f} MB …")

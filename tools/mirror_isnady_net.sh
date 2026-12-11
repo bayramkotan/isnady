@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# isnady.net as the second download server of isnady-mobile (Settings, Download server): a copy of isnady-data's
+# ready database in the site's public_html/data, with a database.json whose url names the zip beside it, and of its
+# packs (tools/build_packs.py) in public_html/data/packs, with a packs.json whose base is that folder.
+# Run on the server (Hostinger), or from a computer through ssh:
+#
+#     ssh -p 65002 u947586552@82.25.96.82 'bash -s' < tools/mirror_isnady_net.sh
+#
+# Only a newer isnady-data date is downloaded again; the zip is checked against isnady-data's sha256 before it is
+# offered, and the older zips are removed. update_site.sh copies files into public_html without deleting, so data/ stays.
+set -euo pipefail
+
+INFO_URL="${ISNADY_DB_INFO:-https://raw.githubusercontent.com/kotan-tech/isnady-data/main/database.json}"
+if [ -n "${ISNADY_WEB_ROOT:-}" ]; then SITE="$ISNADY_WEB_ROOT"
+elif [ -d "$HOME/domains/isnady.net/public_html" ]; then SITE="$HOME/domains/isnady.net/public_html"
+else SITE="$HOME/public_html"; fi
+OUT="$SITE/data"
+PHP="${PHP:-php}"
+
+mkdir -p "$OUT"
+cd "$OUT"
+curl -fsSL "$INFO_URL" -o database.json.src
+field() { "$PHP" -r '$d=json_decode(file_get_contents($argv[1]),true); echo $d[$argv[2]] ?? "";' "$1" "$2"; }
+url=$(field database.json.src url)
+sha=$(field database.json.src sha256)
+file=$(field database.json.src file)
+date=$(field database.json.src date)
+[ -n "$file" ] || file=$(basename "$url")
+
+if [ -f "$file" ] && echo "$sha  $file" | sha256sum -c --quiet - 2>/dev/null; then
+    echo "isnady.net already has $file"
+else
+    echo "downloading $file from isnady-data"
+    curl -fL --retry 3 -C - "$url" -o "$file.part"
+    echo "$sha  $file.part" | sha256sum -c -
+    mv -f "$file.part" "$file"
+fi
+
+# the same database.json, its url the zip beside it (isnady-core resolves it against the database.json's address)
+"$PHP" -r '$d=json_decode(file_get_contents($argv[1]),true); $d["url"]=$argv[2]; $d["mirror"]="isnady.net";
+  file_put_contents($argv[3], json_encode($d, JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE)."\n");' \
+  database.json.src "$file" database.json.new
+mv -f database.json.new database.json
+rm -f database.json.src
+for old in isnady-db-*.zip; do
+    [ "$old" = "$file" ] || rm -f "$old"
+done
+# no listing of the folder
+[ -f index.html ] || : > index.html
+echo "isnady.net serves the ready database of $date: https://isnady.net/data/database.json"
+
+# ---- the packs: each file of packs.json, checked against its sha256; the ones no longer listed removed
+PACKS_URL="${ISNADY_PACKS_INFO:-${INFO_URL%/database.json}/packs.json}"
+if curl -fsSL "$PACKS_URL" -o packs.json.src; then
+    mkdir -p packs
+    [ -f packs/index.html ] || : > packs/index.html
+    base=$(field packs.json.src base)
+    "$PHP" -r '$d=json_decode(file_get_contents($argv[1]),true); $f=[$d["core"]];
+      foreach($d["books"] as $b){ $f[]=$b; foreach($b["languages"] as $l){ $f[]=$l; } }
+      foreach($f as $x){ echo $x["file"]," ",$x["sha256"],"\n"; }' packs.json.src > packs.list
+    got=0
+    while read -r name sum; do
+        if [ -f "packs/$name" ] && echo "$sum  packs/$name" | sha256sum -c --quiet - 2>/dev/null; then continue; fi
+        curl -fsSL --retry 3 "$base$name" -o "packs/$name.part"
+        echo "$sum  packs/$name.part" | sha256sum -c --quiet -
+        mv -f "packs/$name.part" "packs/$name"
+        got=$((got + 1))
+    done < packs.list
+    for old in packs/pack-*.zip; do
+        [ -e "$old" ] || continue
+        grep -q "^$(basename "$old") " packs.list || rm -f "$old"
+    done
+    "$PHP" -r '$d=json_decode(file_get_contents($argv[1]),true); $d["base"]="packs/"; $d["mirror"]="isnady.net";
+      file_put_contents($argv[2], json_encode($d, JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE)."\n");' \
+      packs.json.src packs.json.new
+    mv -f packs.json.new packs.json
+    rm -f packs.json.src packs.list
+    echo "isnady.net serves $(ls packs/pack-*.zip | wc -l) packs ($got new): https://isnady.net/data/packs.json"
+else
+    echo "isnady-data has no packs.json yet"
+fi

@@ -3,6 +3,24 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [Unreleased]
+
+- **Packs: the ready database cut into one pack for the narrators, one for each book and one for each translation
+  (tools/build_packs.py; Bayram, 2026-12-11: "o işlenmiş data serverda olsa her bir kitap için ve topyekûn toplam
+  için ayrı bir data (işlenmiş), sonra bunları çeksek hızlıca?").** A book downloaded on its own was read where it
+  arrived — its chains split into narrators, each looked for among 17,930 — which took minutes on a phone. Now it
+  is read once, where isnady-data is published: `tools/publish_database.py` cuts the database it publishes into
+  pack-core.zip (every source, the narrators, the rijal works, the Sira and the Sahifa), pack-<book>.zip (a book's
+  hadith, Arabic, chapters, chains with their narrators, grades) and pack-<book>-<language>.zip (one translation),
+  each a pack.db with the rows and their ids as they are in the ready database of the same date (core_meta
+  "pack_build"), and packs.json naming each with its size and sha256. A pack is added with INSERT OR IGNORE, table
+  by table, the foreign keys checked at the end; the search index is the app's. Before anything is zipped the packs
+  are put together again and compared with the database, table by table and key by key (all of them, and a book on
+  its own). On the ready database of 2026-12-10: 95 packs, 128 MB in all (the ready database is 600 MB, because it
+  carries its search index), every book added in a second on the computer.
+- **isnady.net carries the packs too:** `tools/mirror_isnady_net.sh` (run on the server) keeps the ready database
+  and every pack in public_html/data, each checked against its sha256, with packs.json pointing at them.
+
 ## [0.8.11] — 2026-12-11
 
 - **The grade at the head of every hadith (GR-HEAD; Bayram, 2026-12-10: "Zayıf hadis aradım, çıkanlardan baktım
