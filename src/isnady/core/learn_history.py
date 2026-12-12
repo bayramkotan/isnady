@@ -70,6 +70,70 @@ def timeline() -> list[dict]:
     return _data()["timeline"]
 
 
+def diagrams() -> dict:
+    """The diagrams of the articles (0.8.13): {id: {"kind": tree | flow | lanes | chains, "title", …}}; a section shows
+    one by its block "diagram:<id>"."""
+    return _data().get("diagrams", {})
+
+
+def diagram(diagram_id: str) -> dict | None:
+    return diagrams().get(diagram_id)
+
+
+def diagram_lines(diagram_id: str, lang: str, width: int = 100) -> list[str]:
+    """A diagram as lines of text (`iy learn`; isnady-rs prints the same, word for word): a tree indented, a flow as
+    numbered steps with what happens when a step fails, the lanes period by period, the chains with their breaks."""
+    import textwrap
+
+    d = diagram(diagram_id)
+    if d is None:
+        return []
+
+    def fill(text: str, indent: str) -> list[str]:
+        return textwrap.fill(text, width=width, initial_indent=indent, subsequent_indent=indent).split("\n")
+
+    out = [f"  ◆ {say(d.get('title'), lang)}"]
+    kind = d.get("kind")
+    if kind == "tree":
+        def walk(node: dict, depth: int) -> None:
+            text = say(node.get("label"), lang)
+            if node.get("note"):
+                text += ": " + say(node["note"], lang)
+            out.extend(fill(("▸ " if depth else "") + text, "    " + "   " * depth))
+            for child in node.get("children", []):
+                walk(child, depth + 1)
+        walk(d["root"], 0)
+    elif kind == "flow":
+        steps = d.get("steps", [])
+        for i, step in enumerate(steps, 1):
+            text = f"{i}. {say(step.get('label'), lang)}"
+            if step.get("note"):
+                text += ": " + say(step["note"], lang)
+            out.extend(fill(text, "    "))
+            if step.get("fail"):
+                out.extend(fill("✗ " + say(step["fail"], lang), "       "))
+            if i < len(steps) or d.get("end"):
+                out.append("    ↓")
+        if d.get("end"):
+            out.append(f"    ✓ {say(d['end'], lang)}")
+    elif kind == "lanes":
+        for row in d.get("rows", []):
+            out.append("    " + say(row.get("when"), lang))
+            for lane in d.get("lanes", []):
+                cell = row.get("cells", {}).get(lane["key"])
+                if cell:
+                    out.extend(fill(f"{say(lane['name'], lang)}: {say(cell, lang)}", "      "))
+    elif kind == "chains":
+        nodes = [say(n, lang) for n in d.get("nodes", [])]
+        for row in d.get("rows", []):
+            gaps, hidden = set(row.get("gaps", [])), set(row.get("hidden", []))
+            parts = ["[✗]" if i in gaps else "(?)" if i in hidden else name for i, name in enumerate(nodes)]
+            out.extend(fill(f"{say(row.get('label'), lang)}: " + " → ".join(parts), "    "))
+            if row.get("note"):
+                out.extend(fill(say(row["note"], lang), "      "))
+    return out
+
+
 def say(value, lang: str) -> str:
     """A text of the articles in a language (a dict of languages), English when the language has none."""
     if isinstance(value, dict):
@@ -248,6 +312,8 @@ def block(conn, kind: str, lang: str) -> list[tuple[str, str, str]]:
     """A block of live numbers as rows (label, value, note) in a language; [] when nothing is imported."""
     L = lambda k: label(k, lang)  # noqa: E731
     rows: list[tuple[str, str, str]] = []
+    if kind.startswith("diagram:"):                 # drawn, not counted (diagram_lines, gui.learn_diagram)
+        return rows
     if kind == "timeline":
         for e in timeline():
             when = f"{e['ah']} AH" if lang == "en" else (f"h. {e['ah']}" if lang == "tr" else f"{e['ah']} هـ")

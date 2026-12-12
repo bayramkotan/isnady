@@ -1520,7 +1520,11 @@ def cmd_learn(args) -> int:
         for p in H.say(sec.get("text"), lang) or []:
             print()
             para(p, "  ")
-        if sec.get("block"):
+        if str(sec.get("block") or "").startswith("diagram:"):
+            print()
+            for line in H.diagram_lines(sec["block"].split(":", 1)[1], lang, width):
+                print(line)
+        elif sec.get("block"):
             if conn is None and sec["block"] != "timeline":
                 conn = _connect()
             rows = H.block(conn, sec["block"], lang)

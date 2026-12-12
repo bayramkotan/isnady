@@ -3,6 +3,27 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.13] — 2026-12-12
+
+- **Learn: why there is no Islam without the Prophet and his hadith (LEARN-SUNNAH; Bayram, 2026-12-12: "peygambersiz
+  kuran olmaz (hadisle ve kuranla aciklama)").** A new first article answers it from the Qur'an and the hadith: the
+  verses that bind obedience to the Prophet to obedience to God, the prayer, the zakat, the fast and the pilgrimage that
+  the Qur'an commands and the Sunnah shows, the hadith of the couch (Abu Dawud 4604, al-Tirmidhi 2664, Ibn Majah 12),
+  the companions' practice and al-Shafi'i's al-Risala. Its diagram: what the Sunnah does to the Qur'an — it explains,
+  details, restricts and adds.
+- **Learn: how the hadith were kept, by memory and by writing side by side (LEARN-PRESERVE; "Hadisler ozellike sahih
+  hadis kuran gibi sozlu ve yazili olarak korunmustur. Bunun tarihi surecini gorsel olarak").** A new article follows
+  both roads from the Prophet's time to the six books: the companions' pages (Abd Allah ibn Amr's al-Sahifa
+  al-Sadiqa, Ali's page, the letters on alms), Umar ibn Abd al-Aziz's order, al-Zuhri, the muwatta' and musnad books,
+  al-Bukhari's and Muslim's sahih books — set against the Qur'an's own road in a timeline of three lanes and six eras.
+- **Learn: the kinds of hadith in diagrams (LEARN-KINDS; "Oklar ve sekillerle hadis cesitlerini guzelce
+  anlatabiliriz").** A new article with four diagrams: by the number of narrators (mutawatir, mashhur, aziz, gharib),
+  the five gates of a sahih hadith with the grade a hadith falls to at each, by whom the words end (marfu', mawquf,
+  maqtu', qudsi) and where a chain breaks (mu'allaq, mursal, munqati', mu'dal, mudallas) beside a whole chain.
+- **Diagrams in Learn.** articles.json has a "diagrams" table and a section's block may be "diagram:<id>": a tree, a
+  flow with its failing grades, lanes of a timeline, or chains with their gaps. gui/learn_diagram.py draws them with
+  the app's colours, right to left in Arabic; `iy learn <id>` prints them as text (learn_history.diagram_lines).
+
 ## [0.8.12] — 2026-12-11
 
 - **Books as prepared packs (PACKS; Bayram, 2026-12-11: "default olarak işlenmiş bilgi olsun, tabi ayarlar altında

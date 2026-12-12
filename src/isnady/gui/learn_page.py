@@ -547,6 +547,12 @@ class LearnPage(QWidget):
         lay = QVBoxLayout(frame)
         lay.setContentsMargins(16, 12, 16, 12)
         key = (kind, self.lang)
+        if kind.startswith("diagram:"):            # a drawing, not numbers (0.8.13, gui.learn_diagram)
+            from isnady.gui.learn_diagram import DiagramView
+
+            lay.setContentsMargins(18, 16, 18, 16)
+            lay.addWidget(DiagramView(kind.split(":", 1)[1], self.lang, colour))
+            return frame
         if kind == "timeline":
             self._fill(frame, learn_history.block(None, "timeline", self.lang), colour, live=False)
             return frame
