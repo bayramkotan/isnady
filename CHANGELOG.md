@@ -3,6 +3,15 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.17] — 2026-12-13
+
+- **Statistics, All books: the whole first (2026-12-13: "neden en yukarıya toplam birşey koymadın? Değiştirince
+  sanki sayfa aynı gibi duruyor").** With All books chosen every section began with the Sunni road, so the page looked
+  as it does with All Sunni books. Now every section begins with a card of three figures: the hadith of all the books
+  (240,920 in 43 books), of the Sunni books (190,731 in 23) and of the Shia books (50,189 in 20); the two roads follow
+  under their own headings, measured apart as before. Its ⤓ saves the three figures. No new words: the labels are the
+  page's own.
+
 ## [0.8.16] — 2026-12-13
 
 - **The README brought up to date, on GitHub, PyPI and npm (and crates.io through isnady-rs).** The counts as every

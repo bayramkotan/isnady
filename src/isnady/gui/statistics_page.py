@@ -686,6 +686,24 @@ class StatisticsPage(QWidget):
             heads = [(tr("Sunni books"), tr("Measured on Ibn Hajar's ranks; the chains reach the Prophet ﷺ.")),
                      (tr("Shia books"), tr("Measured apart, on al-Najashi's Imami categories; the chains reach a "
                                            "Ma'sum. The two roads are never measured together."))]
+            # first the whole of it, so the page says at once that every book is chosen: the hadith of all the books,
+            # then of each road — counted side by side, the roads themselves never measured together
+            counts = [(road.get("corpus") or {}).get("overview") or {} for road in both["roads"]]
+            if any(o.get("hadith") for o in counts):
+                total = sum(o.get("hadith", 0) for o in counts)
+                books = sum(o.get("books", 0) for o in counts)
+                for box in self._data_boxes().values():
+                    tiles = [(tr("All books"), f"{total:,}", n_("in {n} book", "in {n} books", books))]
+                    for o, (title, _note) in zip(counts, heads):
+                        tiles.append((title, f"{o.get('hadith', 0):,}", n_("in {n} book", "in {n} books", o.get("books", 0))))
+                    card = QFrame()
+                    card.setObjectName("Card")
+                    card._isnady_name = tr("All books")                    # for its export (EX4)
+                    card._isnady_table = (["books", "hadith"], [[t[0], t[1].replace(",", "")] for t in tiles])
+                    lay = QVBoxLayout(card)
+                    lay.setContentsMargins(24, 18, 24, 18)
+                    lay.addWidget(StatTiles(tiles))
+                    box.addWidget(card)
             for road, (title, note) in zip(both["roads"], heads):
                 for box in self._data_boxes().values():
                     head = _label(f"<b>{title}</b> — {note}", "Lead", rich=True)
