@@ -3,7 +3,12 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
-## [Unreleased]
+## [0.8.19] — 2026-12-13
+
+- **About: the two marks, each with its site (2026-12-13: "About'taki kotan.tech ve isnady.net'i sembolleri ile
+  belirt").** Help → About isnady begins with the isnady icon beside "isnady 0.8.19" and a link to isnady.net, and the
+  Kotan Tech mark beside "Kotan Tech" and a link to kotan.tech (assets/icons/isnady-mark.png, kotan-tech.png, each with
+  its @2x for sharp screens); the rest of the window as before. No new words.
 
 - **The desktop icon with rounded corners (2026-12-13: "ovalsi olması lazımdı").** The phone's square icon stood on
   the desktop as a hard square beside the other applications; the desktop icons (isnady.png, .ico, .icns, and

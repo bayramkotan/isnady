@@ -1,6 +1,7 @@
 """Help dialogs: search tips, keyboard shortcuts, licences, about."""
 
 import html
+from importlib import resources
 import platform
 import sqlite3
 import sys
@@ -15,6 +16,8 @@ from isnady.data.paths import data_dir, db_path
 from isnady.gui import theme
 
 REPO_URL = "https://github.com/bayramkotan/isnady"
+SITE_URL = "https://isnady.net"
+KOTAN_URL = "https://kotan.tech"
 ISSUES_URL = REPO_URL + "/issues"
 PYPI_URL = "https://pypi.org/project/isnady/"
 
@@ -122,9 +125,18 @@ def about(parent) -> InfoDialog:
     except sqlite3.OperationalError:
         fts = tr("not available (search scans instead)")
     cell = "style='padding:3px 16px 3px 0'"
+    # the two marks first, each with its site (2026-12-13: "kotan.tech ve isnady.net'i sembolleri ile belirt")
+    icons = resources.files("isnady") / "assets" / "icons"
+    mark = "style='padding:6px 14px 6px 0' valign='middle'"
     return InfoDialog(parent, tr("About isnady"), f"""
-<p><span style='font-size:15pt'>isnady {__version__}</span><br>
-{tr("Hadith search built around the isnad, the chain of transmission.")}</p>
+<table cellspacing='0'>
+<tr><td {mark}><img src="{html.escape(str(icons / 'isnady-mark.png'))}" width='52' height='52'></td>
+<td valign='middle'><span style='font-size:15pt'>isnady {__version__}</span><br>
+<a href="{SITE_URL}">isnady.net</a></td></tr>
+<tr><td {mark}><img src="{html.escape(str(icons / 'kotan-tech.png'))}" width='52' height='52'></td>
+<td valign='middle'><b>Kotan Tech</b><br><a href="{KOTAN_URL}">kotan.tech</a></td></tr>
+</table>
+<p>{tr("Hadith search built around the isnad, the chain of transmission.")}</p>
 <p>{tr("By Kotan Tech.")} <a href="{REPO_URL}">GitHub</a>, <a href="{PYPI_URL}">PyPI</a>,
 <a href="{ISSUES_URL}">{tr("report an issue")}</a>.</p>
 <table>
