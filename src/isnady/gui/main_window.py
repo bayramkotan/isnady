@@ -159,7 +159,7 @@ class MainWindow(QMainWindow):
         wordmark.setObjectName("Wordmark")
         wordmark.setFont(theme.reading_font(26, bold=True))
         wordmark.setContentsMargins(26, 0, 26, 0)
-        arabic = QLabel("إسناد")
+        arabic = QLabel("إسنادي")                  # as the icon reads, on the phone and here
         arabic.setObjectName("WordmarkArabic")
         arabic.setFont(theme.reading_font(17))
         arabic.setContentsMargins(26, 0, 26, 0)

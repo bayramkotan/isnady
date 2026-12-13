@@ -5,6 +5,12 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **One icon everywhere: the phone's (2026-12-13: "şu ikonları değiştirsen? Google Play Console'da da göstersen").**
+  The desktop icons (assets/icons and packaging: isnady.png, .ico, .icns) are the icon of isnady on the phone and on
+  Google Play — the gilt sixteen-pointed şemse on green with إسنادي — and the Arabic under the wordmark in the side
+  bar reads إسنادي, as the icon does. The same in isnady-rs (the window's icons, the shortcut's icons and the side
+  bar). A desktop shortcut made before takes the new icon when Tools → Create Desktop Shortcut is used again.
+
 - **Statistics, All books: the total card says it counts hadith (2026-12-13: "bunların hadis olduğunu belirtmiyorsun,
   kafa karışıyor").** The three tiles read "All books / 240,920 / in 43 books", as if 240,920 were books; now each
   label begins with Hadith — "Hadith · All books", "Hadith · Sunni books", "Hadith · Shia books" — the words the page
