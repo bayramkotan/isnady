@@ -27,7 +27,7 @@ from isnady.core import stats_graders
 from isnady.core.grades import GROUP_LABELS, IMAMI_LABELS, group, isnad_only
 from isnady.core.i18n import N_, tr
 
-METHOD = "isnady-corpus-3"
+METHOD = "isnady-corpus-4"
 SHIA_SCOPE = "@shia"           # every active Shia book (road B)
 ALL_SCOPE = "@all"             # every active book: the two roads shown one after the other, each measured apart (BK1)
 BOOT = 200
@@ -311,7 +311,9 @@ def analyse(conn: sqlite3.Connection, collection: str | None = None, progress=No
     say(tr("Reading the chains"))
     chains = _chains(conn, [b[0] for b in books])
     hadith_count = conn.execute(
-        f"SELECT COUNT(*) FROM hadiths WHERE collection_id IN ({','.join('?' * len(books))})",
+        # the hadith that have a text, as the sidebar counts them (0.8.15: a number with no text is not a hadith)
+        f"SELECT COUNT(*) FROM hadiths h WHERE h.collection_id IN ({','.join('?' * len(books))}) "
+        "AND EXISTS (SELECT 1 FROM texts t WHERE t.hadith_id = h.id)",
         [b[0] for b in books]).fetchone()[0]
 
     # ---- overview, per book and in all

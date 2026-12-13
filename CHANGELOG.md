@@ -3,6 +3,14 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.15] — 2026-12-13
+
+- **The same hadith everywhere: a number with no text is not counted (Bayram, 2026-12-13: "boş kartlar sayılmasın";
+  the home page's grades said 190,854 + 50,189 = 241,043 while the sidebar said 240,920).** The grades of the hadith
+  (Search's home page, `iy grades`) and the Statistics' corpus count only the hadith that have a text, as the sidebar
+  always has: the 123 numbers the source keeps with no text in any language (their words in the hadith before them)
+  are left out. The kept counts and statistics are counted again (grade-counts-2, isnady-corpus-4).
+
 ## [0.8.14] — 2026-12-13
 
 - **Share a hadith as a picture (SHARE; Bayram, 2026-12-12: "İsnady paylaş butonu olsun ama şirin birşey, whatsapp

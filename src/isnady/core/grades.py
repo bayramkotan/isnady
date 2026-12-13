@@ -189,7 +189,10 @@ def counts(conn) -> dict:
             given.setdefault(hid, []).append(grade or "")
         out: dict = {}
         for hid, key, tradition in c.execute(
-                "SELECT h.id, c.key, COALESCE(c.tradition, 'sunni') FROM hadiths h JOIN collections c ON c.id = h.collection_id"):
+                # a number the source keeps with no text in any language is not a hadith (0.8.15): the total is the
+                # sidebar's, the hadith that can be read
+                "SELECT h.id, c.key, COALESCE(c.tradition, 'sunni') FROM hadiths h JOIN collections c ON c.id = h.collection_id "
+                "WHERE EXISTS (SELECT 1 FROM texts t WHERE t.hadith_id = h.id)"):
             v = verdict(given.get(hid, []), tradition, key)
             road = "shia" if v["shia"] else "sunni"
             what = ("imami-ungraded" if v["shia"] else "ungraded") if not v["codes"] else \
@@ -199,7 +202,7 @@ def counts(conn) -> dict:
             box["total"] = box.get("total", 0) + 1
         return out
 
-    return cache.kept(conn, "grade-counts", count)
+    return cache.kept(conn, "grade-counts-2", count)
 
 
 def describe_choice(wanted, every: bool = True) -> str:
