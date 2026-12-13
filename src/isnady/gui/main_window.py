@@ -4,9 +4,10 @@ Sections without their own page yet show a short description.
 """
 
 from contextlib import contextmanager
+from importlib import resources
 
 from PySide6.QtCore import QEvent, QSize, Qt, QTimer, QUrl, Signal
-from PySide6.QtGui import QAction, QActionGroup, QDesktopServices, QGuiApplication, QKeySequence
+from PySide6.QtGui import QAction, QActionGroup, QDesktopServices, QGuiApplication, QIcon, QKeySequence
 from PySide6.QtWidgets import (
     QMenu,
     QPushButton,
@@ -224,6 +225,26 @@ class MainWindow(QMainWindow):
         self.footer.setContentsMargins(26, 0, 26, 0)
         self.footer.setWordWrap(True)
         side.addWidget(self.footer)
+        # the two marks at the foot of the side bar, each opening its site (0.8.20, 2026-12-13: "aşağıda bir yerde
+        # isnady logo ve linki ve yanına kotan.tech logo ve linki"): isnady → isnady.net, Kotan Tech → kotan.tech
+        brands = QWidget()
+        brand_box = QHBoxLayout(brands)
+        brand_box.setContentsMargins(20, 6, 18, 14)
+        brand_box.setSpacing(4)
+        icons = resources.files("isnady") / "assets" / "icons"
+        for picture, label, url, tip in (("isnady-mark@2x.png", "isnady.net", "https://isnady.net",
+                                          tr("isnady on the web: the phone app and the desktop editions")),
+                                         ("kotan-tech@2x.png", "kotan.tech", "https://kotan.tech", "Kotan Tech")):
+            link = QPushButton(label)
+            link.setObjectName("SidebarBrand")
+            link.setIcon(QIcon(str(icons / picture)))
+            link.setIconSize(QSize(22, 22))
+            link.setCursor(Qt.CursorShape.PointingHandCursor)
+            link.setToolTip(f"{tip}\n{url}")
+            link.clicked.connect(lambda _=False, u=url: QDesktopServices.openUrl(QUrl(u)))
+            brand_box.addWidget(link)
+        brand_box.addStretch(1)
+        side.addWidget(brands)
 
         self.pages = QStackedWidget()
         self.search_page = SearchPage(status_message=self._set_footer)

@@ -3,6 +3,19 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.20] — 2026-12-13
+
+- **The two marks at the foot of the side bar (2026-12-13: "isnady desktop'ta aşağıda bir yerde isnady logo ve linki
+  ve yanına kotan.tech logo ve linki").** Under "version …" the isnady icon with isnady.net and the Kotan Tech mark
+  with kotan.tech, each opening its site in the browser; pointing at one says what it is.
+- **Read aloud (2026-12-13: "isnady-mobile'daki okumayı desktop'a getirebilir misin?"), as isnady-mobile 0.4.6.**
+  Listen on every hadith card reads the texts shown — the Arabic, then each translation — each in its own language
+  with the computer's own voice (Qt Text to Speech: SAPI or WinRT on Windows, the system voices on macOS,
+  speech-dispatcher on Linux; gui/voice.py). Its Stop, or another card's Listen, stops it. A language with no voice
+  on the computer is passed over; when none has one, or the computer has no voice at all, isnady says so (on Linux:
+  install speech-dispatcher with espeak-ng). One engine for now; an AI voice is meant to come beside it. Five new
+  words in Turkish and Arabic.
+
 ## [0.8.19] — 2026-12-13
 
 - **About: the two marks, each with its site (2026-12-13: "About'taki kotan.tech ve isnady.net'i sembolleri ile

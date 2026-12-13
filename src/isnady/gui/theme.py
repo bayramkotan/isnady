@@ -335,6 +335,9 @@ def _sheet(t: Tokens) -> str:
     QLabel#Wordmark {{ color: {t.sidebar_ink}; }}
     QLabel#WordmarkArabic {{ color: {t.gold}; }}
     QLabel#SidebarFooter {{ color: {t.sidebar_muted}; font-size: 8.5pt; }}
+    QPushButton#SidebarBrand {{ background: transparent; border: none; border-radius: 6px; color: {t.sidebar_muted};
+                                font-size: 8.5pt; padding: 3px 6px; text-align: left; }}
+    QPushButton#SidebarBrand:hover {{ background: {t.sidebar_selected}; color: {t.sidebar_ink}; }}
     QListWidget#Nav {{ background: transparent; border: none; outline: none; color: {t.sidebar_ink}; }}
     QListWidget#Nav::item {{ padding-left: 16px; margin: 2px 12px; border-radius: 8px; color: {t.sidebar_muted}; }}
     QListWidget#Nav::item:hover {{ background: {t.sidebar_selected}; color: {t.sidebar_ink}; }}

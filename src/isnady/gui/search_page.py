@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QLineEdit,
+    QMessageBox,
     QPushButton,
     QScrollArea,
     QVBoxLayout,
@@ -112,7 +113,7 @@ class ResultCard(QFrame):
                  open_book=None, folded: list | None = None, chains: list | None = None,
                  on_person=None, on_name=None, on_end=None, on_languages=None, on_export=None,
                  verses: list | None = None, on_verse=None, verdict: dict | None = None, on_share=None,
-                 on_ref=None) -> None:
+                 on_ref=None, on_listen=None) -> None:
         super().__init__()
         self.setObjectName("Card")
         # kept for the right-click menu (CTX1): the same actions as the links of the card
@@ -146,6 +147,20 @@ class ResultCard(QFrame):
                                       f"{titles.book(result.collection_key, result.collection_name)} {result.number}",
                                       " ".join((first or "").split())[:160]))
         head.addSpacing(6)
+        self._listen_btn = None
+        if on_listen is not None and result.texts:
+            # read aloud, the Arabic and each translation in its language (0.8.20, as isnady-mobile 0.4.6); a second
+            # click stops it
+            from isnady.gui.voice import voice
+
+            self._listen_btn = QPushButton(tr("Listen"))
+            self._listen_btn.setObjectName("Link")
+            self._listen_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            self._listen_btn.setToolTip(tr("Read this hadith aloud: the Arabic and each translation in its own language"))
+            self._listen_btn.clicked.connect(on_listen)
+            voice().changed.connect(self._voice_changed)
+            head.addWidget(self._listen_btn)
+            head.addSpacing(14)
         if on_share is not None:
             # the hadith as a picture for WhatsApp, Instagram, X … (0.8.14; isnady-mobile 0.4.1)
             share = QPushButton(tr("Share"))
@@ -345,6 +360,10 @@ class ResultCard(QFrame):
             (tr("Export…"), (lambda: self._on_export(f"{r.collection_key}:{r.number}")) if self._on_export else None),
             (tr("Share as a picture…"), self._on_share),
         ])
+
+    def _voice_changed(self, key) -> None:
+        if self._listen_btn is not None:
+            self._listen_btn.setText(tr("Stop") if key == self._result.hadith_id else tr("Listen"))
 
     @staticmethod
     def _add_text(box: QVBoxLayout, text, t) -> None:
@@ -1366,9 +1385,23 @@ class SearchPage(QWidget):
                           on_languages=self.wants_languages.emit, on_export=self.wants_export.emit,
                           verses=verses, on_verse=self.open_verse.emit, verdict=verdict,
                           on_share=lambda: self._share(result, chains, people, verdict, folded),
-                          on_ref=self._open_ref)
+                          on_ref=self._open_ref, on_listen=lambda: self._listen(result))
         card.setProperty("hadith_id", result.hadith_id)
         return card
+
+    def _listen(self, result) -> None:
+        """A card's Listen: its texts read aloud, each in its language; its Stop, or another card's Listen, stops it."""
+        from isnady.gui.voice import voice
+
+        v = voice()
+        if v.key == result.hadith_id:
+            v.stop()
+            return
+        texts = [(x.language, core_repeats.strip_bare(x.text) if x.language == "Turkish" else x.text)
+                 for x in result.texts]
+        problem = v.read(result.hadith_id, texts)
+        if problem:
+            QMessageBox.information(self, tr("Listen"), problem)
 
     def _share(self, result, chains, people, verdict, folded) -> None:
         """A card's Share: the hadith as a picture (gui/share_dialog.py)."""
