@@ -5,6 +5,7 @@ traditions) or Scholars. All matching logic is in isnady.core (search, narrators
 only collects the query, calls the core and renders the results as cards.
 """
 
+import dataclasses
 import html
 import sqlite3
 
@@ -29,6 +30,7 @@ from isnady.core import grades as core_grades
 from isnady.core import isnad as core_isnad
 from isnady.core import narrators as core_narrators
 from isnady.core import recent as core_recent
+from isnady.core import repeats as core_repeats
 from isnady.core import search as core
 from isnady.data import db
 from isnady.gui import theme
@@ -109,11 +111,13 @@ class ResultCard(QFrame):
                  people: dict | None = None, score: float | None = None, related: list | None = None,
                  open_book=None, folded: list | None = None, chains: list | None = None,
                  on_person=None, on_name=None, on_end=None, on_languages=None, on_export=None,
-                 verses: list | None = None, on_verse=None, verdict: dict | None = None) -> None:
+                 verses: list | None = None, on_verse=None, verdict: dict | None = None, on_share=None,
+                 on_ref=None) -> None:
         super().__init__()
         self.setObjectName("Card")
         # kept for the right-click menu (CTX1): the same actions as the links of the card
         self._result, self._open_chain, self._open_book, self._on_export = result, open_chain, open_book, on_export
+        self._on_share = on_share
         self._related, self._folded = related or [], folded or []
         self._verses, self._on_verse = verses or [], on_verse
         t = theme.current()
@@ -142,6 +146,16 @@ class ResultCard(QFrame):
                                       f"{titles.book(result.collection_key, result.collection_name)} {result.number}",
                                       " ".join((first or "").split())[:160]))
         head.addSpacing(6)
+        if on_share is not None:
+            # the hadith as a picture for WhatsApp, Instagram, X … (0.8.14; isnady-mobile 0.4.1)
+            share = QPushButton(tr("Share"))
+            share.setObjectName("Link")
+            share.setCursor(Qt.CursorShape.PointingHandCursor)
+            share.setToolTip(tr("This hadith as a picture: its text, its chain or an invitation to isnady, in the size "
+                                "of WhatsApp, Instagram, X …, over a landscape or a pattern"))
+            share.clicked.connect(on_share)
+            head.addWidget(share)
+            head.addSpacing(14)
         if on_export is not None:
             # this hadith to a file (EX1): PDF, Word, Markdown, JSON …
             out = QPushButton(tr("Export"))
@@ -239,6 +253,15 @@ class ResultCard(QFrame):
             box.addSpacing(4)
         for text in result.texts:
             self._add_text(box, text, t)
+        # where it comes again in its book (0.8.14): the Turkish al-Bukhari lost these numbers after a bare "Tekrar:"
+        again = core_repeats.of(result.collection_key, result.number)
+        if again and on_ref is not None:
+            links = " ".join(f"<a href='{n}' style='color:{t.lapis};text-decoration:none'>{n}</a>" for n in again)
+            repeated = _label(tr("Repeated in the book:") + " " + links, "Caption", wrap=True)
+            repeated.setTextFormat(Qt.TextFormat.RichText)
+            repeated.setToolTip(tr("The other places of this hadith in its book. Click a number to read it there."))
+            repeated.linkActivated.connect(lambda n, key=result.collection_key: on_ref(key, n))
+            box.addWidget(repeated)
         # the languages shown, chosen where the card is (Bayram, 2026-10-24: "Dil Ayarlar")
         settings_link = None
         if on_languages is not None:
@@ -320,10 +343,14 @@ class ResultCard(QFrame):
                               " ".join((first or "").split())[:160]),
             (tr("Copy"), copies),
             (tr("Export…"), (lambda: self._on_export(f"{r.collection_key}:{r.number}")) if self._on_export else None),
+            (tr("Share as a picture…"), self._on_share),
         ])
 
     @staticmethod
     def _add_text(box: QVBoxLayout, text, t) -> None:
+        if text.language == "Turkish":
+            # a bare "Tekrar:" at the end (the numbers are under the texts, as links): the word alone is left out
+            text = dataclasses.replace(text, text=core_repeats.strip_bare(text.text))
         body = _highlight(text.text, text.spans, t.gilt)
         script = config.script_for_language(text.language, text.direction)
         style = (f"line-height:{theme.script_line_height(script)}%;"
@@ -1330,17 +1357,33 @@ class SearchPage(QWidget):
         from isnady.core import quran as core_quran
 
         verses = core_quran.verses_of(self._conn, result.hadith_id) if core_quran.available() else []
+        verdict = core_grades.verdict(result.grades, core_grades.tradition_of(self._conn, result.collection_key),
+                                      result.collection_key)
         card = ResultCard(result, chain, self.open_chain.emit, people, score, self._related(result.hadith_id),
                           None if in_book else self.open_book.emit, folded, chains,
                           on_person=self.open_narrator.emit, on_name=self.find_narrator.emit,
                           on_end=lambda node: self.open_tree.emit("quraysh", node),
                           on_languages=self.wants_languages.emit, on_export=self.wants_export.emit,
-                          verses=verses, on_verse=self.open_verse.emit,
-                          verdict=core_grades.verdict(result.grades,
-                                                      core_grades.tradition_of(self._conn, result.collection_key),
-                                                      result.collection_key))
+                          verses=verses, on_verse=self.open_verse.emit, verdict=verdict,
+                          on_share=lambda: self._share(result, chains, people, verdict, folded),
+                          on_ref=self._open_ref)
         card.setProperty("hadith_id", result.hadith_id)
         return card
+
+    def _share(self, result, chains, people, verdict, folded) -> None:
+        """A card's Share: the hadith as a picture (gui/share_dialog.py)."""
+        from isnady.gui import share_dialog
+
+        book = titles.book(result.collection_key, result.collection_name)
+        share_dialog.open_share(self, share_dialog.hadith_for_share(result, chains, people, verdict, book, folded))
+
+    def _open_ref(self, book: str, number: str) -> None:
+        """A number under "Repeated in the book:": that hadith, where it stands in its book."""
+        if self._conn is None:
+            return
+        hid = core_isnad.hadith_id(self._conn, book, str(number))
+        if hid:
+            self.open_book.emit(hid)
 
     def _people(self, chain: dict | None) -> dict:
         """Descriptions of the identified narrators of a chain, cached for the session."""

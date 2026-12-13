@@ -3,6 +3,29 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.14] — 2026-12-13
+
+- **Share a hadith as a picture (SHARE; Bayram, 2026-12-12: "İsnady paylaş butonu olsun ama şirin birşey, whatsapp
+  sosyal medya da paylaşabilsin ama profesyonel bir şekilde"; 2026-12-13: the phone's share in the desktop too).** A
+  card's Share (and Share as a picture… on its right-click menu) opens gui/share_dialog.py: the hadith, its chain or an
+  invitation to isnady drawn on a card in every size a platform asks for — square, portrait 4:5, story 9:16, wide 16:9,
+  link 1.91:1 and pin 2:3 — over one of thirteen backgrounds drawn here from a seed (dawn over the mountains, a night
+  of domes, the sea, tulips, blossom, dunes, a misty valley; girih, Iznik tile, zellige, rosettes, emerald, plain; no
+  living being). The hadith whole, without its chain, or only the words the reader marks; Arabic and translation, or
+  one of them, in the translation chosen; its grade as a coloured pill, the source and the isnady mark. Save the
+  picture… writes a PNG, Copy the picture puts it on the clipboard (pasted straight into WhatsApp, Telegram or X), Copy
+  the text gives the words with the link. Help → Share isnady… draws the invitation. gui/share_card.py draws the cards
+  of isnady-mobile's and isnady-rs's ui/share.js line for line with QPainter, the same seed giving the same picture;
+  Newsreader and Public Sans are bundled for them (SIL OFL).
+- **"Tekrar:" with its numbers (TEKRAR).** The Turkish al-Bukhari ends 743 hadith with a bare "Tekrar:", the numbers
+  after it lost in the source. assets/repeats.json holds where 3,442 of al-Bukhari's hadith come again in the book,
+  read from the Bengali edition of the same book (isnady-mobile 0.4.2); a card shows "Repeated in the book: 4407 4606
+  7268", each number opening that hadith in its book, and the bare word is left out. The text of the book is not
+  changed.
+- **No empty cards in a book (since the push of 2026-12-13).** A number the source keeps with no text in any language
+  (Tirmidhi 455: its words are in the hadith before it) is not drawn as an empty card; a hadith only in a language not
+  ticked (Tirmidhi 457 in Turkish) shows that text.
+
 ## [0.8.13] — 2026-12-12
 
 - **Learn: why there is no Islam without the Prophet and his hadith (LEARN-SUNNAH; Bayram, 2026-12-12: "peygambersiz

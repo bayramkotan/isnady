@@ -804,8 +804,16 @@ class MainWindow(QMainWindow):
         self._action(help_menu, tr("Licences"), lambda: dialogs.licenses(self, search.connection()).exec())
         self._action(help_menu, tr("isnady on GitHub"), lambda: QDesktopServices.openUrl(QUrl(dialogs.REPO_URL)))
         self._action(help_menu, tr("Report an Issue"), lambda: QDesktopServices.openUrl(QUrl(dialogs.ISSUES_URL)))
+        self._action(help_menu, tr("Share isnady…"), self._share_isnady,
+                     tip=tr("A picture inviting to isnady, for WhatsApp, Instagram, X …"))
         help_menu.addSeparator()
         self._action(help_menu, tr("About isnady"), lambda: dialogs.about(self).exec())
+
+    def _share_isnady(self) -> None:
+        """Help → Share isnady (0.8.14): the invitation card of the share dialog."""
+        from isnady.gui import share_dialog
+
+        share_dialog.open_share(self, None)
 
     def show_log(self) -> None:
         """Help → Log (LOG1): one log window, raised when already open."""
