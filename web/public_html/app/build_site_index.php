@@ -53,14 +53,18 @@ foreach ($src->query("SELECT l.person_id, count(*) AS links, count(DISTINCT i.ha
     $ins->execute([$r['person_id'], $r['links'], $r['hadith']]);
 }
 $ins = $out->prepare('INSERT INTO book_stats VALUES (?, ?, ?)');
-foreach ($src->query("SELECT c.id, (SELECT count(*) FROM hadiths h WHERE h.collection_id = c.id) AS hadith,
+// a hadith is counted when it has a text: the source keeps a few numbers with no text in any language (their words are
+// in the hadith before them), and the apps count what can be read (isnady 0.8.14, isnady-mobile 0.4.4)
+foreach ($src->query("SELECT c.id, (SELECT count(*) FROM hadiths h WHERE h.collection_id = c.id
+                                    AND EXISTS (SELECT 1 FROM texts t WHERE t.hadith_id = h.id)) AS hadith,
                              (SELECT count(*) FROM sections s WHERE s.collection_id = c.id) AS sections
                       FROM collections c") as $r) {
     $ins->execute([$r['id'], $r['hadith'], $r['sections']]);
 }
 $meta = [
-    'books' => $src->query("SELECT count(*) FROM collections c WHERE EXISTS (SELECT 1 FROM hadiths h WHERE h.collection_id = c.id)")->fetchColumn(),
-    'hadith' => $src->query('SELECT count(*) FROM hadiths')->fetchColumn(),
+    'books' => $src->query("SELECT count(*) FROM collections c WHERE EXISTS (SELECT 1 FROM hadiths h JOIN texts t ON t.hadith_id = h.id
+                                                                        WHERE h.collection_id = c.id)")->fetchColumn(),
+    'hadith' => $src->query('SELECT count(*) FROM hadiths h WHERE EXISTS (SELECT 1 FROM texts t WHERE t.hadith_id = h.id)')->fetchColumn(),
     'texts' => $src->query('SELECT count(*) FROM texts')->fetchColumn(),
     'narrators' => $src->query('SELECT count(*) FROM persons')->fetchColumn(),
     'links' => $src->query('SELECT count(*) FROM isnad_links')->fetchColumn(),

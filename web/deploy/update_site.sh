@@ -28,3 +28,14 @@ rm -f "$SITE/default.php"
 rm -rf "$HOME/isnady-web"
 cp -rf "$SRC/web" "$HOME/isnady-web"
 echo "isnady.net files are up to date in $SITE ($(git -C "$SRC" log -1 --format=%h))"
+# the site's index (site.db: the figures, the books' counts, the narrators' names) built again when the code that
+# builds it changed, over the database already here (update_db.sh fetches a newer one)
+DATA="${ISNADY_WEB_DATA:-$(dirname "$SITE")/isnady-db}"
+BUILD="$SITE/app/build_site_index.php"
+if [ -f "$DATA/isnady.db" ] && [ -f "$BUILD" ]; then
+    now=$(sha256sum "$BUILD" | cut -d' ' -f1)
+    if [ "$now" != "$(cat "$DATA/site_index.sha" 2>/dev/null)" ]; then
+        "${PHP:-php}" "$BUILD" && echo "$now" > "$DATA/site_index.sha"
+        echo "the site's index is built again"
+    fi
+fi
