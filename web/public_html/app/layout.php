@@ -104,7 +104,7 @@ function layout(string $title, string $body, string $active = ''): string
     <div class="foot-about">
       <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="36" height="36"><span class="wm">isnady</span><span class="wm-ar" lang="ar">إسنادي</span></a>
       <p>{$note}</p>
-      <p class="made"><a href="https://kotan.tech">{$made}</a></p>
+      <a class="kt" href="https://kotan.tech"><img src="/assets/kotan-tech.png?v={$version}" alt="Kotan Tech" width="32" height="32"><span class="kt-text"><span class="kt-made">{$made}</span><span class="kt-site">kotan.tech</span></span></a>
     </div>
     <div><h2>{$c('nav_app')}</h2><ul>
       <li><a href="/#screens">{$c('screens_title')}</a></li>

@@ -615,6 +615,13 @@ form.inline { display: inline; }
 .foot-base a { color: var(--on-deep); }
 .foot-base a:hover { color: #fff; }
 .foot .made a { color: inherit; }
+/* the Kotan Tech mark under isnady (0.0.14): its K beside "An app by Kotan Tech" and kotan.tech */
+.foot .kt { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; text-decoration: none; }
+.foot .kt img { width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); flex: none; }
+.foot .kt-text { display: flex; flex-direction: column; line-height: 1.3; }
+.foot .kt-made { color: #e2c06e; font-size: .88rem; }
+.foot .kt-site { color: var(--on-deep2); font-size: .8rem; }
+.foot .kt:hover .kt-site, .foot .kt:focus-visible .kt-site { color: #fff; }
 .foot .legal-links { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; }
 
 /* narrower screens */
