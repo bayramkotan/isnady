@@ -247,6 +247,21 @@ def leaves(conn: sqlite3.Connection, node_id: int, offset: int = 0, limit: int =
             for r in rows], total
 
 
+def with_text(conn: sqlite3.Connection, items: list[dict]) -> list[dict]:
+    """The items of a chapter without the hadith that have no text in any language: the source keeps a few numbers
+    whose words are in the hadith before them (Tirmidhi 455, 458) and they read as empty cards."""
+    ids = [i["hadith_id"] for i in items if i.get("hadith_id")]
+    if not ids:
+        return items
+    have: set[int] = set()
+    for at in range(0, len(ids), 900):
+        part = ids[at:at + 900]
+        have.update(r[0] for r in conn.execute(
+            f"SELECT DISTINCT hadith_id FROM texts WHERE hadith_id IN ({','.join('?' * len(part))}) AND trim(text) <> ''",
+            part))
+    return [i for i in items if not i.get("hadith_id") or i["hadith_id"] in have]
+
+
 def reading_order(conn: sqlite3.Connection, work_id: int) -> list[int]:
     """Every chapter that holds readable items, in reading order (for previous / next)."""
     out = []

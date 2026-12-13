@@ -657,6 +657,10 @@ class BooksPage(QWidget):
         self._remember_place(chapter_id, focus_hadith)
         items, total = core_works.leaves(conn, chapter_id)
         if self._work["kind"] == "hadith":
+            # a number the source keeps without a text in any language (Tirmidhi 455: its words are in the hadith
+            # before it) is left out, not drawn as an empty card
+            items = core_works.with_text(conn, items)
+            total = len(items)
             # the number field shows the hadith asked for, or the first of the chapter
             shown = focus_hadith or next((i["hadith_id"] for i in items if i.get("hadith_id")), None)
             row = conn.execute("SELECT number FROM hadiths WHERE id = ?", (shown,)).fetchone() if shown else None
@@ -947,6 +951,9 @@ class BooksPage(QWidget):
     def _item_widget(self, item: dict, query) -> QWidget:
         if item["kind"] == "hadith":
             result = core._load_result(self.conn, item["hadith_id"], [], query)
+            if not result.texts and query.languages:
+                # only in a language not ticked (Tirmidhi 457 in Turkish): that text, not an empty card
+                result = core._load_result(self.conn, item["hadith_id"], [], core.SearchQuery(text=""))
             return self._make_card(result, in_book=True)
         card = QFrame()
         card.setObjectName("Card")
