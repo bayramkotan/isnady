@@ -3,7 +3,7 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
-## [Unreleased]
+## [0.8.18] — 2026-12-13
 
 - **One icon everywhere: the phone's (2026-12-13: "şu ikonları değiştirsen? Google Play Console'da da göstersen").**
   The desktop icons (assets/icons and packaging: isnady.png, .ico, .icns) are the icon of isnady on the phone and on
