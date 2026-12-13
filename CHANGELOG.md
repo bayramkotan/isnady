@@ -3,6 +3,13 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [Unreleased]
+
+- **Statistics, All books: the total card says it counts hadith (2026-12-13: "bunların hadis olduğunu belirtmiyorsun,
+  kafa karışıyor").** The three tiles read "All books / 240,920 / in 43 books", as if 240,920 were books; now each
+  label begins with Hadith — "Hadith · All books", "Hadith · Sunni books", "Hadith · Shia books" — the words the page
+  already has. The same in isnady-rs's ui/stats.js.
+
 ## [0.8.17] — 2026-12-13
 
 - **Statistics, All books: the whole first (2026-12-13: "neden en yukarıya toplam birşey koymadın? Değiştirince

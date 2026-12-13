@@ -693,13 +693,15 @@ class StatisticsPage(QWidget):
                 total = sum(o.get("hadith", 0) for o in counts)
                 books = sum(o.get("books", 0) for o in counts)
                 for box in self._data_boxes().values():
-                    tiles = [(tr("All books"), f"{total:,}", n_("in {n} book", "in {n} books", books))]
+                    # each figure says it counts hadith, not books: "Hadith · Sunni books", 190,731, "in 23 books"
+                    tiles = [(f"{tr('Hadith')} · {tr('All books')}", f"{total:,}", n_("in {n} book", "in {n} books", books))]
                     for o, (title, _note) in zip(counts, heads):
-                        tiles.append((title, f"{o.get('hadith', 0):,}", n_("in {n} book", "in {n} books", o.get("books", 0))))
+                        tiles.append((f"{tr('Hadith')} · {title}", f"{o.get('hadith', 0):,}",
+                                      n_("in {n} book", "in {n} books", o.get("books", 0))))
                     card = QFrame()
                     card.setObjectName("Card")
                     card._isnady_name = tr("All books")                    # for its export (EX4)
-                    card._isnady_table = (["books", "hadith"], [[t[0], t[1].replace(",", "")] for t in tiles])
+                    card._isnady_table = (["books", "hadith"], [[t[0].split(" · ", 1)[-1], t[1].replace(",", "")] for t in tiles])
                     lay = QVBoxLayout(card)
                     lay.setContentsMargins(24, 18, 24, 18)
                     lay.addWidget(StatTiles(tiles))
