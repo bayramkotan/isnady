@@ -3,6 +3,16 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.16] — 2026-12-13
+
+- **The README brought up to date, on GitHub, PyPI and npm (and crates.io through isnady-rs).** The counts as every
+  page now shows them — 43 books (23 Sunni, 20 Shia), 240,920 hadith (190,731 and 50,189), the hadith with a text; the
+  five great collections and al-Kashshi's reports in the tables of isnady-data; new sections for sharing a hadith as a
+  picture and for isnady on the phone and on isnady.net; the grade pills, the grades of the start page and "Repeated in
+  the book" in Search; the seven articles and the diagrams of Learn; the roadmap. The screenshots taken again on the
+  ready database (search, chains Sunni and Shia, narrators, books, scholars, Sira, written sources, Learn, statistics),
+  and new ones: share.png, share-chain.png and learn-diagram.png. Nothing of the program changed.
+
 ## [0.8.15] — 2026-12-13
 
 - **The same hadith everywhere: a number with no text is not counted (Bayram, 2026-12-13: "boş kartlar sayılmasın";
