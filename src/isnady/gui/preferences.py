@@ -215,6 +215,7 @@ class PreferencesDialog(QDialog):
         tabs.addTab(self._scroll(self._interface_tab()), tr("Interface"))
         tabs.addTab(self._scroll(self._sidebar_tab()), tr("Sidebar"))
         tabs.addTab(self._scroll(self._books_tab()), tr("Books and languages"))
+        tabs.addTab(self._scroll(self._voice_tab()), tr("Read aloud"))
         tabs.addTab(self._scroll(self.sources), tr("Data sources"))
         tabs.addTab(self._scroll(self._reset_tab()), tr("Reset"))
         if start_tab == "sources":
@@ -227,6 +228,8 @@ class PreferencesDialog(QDialog):
             tabs.setCurrentIndex(0)
         elif start_tab == "sidebar":
             tabs.setCurrentIndex(4)
+        elif start_tab == "voice":
+            tabs.setCurrentIndex(6)
 
         reset_all = QPushButton(tr("Reset appearance"))
         reset_all.setObjectName("Quiet")
@@ -248,6 +251,284 @@ class PreferencesDialog(QDialog):
         layout.addWidget(tabs, 1)
         layout.addLayout(bottom)
         self._refresh()
+
+    # ------------------------------------------------------------ read aloud (0.8.21)
+    def _voice_tab(self) -> QWidget:
+        """How the speaker of a card reads: each language with an AI voice (Piper, downloaded once), the computer's
+        own voice, or not at all; how fast; the pause between the Arabic and each translation. Each row tries its
+        voice with the first hadith of al-Bukhari."""
+        from isnady.core import voices
+        from isnady.gui import voice as gui_voice
+
+        page = QWidget()
+        page.setObjectName("Page")
+        box = QVBoxLayout(page)
+        box.setContentsMargins(6, 12, 12, 12)
+        box.setSpacing(14)
+        intro = QLabel(tr("The speaker on each hadith reads its Arabic and then each translation shown, each in its "
+                          "own language, with the voice chosen here. An AI voice sounds like a person reading; it is "
+                          "downloaded once for each language and then reads with no connection."))
+        intro.setObjectName("Lead")
+        intro.setWordWrap(True)
+        box.addWidget(intro)
+
+        # --- the engine: Piper ready or not, the voices on disk
+        top = QFrame()
+        top.setObjectName("Card")
+        top_box = QVBoxLayout(top)
+        top_box.setContentsMargins(18, 14, 18, 14)
+        top_box.setSpacing(8)
+        title = QLabel(tr("AI voices"))
+        title.setObjectName("CardTitle")
+        top_box.addWidget(title)
+        state = QLabel()
+        state.setWordWrap(True)
+        state.setTextFormat(Qt.TextFormat.RichText)
+        state.setOpenExternalLinks(True)
+        top_box.addWidget(state)
+        actions = QHBoxLayout()
+        all_ai = QPushButton(tr("Every language with its AI voice"))
+        all_ai.setObjectName("Quiet")
+        all_system = QPushButton(tr("Every language with the computer's voice"))
+        all_system.setObjectName("Quiet")
+        open_folder = QPushButton(tr("Open the voices folder"))
+        open_folder.setObjectName("Link")
+        actions.addWidget(all_ai)
+        actions.addWidget(all_system)
+        actions.addStretch(1)
+        actions.addWidget(open_folder)
+        top_box.addLayout(actions)
+        box.addWidget(top)
+
+        # --- one row for each language
+        card = QFrame()
+        card.setObjectName("Card")
+        grid = QGridLayout(card)
+        grid.setContentsMargins(18, 14, 18, 14)
+        grid.setHorizontalSpacing(14)
+        grid.setVerticalSpacing(10)
+        for col, text in enumerate((tr("Language"), tr("Voice"), tr("Speaker"), tr("Speed"), "", "")):
+            head = QLabel(text)
+            head.setObjectName("FilterLabel")
+            grid.addWidget(head, 0, col)
+        grid.setColumnStretch(1, 1)
+        rows = {}
+
+        def fill_combo(combo: QComboBox, language: str) -> None:
+            combo.blockSignals(True)
+            combo.clear()
+            if voices.available():
+                for key in voices.voices_for(language):
+                    mark = "  ✓" if voices.installed(key) else ""
+                    combo.addItem(tr("AI voice") + ": " + voices.describe(key) + mark, key)
+                combo.insertSeparator(combo.count())
+            has = gui_voice.voice().system_has(language)
+            combo.addItem(tr("This computer's voice") + ("" if has else "  (" + tr("none for this language") + ")"),
+                          gui_voice.SYSTEM)
+            combo.addItem(tr("Do not read"), gui_voice.OFF)
+            combo.blockSignals(False)
+
+        def refresh_row(language: str) -> None:
+            row = rows[language]
+            value = str(config.get(f"voice.{language}"))
+            key, speaker = voices.split(value)
+            combo, spk, speed, status, get, test = (row[k] for k in ("combo", "speaker", "speed", "status", "get",
+                                                                   "try"))
+            fill_combo(combo, language)
+            combo.blockSignals(True)
+            index = combo.findData(value if value in (gui_voice.SYSTEM, gui_voice.OFF) else key)
+            if index < 0:
+                index = combo.findData(gui_voice.SYSTEM)
+            combo.setCurrentIndex(index)
+            combo.blockSignals(False)
+            piper = combo.currentData() not in (gui_voice.SYSTEM, gui_voice.OFF)
+            many = voices.speakers(key) if piper else 1
+            spk.blockSignals(True)
+            spk.setRange(1, max(1, many))
+            spk.setValue(speaker + 1)
+            spk.setVisible(piper and many > 1)
+            spk.blockSignals(False)
+            speed.blockSignals(True)
+            speed.setValue(float(config.get(f"voice.{language}.rate")))
+            speed.setEnabled(combo.currentData() != gui_voice.OFF)
+            speed.blockSignals(False)
+            if piper and voices.installed(key):
+                status.setText(tr("Downloaded"))
+                get.setText(tr("Remove"))
+                get.setVisible(True)
+            elif piper:
+                status.setText(voices.megabytes(voices.catalog().get(key, (0,) * 6)[5]))
+                get.setText(tr("Download"))
+                get.setVisible(True)
+            else:
+                status.setText("")
+                get.setVisible(False)
+            test.setEnabled(combo.currentData() != gui_voice.OFF)
+            test.setText("■  " + tr("Stop") if gui_voice.voice().key == f"try:{language}" else "▶  " + tr("Try"))
+
+        def save_voice(language: str) -> None:
+            row = rows[language]
+            data = row["combo"].currentData()
+            if data in (gui_voice.SYSTEM, gui_voice.OFF):
+                value = data
+            else:
+                speaker = row["speaker"].value() - 1 if voices.speakers(data) > 1 else 0
+                value = data + (f"#{speaker}" if speaker else "")
+            config.set(f"voice.{language}", value)
+            refresh_row(language)
+
+        def get_or_remove(language: str) -> None:
+            key, _speaker = voices.split(str(config.get(f"voice.{language}")))
+            if voices.installed(key):
+                if gui_voice.voice().key is not None:
+                    gui_voice.voice().stop()
+                voices.remove(key)
+            else:
+                gui_voice.download(self, [key])
+            refresh_all()
+
+        def try_voice(language: str) -> None:
+            gui_voice.listen(self, f"try:{language}", [(language, voices.SAMPLE[language])])
+            refresh_all()
+
+        for n, language in enumerate(self._voice_languages(), start=1):
+            name = QLabel(tr(language))
+            name.setMinimumWidth(110)
+            combo = QComboBox()
+            combo.setMinimumWidth(320)
+            combo.setToolTip(tr("AI voices: neural voices that read on this computer, downloaded once (a voice with "
+                                "several speakers lets you choose one). This computer's voice: the system's own, "
+                                "with no download."))
+            spk = QSpinBox()
+            spk.setPrefix(tr("no. "))
+            spk.setToolTip(tr("This voice was recorded from several people: choose whose voice reads"))
+            speed = QDoubleSpinBox()
+            speed.setRange(0.5, 2.0)
+            speed.setSingleStep(0.05)
+            speed.setDecimals(2)
+            speed.setSuffix(" ×")
+            speed.setToolTip(tr("1 is the voice's own pace; below 1 slower, above 1 faster"))
+            status = QLabel()
+            status.setObjectName("Caption")
+            status.setMinimumWidth(80)
+            get = QPushButton()
+            get.setObjectName("Quiet")
+            test = QPushButton()
+            test.setObjectName("Quiet")
+            test.setMinimumWidth(92)
+            test.setToolTip(tr("Hear this voice read the first hadith of al-Bukhari"))
+            rows[language] = {"combo": combo, "speaker": spk, "speed": speed, "status": status, "get": get,
+                              "try": test}
+            for col, w in enumerate((name, combo, spk, speed)):
+                grid.addWidget(w, n, col)
+            cell = QHBoxLayout()
+            cell.addWidget(status)
+            cell.addWidget(get)
+            grid.addLayout(cell, n, 4)
+            grid.addWidget(test, n, 5)
+            combo.currentIndexChanged.connect(lambda _i, lang=language: save_voice(lang))
+            spk.valueChanged.connect(lambda _v, lang=language: save_voice(lang))
+            speed.valueChanged.connect(lambda v, lang=language: config.set(f"voice.{lang}.rate", round(v, 2)))
+            get.clicked.connect(lambda _c=False, lang=language: get_or_remove(lang))
+            test.clicked.connect(lambda _c=False, lang=language: try_voice(lang))
+        box.addWidget(card)
+
+        # --- between the texts
+        more = QFrame()
+        more.setObjectName("Card")
+        more_box = QHBoxLayout(more)
+        more_box.setContentsMargins(18, 14, 18, 14)
+        pause_label = QLabel(tr("Silence between the Arabic and each translation"))
+        pause = QDoubleSpinBox()
+        pause.setRange(0, 3)
+        pause.setSingleStep(0.1)
+        pause.setDecimals(1)
+        pause.setSuffix(" " + tr("seconds"))
+        pause.valueChanged.connect(lambda v: config.set("voice.pause", round(v, 1)))
+        reset = _default_button()
+        reset.clicked.connect(lambda: (config.reset("voice"), refresh_all()))
+        more_box.addWidget(pause_label)
+        more_box.addWidget(pause)
+        more_box.addStretch(1)
+        more_box.addWidget(reset)
+        box.addWidget(more)
+        credit = QLabel(tr("The AI voices are made with Piper ({piper}, GPL-3.0) from the voices of the Piper voice "
+                           "repository; each voice comes with its own licence (its MODEL_CARD, in the voices folder).",
+                           piper=f'<a href="{voices.SITE}">{voices.SITE.split("//")[1]}</a>'))
+        credit.setObjectName("Caption")
+        credit.setWordWrap(True)
+        credit.setTextFormat(Qt.TextFormat.RichText)
+        credit.setOpenExternalLinks(True)
+        box.addWidget(credit)
+        twin = QLabel(tr("isnady-rs shares these settings and reads every language with the computer's voice for now: "
+                         "a language set to an AI voice reads there with the computer's voice."))
+        twin.setObjectName("Caption")
+        twin.setWordWrap(True)
+        box.addWidget(twin)
+        box.addStretch(1)
+
+        def refresh_state() -> None:
+            if voices.available():
+                have = voices.installed_voices()
+                text = tr("Ready. Voices downloaded: {count}, {size} in all.", count=len(have),
+                          size=voices.megabytes(voices.size_on_disk())) if have else \
+                    tr("Ready. No voice is downloaded yet: the first reading of a language, or its Download here, "
+                       "brings its voice.")
+            else:
+                text = tr("Piper is not installed in this Python, so every language reads with the computer's voice. "
+                          "Install it with: <code>pip install piper-tts</code>, then start isnady again.")
+            state.setText(text)
+            all_ai.setEnabled(voices.available())
+            pause.blockSignals(True)
+            pause.setValue(float(config.get("voice.pause")))
+            pause.blockSignals(False)
+
+        def refresh_all() -> None:
+            refresh_state()
+            for language in rows:
+                refresh_row(language)
+
+        def set_all(engine: str) -> None:
+            for language in rows:
+                config.set(f"voice.{language}", "" if engine == gui_voice.PIPER else gui_voice.SYSTEM)
+            refresh_all()
+
+        def show_folder() -> None:
+            from PySide6.QtCore import QUrl
+            from PySide6.QtGui import QDesktopServices
+
+            QDesktopServices.openUrl(QUrl.fromLocalFile(voices.open_folder_path()))
+
+        all_ai.clicked.connect(lambda: set_all(gui_voice.PIPER))
+        all_system.clicked.connect(lambda: set_all(gui_voice.SYSTEM))
+        open_folder.clicked.connect(show_folder)
+        gui_voice.voice().changed.connect(lambda *_a: self._alive() and refresh_all())
+        self._rows.append(refresh_all)
+        return page
+
+    @staticmethod
+    def _voice_languages() -> list[str]:
+        """The languages of the texts in the library (Arabic first), in the order of core.voices; every language
+        when the library cannot be asked."""
+        from isnady.core import voices
+        from isnady.data import db
+
+        try:
+            conn = db.connect()
+            try:
+                have = {r[0] for r in conn.execute("SELECT DISTINCT language FROM editions")}
+            finally:
+                conn.close()
+        except Exception:
+            return list(voices.LANGUAGES)
+        langs = [lang for lang in voices.LANGUAGES if lang in have or lang == "Arabic"]
+        return langs if len(langs) > 1 else list(voices.LANGUAGES)
+
+    def _alive(self) -> bool:
+        try:
+            return self.isVisible()
+        except RuntimeError:
+            return False
 
     # ------------------------------------------------------------ reset (RST1)
     def _reset_tab(self) -> QWidget:

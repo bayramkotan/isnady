@@ -22,9 +22,10 @@ ROOT = Path(__file__).resolve().parent.parent
 PKG = ROOT / "packaging"
 OUT = ROOT / "dist-app"
 APPIMAGETOOL = "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
-# Qt parts isnady never uses: kept out so the application is smaller
+# Qt parts isnady never uses: kept out so the application is smaller (Qt Multimedia stays from 0.8.21: it plays the
+# AI voice of Read aloud; the training part of Piper and torch are never used)
 EXCLUDE = ["PySide6.QtWebEngineCore", "PySide6.QtWebEngineWidgets", "PySide6.QtWebEngineQuick", "PySide6.Qt3DCore",
-           "PySide6.Qt3DRender", "PySide6.QtQuick3D", "PySide6.QtMultimedia", "PySide6.QtMultimediaWidgets",
+           "PySide6.Qt3DRender", "PySide6.QtQuick3D", "PySide6.QtMultimediaWidgets", "piper_tts.train", "torch",
            "PySide6.QtBluetooth", "PySide6.QtNfc", "PySide6.QtPositioning", "PySide6.QtLocation", "PySide6.QtSensors",
            "PySide6.QtSerialPort", "PySide6.QtDesigner", "PySide6.QtPdf", "PySide6.QtPdfWidgets", "PySide6.QtQml",
            "PySide6.QtQuick", "PySide6.QtQuickWidgets", "tkinter", "matplotlib", "IPython", "pytest"]
@@ -39,6 +40,8 @@ def pyinstaller(target: str, onefile: bool = False) -> Path:
     icon = PKG / ("isnady.ico" if target == "windows" else "isnady.icns" if target == "macos" else "isnady.png")
     args = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--name", "isnady", "--windowed",
             "--icon", icon, "--collect-data", "isnady", "--collect-submodules", "isnady",
+            # Piper (the AI voice): its espeak-ng data, its phonemizer library and the Arabic diacritizer
+            "--collect-all", "piper_tts",
             "--distpath", ROOT / "dist", "--workpath", ROOT / "build" / "pyinstaller", "--specpath", ROOT / "build"]
     if target == "macos":
         args += ["--osx-bundle-identifier", "com.bayramkotan.isnady"]

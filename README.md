@@ -7,12 +7,12 @@
 
 <p align="center">
   <a href="https://pypi.org/project/isnady/">
-    <img src="https://img.shields.io/badge/PyPI-v0.8.20-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
+    <img src="https://img.shields.io/badge/PyPI-v0.8.21-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
   </a>
   <img src="https://img.shields.io/pypi/pyversions/isnady?style=for-the-badge&color=A47E24&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-5B6878?style=for-the-badge" alt="Platform">
   <a href="https://www.npmjs.com/package/isnady">
-    <img src="https://img.shields.io/badge/npm-v0.8.20-14304F?style=for-the-badge&logo=npm" alt="npm">
+    <img src="https://img.shields.io/badge/npm-v0.8.21-14304F?style=for-the-badge&logo=npm" alt="npm">
   </a>
   <a href="https://github.com/bayramkotan/isnady-data">
     <img src="https://img.shields.io/badge/data-isnady--data-2E6B4F?style=for-the-badge&logo=github" alt="isnady-data">
@@ -29,6 +29,7 @@
   <a href="#-isnady-data--the-data">isnady-data</a> •
   <a href="#-search">Search</a> •
   <a href="#-share-a-hadith-as-a-picture">Share</a> •
+  <a href="#-read-aloud">Read aloud</a> •
   <a href="#-chains-of-transmission">Chains</a> •
   <a href="#-sunni-and-shia-two-roads">Sunni and Shia</a> •
   <a href="#-narrators">Narrators</a> •
@@ -49,7 +50,7 @@
   <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/search-arabic.png" alt="Searching النيات finds بالنيات in Sahih al-Bukhari 1, with the chain above the text" width="850">
 </p>
 
-> **Pre-alpha (0.8.20).** Search, chains of transmission, narrators, books, scholars, statistics and
+> **Pre-alpha (0.8.21).** Search, chains of transmission, narrators, books, scholars, statistics and
 > the glossary work today, Sunni and Shia, on data you import in one click — **43 books, 240,920 hadith** — and any hadith can be
 > shared as a picture. Everything is built in the open, one piece at a time, by Kotan Tech.
 
@@ -436,6 +437,7 @@ without authentication (credentials are never stored), are read as well.
 | **How many of each grade** | The start page counts the hadith of each grade — the Sunni books and the Shia books on the Imami scale apart — in a bar and in numbers with their share (`iy grades`) |
 | **Repeated in the book** | Where al-Bukhari gives a hadith again, the card says so — *Repeated in the book: 4407 4606 7268* — each number opening that hadith in its book (3,442 hadith; the bare "Tekrar:" the Turkish edition ends 743 of them with is left out) |
 | **Share** | **Share** on every card, and *Share as a picture…* on its right-click menu, draw the hadith as a picture (below) |
+| **Read aloud** | The 🔊 speaker on every card reads the Arabic and each translation shown, each in its own language — with an AI voice, offline (below) |
 | **Search by grade** | **Grade** beside Books: only sahih, only hasan, both, or any grades ticked — the Sunni scale (sahih, hasan, da'if, very weak, fabricated, not graded) and the Shia books' Imami scale (sahih, hasan, muwaththaq, da'if) apart, never matched to each other. A hadith is found when one of its graders gave a grade ticked, or — with *Every grader agrees* — only when all did. Al-Bukhari's and Muslim's hadith, which no grader grades, count as sahih by their compiler's condition (said so on each; one tick leaves them out). `iy search niyet --grade sahih --grade hasan`, `--every-grader`, `--no-sahihayn` |
 | **Search in a chapter** | **🔎 Search in this chapter** on Books: the Search page with that book and that chapter (and the chapters under it) alone, shown as 📖 beside Books — ✕ searches the whole book again. `iy search العلم --chapter bukhari:3`, `--chapter "bukhari:Knowledge"` |
 | **Export the results** | **⤓ Export these results** beside the count: every hadith found (up to 1,000) with the books, languages, grades and chapter chosen, to Word, PDF, Excel, CSV, JSON, EPUB …; the file says how they were found (the words, the books, the grades, the chapter). `iy export search العلم --in-chapter bukhari:3 --grade sahih -f docx` |
@@ -477,6 +479,30 @@ alike.
 </p>
 <p align="center">
   <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/share-chain.png" alt="Share — the chain of Sahih al-Bukhari 1 on a card over a night of domes, narrator by narrator from al-Bukhari to the Prophet" width="850">
+</p>
+
+---
+
+## 🔊 Read aloud
+
+The speaker on every hadith card reads it aloud: the Arabic first, then each translation shown, each in its own
+language. A click on it again — or on another card's — stops it; while it reads, its waves move.
+
+- **An AI voice for every language of the books.** Piper, a neural voice that runs on your own computer: Arabic,
+  Turkish, English, Urdu, Bengali, Indonesian, Russian, French and Tamil, and more voices for most of them. A voice
+  is downloaded once (60–120 MB, asked before the first reading of its language) and then reads with no connection.
+  For Arabic, ClArTTS — recorded from a book of Classical Arabic, the language of the hadith — or Kareem.
+- **Your choice for each language** in **Preferences → Read aloud**: which AI voice (and which speaker, where a voice
+  was recorded from several people), the computer's own voice instead, or not read at all; how fast, from half to
+  twice its pace; the silence between the Arabic and each translation. **Try** reads the first hadith of al-Bukhari
+  with the voice chosen. *Every language with its AI voice* and *Every language with the computer's voice* set them
+  all at once; the voices on disk can be removed one by one.
+- **The signs of blessing said in words:** ﷺ is read *ṣallā Allāhu ʿalayhi wa-sallam*, *(s.a.v.)* *sallallahu aleyhi
+  ve sellem*, *(pbuh)* *peace be upon him*.
+- **isnady-rs** keeps the same settings and reads with the computer's own voice for now.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/read-aloud.png" alt="Preferences → Read aloud — each language of the books with its AI voice (ClArTTS for Arabic, DFKI for Turkish, Lessac for English …), the speaker of a voice recorded from several people, the speed, Download or Remove, and Try" width="850">
 </p>
 
 ---

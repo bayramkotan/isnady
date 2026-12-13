@@ -15,6 +15,10 @@ Keys
   text.<script>.color              #RRGGBB, "" = theme ink
   text.<script>.line_height        percent
   colors.<light|dark>.<token>      #RRGGBB overrides of the theme colours
+  voice.<Language>                 how Read aloud reads that language: a Piper voice (core.voices, "key" or
+                                   "key#speaker"), "system" (the computer's own voice) or "off" (not read)
+  voice.<Language>.rate            0.5 - 2.0, how fast it reads (1 = the voice's own pace)
+  voice.pause                      0 - 3 seconds of silence between the Arabic and each translation
 
 Scripts are chosen by the language of a text (SCRIPT_OF_LANGUAGE); adding a
 script is adding an entry to SCRIPTS.
@@ -58,6 +62,7 @@ COLOR_TOKENS = {
 }
 
 _HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
+_VOICE = re.compile(r"^(off|system|[a-z]{2,3}_[A-Z]{2}-[A-Za-z0-9_]+-(x_low|low|medium|high)(#\d{1,4})?)$")
 
 # the sidebar's sections in isnady's own order (Bayram, 2026-10-11: Books second, Learn last); the user may reorder
 # them (Preferences → Sidebar, or iy config set view.sidebar books,search,…)
@@ -95,6 +100,13 @@ def defaults() -> dict:
     for mode in ("light", "dark"):
         for token in COLOR_TOKENS:
             d[f"colors.{mode}.{token}"] = ""
+    # Read aloud (0.8.21): each language's voice and pace (core.voices; Preferences → Read aloud)
+    from isnady.core.voices import DEFAULT as VOICES
+
+    for language, key in VOICES.items():
+        d[f"voice.{language}"] = key
+        d[f"voice.{language}.rate"] = 0.9 if language == "Arabic" else 1.0
+    d["voice.pause"] = 0.6
     return d
 
 
@@ -205,6 +217,12 @@ def validate(key: str, value):
     if key == "view.language_order":           # Arabic always comes first: it is not in the list
         parts = [part.strip() for part in str(value).split(",") if part.strip() and part.strip() != "Arabic"]
         return ",".join(dict.fromkeys(parts))
+    if key.startswith("voice.") and not key.endswith((".rate", ".pause")) and key != "voice.pause":
+        value = str(value).strip()
+        if not _VOICE.match(value):
+            raise ConfigError(f"{key} is a voice like ar_JO-clartts-medium (bn_BD-google-medium#3 for one of its "
+                              "speakers), system or off")
+        return value
     if key.endswith(".color") or key.startswith("colors."):
         if not _HEX.match(str(value)):
             raise ConfigError(f"{key} must be a colour like #1D4777 (or empty for the default)")
@@ -215,11 +233,13 @@ def validate(key: str, value):
         number = float(value)
     except (TypeError, ValueError):
         raise ConfigError(f"{key} must be a number") from None
-    ranges = {"view.text_scale": (0.8, 1.6), "ui.size": (6, 24)}
+    ranges = {"view.text_scale": (0.8, 1.6), "ui.size": (6, 24), "voice.pause": (0, 3)}
     if key.endswith(".size"):
         low, high = ranges.get(key, (6, 48))
     elif key.endswith(".line_height"):
         low, high = (80, 250)
+    elif key.startswith("voice.") and key.endswith(".rate"):
+        low, high = (0.5, 2.0)
     else:
         low, high = ranges.get(key, (float("-inf"), float("inf")))
     if not low <= number <= high:

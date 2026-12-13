@@ -3,6 +3,31 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.21] — 2026-12-13
+
+- **Read aloud with an AI voice, a speaker on each card, and a voice for each language (2026-12-13: "Aman Allah'ım bu
+  ses çok kötü! … neden piper'ı eklemedin? Ayarlar altında sesi ne okusun gibi bir ayar … Dinle değil de bir
+  sembol, hoparlör ikonu").** The word Listen is now a speaker (🔊) beside the bookmark star, drawn in the theme's
+  colours; while it reads its waves light up one after another, and a click stops it.
+  - **The AI voice: Piper** (github.com/OHF-Voice/piper1-gpl), a neural voice that runs on the computer itself
+    (core/voices.py). Each language of the books has one — Arabic (ClArTTS, recorded from a book of Classical
+    Arabic; or Kareem), Turkish, English, Urdu, Bengali, Indonesian, Russian, French, Tamil — and more voices for
+    most of them. A voice (60–120 MB, from huggingface.co/rhasspy/piper-voices, checked by its MD5) is downloaded
+    once, asked before the first reading of its language, and then reads with no connection; its licence
+    (MODEL_CARD) is kept beside it. It reads sentence by sentence in a thread of its own, and the sound is played
+    through Qt Multimedia, so the first sentence is heard while the next is made. piper-tts is a dependency now
+    (not on 32-bit systems, where onnxruntime has no build); the desktop applications carry it.
+  - **Preferences → Read aloud**, a new tab: each language of the library with its voice — an AI voice (and its
+    speaker, where a voice was recorded from several people), the computer's own voice, or not read — its speed
+    (0.5–2×), Download or Remove, and Try, which reads the first hadith of al-Bukhari with it; every language with
+    its AI voice, or with the computer's voice, at once; the silence between the Arabic and each translation; the
+    voices folder. The settings are voice.<Language>, voice.<Language>.rate and voice.pause (`iy config`).
+  - **Every text read, not only the Arabic.** With the computer's voice, 0.8.20 read the Arabic and stopped:
+    speech-dispatcher drops a reading begun from inside its own "ready", so the next text now starts after it.
+    The signs of blessing are said in words (ﷺ, (s.a.v.), (r.a.), (pbuh) …), and the tatweel, Quranic pause marks
+    and footnote numbers are left out of what is read.
+  - 56 new words in Turkish and Arabic; Listen and the old "no voice" message are gone.
+
 ## [0.8.20] — 2026-12-13
 
 - **The two marks at the foot of the side bar (2026-12-13: "isnady desktop'ta aşağıda bir yerde isnady logo ve linki
