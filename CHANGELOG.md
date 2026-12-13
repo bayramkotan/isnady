@@ -3,6 +3,13 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [Unreleased]
+
+- **The desktop icon with rounded corners (2026-12-13: "ovalsi olması lazımdı").** The phone's square icon stood on
+  the desktop as a hard square beside the other applications; the desktop icons (isnady.png, .ico, .icns, and
+  isnady-rs's) are now the same şemse in a rounded square with a clear margin, the shape the earlier isnady icon had.
+  Google Play keeps the square one: the store rounds it itself.
+
 ## [0.8.18] — 2026-12-13
 
 - **One icon everywhere: the phone's (2026-12-13: "şu ikonları değiştirsen? Google Play Console'da da göstersen").**
