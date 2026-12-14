@@ -244,7 +244,7 @@ function page_home(): array
           . '<section class="langs-sec"><div class="wrap langs-in"><div class="langs-copy"><h2>' . h(t('langs_title')) . '</h2><p>' . h(t('langs_text')) . '</p></div>'
           . '<div class="langs-phones">' . $langs_row . '</div></div></section>'
           . '<section class="promises"><div class="wrap"><ul>' . $promise . '</ul></div></section>'
-          . '<section class="desk-teaser"><div class="wrap desk-in"><div class="desk-copy"><h2>' . h(t('dt_title')) . '</h2><p>' . h(t('dt_text')) . '</p>'
+          . '<section class="desk-teaser"><div class="wrap desk-in"><div class="desk-copy"><h2>' . h(t('dt_title')) . '</h2><p>' . h(t('dt_text')) . '</p><p>' . oss_badge() . '</p>'
           . '<p><a class="btn" href="/desktop">' . h(t('dt_go')) . '</a></p></div>' . window_shot('stats') . '</div></section>'
           . $share
           . '<section class="store-sec" id="store"><div class="wrap store-in"><img src="/assets/icon-192.png" alt="" width="96" height="96" class="app-icon" loading="lazy">'
@@ -269,7 +269,7 @@ function page_desktop(): array
             $dl .= '<a class="dl" href="' . h($href) . '">' . os_icon($os) . '<span><b>' . h(['win' => 'Windows', 'linux' => 'Linux', 'mac' => 'macOS'][$os])
                  . '</b><small>' . h(t($label)) . '</small></span></a>';
         }
-        return '<article class="edition"><header><h2>' . h($name) . '</h2><span class="tech">' . h($tech) . '</span><span class="free">' . h(t('free')) . ' · MIT</span></header>'
+        return '<article class="edition"><header><h2>' . h($name) . '</h2><span class="tech">' . h($tech) . '</span><span class="free">' . OSI_MARK . h(t('free')) . ' · ' . h(t('open_source')) . ' · MIT</span></header>'
              . '<p>' . h($text) . '</p>'
              . '<h3>' . h(t('dl_now')) . ' <span class="dl-v">' . h(t('dl_version', ['v' => $v])) . '</span></h3><div class="dl-grid">' . $dl . '</div>'
              . '<h3>' . h(t('install_cmd')) . '</h3>' . $cmd($install)
@@ -284,7 +284,7 @@ function page_desktop(): array
     foreach (['stats' => 'dk1', 'compare' => 'dk2', 'tree' => 'dk3', 'lineage' => 'dk4', 'scroll' => 'dk5', 'terminal' => 'dk6'] as $g => $k) {
         $more .= '<li>' . glyph($g, 40) . '<div><h3>' . h(t($k)) . '</h3><p>' . h(t($k . '_t')) . '</p></div></li>';
     }
-    $html = '<section class="desk-hero"><div class="wrap"><div class="desk-head"><h1>' . h(t('desk_title')) . '</h1><p class="lead">' . h(t('desk_lead')) . '</p></div>'
+    $html = '<section class="desk-hero"><div class="wrap"><div class="desk-head"><h1>' . h(t('desk_title')) . '</h1><p class="lead">' . h(t('desk_lead')) . '</p><p>' . oss_badge() . '</p></div>'
           . window_shot('chain', t('ds_chain'), false) . '</div></section>'
           . '<section class="editions" id="editions"><div class="wrap ed-grid">'
           . $edition('isnady', 'Python · PySide6', t('ed_py'), 'pip install isnady', 'https://github.com/kotan-tech/isnady', 'https://pypi.org/project/isnady/', 'PyPI', [
@@ -306,6 +306,15 @@ function page_desktop(): array
           . '<section class="desk-data"><div class="wrap data-in">' . glyph('open') . '<div><h2>' . h(t('data_ready')) . '</h2><p>' . h(t('data_ready_t')) . '</p></div>'
           . '<a class="btn" href="/download">' . h(t('download')) . '</a></div></section>';
     return [t('desk_title'), $html, 'desktop'];
+}
+
+// the open source keyhole, where isnady is said to be free and open source (as on kotan.tech, 2026-12-14)
+const OSI_MARK = '<svg class="osi" viewBox="0 0 100 100" aria-hidden="true"><path d="M34 92.06A45 45 0 1 1 66 92.06L58.5 62.36A15 15 0 1 0 41.5 62.36Z" fill="#3da639" stroke="#1f5c1d" stroke-width="4.5" stroke-linejoin="round"/></svg>';
+
+/** "Open source · MIT", with the keyhole, linked to the licence. */
+function oss_badge(): string
+{
+    return '<a class="oss" href="https://opensource.org/license/mit">' . OSI_MARK . '<span>' . h(t('open_source')) . ' · MIT</span></a>';
 }
 
 // the GitHub mark, beside its links

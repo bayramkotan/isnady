@@ -305,7 +305,12 @@ html[dir="ltr"] .mark { text-align: left; }
 .edition header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
 .edition h2 { font-size: 2rem; margin: 0; }
 .edition .tech { color: var(--muted); font-size: .92rem; }
-.edition .free { margin-inline-start: auto; font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); }
+.edition .free { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 700; padding: 4px 10px 4px 6px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); }
+/* the open source keyhole (0.0.17) */
+.osi { width: 18px; height: 18px; flex: none; }
+.oss { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px; border-radius: 999px; border: 1px solid rgba(61, 166, 57, .45); background: rgba(61, 166, 57, .1); color: inherit; font-weight: 600; font-size: .92rem; text-decoration: none; }
+.oss:hover, .oss:focus-visible { background: rgba(61, 166, 57, .18); }
+.oss .osi { width: 26px; height: 26px; }
 .edition p { color: var(--muted); }
 .edition h3 { font-size: .85rem; color: var(--muted); margin: 20px 0 8px; }
 .edition .code { background: var(--deeper); border: 1px solid rgba(255, 255, 255, .08); }

@@ -144,6 +144,7 @@ const T = [
     'data_ready' => ['tr' => 'Hazır veritabanı', 'en' => 'The ready database', 'ar' => 'قاعدة البيانات الجاهزة'],
     'data_ready_t' => ['tr' => 'Bütün kitaplar, senetleri okunmuş ve râvileri tanınmış olarak tek dosyada.', 'en' => 'Every book in one file, its chains read and its narrators identified.', 'ar' => 'كل الكتب في ملف واحد، أسانيدها مقروءة ورواتها معروفون.'],
     'free' => ['tr' => 'Ücretsiz', 'en' => 'Free', 'ar' => 'مجاني'],
+    'open_source' => ['tr' => 'Açık kaynak', 'en' => 'Open source', 'ar' => 'مفتوح المصدر'],
     'sample_chain' => ['tr' => 'Bir senet, halka halka', 'en' => 'One chain, link by link', 'ar' => 'إسناد، حلقةً حلقة'],
     'read_hadith' => ['tr' => 'Hadisi oku', 'en' => 'Read the hadith', 'ar' => 'اقرأ الحديث'],
     'identified_share' => ['tr' => 'halkanın râvisi tanındı', 'en' => 'of the links name a known narrator', 'ar' => 'من الحلقات راويها معروف'],
