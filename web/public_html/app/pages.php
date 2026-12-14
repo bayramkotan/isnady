@@ -259,11 +259,22 @@ function page_desktop(): array
         return '<div class="code"><code>' . h($code) . '</code><button type="button" class="copy" data-copy="' . h($code) . '" data-done="'
              . h(t('copied')) . '">' . h(t('copy')) . '</button></div>';
     };
-    $edition = function (string $name, string $tech, string $text, string $install, string $repo, string $pkg, string $pkgName) use ($cmd): string {
+    $edition = function (string $name, string $tech, string $text, string $install, string $repo, string $pkg, string $pkgName, array $files) use ($cmd): string {
+        // the files of the latest GitHub Release, each a button with its system (2026-12-14: "portable exe, appimage,
+        // macos… linkleri de verilmesi lazım; GitHub linki")
+        $v = latest_release(basename($repo));
+        $dl = '';
+        foreach ($files as [$os, $label, $file]) {
+            $href = $repo . '/releases/download/v' . $v . '/' . str_replace('{v}', $v, $file);
+            $dl .= '<a class="dl" href="' . h($href) . '">' . os_icon($os) . '<span><b>' . h(['win' => 'Windows', 'linux' => 'Linux', 'mac' => 'macOS'][$os])
+                 . '</b><small>' . h(t($label)) . '</small></span></a>';
+        }
         return '<article class="edition"><header><h2>' . h($name) . '</h2><span class="tech">' . h($tech) . '</span><span class="free">' . h(t('free')) . ' · MIT</span></header>'
-             . '<p>' . h($text) . '</p><h3>' . h(t('install_cmd')) . '</h3>' . $cmd($install)
-             . '<ul class="ed-links"><li><a href="' . h($repo) . '/releases/latest">' . h(t('portable_dl')) . '</a></li>'
-             . '<li><a href="' . h($repo) . '">' . h(t('source')) . '</a></li><li><a href="' . h($pkg) . '">' . h($pkgName) . '</a></li></ul></article>';
+             . '<p>' . h($text) . '</p>'
+             . '<h3>' . h(t('dl_now')) . ' <span class="dl-v">' . h(t('dl_version', ['v' => $v])) . '</span></h3><div class="dl-grid">' . $dl . '</div>'
+             . '<h3>' . h(t('install_cmd')) . '</h3>' . $cmd($install)
+             . '<ul class="ed-links"><li><a class="gh" href="' . h($repo) . '">' . GITHUB_MARK . 'GitHub</a></li>'
+             . '<li><a href="' . h($repo) . '/releases/latest">' . h(t('dl_all')) . '</a></li><li><a href="' . h($pkg) . '">' . h($pkgName) . '</a></li></ul></article>';
     };
     $gallery = '';
     foreach (['stats' => 'ds_stats', 'books' => 'ds_books', 'gen' => 'ds_gen', 'home' => 'ds_home'] as $p => $k) {
@@ -275,9 +286,19 @@ function page_desktop(): array
     }
     $html = '<section class="desk-hero"><div class="wrap"><div class="desk-head"><h1>' . h(t('desk_title')) . '</h1><p class="lead">' . h(t('desk_lead')) . '</p></div>'
           . window_shot('chain', t('ds_chain'), false) . '</div></section>'
-          . '<section class="editions"><div class="wrap ed-grid">'
-          . $edition('isnady', 'Python · PySide6', t('ed_py'), 'pip install isnady', 'https://github.com/kotan-tech/isnady', 'https://pypi.org/project/isnady/', 'PyPI')
-          . $edition('isnady-rs', 'Rust · Tauri', t('ed_rs'), 'cargo install isnady-gui', 'https://github.com/kotan-tech/isnady-rs', 'https://crates.io/crates/isnady-gui', 'crates.io')
+          . '<section class="editions" id="editions"><div class="wrap ed-grid">'
+          . $edition('isnady', 'Python · PySide6', t('ed_py'), 'pip install isnady', 'https://github.com/kotan-tech/isnady', 'https://pypi.org/project/isnady/', 'PyPI', [
+                ['win', 'dl_win_portable', 'isnady-{v}-windows-portable.exe'],
+                ['linux', 'dl_appimage', 'isnady-{v}-linux-x86_64.AppImage'],
+                ['mac', 'dl_mac_arm', 'isnady-{v}-macos-arm64.zip'],
+                ['mac', 'dl_mac_intel', 'isnady-{v}-macos-x86_64.zip']])
+          . $edition('isnady-rs', 'Rust · Tauri', t('ed_rs'), 'cargo install isnady-gui', 'https://github.com/kotan-tech/isnady-rs', 'https://crates.io/crates/isnady-gui', 'crates.io', [
+                ['win', 'dl_win_portable', 'isnady-rs-{v}-windows-x86_64-portable.exe'],
+                ['win', 'dl_win_setup', 'isnady-rs-{v}-windows-x86_64-setup.exe'],
+                ['linux', 'dl_appimage', 'isnady-rs-{v}-linux-x86_64.AppImage'],
+                ['linux', 'dl_deb', 'isnady-rs-{v}-linux-amd64.deb'],
+                ['mac', 'dl_mac_arm', 'isnady-rs-{v}-macos-arm64.dmg'],
+                ['mac', 'dl_mac_intel', 'isnady-rs-{v}-macos-x86_64.dmg']])
           . '</div></section>'
           . '<section class="promises desk-more"><div class="wrap"><h2>' . h(t('desk_more')) . '</h2><ul>' . $more . '</ul></div></section>'
           . '<section class="desk-gallery"><div class="wrap"><h2>' . h(t('desk_screens')) . '</h2><p class="muted">' . h(t('same_window')) . '</p>'
@@ -285,6 +306,20 @@ function page_desktop(): array
           . '<section class="desk-data"><div class="wrap data-in">' . glyph('open') . '<div><h2>' . h(t('data_ready')) . '</h2><p>' . h(t('data_ready_t')) . '</p></div>'
           . '<a class="btn" href="/download">' . h(t('download')) . '</a></div></section>';
     return [t('desk_title'), $html, 'desktop'];
+}
+
+// the GitHub mark, beside its links
+const GITHUB_MARK = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+
+/** A small mark for a system: a four-paned window (Windows), a package (Linux), the command key (macOS). */
+function os_icon(string $os): string
+{
+    $paths = [
+        'win' => '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>',
+        'linux' => '<path d="M12 2.8 20.5 7.4v9.2L12 21.2 3.5 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.8 7.6 12 12l8.2-4.4M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+        'mac' => '<path d="M9 9V6.5A2.5 2.5 0 1 0 6.5 9H17.5A2.5 2.5 0 1 0 15 6.5V17.5A2.5 2.5 0 1 0 17.5 15H6.5A2.5 2.5 0 1 0 9 17.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    ];
+    return '<span class="os" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">' . ($paths[$os] ?? '') . '</svg></span>';
 }
 
 function install_block(): string
@@ -300,8 +335,8 @@ function install_block(): string
          . $cmd('Rust', 'cargo install isnady-gui', 'isnady-rs · iy-rs')
          . $cmd('npm', 'npm install isnady', 'JavaScript')
          . '</div>'
-         . '<p class="portable">' . h(t('portable')) . ': <a href="https://github.com/kotan-tech/isnady/releases/latest">isnady</a>'
-         . ' <a href="https://github.com/kotan-tech/isnady-rs/releases/latest">isnady-rs</a></p></div></section>';
+         . '<p class="portable">' . h(t('portable')) . ': <a href="/desktop#editions">isnady</a> <a href="/desktop#editions">isnady-rs</a>'
+         . ' · <a class="gh" href="https://github.com/kotan-tech/isnady">' . GITHUB_MARK . 'GitHub</a></p></div></section>';
 }
 
 /** The books of both roads as shelves: a row per book, its bar as long as its share of the road's largest. */

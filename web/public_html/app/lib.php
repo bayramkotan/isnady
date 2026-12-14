@@ -207,3 +207,29 @@ function database_info(): ?array
     $d = json_decode((string) file_get_contents(DATABASE_JSON), true);
     return is_array($d) ? $d : null;
 }
+
+
+/** The version of the latest GitHub Release of a desktop edition (kotan-tech/isnady or kotan-tech/isnady-rs), "0.8.21":
+ * asked of GitHub at most every six hours and kept beside the databases; DESKTOP_VERSION when GitHub cannot be asked. */
+function latest_release(string $repo): string
+{
+    $cache = ISNADY_DATA . '/release-' . preg_replace('/[^a-z0-9-]/', '', $repo) . '.txt';
+    $kept = is_file($cache) ? trim((string) @file_get_contents($cache)) : '';
+    if ($kept !== '' && time() - (int) @filemtime($cache) < 6 * 3600) {
+        return $kept;
+    }
+    $ctx = stream_context_create(['http' => ['timeout' => 4, 'ignore_errors' => true,
+        'header' => "User-Agent: isnady.net\r\nAccept: application/vnd.github+json\r\n"]]);
+    $raw = @file_get_contents('https://api.github.com/repos/kotan-tech/' . $repo . '/releases/latest', false, $ctx);
+    $tag = $raw ? (json_decode($raw, true)['tag_name'] ?? '') : '';
+    if (preg_match('/^v?(\d+\.\d+\.\d+)$/', (string) $tag, $m)) {
+        @file_put_contents($cache, $m[1]);
+        return $m[1];
+    }
+    if ($kept !== '') {
+        @touch($cache);                  // asked again in six hours, not at every page
+        return $kept;
+    }
+    return DESKTOP_VERSION;
+}
+
