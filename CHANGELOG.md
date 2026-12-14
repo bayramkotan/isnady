@@ -3,6 +3,27 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.22] — 2026-12-14
+
+- **Read aloud: a woman's or a man's voice, how lively, how deep, and the abbreviations read in full (2026-12-14:
+  "Karakteri seçme (kadın-erkek, ton, …) bilmemiz lazım … İfade: sakin / doğal / canlı, Ses perdesi: kalın / ince,
+  Hız … (b.)'yi görünce 'be' diye okuyor").** Preferences → Read aloud, each language in two lines:
+  - **Whose voice.** Each AI voice says whether it is a woman's or a man's (or how many speakers it has), with its
+    country and size; *Show the AI voices of* Everyone, Women or Men narrows the lists.
+  - **How it reads:** the speed as before; the expression — very calm, calm, natural, lively, very lively (Piper's
+    noise scales: calm reads even and slow, lively with more rise and fall); the pitch, −6 to +6 semitones, deeper
+    or higher at the same pace; the volume, 0.5–1.5×. The computer's voice takes the pitch and the volume too.
+  - **The silence after each sentence** (AI voices, 0–2 s), beside the silence between the Arabic and each
+    translation.
+  - **Abbreviations read in full**, on by default: in Turkish *b.* → bin, *bt.* / *bnt.* / *bnti.* / *bint.* →
+    binti, *r.a.*, *r.anha*, *s.a.v.*, *a.s.*, *c.c.*, *k.s.*, *rh.*, *Hz.*, *vb.*, *vs.*, *bkz.*, *ö. 256* → vefatı
+    256, *h.* / *m.* before a year → hicrî / milâdî; in English *b.* → ibn, *bt.* → bint, *d. 256* → died 256; in
+    Indonesian bin and binti; in French ibn and bint. A word that only ends in b. (*Ahab.*) is left as it is.
+  - **Your own words**, one a line (*what is written = how it is read*), read in every language but Arabic.
+  - Try reads with the voice as it is set. New settings: voice.<Language>.expression, .pitch, .volume,
+    voice.sentence_pause, voice.expand, voice.words (`iy config`), validated in config.py.
+  - 29 new words in Turkish and Arabic; the README section and its screenshot follow.
+
 ## [0.8.21] — 2026-12-13
 
 - **Read aloud with an AI voice, a speaker on each card, and a voice for each language (2026-12-13: "Aman Allah'ım bu

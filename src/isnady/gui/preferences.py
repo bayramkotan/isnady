@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
     QApplication,
     QColorDialog,
     QComboBox,
+    QCheckBox,
     QDialog,
     QDoubleSpinBox,
     QFontComboBox,
@@ -21,6 +22,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QListWidget,
     QListWidgetItem,
+    QPlainTextEdit,
     QPushButton,
     QScrollArea,
     QSpinBox,
@@ -32,6 +34,12 @@ from PySide6.QtWidgets import (
 from isnady import config
 from isnady.gui import theme
 from isnady.core.i18n import tr
+
+
+def _expression_names() -> tuple:
+    """The five ways an AI voice reads (core.voices.EXPRESSIONS), for the Read aloud tab."""
+    return (("very_calm", tr("Very calm")), ("calm", tr("Calm")), ("natural", tr("Natural")),
+            ("lively", tr("Lively")), ("very_lively", tr("Very lively")))
 
 
 class ColorButton(QPushButton):
@@ -254,9 +262,10 @@ class PreferencesDialog(QDialog):
 
     # ------------------------------------------------------------ read aloud (0.8.21)
     def _voice_tab(self) -> QWidget:
-        """How the speaker of a card reads: each language with an AI voice (Piper, downloaded once), the computer's
-        own voice, or not at all; how fast; the pause between the Arabic and each translation. Each row tries its
-        voice with the first hadith of al-Bukhari."""
+        """How the speaker of a card reads: each language with an AI voice (Piper, downloaded once; a woman's or a
+        man's, the speaker of a voice of several), the computer's own voice, or not at all; its speed, expression,
+        pitch and volume; the pauses; abbreviations said in full (b. → bin) and the reader's own words. Each row tries
+        its voice with the first hadith of al-Bukhari."""
         from isnady.core import voices
         from isnady.gui import voice as gui_voice
 
@@ -298,6 +307,17 @@ class PreferencesDialog(QDialog):
         actions.addStretch(1)
         actions.addWidget(open_folder)
         top_box.addLayout(actions)
+        filter_row = QHBoxLayout()
+        filter_label = QLabel(tr("Show the AI voices of"))
+        who = QComboBox()
+        for text, data in ((tr("Everyone"), ""), (tr("Women"), "F"), (tr("Men"), "M")):
+            who.addItem(text, data)
+        who.setToolTip(tr("Only the voices of a woman or of a man in the lists below (a voice recorded from several "
+                          "people is always shown: choose its speaker)"))
+        filter_row.addWidget(filter_label)
+        filter_row.addWidget(who)
+        filter_row.addStretch(1)
+        top_box.addLayout(filter_row)
         box.addWidget(top)
 
         # --- one row for each language
@@ -318,7 +338,11 @@ class PreferencesDialog(QDialog):
             combo.blockSignals(True)
             combo.clear()
             if voices.available():
+                current, _s = voices.split(str(config.get(f"voice.{language}")))
+                wanted = who.currentData()
                 for key in voices.voices_for(language):
+                    if wanted and key != current and voices.gender(key) not in (wanted, "several", ""):
+                        continue
                     mark = "  ✓" if voices.installed(key) else ""
                     combo.addItem(tr("AI voice") + ": " + voices.describe(key) + mark, key)
                 combo.insertSeparator(combo.count())
@@ -352,6 +376,20 @@ class PreferencesDialog(QDialog):
             speed.setValue(float(config.get(f"voice.{language}.rate")))
             speed.setEnabled(combo.currentData() != gui_voice.OFF)
             speed.blockSignals(False)
+            look = gui_voice.style(language)
+            expr = row["expression"]
+            expr.blockSignals(True)
+            expr.setCurrentIndex(max(0, expr.findData(look["expression"])))
+            expr.setEnabled(piper)
+            expr.setToolTip(tr("How lively the AI voice reads; the computer's voice reads as it does")
+                            if not piper else tr("How lively the voice reads: calm for a slow, even reading, lively "
+                                                 "for more rise and fall"))
+            expr.blockSignals(False)
+            for k in ("pitch", "volume"):
+                row[k].blockSignals(True)
+                row[k].setValue(float(look[k]))
+                row[k].setEnabled(combo.currentData() != gui_voice.OFF)
+                row[k].blockSignals(False)
             if piper and voices.installed(key):
                 status.setText(tr("Downloaded"))
                 get.setText(tr("Remove"))
@@ -417,15 +455,49 @@ class PreferencesDialog(QDialog):
             test.setObjectName("Quiet")
             test.setMinimumWidth(92)
             test.setToolTip(tr("Hear this voice read the first hadith of al-Bukhari"))
+            expr = QComboBox()
+            for data, text in _expression_names():
+                expr.addItem(text, data)
+            pitch = QDoubleSpinBox()
+            pitch.setRange(-6, 6)
+            pitch.setSingleStep(0.5)
+            pitch.setDecimals(1)
+            pitch.setPrefix(tr("Pitch") + " ")
+            pitch.setToolTip(tr("Below 0 a deeper voice, above 0 a higher one (in semitones; the pace stays the "
+                                "same)"))
+            volume = QDoubleSpinBox()
+            volume.setRange(0.5, 1.5)
+            volume.setSingleStep(0.1)
+            volume.setDecimals(1)
+            volume.setPrefix(tr("Volume") + " ")
+            volume.setSuffix(" ×")
+            volume.setToolTip(tr("How loud this language reads beside the others (1 is the voice's own)"))
             rows[language] = {"combo": combo, "speaker": spk, "speed": speed, "status": status, "get": get,
-                              "try": test}
+                              "try": test, "expression": expr, "pitch": pitch, "volume": volume}
+            r = 2 * n - 1
             for col, w in enumerate((name, combo, spk, speed)):
-                grid.addWidget(w, n, col)
+                grid.addWidget(w, r, col)
             cell = QHBoxLayout()
             cell.addWidget(status)
             cell.addWidget(get)
-            grid.addLayout(cell, n, 4)
-            grid.addWidget(test, n, 5)
+            grid.addLayout(cell, r, 4)
+            grid.addWidget(test, r, 5)
+            second = QHBoxLayout()
+            second.setSpacing(10)
+            expr_label = QLabel(tr("Expression"))
+            expr_label.setObjectName("Caption")
+            deep = QLabel(tr("deeper"))
+            deep.setObjectName("Caption")
+            high = QLabel(tr("higher"))
+            high.setObjectName("Caption")
+            for w in (expr_label, expr, deep, pitch, high, volume):
+                second.addWidget(w)
+            second.addStretch(1)
+            grid.addLayout(second, r + 1, 1, 1, 5)
+            expr.currentIndexChanged.connect(
+                lambda _i, lang=language, w=expr: config.set(f"voice.{lang}.expression", w.currentData()))
+            pitch.valueChanged.connect(lambda v, lang=language: config.set(f"voice.{lang}.pitch", round(v, 1)))
+            volume.valueChanged.connect(lambda v, lang=language: config.set(f"voice.{lang}.volume", round(v, 1)))
             combo.currentIndexChanged.connect(lambda _i, lang=language: save_voice(lang))
             spk.valueChanged.connect(lambda _v, lang=language: save_voice(lang))
             speed.valueChanged.connect(lambda v, lang=language: config.set(f"voice.{lang}.rate", round(v, 2)))
@@ -436,8 +508,10 @@ class PreferencesDialog(QDialog):
         # --- between the texts
         more = QFrame()
         more.setObjectName("Card")
-        more_box = QHBoxLayout(more)
+        more_box = QGridLayout(more)
         more_box.setContentsMargins(18, 14, 18, 14)
+        more_box.setHorizontalSpacing(14)
+        more_box.setVerticalSpacing(10)
         pause_label = QLabel(tr("Silence between the Arabic and each translation"))
         pause = QDoubleSpinBox()
         pause.setRange(0, 3)
@@ -445,13 +519,55 @@ class PreferencesDialog(QDialog):
         pause.setDecimals(1)
         pause.setSuffix(" " + tr("seconds"))
         pause.valueChanged.connect(lambda v: config.set("voice.pause", round(v, 1)))
+        sentence_label = QLabel(tr("Silence after each sentence (AI voices)"))
+        sentence = QDoubleSpinBox()
+        sentence.setRange(0, 2)
+        sentence.setSingleStep(0.1)
+        sentence.setDecimals(1)
+        sentence.setSuffix(" " + tr("seconds"))
+        sentence.valueChanged.connect(lambda v: config.set("voice.sentence_pause", round(v, 1)))
         reset = _default_button()
         reset.clicked.connect(lambda: (config.reset("voice"), refresh_all()))
-        more_box.addWidget(pause_label)
-        more_box.addWidget(pause)
-        more_box.addStretch(1)
-        more_box.addWidget(reset)
+        more_box.addWidget(pause_label, 0, 0)
+        more_box.addWidget(pause, 0, 1)
+        more_box.addWidget(reset, 0, 3)
+        more_box.addWidget(sentence_label, 1, 0)
+        more_box.addWidget(sentence, 1, 1)
+        more_box.setColumnStretch(2, 1)
         box.addWidget(more)
+
+        # --- abbreviations said in full, and the reader's own words
+        words_card = QFrame()
+        words_card.setObjectName("Card")
+        words_box = QVBoxLayout(words_card)
+        words_box.setContentsMargins(18, 14, 18, 14)
+        words_box.setSpacing(8)
+        words_title = QLabel(tr("Abbreviations"))
+        words_title.setObjectName("CardTitle")
+        words_box.addWidget(words_title)
+        expand = QCheckBox(tr("Say abbreviations in full"))
+        expand.toggled.connect(lambda on: config.set("voice.expand", "on" if on else "off"))
+        words_box.addWidget(expand)
+        known = QLabel(tr("In Turkish b. is read bin; bt., bnt., bnti. and bint. binti; r.a. radıyallahu anh; "
+                          "s.a.v. sallallahu aleyhi ve sellem; Hz. Hazreti; ö. 256 vefatı 256; h. and m. before a "
+                          "year hicrî and milâdî. In English b. is read ibn and bt. bint; in Indonesian bin and "
+                          "binti. Without this a voice reads the letter (b. as “be”)."))
+        known.setObjectName("Caption")
+        known.setWordWrap(True)
+        words_box.addWidget(known)
+        own_label = QLabel(tr("Your own words, one a line: what is written = how it is read"))
+        words_box.addWidget(own_label)
+        own = QPlainTextEdit()
+        own.setPlaceholderText("İbn-i = İbni\nEbû = Ebu")
+        own.setFixedHeight(96)
+        own.setToolTip(tr("Read in every language but Arabic, after the abbreviations above"))
+        own_timer = QTimer(own)
+        own_timer.setSingleShot(True)
+        own_timer.setInterval(500)
+        own_timer.timeout.connect(lambda: config.set("voice.words", own.toPlainText()[:4000]))
+        own.textChanged.connect(own_timer.start)
+        words_box.addWidget(own)
+        box.addWidget(words_card)
         credit = QLabel(tr("The AI voices are made with Piper ({piper}, GPL-3.0) from the voices of the Piper voice "
                            "repository; each voice comes with its own licence (its MODEL_CARD, in the voices folder).",
                            piper=f'<a href="{voices.SITE}">{voices.SITE.split("//")[1]}</a>'))
@@ -460,8 +576,9 @@ class PreferencesDialog(QDialog):
         credit.setTextFormat(Qt.TextFormat.RichText)
         credit.setOpenExternalLinks(True)
         box.addWidget(credit)
-        twin = QLabel(tr("isnady-rs shares these settings and reads every language with the computer's voice for now: "
-                         "a language set to an AI voice reads there with the computer's voice."))
+        twin = QLabel(tr("isnady-rs shares these settings and reads every language with the computer's voice for now, "
+                         "with the speed, pitch, volume and abbreviations set here: a language set to an AI voice "
+                         "reads there with the computer's voice."))
         twin.setObjectName("Caption")
         twin.setWordWrap(True)
         box.addWidget(twin)
@@ -482,6 +599,16 @@ class PreferencesDialog(QDialog):
             pause.blockSignals(True)
             pause.setValue(float(config.get("voice.pause")))
             pause.blockSignals(False)
+            sentence.blockSignals(True)
+            sentence.setValue(float(config.get("voice.sentence_pause")))
+            sentence.blockSignals(False)
+            expand.blockSignals(True)
+            expand.setChecked(str(config.get("voice.expand")) != "off")
+            expand.blockSignals(False)
+            if own.toPlainText() != str(config.get("voice.words")):
+                own.blockSignals(True)
+                own.setPlainText(str(config.get("voice.words")))
+                own.blockSignals(False)
 
         def refresh_all() -> None:
             refresh_state()
@@ -500,6 +627,7 @@ class PreferencesDialog(QDialog):
             QDesktopServices.openUrl(QUrl.fromLocalFile(voices.open_folder_path()))
 
         all_ai.clicked.connect(lambda: set_all(gui_voice.PIPER))
+        who.currentIndexChanged.connect(lambda _i: [refresh_row(lang) for lang in rows])
         all_system.clicked.connect(lambda: set_all(gui_voice.SYSTEM))
         open_folder.clicked.connect(show_folder)
         gui_voice.voice().changed.connect(lambda *_a: self._alive() and refresh_all())

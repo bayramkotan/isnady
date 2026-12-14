@@ -1,4 +1,4 @@
-"""Read aloud (0.8.20; the AI voice 0.8.21): a hadith's Arabic and each of its translations, one after another, each
+"""Read aloud (0.8.20; the AI voice 0.8.21; its voice, liveliness, pitch and loudness for each language 0.8.22): a hadith's Arabic and each of its translations, one after another, each
 in its own language and with the voice chosen for it in Preferences → Read aloud:
 
 * an AI voice, Piper (core.voices): a neural voice that runs on this computer, offline once downloaded. It reads
@@ -48,10 +48,24 @@ def choice(language: str) -> tuple[str, str, int]:
 
 
 def rate(language: str) -> float:
+    return _number(f"voice.{language}.rate", 1.0)
+
+
+def _number(key: str, fallback: float) -> float:
     try:
-        return float(config.get(f"voice.{language}.rate"))
+        return float(config.get(key))
     except (KeyError, TypeError, ValueError):
-        return 1.0
+        return fallback
+
+
+def style(language: str) -> dict:
+    """How a language reads besides its voice (0.8.22): pace, liveliness, pitch, loudness."""
+    try:
+        expression = str(config.get(f"voice.{language}.expression")) or "natural"
+    except KeyError:
+        expression = "natural"
+    return {"rate": rate(language), "expression": expression, "pitch": _number(f"voice.{language}.pitch", 0.0),
+            "volume": _number(f"voice.{language}.volume", 1.0)}
 
 
 class _Maker(threading.Thread):
@@ -70,7 +84,9 @@ class _Maker(threading.Thread):
                 continue
             try:
                 for rate_hz, pcm in voices.synthesize(part["voice"], part["text"], part["speaker"], part["rate"],
-                                                      cancelled=self.stop.is_set):
+                                                      cancelled=self.stop.is_set, expression=part["expression"],
+                                                      pitch=part["pitch"], volume=part["volume"],
+                                                      sentence_pause=part["sentence_pause"]):
                     if self.stop.is_set():
                         return
                     self.out.put((n, rate_hz, pcm))
@@ -114,15 +130,18 @@ class Voice(QObject):
     def plan(self, texts: list[tuple[str, str]]) -> tuple[list[dict], list[str]]:
         """The parts a reading would have, and the AI voices it needs that are not downloaded yet."""
         parts, missing = [], []
+        expand = str(config.get("voice.expand")) != "off"
+        own = voices.words(config.get("voice.words"))
+        pause = _number("voice.sentence_pause", 0.0)
         for language, text in texts:
             engine, key, speaker = choice(language)
-            text = voices.prepare(language, text or "")
+            text = voices.prepare(language, text or "", expand=expand, own=own)
             if engine == OFF or not text:
                 continue
             if engine == PIPER and not voices.installed(key):
                 missing.append(key)
             parts.append({"language": language, "text": text, "engine": engine, "voice": key, "speaker": speaker,
-                          "rate": rate(language)})
+                          "sentence_pause": pause, **style(language)})
         return parts, list(dict.fromkeys(missing))
 
     def read(self, key, texts: list[tuple[str, str]], fallback: bool = False) -> str | None:
@@ -185,6 +204,8 @@ class Voice(QObject):
                 return
             tts.setLocale(QLocale(LANG.get(part["language"], "en")))
             tts.setRate(max(-1.0, min(1.0, part["rate"] - 1.0)))
+            tts.setPitch(max(-1.0, min(1.0, part["pitch"] / 6)))
+            tts.setVolume(max(0.0, min(1.0, part["volume"] / 1.5)))
             self._system_speaking = True
             self.changed.emit(self._key, "speaking")
             tts.say(part["text"])

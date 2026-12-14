@@ -18,7 +18,13 @@ Keys
   voice.<Language>                 how Read aloud reads that language: a Piper voice (core.voices, "key" or
                                    "key#speaker"), "system" (the computer's own voice) or "off" (not read)
   voice.<Language>.rate            0.5 - 2.0, how fast it reads (1 = the voice's own pace)
+  voice.<Language>.expression      very_calm, calm, natural, lively or very_lively: how lively the AI voice reads
+  voice.<Language>.pitch           -6 - 6 semitones: deeper (-) or higher (+), at the same pace
+  voice.<Language>.volume          0.5 - 1.5, how loud
   voice.pause                      0 - 3 seconds of silence between the Arabic and each translation
+  voice.sentence_pause             0 - 2 seconds of silence after each sentence
+  voice.expand                     on or off: abbreviations read in full (b. → bin, bt. → binti, r.a. …)
+  voice.words                      your own: one "abbreviation = how it is read" a line
 
 Scripts are chosen by the language of a text (SCRIPT_OF_LANGUAGE); adding a
 script is adding an entry to SCRIPTS.
@@ -106,7 +112,13 @@ def defaults() -> dict:
     for language, key in VOICES.items():
         d[f"voice.{language}"] = key
         d[f"voice.{language}.rate"] = 0.9 if language == "Arabic" else 1.0
+        d[f"voice.{language}.expression"] = "natural"      # 0.8.22: how lively, its pitch, its loudness
+        d[f"voice.{language}.pitch"] = 0.0
+        d[f"voice.{language}.volume"] = 1.0
     d["voice.pause"] = 0.6
+    d["voice.sentence_pause"] = 0.0
+    d["voice.expand"] = "on"
+    d["voice.words"] = ""
     return d
 
 
@@ -217,7 +229,19 @@ def validate(key: str, value):
     if key == "view.language_order":           # Arabic always comes first: it is not in the list
         parts = [part.strip() for part in str(value).split(",") if part.strip() and part.strip() != "Arabic"]
         return ",".join(dict.fromkeys(parts))
-    if key.startswith("voice.") and not key.endswith((".rate", ".pause")) and key != "voice.pause":
+    if key == "voice.expand":
+        value = str(value).strip().lower()
+        if value not in ("on", "off"):
+            raise ConfigError("voice.expand is on or off")
+        return value
+    if key == "voice.words":
+        return "\n".join(line.strip() for line in str(value).replace("\r", "").split("\n") if line.strip())[:4000]
+    if key.startswith("voice.") and key.endswith(".expression"):
+        value = str(value).strip().lower()
+        if value not in ("very_calm", "calm", "natural", "lively", "very_lively"):
+            raise ConfigError(f"{key} is very_calm, calm, natural, lively or very_lively")
+        return value
+    if key.startswith("voice.") and key.count(".") == 1 and key not in ("voice.pause", "voice.sentence_pause"):
         value = str(value).strip()
         if not _VOICE.match(value):
             raise ConfigError(f"{key} is a voice like ar_JO-clartts-medium (bn_BD-google-medium#3 for one of its "
@@ -233,13 +257,17 @@ def validate(key: str, value):
         number = float(value)
     except (TypeError, ValueError):
         raise ConfigError(f"{key} must be a number") from None
-    ranges = {"view.text_scale": (0.8, 1.6), "ui.size": (6, 24), "voice.pause": (0, 3)}
+    ranges = {"view.text_scale": (0.8, 1.6), "ui.size": (6, 24), "voice.pause": (0, 3), "voice.sentence_pause": (0, 2)}
     if key.endswith(".size"):
         low, high = ranges.get(key, (6, 48))
     elif key.endswith(".line_height"):
         low, high = (80, 250)
     elif key.startswith("voice.") and key.endswith(".rate"):
         low, high = (0.5, 2.0)
+    elif key.startswith("voice.") and key.endswith(".pitch"):
+        low, high = (-6, 6)
+    elif key.startswith("voice.") and key.endswith(".volume"):
+        low, high = (0.5, 1.5)
     else:
         low, high = ranges.get(key, (float("-inf"), float("inf")))
     if not low <= number <= high:

@@ -242,7 +242,7 @@ def split(value: str) -> tuple[str, int]:
 
 
 def describe(key: str) -> str:
-    """Kareem · Jordan · 63 MB (· high quality, for the few that are)"""
+    """Kareem · man · Jordan · 63 MB (· high quality, for the few that are)"""
     entry = catalog().get(key)
     if not entry:
         return key
@@ -251,7 +251,9 @@ def describe(key: str) -> str:
     from isnady.core.i18n import tr
 
     quality = " · " + tr("high quality") if entry[2] == "high" else ""
-    return f"{name} · {tr(entry[1])} · {megabytes(entry[5])}{quality}"
+    who = {"F": tr("woman"), "M": tr("man"), "several": tr("{n} speakers", n=entry[3])}.get(gender(key), "")
+    who = f" · {who}" if who else ""
+    return f"{name}{who} · {tr(entry[1])} · {megabytes(entry[5])}{quality}"
 
 
 _NAMES = {"clartts": "ClArTTS", "dfki": "DFKI", "news_tts": "News TTS", "mls": "MLS", "hfc_male": "HFC male",
@@ -259,6 +261,25 @@ _NAMES = {"clartts": "ClArTTS", "dfki": "DFKI", "news_tts": "News TTS", "mls": "
           "ljspeech": "LJSpeech", "upmc": "UPMC", "hifi_tts_92": "Hi-Fi TTS", "northern_english_male": "Northern English male",
           "southern_english_female": "Southern English female", "jenny_dioco": "Jenny", "ganji_adabi": "Ganji Adabi",
           "thorsten_emotional": "Thorsten (emotional)", "reza_ibrahim": "Reza Ibrahim", "aegis_female": "Aegis female"}
+
+
+# whose voice it is, where that is known (Piper's voices.json does not say): F a woman, M a man; a voice recorded
+# from several people is "several"; the others are told as unknown rather than guessed
+GENDER = {
+    "M": ("clartts", "kareem", "dfki", "fahrettin", "fettah", "fasih", "amir", "reza_ibrahim", "denis", "dmitri",
+          "ruslan", "tom", "gilles", "alan", "northern_english_male", "bryce", "hfc_male", "joe", "john", "kusal",
+          "norman", "ryan", "thorsten", "thorsten_emotional", "karlsson", "pavoque", "davefx", "carlfm", "ald"),
+    "F": ("aegis_female", "irina", "siwis", "alba", "cori", "jenny_dioco", "southern_english_female", "amy",
+          "hfc_female", "kathleen", "kristin", "lessac", "ljspeech", "kerstin", "eva_k", "ramona", "daniela", "claude"),
+}
+
+
+def gender(key: str) -> str:
+    """"F", "M", "several" (a voice of several speakers) or "" (not known)."""
+    if speakers(key) > 1:
+        return "several"
+    name = key.split("-")[1] if key.count("-") >= 2 else ""
+    return next((g for g, names in GENDER.items() if name in names), "")
 
 
 def speakers(key: str) -> int:
@@ -382,27 +403,99 @@ _BLESSINGS = {
 }
 _TIDY = re.compile(r"[ـۖ-ۭ‌-‏]|\[\d+\]|<[^>]+>")
 
+# abbreviations a reader says in full (Preferences → Read aloud → "Say abbreviations in full", on by default): the
+# "b." of a name is "bin", not the letter b (2026-12-14: "yapay zeka (b.)'yi görünce 'be' diye okuyor")
+_START = r"(?<![\w.])"
+ABBREVIATIONS = {
+    "Turkish": ((_START + r"b\.\s*", "bin "), (_START + r"(?:bt|bnt|bnti|bint)\.\s*", "binti "),
+                (_START + r"r\.\s*a\.", "radıyallahu anh"), (_START + r"r\.\s*anh[aâ]\.?", "radıyallahu anha"),
+                (_START + r"s\.\s*a\.\s*[vs]\.", "sallallahu aleyhi ve sellem"), (_START + r"a\.\s*s\.", "aleyhisselam"),
+                (_START + r"c\.\s*c\.", "celle celalühu"), (_START + r"k\.\s*s\.", "kuddise sirruh"),
+                (_START + r"rh\.", "rahimehullah"), (_START + r"Hz\.", "Hazreti"), (_START + r"vb\.", "ve benzeri"),
+                (_START + r"vs\.", "vesaire"), (_START + r"bkz\.", "bakınız"), (_START + r"ö\.\s*(?=\d)", "vefatı "),
+                (_START + r"h\.\s*(?=\d)", "hicrî "), (_START + r"m\.\s*(?=\d)", "milâdî ")),
+    "English": ((_START + r"b\.\s*", "ibn "), (_START + r"(?:bt|bint)\.\s*", "bint "),
+                (_START + r"r\.\s*a\.", "may Allah be pleased with him"), (_START + r"d\.\s*(?=\d)", "died "),
+                (_START + r"[Hh]\.\s*(?=\d)", "Hijri ")),
+    "Indonesian": ((_START + r"b\.\s*", "bin "), (_START + r"(?:bt|bint)\.\s*", "binti "),
+                   (_START + r"r\.\s*a\.", "radhiyallahu 'anhu"), (_START + r"saw\.?(?!\w)", "shallallahu 'alaihi wa sallam")),
+    "French": ((_START + r"b\.\s*", "ibn "), (_START + r"(?:bt|bint)\.\s*", "bint ")),
+}
 
-def prepare(language: str, text: str) -> str:
-    """The text as a voice should read it: the signs of blessing said in words, the tatweel, Quranic pause marks,
-    footnote numbers and tags left out."""
-    for sign, words in _BLESSINGS.get(language, (("ﷺ", ""),)):
-        text = text.replace(sign, f" {words} " if words else " ")
+
+def words(setting: str) -> list[tuple[str, str]]:
+    """The reader's own list (voice.words): one "abbreviation = how it is read" a line."""
+    out = []
+    for line in str(setting or "").splitlines():
+        short, eq, full = line.partition("=")
+        if eq and short.strip():
+            out.append((short.strip(), full.strip()))
+    return out
+
+
+def prepare(language: str, text: str, expand: bool = True, own: list | None = None) -> str:
+    """The text as a voice should read it: the signs of blessing said in words, the abbreviations in full (expand),
+    the reader's own words (own), the tatweel, Quranic pause marks, footnote numbers and tags left out."""
+    for sign, said in _BLESSINGS.get(language, (("ﷺ", ""),)):
+        text = text.replace(sign, f" {said} " if said else " ")
+    if expand and language != "Arabic":
+        for pattern, full in ABBREVIATIONS.get(language, ()):
+            text = re.sub(pattern, full, text)
+    for short, full in own or ():
+        if language != "Arabic":
+            text = re.sub(r"(?<![\w])" + re.escape(short) + r"(?![\w])", full, text)
     text = _TIDY.sub("", text)
     return re.sub(r"\s+", " ", text).strip()
 
 
-def synthesize(key: str, text: str, speaker: int = 0, rate: float = 1.0, cancelled=None):
+# how lively a voice reads (Piper's noise scales): the voice's own setting is "natural"
+EXPRESSIONS = {"very_calm": (0.25, 0.3), "calm": (0.45, 0.55), "natural": (None, None), "lively": (0.85, 1.0),
+               "very_lively": (1.05, 1.2)}
+
+
+def _shape(pcm: bytes, pitch: float, volume: float) -> bytes:
+    """Raise or lower the voice by `pitch` semitones (resampled: the speed was made up for when it was synthesized)
+    and set its loudness."""
+    if not pitch and abs(volume - 1.0) < 1e-3:
+        return pcm
+    import numpy as np
+
+    a = np.frombuffer(pcm, dtype=np.int16).astype(np.float32)
+    if pitch:
+        factor = 2 ** (pitch / 12)
+        n = max(1, int(len(a) / factor))
+        a = np.interp(np.arange(n) * factor, np.arange(len(a)), a)
+    if abs(volume - 1.0) >= 1e-3:
+        a = a * volume
+    return np.clip(a, -32768, 32767).astype(np.int16).tobytes()
+
+
+def synthesize(key: str, text: str, speaker: int = 0, rate: float = 1.0, cancelled=None, expression: str = "natural",
+               pitch: float = 0.0, volume: float = 1.0, sentence_pause: float = 0.0):
     """Read a text with a voice: yields (sample rate, 16-bit mono PCM bytes), one sentence after another, so the
-    first is heard while the next is being made. rate > 1 reads faster."""
+    first is heard while the next is being made. rate > 1 reads faster; expression how lively (EXPRESSIONS); pitch in
+    semitones (- deeper, + higher); volume 0.5 - 1.5; sentence_pause seconds of silence after each sentence."""
     module = piper()
     voice = load(key)
-    syn = module.SynthesisConfig(length_scale=(1.0 / max(0.5, min(2.0, rate))),
-                                 speaker_id=speaker if speakers(key) > 1 else None)
+    pitch = max(-6.0, min(6.0, float(pitch or 0)))
+    length = (1.0 / max(0.5, min(2.0, rate))) * (2 ** (pitch / 12))
+    noise, noise_w = EXPRESSIONS.get(expression, (None, None))
+    options = {"length_scale": length, "speaker_id": speaker if speakers(key) > 1 else None}
+    if noise is not None:
+        options.update(noise_scale=noise, noise_w_scale=noise_w)
+    try:
+        syn = module.SynthesisConfig(**options)
+    except TypeError:                               # an older Piper without the noise scales
+        options.pop("noise_scale", None)
+        options.pop("noise_w_scale", None)
+        syn = module.SynthesisConfig(**options)
     for chunk in voice.synthesize(text, syn_config=syn):
         if cancelled is not None and cancelled():
             return
-        yield chunk.sample_rate, chunk.audio_int16_bytes
+        pcm = _shape(chunk.audio_int16_bytes, pitch, max(0.3, min(2.0, float(volume or 1))))
+        if sentence_pause > 0:
+            pcm += bytes(2 * int(chunk.sample_rate * min(3.0, sentence_pause)))
+        yield chunk.sample_rate, pcm
 
 
 def warm(key: str) -> None:
