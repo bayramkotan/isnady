@@ -3,6 +3,25 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.23] — 2026-12-14
+
+- **Read aloud: a speaker for the chain, one for each text, the Arabic first (2026-12-14: "Mealler için ayrı olması
+  lazım! Senetleri okumak için bir tane! Arapça hadis olacak önce! Kenarda senet için! … Ayarlar kısmında da
+  detaylandırır mısın").**
+  - **🔊 Chain** in the head of the card, beside the bookmark star: reads the chain in Arabic as the book gives it
+    (each road once), then in the words written under the names, as one sentence in Turkish or English — "Ebû el-Yemân
+    bize rivayet etti, Şuayb bize haber verdi, ez-Zührî'den …" (core.isnad.chain_in_words).
+  - **A speaker over each text** — the Arabic and each translation, the folded languages too — at the side the text
+    starts on, with its language: that text alone, in its language.
+  - **The card's speaker reads the Arabic first**, then each translation in the order shown. While it reads, the
+    speaker of the text being heard lights up and the page goes to it (Voice.at, SpeakerButton lit by its block).
+  - **Preferences → Read aloud → On a hadith card:** the Arabic without its chain (from where the chain ends,
+    core.isnad.split_text; default, the chain has its own speaker) or whole; the chain's speaker reads Arabic and the
+    card's languages, Arabic only or the card's languages only; the card's speaker reads the chain first too (off);
+    the speakers over the texts (on); the page following the reading (on). Settings voice.card.arabic, .chain,
+    .chain_first, .speakers, .follow, validated in config.py (VOICE_CHOICES).
+  - 19 new words in Turkish and Arabic; the README section Read aloud.
+
 ## [0.8.22] — 2026-12-14
 
 - **Read aloud: a woman's or a man's voice, how lively, how deep, and the abbreviations read in full (2026-12-14:

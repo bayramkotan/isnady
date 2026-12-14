@@ -536,6 +536,67 @@ class PreferencesDialog(QDialog):
         more_box.setColumnStretch(2, 1)
         box.addWidget(more)
 
+        # --- what the speakers of a hadith card read (0.8.23: "Mealler için ayrı olması lazım! Senetleri okumak
+        # için bir tane! Arapça hadis olacak önce!")
+        card_card = QFrame()
+        card_card.setObjectName("Card")
+        card_box = QGridLayout(card_card)
+        card_box.setContentsMargins(18, 14, 18, 14)
+        card_box.setHorizontalSpacing(14)
+        card_box.setVerticalSpacing(10)
+        card_title = QLabel(tr("On a hadith card"))
+        card_title.setObjectName("CardTitle")
+        card_box.addWidget(card_title, 0, 0, 1, 3)
+        card_note = QLabel(tr("The speaker at the top of a card reads the Arabic first, then each translation shown, "
+                              "one after another, each with the voice of its language. The chain has a speaker of its "
+                              "own beside it, and each text one over it; the one being heard is lit."))
+        card_note.setObjectName("Caption")
+        card_note.setWordWrap(True)
+        card_box.addWidget(card_note, 1, 0, 1, 3)
+
+        def choice_combo(key: str, items) -> QComboBox:
+            combo = QComboBox()
+            for data, text in items:
+                combo.addItem(text, data)
+            combo.currentIndexChanged.connect(lambda _i, k=key, c=combo: config.set(k, c.currentData()))
+            return combo
+
+        arabic_label = QLabel(tr("The Arabic text"))
+        arabic_combo = choice_combo("voice.card.arabic", (
+            ("matn", tr("Without its chain: the words of the hadith (the chain has its own speaker)")),
+            ("whole", tr("Whole, with its chain, as the book gives it"))))
+        chain_label = QLabel(tr("The chain's speaker reads"))
+        chain_combo = choice_combo("voice.card.chain", (
+            ("both", tr("The chain in Arabic, then in the card's languages")),
+            ("arabic", tr("The chain in Arabic only")),
+            ("words", tr("The chain in the card's languages only (Turkish, English)"))))
+        chain_combo.setToolTip(tr("In the card's languages: the words under the names, read as one sentence — "
+                                  "\"Ebû el-Yemân bize rivayet etti, Şuayb bize haber verdi, ez-Zührî'den …\""))
+        card_box.addWidget(arabic_label, 2, 0)
+        card_box.addWidget(arabic_combo, 2, 1)
+        card_box.addWidget(chain_label, 3, 0)
+        card_box.addWidget(chain_combo, 3, 1)
+        card_box.setColumnStretch(2, 1)
+
+        def switch(key: str, text: str, tip: str = "") -> QCheckBox:
+            box_ = QCheckBox(text)
+            if tip:
+                box_.setToolTip(tip)
+            box_.toggled.connect(lambda on, k=key: config.set(k, "on" if on else "off"))
+            return box_
+
+        chain_first = switch("voice.card.chain_first", tr("The card's speaker reads the chain first too"),
+                             tr("Off: the card's speaker begins with the Arabic text; the chain is read by its own "
+                                "speaker"))
+        speakers = switch("voice.card.speakers", tr("A speaker over each text (the Arabic, each translation)"),
+                          tr("Each text read alone, in its language. A search shown again takes it."))
+        follow = switch("voice.card.follow", tr("Bring the text being read into view"),
+                        tr("While the card's speaker reads, the page goes to the text being heard"))
+        card_box.addWidget(chain_first, 4, 0, 1, 3)
+        card_box.addWidget(speakers, 5, 0, 1, 3)
+        card_box.addWidget(follow, 6, 0, 1, 3)
+        box.addWidget(card_card)
+
         # --- abbreviations said in full, and the reader's own words
         words_card = QFrame()
         words_card.setObjectName("Card")
@@ -599,6 +660,15 @@ class PreferencesDialog(QDialog):
             pause.blockSignals(True)
             pause.setValue(float(config.get("voice.pause")))
             pause.blockSignals(False)
+            for combo, key in ((arabic_combo, "voice.card.arabic"), (chain_combo, "voice.card.chain")):
+                combo.blockSignals(True)
+                combo.setCurrentIndex(max(0, combo.findData(str(config.get(key)))))
+                combo.blockSignals(False)
+            for check, key in ((chain_first, "voice.card.chain_first"), (speakers, "voice.card.speakers"),
+                               (follow, "voice.card.follow")):
+                check.blockSignals(True)
+                check.setChecked(str(config.get(key)) == "on")
+                check.blockSignals(False)
             sentence.blockSignals(True)
             sentence.setValue(float(config.get("voice.sentence_pause")))
             sentence.blockSignals(False)

@@ -25,6 +25,13 @@ Keys
   voice.sentence_pause             0 - 2 seconds of silence after each sentence
   voice.expand                     on or off: abbreviations read in full (b. → bin, bt. → binti, r.a. …)
   voice.words                      your own: one "abbreviation = how it is read" a line
+  voice.card.arabic                matn or whole: the Arabic of a hadith read without its chain (the chain has its
+                                   own speaker) or whole, as the book gives it
+  voice.card.chain                 both, arabic or words: the chain's speaker reads the chain in Arabic, then in
+                                   the words of the card's languages (Turkish, English); or only one of them
+  voice.card.chain_first           on or off: the speaker of the whole card reads the chain first too
+  voice.card.speakers              on or off: a speaker over each text of a card (the Arabic, each translation)
+  voice.card.follow                on or off: the text being read is marked and brought into view
 
 Scripts are chosen by the language of a text (SCRIPT_OF_LANGUAGE); adding a
 script is adding an entry to SCRIPTS.
@@ -119,6 +126,12 @@ def defaults() -> dict:
     d["voice.sentence_pause"] = 0.0
     d["voice.expand"] = "on"
     d["voice.words"] = ""
+    # 0.8.23: a speaker for the chain, the Arabic and each translation of a card
+    d["voice.card.arabic"] = "matn"
+    d["voice.card.chain"] = "both"
+    d["voice.card.chain_first"] = "off"
+    d["voice.card.speakers"] = "on"
+    d["voice.card.follow"] = "on"
     return d
 
 
@@ -181,6 +194,12 @@ def _write(data: dict) -> None:
     _recent[:] = [time.monotonic(), dict(data)]      # the next read sees this at once
 
 
+# the Read aloud settings that are one of a few words (0.8.22, 0.8.23)
+VOICE_CHOICES = {"voice.expand": ("on", "off"), "voice.card.arabic": ("matn", "whole"),
+                 "voice.card.chain": ("both", "arabic", "words"), "voice.card.chain_first": ("on", "off"),
+                 "voice.card.speakers": ("on", "off"), "voice.card.follow": ("on", "off")}
+
+
 def validate(key: str, value):
     """Return the value converted to its stored type, or raise ConfigError."""
     if key not in DEFAULTS:
@@ -229,10 +248,10 @@ def validate(key: str, value):
     if key == "view.language_order":           # Arabic always comes first: it is not in the list
         parts = [part.strip() for part in str(value).split(",") if part.strip() and part.strip() != "Arabic"]
         return ",".join(dict.fromkeys(parts))
-    if key == "voice.expand":
+    if key in VOICE_CHOICES:
         value = str(value).strip().lower()
-        if value not in ("on", "off"):
-            raise ConfigError("voice.expand is on or off")
+        if value not in VOICE_CHOICES[key]:
+            raise ConfigError(f"{key} is " + " or ".join(VOICE_CHOICES[key]))
         return value
     if key == "voice.words":
         return "\n".join(line.strip() for line in str(value).replace("\r", "").split("\n") if line.strip())[:4000]

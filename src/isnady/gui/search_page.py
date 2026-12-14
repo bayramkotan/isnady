@@ -106,18 +106,75 @@ def _more_languages(conn, imported: list[str]) -> list[str]:
     return out
 
 
+def text_block(hadith_id: int, text) -> tuple:
+    """The key of one text of a card for Read aloud: its speaker, and what the card's speaker lights while it reads
+    it."""
+    return (hadith_id, "text", text.edition_key, text.language)
+
+
+def _arabic_first(texts) -> list:
+    """The texts of a card in the order they are read: the Arabic, then the translations as they are shown."""
+    return [x for x in texts if x.language == "Arabic"] + [x for x in texts if x.language != "Arabic"]
+
+
+def _matn(arabic: str, chains) -> str:
+    """The Arabic without its chain: from where the longest chain the text begins with ends (core.isnad.split_text);
+    the whole text when no chain is found in it."""
+    best = ""
+    for c in chains or []:
+        head, rest = core_isnad.split_text(arabic, c.get("raw") or "")
+        if head and rest.strip() and len(head) > len(best):
+            best = head
+    return arabic[len(best):].strip(" ،,:.؛") if best else arabic
+
+
+def _text_part(result, text, chains) -> tuple:
+    """(language, words, block) of one text: a Turkish one without its bare "Tekrar:", the Arabic without its chain
+    when Preferences → Read aloud says so (voice.card.arabic)."""
+    words = core_repeats.strip_bare(text.text) if text.language == "Turkish" else text.text
+    if text.language == "Arabic" and str(config.get("voice.card.arabic")) == "matn":
+        words = _matn(words, chains)
+    return (text.language, words, text_block(result.hadith_id, text))
+
+
+def _chain_parts(result, chains, people) -> list:
+    """The chain read aloud: each chain once in Arabic as the book gives it, then in the words of the card's
+    languages isnady says chains in (Turkish, English), as Preferences → Read aloud says (voice.card.chain)."""
+    drawn = [c for c in chains or [] if c.get("links")]
+    how = str(config.get("voice.card.chain"))
+    block = (result.hadith_id, "chain")
+    out = []
+    if how in ("both", "arabic"):
+        for raw in dict.fromkeys((c.get("raw") or "").strip(" ،,") for c in drawn):
+            if raw:
+                out.append(("Arabic", raw, block))
+    if how in ("both", "words"):
+        for language in dict.fromkeys(x.language for x in result.texts):
+            code = core_isnad.CHAIN_LANGUAGES.get(language)
+            if not code:
+                continue
+            said = " ".join(w for w in (core_isnad.chain_in_words(c, code, people) for c in drawn) if w)
+            if said:
+                out.append((language, said, block))
+    return out
+
+
 class ResultCard(QFrame):
     def __init__(self, result: core.SearchResult, chain: dict | None = None, open_chain=None,
                  people: dict | None = None, score: float | None = None, related: list | None = None,
                  open_book=None, folded: list | None = None, chains: list | None = None,
                  on_person=None, on_name=None, on_end=None, on_languages=None, on_export=None,
                  verses: list | None = None, on_verse=None, verdict: dict | None = None, on_share=None,
-                 on_ref=None, on_listen=None) -> None:
+                 on_ref=None, on_listen=None, on_listen_chain=None, on_say=None) -> None:
+        """on_listen: the card's speaker (the whole card); on_listen_chain: its chain's; on_say(text): one text's
+        (0.8.23, read aloud each in its own)."""
         super().__init__()
         self.setObjectName("Card")
         # kept for the right-click menu (CTX1): the same actions as the links of the card
         self._result, self._open_chain, self._open_book, self._on_export = result, open_chain, open_book, on_export
         self._on_share = on_share
+        self._on_say = on_say
+        self._hid = result.hadith_id
         self._related, self._folded = related or [], folded or []
         self._verses, self._on_verse = verses or [], on_verse
         t = theme.current()
@@ -142,6 +199,15 @@ class ResultCard(QFrame):
         from isnady.gui.bookmarks_page import BookmarkButton
 
         first = next((x.text for x in result.texts if x.language != "Arabic"), result.texts[0].text if result.texts else "")
+        drawn = [c for c in (chains or ([chain] if chain else [])) if c["links"] or c.get("problem") == core_isnad.DIRECT]
+        if on_listen_chain is not None and any(c.get("raw") for c in drawn):
+            # the chain read aloud on its own (0.8.23, Bayram: "Senetleri okumak için bir tane! … Kenarda senet için")
+            from isnady.gui.voice import SpeakerButton
+
+            head.addWidget(SpeakerButton((result.hadith_id, "chain"), on_listen_chain, label=tr("Chain"),
+                                         tip=tr("Read the chain aloud: in Arabic, then in the words of the card's "
+                                                "languages (Preferences → Read aloud)")))
+            head.addSpacing(8)
         head.addWidget(BookmarkButton("hadith", f"{result.collection_key}:{result.number}",
                                       f"{titles.book(result.collection_key, result.collection_name)} {result.number}",
                                       " ".join((first or "").split())[:160]))
@@ -151,7 +217,10 @@ class ResultCard(QFrame):
             # translation shown, each in its language with the voice chosen in Preferences → Read aloud
             from isnady.gui.voice import SpeakerButton
 
-            head.addWidget(SpeakerButton(result.hadith_id, on_listen))
+            head.addWidget(SpeakerButton(result.hadith_id, on_listen,
+                                         tip=tr("Read this hadith aloud: the Arabic first, then each translation "
+                                                "shown, each in its own language") + "\n"
+                                         + tr("The voice of each language: Preferences → Read aloud")))
             head.addSpacing(10)
         if on_share is not None:
             # the hadith as a picture for WhatsApp, Instagram, X … (0.8.14; isnady-mobile 0.4.1)
@@ -230,7 +299,6 @@ class ResultCard(QFrame):
                                "name it."))
             ayat.linkActivated.connect(lambda ref: on_verse(*(int(x) for x in ref.split(":"))))
             box.addWidget(ayat)
-        drawn = [c for c in (chains or ([chain] if chain else [])) if c["links"] or c.get("problem") == core_isnad.DIRECT]
         if drawn:
             if len(drawn) > 1:
                 # a tahwil: the compiler joined roads in one hadith — each drawn (2026-10-13)
@@ -353,8 +421,25 @@ class ResultCard(QFrame):
             (tr("Share as a picture…"), self._on_share),
         ])
 
-    @staticmethod
-    def _add_text(box: QVBoxLayout, text, t) -> None:
+    def _add_text(self, box: QVBoxLayout, text, t) -> None:
+        if self._on_say is not None and str(config.get("voice.card.speakers")) != "off":
+            # its own speaker (0.8.23: "Mealler hepsi ayrı ayrı"), at the side the text starts on, with its language
+            from isnady.gui.voice import SpeakerButton
+
+            row = QHBoxLayout()
+            row.setSpacing(4)
+            say = SpeakerButton(text_block(self._hid, text), lambda _c=False, x=text: self._on_say(x), small=True,
+                                tip=tr("Read this text aloud in {language}", language=tr(text.language)))
+            name = _label(tr(text.language), "Caption")
+            if text.direction == "rtl":
+                row.addStretch(1)
+                row.addWidget(name)
+                row.addWidget(say)
+            else:
+                row.addWidget(say)
+                row.addWidget(name)
+                row.addStretch(1)
+            box.addLayout(row)
         if text.language == "Turkish":
             # a bare "Tekrar:" at the end (the numbers are under the texts, as links): the word alone is left out
             text = dataclasses.replace(text, text=core_repeats.strip_bare(text.text))
@@ -1373,18 +1458,34 @@ class SearchPage(QWidget):
                           on_languages=self.wants_languages.emit, on_export=self.wants_export.emit,
                           verses=verses, on_verse=self.open_verse.emit, verdict=verdict,
                           on_share=lambda: self._share(result, chains, people, verdict, folded),
-                          on_ref=self._open_ref, on_listen=lambda: self._listen(result))
+                          on_ref=self._open_ref, on_listen=lambda: self._listen(result, chains, people),
+                          on_listen_chain=lambda: self._listen_chain(result, chains, people),
+                          on_say=lambda x: self._say(result, x, chains))
         card.setProperty("hadith_id", result.hadith_id)
         return card
 
-    def _listen(self, result) -> None:
-        """A card's speaker: its texts read aloud, each in its language (gui/voice.py); again, or another card's
-        speaker, stops it."""
+    def _listen(self, result, chains, people) -> None:
+        """A card's speaker: the Arabic first, then each translation shown, each in its language (gui/voice.py) —
+        and the chain before them when Preferences → Read aloud says so; again, or another speaker, stops it."""
         from isnady.gui import voice
 
-        texts = [(x.language, core_repeats.strip_bare(x.text) if x.language == "Turkish" else x.text)
-                 for x in result.texts]
-        voice.listen(self, result.hadith_id, texts)
+        texts = _chain_parts(result, chains, people) if str(config.get("voice.card.chain_first")) == "on" else []
+        texts += [_text_part(result, x, chains) for x in _arabic_first(result.texts)]
+        voice.listen(self, result.hadith_id, [x for x in texts if x[1]])
+
+    def _listen_chain(self, result, chains, people) -> None:
+        """The chain's speaker (0.8.23): the chain in Arabic as the book gives it, then in the words of the card's
+        languages ("Ebû el-Yemân bize rivayet etti, Şuayb bize haber verdi, ez-Zührî'den …")."""
+        from isnady.gui import voice
+
+        voice.listen(self, (result.hadith_id, "chain"), _chain_parts(result, chains, people))
+
+    def _say(self, result, text, chains) -> None:
+        """A text's own speaker: that text alone, in its language."""
+        from isnady.gui import voice
+
+        part = _text_part(result, text, chains)
+        voice.listen(self, text_block(result.hadith_id, text), [part] if part[1] else [])
 
     def _share(self, result, chains, people, verdict, folded) -> None:
         """A card's Share: the hadith as a picture (gui/share_dialog.py)."""

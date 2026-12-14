@@ -10,7 +10,8 @@ in its own language and with the voice chosen for it in Preferences → Read alo
 
 One reading at a time in the whole window: a new one stops the one before it. `changed(key, state)` tells the
 speaker buttons which card reads: state "loading" (a voice is loading or the first sentence is being made),
-"speaking", or "" when it stopped.
+"speaking", or "" when it stopped. `at(block)` tells which text of the card is being heard (0.8.23: each text of a
+card, and its chain, has a speaker of its own, lit while the card's speaker reads it).
 """
 
 from __future__ import annotations
@@ -100,12 +101,14 @@ class Voice(QObject):
 
     changed = Signal(object, str)           # key of the card reading (None: nobody), state "loading" | "speaking" | ""
     failed = Signal(str)                    # a reading that broke off, in the reader's words
+    at = Signal(object)                     # the block (a text of the card, or its chain) being heard; None: none
 
     def __init__(self) -> None:
         super().__init__()
         self._tts = None
         self._tts_failed = False
         self._key = None
+        self._block = None
         self._parts: list[dict] = []
         self._at = 0                       # the part being heard
         self._done: set[int] = set()       # Piper parts fully made
@@ -127,13 +130,26 @@ class Voice(QObject):
     def key(self):
         return self._key
 
-    def plan(self, texts: list[tuple[str, str]]) -> tuple[list[dict], list[str]]:
-        """The parts a reading would have, and the AI voices it needs that are not downloaded yet."""
+    @property
+    def block(self):
+        return self._block
+
+    def _tell_block(self) -> None:
+        block = self._parts[self._at].get("block") if self._key is not None and self._at < len(self._parts) else None
+        if block != self._block:
+            self._block = block
+            self.at.emit(block)
+
+    def plan(self, texts: list[tuple]) -> tuple[list[dict], list[str]]:
+        """The parts a reading would have, and the AI voices it needs that are not downloaded yet. Each text is
+        (language, text) or (language, text, block): the block lit while it is heard."""
         parts, missing = [], []
         expand = str(config.get("voice.expand")) != "off"
         own = voices.words(config.get("voice.words"))
         pause = _number("voice.sentence_pause", 0.0)
-        for language, text in texts:
+        for item in texts:
+            language, text = item[0], item[1]
+            block = item[2] if len(item) > 2 else None
             engine, key, speaker = choice(language)
             text = voices.prepare(language, text or "", expand=expand, own=own)
             if engine == OFF or not text:
@@ -141,10 +157,10 @@ class Voice(QObject):
             if engine == PIPER and not voices.installed(key):
                 missing.append(key)
             parts.append({"language": language, "text": text, "engine": engine, "voice": key, "speaker": speaker,
-                          "sentence_pause": pause, **style(language)})
+                          "sentence_pause": pause, "block": block, **style(language)})
         return parts, list(dict.fromkeys(missing))
 
-    def read(self, key, texts: list[tuple[str, str]], fallback: bool = False) -> str | None:
+    def read(self, key, texts: list[tuple], fallback: bool = False) -> str | None:
         """Read the (language, text) pairs in turn. fallback: an AI voice not downloaded reads with the computer's
         voice instead. Returns what keeps it from reading, in the reader's words, or None."""
         self.stop()
@@ -189,6 +205,9 @@ class Voice(QObject):
         if self._tts is not None and self._system_speaking:
             self._system_speaking = False
             self._tts.stop()
+        if self._block is not None:
+            self._block = None
+            self.at.emit(None)
         if was is not None:
             self.changed.emit(None, "")
 
@@ -208,6 +227,7 @@ class Voice(QObject):
             tts.setVolume(max(0.0, min(1.0, part["volume"] / 1.5)))
             self._system_speaking = True
             self.changed.emit(self._key, "speaking")
+            self._tell_block()
             tts.say(part["text"])
 
     def _next_part(self) -> None:
@@ -300,6 +320,7 @@ class Voice(QObject):
             self.stop()
             return
         self.changed.emit(self._key, "speaking")
+        self._tell_block()
 
     def _close_sink(self) -> None:
         if self._sink is not None:
@@ -430,7 +451,7 @@ def download(parent, keys: list[str]) -> bool:
     return all(voices.installed(k) for k in keys)
 
 
-def listen(parent, key, texts: list[tuple[str, str]]) -> None:
+def listen(parent, key, texts: list[tuple]) -> None:
     """A speaker button: read the texts; the same button again, or another, stops it. An AI voice not downloaded
     yet is offered once: download it, or read this time with the computer's own voice."""
     v = voice()
@@ -468,38 +489,68 @@ def listen(parent, key, texts: list[tuple[str, str]]) -> None:
 
 
 class SpeakerButton(QToolButton):
-    """The speaker of a card (0.8.21, in place of the word Listen): reads the card; while it reads, its waves move
-    and a click stops it. Drawn here in the colours of the theme, so it is sharp at every size."""
+    """A speaker (0.8.21, in place of the word Listen): the card's reads the whole card; 0.8.23 one more for its
+    chain (with a word beside it, `label`) and one over each text. While it reads — or while the card's speaker reads
+    its text — its waves move; a click stops it. Drawn here in the colours of the theme, so it is sharp at every
+    size. tip: what it reads, said when it is still."""
 
-    def __init__(self, key, on_click, parent=None) -> None:
+    def __init__(self, key, on_click, parent=None, label: str = "", tip: str = "", small: bool = False) -> None:
         super().__init__(parent)
         self.key = key
+        self._label = label
+        self._tip = tip
+        self._small = small
         self._state = ""
         self._phase = 0.0
         self.setObjectName("Speaker")
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setAutoRaise(True)
-        self.setFixedSize(30, 30)
+        side = 26 if small else 30
+        if label:
+            from PySide6.QtGui import QFontMetrics
+
+            self.setFixedSize(side + 6 + QFontMetrics(self.font()).horizontalAdvance(label) + 12, side)
+        else:
+            self.setFixedSize(side, side)
         self.clicked.connect(on_click)
         self._anim = QTimer(self)
         self._anim.setInterval(60)
         self._anim.timeout.connect(self._tick)
         voice().changed.connect(self._changed)
+        voice().at.connect(self._at)
         self._changed(voice().key, "speaking" if voice().key == key else "")
 
     def _changed(self, key, state) -> None:
         try:
-            self._state = state if key == self.key else ""
+            mine = state if key == self.key else ""
         except RuntimeError:                 # deleted with its card
             return
+        lit = "speaking" if voice().key is not None and voice().block == self.key else ""
+        self._state = mine or lit
         if self._state:
             self._anim.start()
         else:
             self._anim.stop()
-        self.setToolTip(tr("Stop reading") if self._state else
-                        tr("Read this hadith aloud: the Arabic and each translation in its own language") + "\n"
-                        + tr("The voice of each language: Preferences → Read aloud"))
+        self.setToolTip(tr("Stop reading") if self._state else self._tip or (
+            tr("Read this hadith aloud: the Arabic and each translation in its own language") + "\n"
+            + tr("The voice of each language: Preferences → Read aloud")))
         self.update()
+
+    def _at(self, block) -> None:
+        try:
+            self._changed(voice().key, "speaking" if voice().key is not None else "")
+        except RuntimeError:
+            return
+        if block is not None and block == self.key and self.isVisible() \
+                and str(config.get("voice.card.follow")) != "off":
+            # the text being heard brought into view (voice.card.follow), from the page that holds it
+            from PySide6.QtWidgets import QScrollArea
+
+            w = self.parentWidget()
+            while w is not None and not isinstance(w, QScrollArea):
+                w = w.parentWidget()
+            if w is not None:
+                w.ensureWidgetVisible(self, 0, 140)
 
     def _tick(self) -> None:
         self._phase = (self._phase + 0.12) % 1.0
@@ -517,10 +568,21 @@ class SpeakerButton(QToolButton):
         active = bool(self._state)
         hover = self.underMouse()
         ink = QColor(t.lapis if (active or hover) else t.muted)
-        if active or hover:
+        side = self.height()
+        if self._label:
+            # a pill: the speaker and its word ("Chain")
+            p.setPen(QPen(QColor(t.lapis if (active or hover) else t.border), 1))
+            p.setBrush(QColor(t.lapis_soft) if (active or hover) else Qt.BrushStyle.NoBrush)
+            p.drawRoundedRect(QRectF(0.5, 0.5, self.width() - 1, side - 1), side / 2, side / 2)
+            p.setPen(ink)
+            p.drawText(QRectF(side + 2, 0, self.width() - side - 8, side),
+                       int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft), self._label)
+        elif active or hover:
             p.setPen(Qt.PenStyle.NoPen)
             p.setBrush(QColor(t.lapis_soft))
-            p.drawEllipse(QRectF(1, 1, 28, 28))
+            p.drawEllipse(QRectF(1, 1, side - 2, side - 2))
+        if side != 30:
+            p.translate(0, (side - 30) / 2)
         # the speaker: a small box and its cone
         body = QPainterPath()
         body.moveTo(QPointF(7.5, 12.5))
