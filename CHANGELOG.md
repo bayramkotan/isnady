@@ -3,13 +3,17 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
-## [Unreleased]
+## [0.8.27] — 2026-12-15
 
 - **Read aloud no longer stutters while the window works (2026-12-15: "kasılmalar çok, mesela okurken başka sayfaya
   geçtim, takıldı").** An AI voice made its sentences with Piper's own onnxruntime session, which takes every core
   and keeps its threads spinning while they wait: a page drawn while a sentence was made stalled, and the sound
   device, given half a second of sound at a time, ran dry. The session reads with half the cores (four at most) and
   its threads sleep while they wait (core.voices); the sound device holds two seconds (gui.voice).
+- **A release no longer stops at one failed upload.** The desktop build on macOS Intel twice ended with "Failed to
+  CreateArtifact: Unable to make request: ENOTFOUND" (0.8.26), GitHub's address not found for a moment, and PyPI, npm
+  and the GitHub Release waited for it. The upload of each desktop build is tried once more after 30 seconds
+  (.github/workflows/publish.yml).
 
 ## [0.8.26] — 2026-12-15
 
