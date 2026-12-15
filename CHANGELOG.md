@@ -3,6 +3,14 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [Unreleased]
+
+- **Read aloud no longer stutters while the window works (2026-12-15: "kasılmalar çok, mesela okurken başka sayfaya
+  geçtim, takıldı").** An AI voice made its sentences with Piper's own onnxruntime session, which takes every core
+  and keeps its threads spinning while they wait: a page drawn while a sentence was made stalled, and the sound
+  device, given half a second of sound at a time, ran dry. The session reads with half the cores (four at most) and
+  its threads sleep while they wait (core.voices); the sound device holds two seconds (gui.voice).
+
 ## [0.8.26] — 2026-12-15
 
 - **Statistics: the library's numbers (2026-12-15: "Bütün kitaplarda bu kadar mı hadis var!? Neden isnady desktop ve

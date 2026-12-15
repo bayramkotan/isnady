@@ -333,7 +333,9 @@ class Voice(QObject):
         fmt.setChannelCount(1)
         fmt.setSampleFormat(QAudioFormat.SampleFormat.Int16)
         self._sink = QAudioSink(QMediaDevices.defaultAudioOutput(), fmt, self)
-        self._sink.setBufferSize(rate_hz)          # half a second of 16-bit sound
+        # two seconds of 16-bit sound (half a second before 2026-12-15: a page drawn while it read emptied it, and
+        # the voice stuttered)
+        self._sink.setBufferSize(rate_hz * 4)
         self._io = self._sink.start()
         self._sink_rate, self._written, self._last_write = rate_hz, 0, time.monotonic()
         if self._io is None:

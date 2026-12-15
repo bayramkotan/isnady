@@ -443,8 +443,31 @@ def load(key: str):
             if not installed(key):
                 raise VoiceError(f"{key}: not downloaded")
             voice = module.PiperVoice.load(str(model), config_path=str(config))
+            _calm(voice, model)
             _loaded[key] = voice
         return voice
+
+
+def _calm(voice, model) -> None:
+    """The voice's onnxruntime session made again so that it leaves the window room (2026-12-15: "kasılmalar çok,
+    okurken başka sayfaya geçtim takıldı"): Piper's own session takes every core and keeps its threads spinning while
+    they wait, so a page drawn while a sentence is made stalls. Here it reads with half the cores (four at most) and
+    its threads sleep while they wait. Piper's own session stays when this cannot be done."""
+    try:
+        import os
+
+        import onnxruntime
+
+        options = onnxruntime.SessionOptions()
+        options.intra_op_num_threads = max(1, min(4, (os.cpu_count() or 2) // 2))
+        options.inter_op_num_threads = 1
+        options.execution_mode = onnxruntime.ExecutionMode.ORT_SEQUENTIAL
+        options.add_session_config_entry("session.intra_op.allow_spinning", "0")
+        options.add_session_config_entry("session.inter_op.allow_spinning", "0")
+        providers = voice.session.get_providers()
+        voice.session = onnxruntime.InferenceSession(str(model), sess_options=options, providers=providers)
+    except Exception:
+        pass
 
 
 # what a reader says for the signs of blessing, in each language (a voice reads ﷺ as nothing, or as a letter)
