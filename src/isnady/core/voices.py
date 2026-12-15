@@ -323,6 +323,22 @@ def gender(key: str) -> str:
     return next((g for g, names in GENDER.items() if name in names), "")
 
 
+_QUALITY = {"high": 0, "medium": 1, "low": 2, "x_low": 3}
+
+
+def by_gender(language: str, want: str) -> str | None:
+    """The AI voice of a language read by a woman (want "F") or a man ("M"), 0.8.25: the language's own voice when it
+    is one, else one already downloaded, else the clearest of the catalog; None when Piper has none (Turkish has no
+    woman's voice yet)."""
+    keys = [k for k in voices_for(language) if gender(k) == want]
+    if not keys:
+        return None
+    first = DEFAULT.get(language)
+    if first in keys:
+        return first
+    return sorted(keys, key=lambda k: (not installed(k), _QUALITY.get(catalog()[k][2], 9), k))[0]
+
+
 def speakers(key: str) -> int:
     entry = catalog().get(key)
     return entry[3] if entry else 1

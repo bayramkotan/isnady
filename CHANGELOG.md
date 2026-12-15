@@ -3,6 +3,30 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.25] — 2026-12-15
+
+- **The same numbers everywhere: the library's (2026-12-15: "Her yerde sayılar eşit olacak. Kaynaklarımız sabit
+  biliyorsun. Buradaki hadisler orijinal kitaptaki genellikle Arapça metin değil mi?").** isnady, isnady-rs and
+  isnady mobile showed different numbers (99,444 hadith here, 240,739 on the phone, 240,920 on isnady.net): each
+  counted what was installed, and counted a hadith with only a translation as one more.
+  - **One rule, counted again (core/library.py):** a hadith is one of its book's own text, a hadith with a text in
+    the book's Arabic edition (any text for a book with no Arabic edition). A translation brings numbers of its own
+    (a hadith split in two, a number the Arabic edition does not have), kept as hadith rows with the translation
+    alone; they are not the book's hadith. The books' list, the grades of the home and the statistics count by it.
+  - **The library's numbers:** counted once from the ready database of isnady-data by tools/library_counts.py into
+    assets/library.json, every book on its own: 43 books, 240,726 hadith (Sunni 23 books, 190,554; Shia 20 books,
+    50,172), 17,930 narrators. The status line shows them whatever is installed, and how many of the books are on
+    this computer ("43 kitapta 240,726 hadis · 43 kitabın 33 tanesi bu bilgisayarda"); the grades on the home tell
+    the library's hadith of the road beside those graded here when some of its books are not. isnady-rs (its
+    data/library.json, from tools/gen_tables.py) and isnady mobile 0.4.10 show the same.
+- **The reader's voice: a woman's or a man's (2026-12-15: "erkek/kadın ses ayarı olsun").** Preferences → Read aloud
+  → The reader's voice: Each language's own, A woman's, A man's (voice.gender). Every language takes its AI voice of
+  that kind (its own default when it is one, a downloaded one first, else the clearest), the lists show those, and
+  the computer's own voice is one of that kind where it has one (Qt's QVoice tells it). The languages Piper has no
+  voice of that kind for are named and keep theirs (Turkish has no woman's voice yet). It takes the place of the
+  filter Everyone / Women / Men.
+- **"Ses simgesi", not "hoparlör":** the Turkish of the speaker on a hadith card, its chain and each text.
+
 ## [0.8.24] — 2026-12-15
 
 - **The interface in 15 languages in full, and voices for them (2026-12-15: "isnady desktopda diğer arayüz

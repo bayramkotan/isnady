@@ -126,6 +126,7 @@ def defaults() -> dict:
         d[f"voice.{language}.pitch"] = 0.0
         d[f"voice.{language}.volume"] = 1.0
     d["voice.pause"] = 0.6
+    d["voice.gender"] = ""          # 0.8.25: whose voice reads, a "woman"'s, a "man"'s or "" each language's own
     d["voice.sentence_pause"] = 0.0
     d["voice.expand"] = "on"
     d["voice.words"] = ""
@@ -200,7 +201,8 @@ def _write(data: dict) -> None:
 # the Read aloud settings that are one of a few words (0.8.22, 0.8.23)
 VOICE_CHOICES = {"voice.expand": ("on", "off"), "voice.card.arabic": ("matn", "whole"),
                  "voice.card.chain": ("both", "arabic", "words"), "voice.card.chain_first": ("on", "off"),
-                 "voice.card.speakers": ("on", "off"), "voice.card.follow": ("on", "off")}
+                 "voice.card.speakers": ("on", "off"), "voice.card.follow": ("on", "off"),
+                 "voice.gender": ("", "woman", "man")}
 
 
 def validate(key: str, value):

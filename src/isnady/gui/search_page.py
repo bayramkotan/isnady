@@ -781,10 +781,16 @@ class SearchPage(QWidget):
         self.__dict__.pop("_person_cache", None)
         self.data_changed.emit()
         self._fill_filters()
-        # the books searched (a second edition or a book switched off is not counted): each book once
-        active = core_books.all_books(self._conn)
-        hadith, books = sum(b["count"] for b in active), len(active)
-        self._status(n_("{hadith:,} hadith in {n} book", "{hadith:,} hadith in {n} books", books, hadith=hadith))
+        # the library's numbers, the same in isnady, isnady-rs and isnady mobile (core.library, 0.8.25: "Her yerde
+        # sayılar eşit olacak"), and how many of its books are on this computer
+        from isnady.core import library
+
+        lib = library.numbers()
+        here = library.installed(b["key"] for b in core_books.all_books(self._conn, include_inactive=True))
+        text = n_("{hadith:,} hadith in {n} book", "{hadith:,} hadith in {n} books", lib["books"], hadith=lib["hadith"])
+        if here < lib["books"]:
+            text += " · " + tr("{k} of the {n} books on this computer", k=here, n=lib["books"])
+        self._status(text)
         if not self._page:
             self._show_start()
 

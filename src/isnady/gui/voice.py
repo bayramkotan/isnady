@@ -50,7 +50,23 @@ def choice(language: str) -> tuple[str, str, int]:
     key, speaker = voices.split(value)
     if not voices.available():
         return SYSTEM, "", 0
+    # a woman's or a man's voice asked for in Preferences → Read aloud (0.8.25): the language's voice of that kind,
+    # when Piper has one and the chosen voice is not
+    want = gender_wanted()
+    if want and voices.speakers(key) == 1 and voices.gender(key) != want:
+        other = voices.by_gender(language, want)
+        if other:
+            return PIPER, other, 0
     return PIPER, key, speaker
+
+
+def gender_wanted() -> str:
+    """"F" (voice.gender woman), "M" (man) or "" (each language's own voice), as core.voices.gender tells a voice."""
+    try:
+        value = str(config.get("voice.gender") or "")
+    except KeyError:
+        return ""
+    return {"woman": "F", "man": "M"}.get(value, "")
 
 
 def rate(language: str) -> float:
@@ -227,6 +243,7 @@ class Voice(QObject):
                 self._next_part()
                 return
             tts.setLocale(QLocale(LANG.get(part["language"], "en")))
+            self._system_gender(tts)
             tts.setRate(max(-1.0, min(1.0, part["rate"] - 1.0)))
             tts.setPitch(max(-1.0, min(1.0, part["pitch"] / 6)))
             tts.setVolume(max(0.0, min(1.0, part["volume"] / 1.5)))
@@ -350,6 +367,22 @@ class Voice(QObject):
             except Exception:                  # no Qt Text to Speech in this PySide6, or no engine at all
                 self._tts_failed = True
         return self._tts
+
+    @staticmethod
+    def _system_gender(tts) -> None:
+        """The computer's voice of the gender asked for (0.8.25), when the computer has one for this language."""
+        want = gender_wanted()
+        if not want:
+            return
+        try:
+            from PySide6.QtTextToSpeech import QVoice
+
+            kind = QVoice.Gender.Female if want == "F" else QVoice.Gender.Male
+            match = [v for v in tts.availableVoices() if v.gender() == kind]
+            if match and tts.voice().gender() != kind:
+                tts.setVoice(match[0])
+        except Exception:  # noqa: BLE001 — an engine that does not tell its voices' gender reads with its own
+            pass
 
     def _system_has(self, language: str) -> bool:
         tts = self._engine()

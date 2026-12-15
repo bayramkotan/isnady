@@ -307,17 +307,24 @@ class PreferencesDialog(QDialog):
         actions.addStretch(1)
         actions.addWidget(open_folder)
         top_box.addLayout(actions)
+        # whose voice reads (0.8.25: "erkek/kadın ses ayarı olsun"): every language takes its woman's or man's AI
+        # voice, the lists below show those, and the computer's own voice is one of that kind where it has one
         filter_row = QHBoxLayout()
-        filter_label = QLabel(tr("Show the AI voices of"))
+        filter_label = QLabel(tr("The reader's voice"))
         who = QComboBox()
-        for text, data in ((tr("Everyone"), ""), (tr("Women"), "F"), (tr("Men"), "M")):
+        for text, data in ((tr("Each language's own"), ""), (tr("A woman's"), "F"), (tr("A man's"), "M")):
             who.addItem(text, data)
-        who.setToolTip(tr("Only the voices of a woman or of a man in the lists below (a voice recorded from several "
-                          "people is always shown: choose its speaker)"))
+        who.setCurrentIndex(max(0, who.findData(gui_voice.gender_wanted())))
+        who.setToolTip(tr("Each language reads with its AI voice of a woman or of a man, and the lists below show "
+                          "those (a voice recorded from several people is always shown: choose its speaker)"))
         filter_row.addWidget(filter_label)
         filter_row.addWidget(who)
         filter_row.addStretch(1)
         top_box.addLayout(filter_row)
+        lacking = QLabel()
+        lacking.setObjectName("Caption")
+        lacking.setWordWrap(True)
+        top_box.addWidget(lacking)
         box.addWidget(top)
 
         # --- one row for each language
@@ -665,6 +672,9 @@ class PreferencesDialog(QDialog):
                           "Install it with: <code>pip install piper-tts</code>, then start isnady again.")
             state.setText(text)
             all_ai.setEnabled(voices.available())
+            who.blockSignals(True)
+            who.setCurrentIndex(max(0, who.findData(gui_voice.gender_wanted())))
+            who.blockSignals(False)
             pause.blockSignals(True)
             pause.setValue(float(config.get("voice.pause")))
             pause.blockSignals(False)
@@ -712,7 +722,30 @@ class PreferencesDialog(QDialog):
             QDesktopServices.openUrl(QUrl.fromLocalFile(voices.open_folder_path()))
 
         all_ai.clicked.connect(lambda: set_all(gui_voice.PIPER))
-        who.currentIndexChanged.connect(lambda _i: [refresh_row(lang) for lang in rows])
+        def choose_gender(apply: bool = True) -> None:
+            want = who.currentData() or ""
+            if apply:
+                config.set("voice.gender", {"F": "woman", "M": "man"}.get(want, ""))
+            missing = []
+            for language in rows:
+                value = str(config.get(f"voice.{language}"))
+                if not want or value in (gui_voice.SYSTEM, gui_voice.OFF) or not voices.available():
+                    continue
+                key, _s = voices.split(value)
+                other = voices.by_gender(language, want)
+                if other is None:
+                    missing.append(tr(language))
+                elif apply and voices.speakers(key) == 1 and voices.gender(key) != want:
+                    config.set(f"voice.{language}", other)
+            lacking.setText(tr("These languages have no AI voice of this kind yet and keep their own: {languages}",
+                               languages=", ".join(missing)) if missing else "")
+            lacking.setVisible(bool(missing))
+            if apply:
+                for lang in rows:
+                    refresh_row(lang)
+
+        choose_gender(apply=False)
+        who.currentIndexChanged.connect(lambda _i: choose_gender())
         all_system.clicked.connect(lambda: set_all(gui_voice.SYSTEM))
         open_folder.clicked.connect(show_folder)
         gui_voice.voice().changed.connect(lambda *_a: self._alive() and refresh_all())

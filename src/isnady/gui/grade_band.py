@@ -150,7 +150,13 @@ class GradeCounts(QFrame):
             name.setFont(theme.reading_font(13, bold=True))
             top.addWidget(name)
             top.addStretch(1)
-            top.addWidget(QLabel(tr("{n:,} hadith", n=total)))
+            # the hadith graded here are those on this computer; the library's, when some of its books are not
+            # (core.library, 0.8.25)
+            from isnady.core import library
+
+            whole = (library.numbers().get("traditions", {}).get(road) or {}).get("hadith", 0)
+            top.addWidget(QLabel(tr("{n:,} of the library's {all:,} hadith", n=total, all=whole) if total < whole
+                                 else tr("{n:,} hadith", n=total)))
             box.addLayout(top)
             box.addWidget(_Bar([(c, k) for c, _l, k in rows]))
             grid = QGridLayout()

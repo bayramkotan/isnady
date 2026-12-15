@@ -98,10 +98,14 @@ def all_books(conn: sqlite3.Connection, include_inactive: bool = False) -> list[
     # "name": the title in the interface language (core.titles); "source_name": as the import named it
     from isnady.core import cache
 
-    counted = cache.kept(conn, "books", lambda c: [list(r) for r in c.execute(
-        """SELECT c.key, c.name, c.tradition, COUNT(DISTINCT h.id) FROM collections c
+    from isnady.core.library import ORIGINAL_TEXT
+
+    # the hadith of the book's own text, as the library counts them (core.library, 0.8.25): a translation's numbers
+    # of its own are not the book's hadith
+    counted = cache.kept(conn, "books-2", lambda c: [list(r) for r in c.execute(
+        f"""SELECT c.key, c.name, c.tradition, COUNT(DISTINCT h.id) FROM collections c
            JOIN hadiths h ON h.collection_id = c.id
-           WHERE EXISTS (SELECT 1 FROM texts t WHERE t.hadith_id = h.id)
+           WHERE {ORIGINAL_TEXT}
            GROUP BY c.id""")])
     rows = [{"key": k, "name": titles.book(k, n), "source_name": n, "tradition": t or "sunni", "count": c,
              "active": not is_off(k, off, on)}
