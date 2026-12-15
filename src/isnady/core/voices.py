@@ -27,10 +27,21 @@ REPOSITORY = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
 VOICES_JSON = REPOSITORY + "voices.json?download=true"
 SITE = "https://github.com/OHF-Voice/piper1-gpl"
 
-# the language of a text (editions.language) → the language family of the voices; the order of Preferences
+# the language of a text (editions.language) → the language family of the voices; the order of Preferences. The
+# languages of the books first, then (0.8.24) every interface
+# language Piper has voices for — their voices come from voices.json, read from Piper's store
 LANGUAGES = {"Arabic": "ar", "Turkish": "tr", "English": "en", "Urdu": "ur", "Bengali": "bn", "Indonesian": "id",
-             "Russian": "ru", "French": "fr", "Tamil": "ta", "Persian": "fa", "German": "de", "Spanish": "es"}
+             "Russian": "ru", "French": "fr", "Tamil": "ta", "Persian": "fa", "German": "de", "Spanish": "es",
+             "Portuguese": "pt", "Italian": "it", "Dutch": "nl", "Polish": "pl", "Czech": "cs", "Slovak": "sk",
+             "Hungarian": "hu", "Romanian": "ro", "Greek": "el", "Ukrainian": "uk", "Serbian": "sr", "Slovenian": "sl",
+             "Swedish": "sv", "Danish": "da", "Norwegian": "no", "Finnish": "fi", "Latvian": "lv", "Vietnamese": "vi",
+             "Hindi": "hi", "Chinese": "zh", "Kazakh": "kk", "Swahili": "sw"}
 FAMILY = {code: lang for lang, code in LANGUAGES.items()}
+# the names of the languages added in 0.8.24, for the translations (Preferences → Read aloud shows them)
+LANGUAGE_NAMES = (N_("Portuguese"), N_("Italian"), N_("Dutch"), N_("Polish"), N_("Czech"), N_("Slovak"),
+                  N_("Hungarian"), N_("Romanian"), N_("Greek"), N_("Ukrainian"), N_("Serbian"), N_("Slovenian"),
+                  N_("Swedish"), N_("Danish"), N_("Norwegian"), N_("Finnish"), N_("Latvian"), N_("Vietnamese"),
+                  N_("Hindi"), N_("Chinese"), N_("Kazakh"), N_("Swahili"))
 
 # key: (language, country, quality, speakers, folder in the repository, model bytes, model md5, settings md5)
 # medium and high voices of voices.json, December 2026; x_low and low ones are left out (they sound it)
@@ -105,7 +116,10 @@ CATALOG = {
 # the countries of the voices, for the translations (describe() shows them in the reader's language)
 COUNTRIES = (N_("Argentina"), N_("Bangladesh"), N_("France"), N_("Germany"), N_("Great Britain"), N_("India"),
              N_("Indonesia"), N_("Iran"), N_("Jordan"), N_("Mexico"), N_("Pakistan"), N_("Russia"), N_("Spain"),
-             N_("Turkey"), N_("United States"))
+             N_("Turkey"), N_("United States"), N_("Brazil"), N_("Portugal"), N_("Italy"), N_("Netherlands"),
+             N_("Belgium"), N_("Poland"), N_("Czech Republic"), N_("Slovakia"), N_("Hungary"), N_("Romania"),
+             N_("Greece"), N_("Ukraine"), N_("Serbia"), N_("Slovenia"), N_("Sweden"), N_("Denmark"), N_("Norway"),
+             N_("Finland"), N_("Latvia"), N_("Vietnam"), N_("China"), N_("Kazakhstan"), N_("Democratic Republic of the Congo"))
 
 # the voice a language reads with until another is chosen: a man's voice where there is one, the clearest of each
 # (ClArTTS: a Classical Arabic corpus, read from a book of Classical Arabic — the language of the hadith)
@@ -128,6 +142,28 @@ SAMPLE = {
     "Persian": "همانا کارها به نیت‌هاست و برای هر کس همان است که نیت کرده است.",
     "German": "Die Taten werden nur nach den Absichten beurteilt, und jedem Menschen steht nur das zu, was er beabsichtigt hat.",
     "Spanish": "Las acciones dependen de las intenciones, y cada persona obtendrá aquello que haya pretendido.",
+    "Portuguese": "As ações valem apenas pelas intenções, e cada pessoa terá somente aquilo que pretendeu.",
+    "Italian": "Le azioni valgono solo per le intenzioni, e a ciascuno spetta soltanto ciò che ha inteso.",
+    "Dutch": "Daden worden alleen naar de bedoelingen beoordeeld, en ieder mens krijgt slechts wat hij bedoelde.",
+    "Polish": "Czyny są oceniane tylko według intencji, a każdy człowiek otrzyma tylko to, co zamierzał.",
+    "Czech": "Skutky se posuzují jen podle úmyslů a každý člověk dostane jen to, co zamýšlel.",
+    "Slovak": "Skutky sa posudzujú len podľa úmyslov a každý človek dostane len to, čo zamýšľal.",
+    "Hungarian": "A tettek csak a szándékok szerint ítéltetnek meg, és mindenki csak azt kapja, amit szándékozott.",
+    "Romanian": "Faptele sunt judecate numai după intenții, iar fiecare om va primi doar ceea ce a intenționat.",
+    "Greek": "Οι πράξεις κρίνονται μόνο από τις προθέσεις, και κάθε άνθρωπος θα λάβει μόνο ό,τι σκόπευε.",
+    "Ukrainian": "Справді, діла оцінюються лише за намірами, і кожній людині дістанеться лише те, що вона мала на меті.",
+    "Serbian": "Дела се цене само по намерама, и сваком човеку припада само оно што је намеравао.",
+    "Slovenian": "Dejanja se presojajo le po namenih in vsak človek bo dobil le tisto, kar je nameraval.",
+    "Swedish": "Handlingar bedöms endast efter avsikterna, och varje människa får bara det hon avsåg.",
+    "Danish": "Handlinger bedømmes kun efter hensigterne, og ethvert menneske får kun det, det havde til hensigt.",
+    "Norwegian": "Handlinger bedømmes bare etter hensiktene, og hvert menneske får bare det det hadde til hensikt.",
+    "Finnish": "Teot arvioidaan vain aikomusten mukaan, ja jokainen saa vain sen, mitä hän aikoi.",
+    "Latvian": "Darbi tiek vērtēti tikai pēc nodomiem, un katrs cilvēks saņems tikai to, ko viņš bija iecerējis.",
+    "Vietnamese": "Mọi việc làm chỉ được đánh giá theo ý định, và mỗi người chỉ nhận được điều mà mình đã định.",
+    "Hindi": "कर्मों का आधार केवल नीयतों पर है, और हर व्यक्ति को वही मिलेगा जिसकी उसने नीयत की।",
+    "Chinese": "一切行为只凭举意，每个人只得到他所举意的。",
+    "Kazakh": "Амалдар тек ниеттерге байланысты, әр адамға тек ниет еткен нәрсесі ғана тиеді.",
+    "Swahili": "Hakika matendo ni kwa nia, na kila mtu atapata kile alichokinuia tu.",
 }
 
 USER_AGENT = "isnady (https://isnady.net)"
@@ -268,9 +304,14 @@ _NAMES = {"clartts": "ClArTTS", "dfki": "DFKI", "news_tts": "News TTS", "mls": "
 GENDER = {
     "M": ("clartts", "kareem", "dfki", "fahrettin", "fettah", "fasih", "amir", "reza_ibrahim", "denis", "dmitri",
           "ruslan", "tom", "gilles", "alan", "northern_english_male", "bryce", "hfc_male", "joe", "john", "kusal",
-          "norman", "ryan", "thorsten", "thorsten_emotional", "karlsson", "pavoque", "davefx", "carlfm", "ald"),
+          "norman", "ryan", "thorsten", "thorsten_emotional", "karlsson", "pavoque", "davefx", "carlfm", "ald",
+          # 0.8.24: the voices of the interface languages
+          "faber", "cadu", "jeff", "tugão", "riccardo", "rdh", "darkman", "mc_speech", "jirka", "imre", "mihai",
+          "artur", "nst", "talesyntese", "harri", "aivars", "pratham", "rohan", "iseke", "lanfrica"),
     "F": ("aegis_female", "irina", "siwis", "alba", "cori", "jenny_dioco", "southern_english_female", "amy",
-          "hfc_female", "kathleen", "kristin", "lessac", "ljspeech", "kerstin", "eva_k", "ramona", "daniela", "claude"),
+          "hfc_female", "kathleen", "kristin", "lessac", "ljspeech", "kerstin", "eva_k", "ramona", "daniela", "claude",
+          "paola", "nathalie", "gosia", "lili", "anna", "berta", "lada", "lisa", "huayan", "priyamvada", "raya",
+          "rapunzelina"),
 }
 
 

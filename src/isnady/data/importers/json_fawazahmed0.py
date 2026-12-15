@@ -133,7 +133,9 @@ class FawazahmedJsonImporter(Importer):
                         kept.append(entry)
                 entries = kept
             say(tr("{entries} edition(s) selected from the index", entries=len(entries))
-                + (tr(", {skipped_editions} diacritics-free cop{value} skipped", skipped_editions=len(report.skipped_editions), value='y' if len(report.skipped_editions) == 1 else 'ies')
+                + ((tr(", {skipped_editions} diacritics-free copy skipped", skipped_editions=1)
+                    if len(report.skipped_editions) == 1 else
+                    tr(", {skipped_editions} diacritics-free copies skipped", skipped_editions=len(report.skipped_editions)))
                    if report.skipped_editions else ""))
             for entry in entries:
                 link = entry.get("linkmin") or entry.get("link")

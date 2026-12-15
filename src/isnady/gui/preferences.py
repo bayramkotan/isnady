@@ -429,7 +429,15 @@ class PreferencesDialog(QDialog):
             gui_voice.listen(self, f"try:{language}", [(language, voices.SAMPLE[language])])
             refresh_all()
 
-        for n, language in enumerate(self._voice_languages(), start=1):
+        languages, in_books = self._voice_languages()
+        offset = 0
+        for n, language in enumerate(languages, start=1):
+            if language not in in_books and offset == 0:
+                # 0.8.24: the interface languages with voices, after those of the books
+                others = QLabel(tr("Other languages: read with the computer's voice until an AI voice is chosen"))
+                others.setObjectName("Caption")
+                grid.addWidget(others, 2 * n - 1, 0, 1, 6)
+                offset = 1
             name = QLabel(tr(language))
             name.setMinimumWidth(110)
             combo = QComboBox()
@@ -474,7 +482,7 @@ class PreferencesDialog(QDialog):
             volume.setToolTip(tr("How loud this language reads beside the others (1 is the voice's own)"))
             rows[language] = {"combo": combo, "speaker": spk, "speed": speed, "status": status, "get": get,
                               "try": test, "expression": expr, "pitch": pitch, "volume": volume}
-            r = 2 * n - 1
+            r = 2 * n - 1 + offset
             for col, w in enumerate((name, combo, spk, speed)):
                 grid.addWidget(w, r, col)
             cell = QHBoxLayout()
@@ -687,7 +695,14 @@ class PreferencesDialog(QDialog):
 
         def set_all(engine: str) -> None:
             for language in rows:
-                config.set(f"voice.{language}", "" if engine == gui_voice.PIPER else gui_voice.SYSTEM)
+                if engine != gui_voice.PIPER:
+                    config.set(f"voice.{language}", gui_voice.SYSTEM)
+                elif language in voices.DEFAULT:
+                    config.set(f"voice.{language}", "")
+                else:
+                    # an interface language (0.8.24): its first AI voice, if voices.json has one
+                    found = voices.voices_for(language)
+                    config.set(f"voice.{language}", found[0] if found else gui_voice.SYSTEM)
             refresh_all()
 
         def show_folder() -> None:
@@ -706,8 +721,8 @@ class PreferencesDialog(QDialog):
 
     @staticmethod
     def _voice_languages() -> list[str]:
-        """The languages of the texts in the library (Arabic first), in the order of core.voices; every language
-        when the library cannot be asked."""
+        """(every language with voices, those of the books): the interface languages too (0.8.24), those of the texts
+        in the library first (Arabic first), then the others, in the order of core.voices."""
         from isnady.core import voices
         from isnady.data import db
 
@@ -718,9 +733,11 @@ class PreferencesDialog(QDialog):
             finally:
                 conn.close()
         except Exception:
-            return list(voices.LANGUAGES)
-        langs = [lang for lang in voices.LANGUAGES if lang in have or lang == "Arabic"]
-        return langs if len(langs) > 1 else list(voices.LANGUAGES)
+            have = set()
+        first = [lang for lang in voices.LANGUAGES if lang in have or lang == "Arabic"]
+        if len(first) < 2:
+            first = list(voices.DEFAULT)
+        return first + [lang for lang in voices.LANGUAGES if lang not in first], set(first)
 
     def _alive(self) -> bool:
         try:

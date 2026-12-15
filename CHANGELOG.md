@@ -3,7 +3,26 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
-## [0.8.23] — 2026-12-14
+## [0.8.24] — 2026-12-15
+
+- **The interface in 15 languages in full, and voices for them (2026-12-15: "isnady desktopda diğer arayüz
+  dillerini yap … sadece Türkçe, İngilizce ve Arapça için sesler var! Arayüz dilleriyle beraber sesleri yap").**
+  - **12 new interface languages, every text translated (2,613 each):** Deutsch, Français, Español, Português,
+    Русский, Bahasa Indonesia, Bahasa Melayu, اردو, فارسی, বাংলা, Azərbaycan türkcəsi, Oʻzbekcha — Urdu and Persian
+    right to left, the whole window mirrored as for Arabic. The terms of the science stay as the scholars say them
+    (sahih, hasan, da'if, thiqa, tabaqa, isnad …), in each language's own spelling; "isnady" is not translated; the
+    menus keep their shortcut letters. The other 43 languages of the list follow release by release.
+  - **AI voices for the interface languages:** Preferences → Read aloud lists, after the languages of the books in
+    the library, every interface language Piper speaks — Portuguese, Italian, Dutch, Polish, Czech, Slovak,
+    Hungarian, Romanian, Greek, Ukrainian, Serbian, Slovenian, Swedish, Danish, Norwegian, Finnish, Latvian,
+    Vietnamese, Hindi, Chinese, Kazakh and Swahili beside the 12 before (34 in all), each with its countries, a
+    woman's or a man's voice and a sentence to try (core/voices.py LANGUAGES, SAMPLE, COUNTRIES; gui/voice.py).
+    Until an AI voice is chosen they read with the computer's voice (config.py).
+  - "skipped N diacritics-free copies" is now two texts, one copy and several, so each language can say it properly
+    (data/importers/json_fawazahmed0.py).
+  - 47 new words in Turkish and Arabic; the README sections Interface language and Read aloud.
+
+## [0.8.23] — 2026-12-15
 
 - **Read aloud: a speaker for the chain, one for each text, the Arabic first (2026-12-14: "Mealler için ayrı olması
   lazım! Senetleri okumak için bir tane! Arapça hadis olacak önce! Kenarda senet için! … Ayarlar kısmında da

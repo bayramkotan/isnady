@@ -29,7 +29,12 @@ from isnady.core.i18n import tr
 
 # the language of a text as the computer's voices name it
 LANG = {"Arabic": "ar", "Turkish": "tr", "English": "en", "Urdu": "ur", "Bengali": "bn", "Indonesian": "id",
-        "Russian": "ru", "French": "fr", "Tamil": "ta", "German": "de", "Persian": "fa", "Spanish": "es"}
+        "Russian": "ru", "French": "fr", "Tamil": "ta", "German": "de", "Persian": "fa", "Spanish": "es",
+        # 0.8.24: the interface languages with voices
+        "Portuguese": "pt", "Italian": "it", "Dutch": "nl", "Polish": "pl", "Czech": "cs", "Slovak": "sk",
+        "Hungarian": "hu", "Romanian": "ro", "Greek": "el", "Ukrainian": "uk", "Serbian": "sr", "Slovenian": "sl",
+        "Swedish": "sv", "Danish": "da", "Norwegian": "nb", "Finnish": "fi", "Latvian": "lv", "Vietnamese": "vi",
+        "Hindi": "hi", "Chinese": "zh", "Kazakh": "kk", "Swahili": "sw"}
 
 PIPER, SYSTEM, OFF = "piper", "system", "off"
 

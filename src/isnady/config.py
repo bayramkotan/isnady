@@ -115,8 +115,11 @@ def defaults() -> dict:
             d[f"colors.{mode}.{token}"] = ""
     # Read aloud (0.8.21): each language's voice and pace (core.voices; Preferences → Read aloud)
     from isnady.core.voices import DEFAULT as VOICES
+    from isnady.core.voices import LANGUAGES as VOICE_LANGUAGES
 
-    for language, key in VOICES.items():
+    # 0.8.24: the interface languages with voices read with the computer's voice until an AI voice is chosen
+    for language in VOICE_LANGUAGES:
+        key = VOICES.get(language, "system")
         d[f"voice.{language}"] = key
         d[f"voice.{language}.rate"] = 0.9 if language == "Arabic" else 1.0
         d[f"voice.{language}.expression"] = "natural"      # 0.8.22: how lively, its pitch, its loudness

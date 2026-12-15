@@ -6,7 +6,7 @@
  * database (used by both the Python and JavaScript packages) exists.
  */
 
-export const version = "0.8.23";
+export const version = "0.8.24";
 export const name = "isnady";
 
 /** Returns basic package information. */
