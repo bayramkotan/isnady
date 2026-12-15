@@ -191,6 +191,7 @@ class _Worker(QObject):
 class StatisticsPage(QWidget):
     open_hadith = Signal(int)
     open_narrator = Signal(int)
+    open_sources = Signal()
 
     def __init__(self, connection_getter, parent=None) -> None:
         super().__init__(parent)
@@ -690,14 +691,28 @@ class StatisticsPage(QWidget):
             # then of each road — counted side by side, the roads themselves never measured together
             counts = [(road.get("corpus") or {}).get("overview") or {} for road in both["roads"]]
             if any(o.get("hadith") for o in counts):
-                total = sum(o.get("hadith", 0) for o in counts)
-                books = sum(o.get("books", 0) for o in counts)
+                # the library's numbers (core.library, 0.8.26: "Bütün kitaplarda bu kadar mı hadis var!?"): the same
+                # as isnady-rs, isnady mobile and isnady.net whatever is on this computer; how many of its books are
+                # here beside them, and the measurements below are of those
+                from isnady.core import library
+
+                lib = library.numbers()
+                roads = lib.get("traditions") or {}
+                here = [o.get("books", 0) for o in counts]
+
+                def note(books: int, on_here: int) -> str:
+                    text = n_("in {n} book", "in {n} books", books)
+                    if on_here < books:
+                        text += " · " + tr("{k} of the {n} books on this computer", k=on_here, n=books)
+                    return text
+
                 for box in self._data_boxes().values():
-                    # each figure says it counts hadith, not books: "Hadith · Sunni books", 190,731, "in 23 books"
-                    tiles = [(f"{tr('Hadith')} · {tr('All books')}", f"{total:,}", n_("in {n} book", "in {n} books", books))]
-                    for o, (title, _note) in zip(counts, heads):
-                        tiles.append((f"{tr('Hadith')} · {title}", f"{o.get('hadith', 0):,}",
-                                      n_("in {n} book", "in {n} books", o.get("books", 0))))
+                    # each figure says it counts hadith, not books: "Hadith · Sunni books", 190,554, "in 23 books"
+                    tiles = [(f"{tr('Hadith')} · {tr('All books')}", f"{lib['hadith']:,}", note(lib["books"], sum(here)))]
+                    for o, (title, _note), road in zip(counts, heads, ("sunni", "shia")):
+                        whole = roads.get(road) or {}
+                        tiles.append((f"{tr('Hadith')} · {title}", f"{whole.get('hadith', o.get('hadith', 0)):,}",
+                                      note(whole.get("books", o.get("books", 0)), o.get("books", 0))))
                     card = QFrame()
                     card.setObjectName("Card")
                     card._isnady_name = tr("All books")                    # for its export (EX4)
@@ -705,6 +720,18 @@ class StatisticsPage(QWidget):
                     lay = QVBoxLayout(card)
                     lay.setContentsMargins(24, 18, 24, 18)
                     lay.addWidget(StatTiles(tiles))
+                    if sum(here) < lib["books"]:
+                        # the books of the library not on this computer, and where they come from
+                        missing = lib["books"] - sum(here)
+                        row = QHBoxLayout()
+                        row.addWidget(_label(tr("{n} books of the library are not on this computer, so the "
+                                                "measurements below are of the {k} that are. Data Sources imports "
+                                                "them.", n=missing, k=sum(here)), "Caption"), 1)
+                        get = QPushButton(tr("Data Sources…"))
+                        get.setObjectName("Quiet")
+                        get.clicked.connect(self.open_sources.emit)
+                        row.addWidget(get)
+                        lay.addLayout(row)
                     box.addWidget(card)
             for road, (title, note) in zip(both["roads"], heads):
                 for box in self._data_boxes().values():
@@ -753,8 +780,16 @@ class StatisticsPage(QWidget):
         o, n = r["overview"], r["narrators"]
         share_id = o["identified"] / o["links"] if o["links"] else 0
         reach = o["reaching"] / o["chains"] if o["chains"] else 0
+        # a whole road (all its books on this computer): its books in the library told beside them (0.8.26)
+        books_note = n_("in {n} book", "in {n} books", o["books"])
+        if r.get("collection") in (None, "", "*", corpus.SHIA_SCOPE):
+            from isnady.core import library
+
+            whole = (library.numbers().get("traditions") or {}).get(r.get("tradition") or "sunni") or {}
+            if whole.get("books", 0) > o["books"]:
+                books_note += " · " + tr("{k} of the {n} books on this computer", k=o["books"], n=whole["books"])
         tiles = StatTiles([
-            (tr("Hadith"), f"{o['hadith']:,}", n_("in {n} book", "in {n} books", o["books"])),
+            (tr("Hadith"), f"{o['hadith']:,}", books_note),
             (tr("Chains read"), f"{o['chains']:,}", tr("{share} reach {end}", share=_pct(reach), end=self._words()["end"])),
             (tr("Names identified"), _pct(share_id), tr("{identified:,} of {links:,} names in the chains",
                                                          identified=o["identified"], links=o["links"])),

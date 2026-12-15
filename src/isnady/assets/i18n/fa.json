@@ -2144,6 +2144,7 @@
  "Measured apart, on al-Najashi's Imami categories; the chains reach a Ma'sum. The two roads are never measured together.": "جداگانه سنجیده با مقوله‌های امامیهٔ نجاشی؛ سندها به معصوم می‌رسند. دو راه هرگز با هم سنجیده نمی‌شوند.",
  "in {n} book": "در {n} کتاب",
  "in {n} books": "در {n} کتاب",
+ "{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.": "{n} کتاب از کتابخانه روی این رایانه نیست، پس سنجه‌های زیر از {k} کتاب موجود است. منابع داده آن‌ها را وارد می‌کند.",
  "Nothing to measure yet: import a hadith collection (File → Data Sources), and a book of narrators (Ibn Hajar's Taqrib) to identify them.": "هنوز چیزی برای سنجش نیست: یک مجموعهٔ حدیث (پرونده → منابع داده) و یک کتاب رجال (تقریب ابن حجر) برای شناسایی راویان وارد کنید.",
  "From the saved results — computed once, reused while the data is unchanged.": "از نتایج ذخیره‌شده — یک بار محاسبه‌شده، تا وقتی داده‌ها تغییر نکرده دوباره به کار می‌رود.",
  "Computed and saved.": "محاسبه و ذخیره شد.",

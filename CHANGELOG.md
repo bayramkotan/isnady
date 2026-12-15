@@ -3,6 +3,16 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.26] — 2026-12-15
+
+- **Statistics: the library's numbers (2026-12-15: "Bütün kitaplarda bu kadar mı hadis var!? Neden isnady desktop ve
+  isnady-rs'nin istatistik kısmını düzeltmedin??").** All books showed 99,263 hadith in 33 books, the books on this
+  computer, while the home, isnady-rs, isnady mobile and isnady.net say 240,726 in 43. The figures of All books are
+  the library's now — 240,726 hadith in 43 books, Sunni 190,554 in 23, Shia 50,172 in 20 (core.library) — each with
+  how many of its books are on this computer ("43 kitabın 33 tanesi bu bilgisayarda"); below them the books not here
+  are counted and Data Sources… opens where they are imported, and the measurements that follow are said to be of the
+  books that are. A whole road's own figure (All Sunni books, All Shia books) tells the same beside it.
+
 ## [0.8.25] — 2026-12-15
 
 - **The same numbers everywhere: the library's (2026-12-15: "Her yerde sayılar eşit olacak. Kaynaklarımız sabit

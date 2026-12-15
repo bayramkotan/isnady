@@ -2144,6 +2144,7 @@
  "Measured apart, on al-Najashi's Imami categories; the chains reach a Ma'sum. The two roads are never measured together.": "Measured apart, on al-Najashi's Imami categories; the chains reach a Ma'sum. The two roads are never measured together.",
  "in {n} book": "in {n} book",
  "in {n} books": "in {n} books",
+ "{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.": "{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.",
  "Nothing to measure yet: import a hadith collection (File → Data Sources), and a book of narrators (Ibn Hajar's Taqrib) to identify them.": "Nothing to measure yet: import a hadith collection (File → Data Sources), and a book of narrators (Ibn Hajar's Taqrib) to identify them.",
  "From the saved results — computed once, reused while the data is unchanged.": "From the saved results — computed once, reused while the data is unchanged.",
  "Computed and saved.": "Computed and saved.",

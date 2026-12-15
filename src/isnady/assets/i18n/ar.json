@@ -2144,6 +2144,7 @@
  "Measured apart, on al-Najashi's Imami categories; the chains reach a Ma'sum. The two roads are never measured together.": "تُقاس على حدة بأصناف النجاشي الإمامية؛ والأسانيد تنتهي إلى معصوم. ولا يُقاس الطريقان معًا أبدًا.",
  "in {n} book": "في كتاب واحد ({n})",
  "in {n} books": "في {n} كتب",
+ "{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.": "{n} من كتب المكتبة ليست على هذا الحاسوب، فالقياسات أدناه من الكتب الموجودة وعددها {k}. مصادر البيانات تستوردها.",
  "Nothing to measure yet: import a hadith collection (File → Data Sources), and a book of narrators (Ibn Hajar's Taqrib) to identify them.": "لا شيء يُقاس بعد: استورد مجموعة حديث (ملف ← مصادر البيانات)، وكتاب رجال (تقريب ابن حجر) لتعيين الرواة.",
  "From the saved results — computed once, reused while the data is unchanged.": "من النتائج المحفوظة — حُسبت مرة واحدة، وتُستعمل ما لم تتغير البيانات.",
  "Computed and saved.": "حُسبت وحُفظت.",

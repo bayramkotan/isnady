@@ -2144,6 +2144,7 @@
  "Measured apart, on al-Najashi's Imami categories; the chains reach a Ma'sum. The two roads are never measured together.": "Измерено отдельно, по имамитским категориям ан-Наджаши; цепи доходят до Масума. Два пути никогда не измеряются вместе.",
  "in {n} book": "в {n} книге",
  "in {n} books": "в {n} книгах",
+ "{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.": "{n} книг библиотеки нет на этом компьютере, поэтому измерения ниже сделаны по {k} имеющимся. Источники данных импортируют их.",
  "Nothing to measure yet: import a hadith collection (File → Data Sources), and a book of narrators (Ibn Hajar's Taqrib) to identify them.": "Пока нечего измерять: импортируйте сборник хадисов (Файл → Источники данных) и книгу о передатчиках («Такриб» Ибн Хаджара), чтобы опознать их.",
  "From the saved results — computed once, reused while the data is unchanged.": "Из сохранённых результатов — вычислены один раз, используются повторно, пока данные не изменились.",
  "Computed and saved.": "Вычислено и сохранено.",

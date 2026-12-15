@@ -2144,6 +2144,7 @@
  "Measured apart, on al-Najashi's Imami categories; the chains reach a Ma'sum. The two roads are never measured together.": "Ayrıca, Nəcaşinin İmami kateqoriyaları ilə ölçülüb; sənədlər Məsuma çatır. İki yol heç vaxt birlikdə ölçülmür.",
  "in {n} book": "{n} kitabda",
  "in {n} books": "{n} kitabda",
+ "{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.": "Kitabxananın {n} kitabı bu kompüterdə yoxdur, ona görə aşağıdakı ölçmələr mövcud {k} kitabdandır. Məlumat mənbələri onları idxal edir.",
  "Nothing to measure yet: import a hadith collection (File → Data Sources), and a book of narrators (Ibn Hajar's Taqrib) to identify them.": "Hələ ölçüləcək heç nə yoxdur: bir hədis məcmuəsi (Fayl → Məlumat mənbələri) və raviləri müəyyən etmək üçün ravilər kitabı (İbn Həcərin Təqribi) idxal edin.",
  "From the saved results — computed once, reused while the data is unchanged.": "Saxlanılmış nəticələrdən — bir dəfə hesablanıb, məlumatlar dəyişməyənə qədər yenidən istifadə olunur.",
  "Computed and saved.": "Hesablandı və saxlanıldı.",

@@ -2144,6 +2144,7 @@
  "Measured apart, on al-Najashi's Imami categories; the chains reach a Ma'sum. The two roads are never measured together.": "আলাদাভাবে মাপা, নাজাশির ইমামি শ্রেণি দিয়ে; সনদ একজন মাসুম পর্যন্ত পৌঁছায়। দুই পথ কখনো একসঙ্গে মাপা হয় না।",
  "in {n} book": "{n}টি বইয়ে",
  "in {n} books": "{n}টি বইয়ে",
+ "{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.": "গ্রন্থাগারের {n}টি কিতাব এই কম্পিউটারে নেই, তাই নিচের পরিমাপগুলো আছে এমন {k}টি কিতাবের। ডেটা উৎস সেগুলো আমদানি করে।",
  "Nothing to measure yet: import a hadith collection (File → Data Sources), and a book of narrators (Ibn Hajar's Taqrib) to identify them.": "এখনো মাপার কিছু নেই: একটি হাদিস সংকলন আমদানি করুন (ফাইল → ডেটা উৎস), এবং রাবিদের শনাক্ত করতে একটি রাবি-গ্রন্থ (ইবনে হাজারের তাকরিব)।",
  "From the saved results — computed once, reused while the data is unchanged.": "সংরক্ষিত ফলাফল থেকে — একবার হিসাব করা, ডেটা অপরিবর্তিত থাকা পর্যন্ত আবার ব্যবহৃত।",
  "Computed and saved.": "হিসাব করে সংরক্ষিত।",

@@ -2144,6 +2144,7 @@
  "Measured apart, on al-Najashi's Imami categories; the chains reach a Ma'sum. The two roads are never measured together.": "Getrennt gemessen, an al-Nadschaschis imamitischen Kategorien; die Ketten erreichen einen Ma'sum. Die beiden Wege werden nie zusammen gemessen.",
  "in {n} book": "in {n} Buch",
  "in {n} books": "in {n} Büchern",
+ "{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.": "{n} Bücher der Bibliothek sind nicht auf diesem Computer, daher stammen die Messungen unten aus den {k} vorhandenen. Die Datenquellen importieren sie.",
  "Nothing to measure yet: import a hadith collection (File → Data Sources), and a book of narrators (Ibn Hajar's Taqrib) to identify them.": "Noch nichts zu messen: importiere eine Hadith-Sammlung (Datei → Datenquellen) und ein Buch der Überlieferer (Ibn Hadschars Taqrib), um sie zu identifizieren.",
  "From the saved results — computed once, reused while the data is unchanged.": "Aus den gespeicherten Ergebnissen – einmal berechnet, wiederverwendet, solange die Daten unverändert sind.",
  "Computed and saved.": "Berechnet und gespeichert.",

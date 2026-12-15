@@ -2144,6 +2144,7 @@
  "Measured apart, on al-Najashi's Imami categories; the chains reach a Ma'sum. The two roads are never measured together.": "Diukur terpisah, dengan kategori Imamiyah al-Najasyi; rantainya sampai kepada seorang Ma'sum. Kedua jalur tidak pernah diukur bersama.",
  "in {n} book": "dalam {n} kitab",
  "in {n} books": "dalam {n} kitab",
+ "{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.": "{n} kitab dari perpustakaan tidak ada di komputer ini, jadi pengukuran di bawah berasal dari {k} kitab yang ada. Sumber Data mengimpornya.",
  "Nothing to measure yet: import a hadith collection (File → Data Sources), and a book of narrators (Ibn Hajar's Taqrib) to identify them.": "Belum ada yang bisa diukur: impor sebuah kitab hadis (Berkas → Sumber Data), dan kitab perawi (Taqrib Ibnu Hajar) untuk mengenali mereka.",
  "From the saved results — computed once, reused while the data is unchanged.": "Dari hasil yang tersimpan — dihitung sekali, dipakai ulang selama data tidak berubah.",
  "Computed and saved.": "Dihitung dan disimpan.",
