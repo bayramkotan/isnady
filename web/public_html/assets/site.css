@@ -369,6 +369,23 @@ html[dir="ltr"] .mark { text-align: left; }
 .cli-lead { margin: 0 0 20px; max-width: 72ch; color: var(--on-deep2); }
 .cli-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; }
 .cli-list p { margin: 0 0 6px; font-size: .86rem; color: var(--on-deep2); }
+.cli .code code { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; }
+.cli-step { font-family: var(--serif); font-weight: 500; font-size: 1.15rem; color: var(--gold-l); margin: 26px 0 8px; }
+[dir="rtl"] .cli-step { font-family: var(--ar); font-weight: 700; }
+.cli-body .cli-lead a { color: #fff; text-decoration: underline; text-decoration-color: rgba(216, 178, 91, .5); text-underline-offset: 3px; }
+.cli-src-h { margin: 0 0 8px; font-size: .86rem; color: var(--on-deep2); }
+.cli-src { list-style: none; counter-reset: src; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cli-src li { counter-increment: src; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 12px 44px; position: relative;
+              border-radius: 12px; background: rgba(0, 0, 0, .22); border: 1px solid rgba(255, 255, 255, .07); }
+.cli-src li::before { content: counter(src); position: absolute; inset-inline-start: 14px; top: 12px; width: 20px; height: 20px; border-radius: 50%;
+                      display: grid; place-items: center; font: 700 .75rem/1 var(--ui); color: #1d1405; background: var(--gilt); }
+[dir="rtl"] .cli-src li { padding: 12px 44px 12px 14px; }
+.cli-src b { color: #fff; font-size: .92rem; }
+.cli-src a { color: var(--gold-l); font-family: var(--mono); font-size: .78rem; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .cli-src { grid-template-columns: minmax(0, 1fr); } }
+.cli-fmt { margin-top: 26px; padding: 16px 18px; border-radius: 14px; background: rgba(0, 0, 0, .22); border: 1px solid rgba(255, 255, 255, .07); }
+.cli-fmt h3 { margin: 0 0 6px; font-size: .95rem; color: #fff; }
+.cli-fmt p { margin: 0; font-size: .9rem; color: var(--on-deep2); max-width: 90ch; }
 @media (max-width: 760px) { .cli-list { grid-template-columns: minmax(0, 1fr); } .cli summary { padding: 18px; } .cli-body { padding: 0 18px 20px; } }
 @media (prefers-reduced-motion: reduce) { .cli .chev { transition: none; } }
 

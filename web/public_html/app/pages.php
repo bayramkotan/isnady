@@ -315,7 +315,16 @@ function cli_help(): string
     $l = lang();
     $word = $l === 'tr' ? 'komşu' : ($l === 'ar' ? 'جاره' : 'neighbour');
     $who = $l === 'tr' ? 'Ebu Hureyre' : 'Abu Hurayra';   // in Latin letters: a quoted Arabic name breaks the line's direction
-    $rows = [
+    $lang3 = $l === 'tr' ? 'tur' : ($l === 'ar' ? 'ara' : 'eng');
+    $data = [
+        ['cli_db', 'iy database download'],
+        ['cli_list', 'iy catalog list'],
+        ['cli_one', 'iy catalog import sahih_al_bukhari --language ara --language ' . $lang3],
+        ['cli_offline', 'iy database use isnady-db-2026-12-11.zip'],
+        ['cli_datadir', 'iy datadir'],
+        ['cli_own', 'iy formats'],
+    ];
+    $use = [
         ['cli_search', 'iy search ' . $word],
         ['cli_filter', 'iy search --book bukhari --grade sahih ' . $word],
         ['cli_chain', 'iy chain bukhari 1'],
@@ -324,18 +333,30 @@ function cli_help(): string
         ['cli_stats', 'iy stats corpus'],
         ['cli_compare', 'iy compare bukhari muslim'],
         ['cli_export', 'iy export hadith bukhari:1-10 --format pdf --output bukhari.pdf'],
-        ['cli_db', 'iy database download'],
         ['cli_help', 'iy --help'],
     ];
-    $out = '';
-    foreach ($rows as [$k, $code]) {
-        $out .= '<li><p>' . h(t($k)) . '</p><div class="code"><code dir="ltr">' . h($code) . '</code>'
-              . '<button type="button" class="copy" data-copy="' . h($code) . '" data-done="' . h(t('copied')) . '">' . h(t('copy')) . '</button></div></li>';
-    }
+    $list = function (array $rows): string {
+        $out = '';
+        foreach ($rows as [$k, $code]) {
+            $out .= '<li><p>' . h(t($k)) . '</p><div class="code"><code dir="ltr">' . h($code) . '</code>'
+                  . '<button type="button" class="copy" data-copy="' . h($code) . '" data-done="' . h(t('copied')) . '">' . h(t('copy')) . '</button></div></li>';
+        }
+        return '<ul class="cli-list">' . $out . '</ul>';
+    };
+    $rel = 'https://github.com/bayramkotan/isnady-data/releases/latest';
     return '<section class="desk-cli" id="cli"><div class="wrap"><details class="cli">'
          . '<summary>' . glyph('terminal', 40) . '<span><b>' . h(t('cli_title')) . '</b><small>iy · iy-rs</small></span>'
          . '<svg class="chev" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>'
-         . '<div class="cli-body"><p class="cli-lead">' . h(t('cli_lead')) . '</p><ul class="cli-list">' . $out . '</ul></div></details></div></section>';
+         . '<div class="cli-body"><p class="cli-lead">' . h(t('cli_lead')) . '</p>'
+         . '<h3 class="cli-step">' . h(t('cli_step1')) . '</h3><p class="cli-lead">' . h(t('cli_step1_t')) . '</p>'
+         . '<p class="cli-src-h">' . h(t('cli_sources')) . '</p><ol class="cli-src">'
+         . '<li><b>isnady.net</b><a href="https://isnady.net/data/">isnady.net/data</a></li>'
+         . '<li><b>Kotan Tech</b><a href="https://github.com/kotan-tech/isnady-data/releases/latest">github.com/kotan-tech/isnady-data</a></li>'
+         . '<li><b>GitHub</b><a href="' . $rel . '">github.com/bayramkotan/isnady-data</a></li></ol>'
+         . $list($data)
+         . '<h3 class="cli-step">' . h(t('cli_step2')) . '</h3>' . $list($use)
+         . '<div class="cli-fmt"><h3>' . h(t('cli_fmt_h')) . '</h3><p>' . h(t('cli_fmt_t')) . '</p></div>'
+         . '</div></details></div></section>';
 }
 
 // the open source keyhole, where isnady is said to be free and open source (as on kotan.tech, 2026-12-14)
