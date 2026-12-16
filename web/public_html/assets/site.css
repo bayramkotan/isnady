@@ -351,6 +351,19 @@ html[dir="ltr"] .mark { text-align: left; }
         border: 0; border-radius: 8px; padding: 7px 11px; cursor: pointer; }
 .copy:hover { background: rgba(255, 255, 255, .18); }
 .cmd p { margin: 8px 0 0; font-size: .85rem; opacity: .7; }
+/* pip · cargo · npm, a tab each (as on kotan.tech) */
+.pkg { max-width: 440px; margin: 20px 0 28px; padding: 5px; border-radius: 15px; background: var(--deeper);
+       border: 1px solid rgba(216, 178, 91, .22); box-shadow: var(--shadow); }
+.pkg.center { margin-inline: auto; text-align: start; }
+.pkg-tabs { display: flex; gap: 2px; padding: 1px 1px 5px; }
+[dir="rtl"] .pkg-tabs { direction: ltr; }
+.pkg-tabs button { font: 600 .82rem/1 var(--mono); color: rgba(232, 242, 238, .62); background: none; border: 0;
+                   padding: 8px 13px 9px; border-radius: 9px; cursor: pointer; }
+.pkg-tabs button:hover { color: #e8f2ee; }
+.pkg-tabs button[aria-selected="true"] { color: #fff; background: rgba(255, 255, 255, .08); box-shadow: inset 0 -2px 0 var(--gold-l); }
+.pkg .code { background: rgba(0, 0, 0, .3); border-color: rgba(255, 255, 255, .07); }
+.pkg .code[hidden] { display: none; }
+.pkg .code code::before { content: "$ "; color: var(--gold-l); }
 .portable { margin: 24px 0 0; opacity: .9; }
 .portable a, .install a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
                           text-decoration-color: rgba(255, 255, 255, .4); margin-inline-end: 12px; }

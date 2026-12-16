@@ -15,6 +15,16 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
   });
 });
 
+// pip · cargo · npm: one command shown at a time
+document.querySelectorAll('.pkg').forEach(function (box) {
+  box.querySelectorAll('[data-pkg]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      box.querySelectorAll('[data-pkg]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      box.querySelectorAll('[data-pkg-pane]').forEach(function (x) { x.hidden = x.dataset.pkgPane !== b.dataset.pkg; });
+    });
+  });
+});
+
 // the app's screens: light or dark
 document.querySelectorAll('.seg-tabs [data-show]').forEach(function (b) {
   b.addEventListener('click', function () {

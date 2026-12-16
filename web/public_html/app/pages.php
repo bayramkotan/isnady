@@ -244,7 +244,7 @@ function page_home(): array
           . '<section class="langs-sec"><div class="wrap langs-in"><div class="langs-copy"><h2>' . h(t('langs_title')) . '</h2><p>' . h(t('langs_text')) . '</p></div>'
           . '<div class="langs-phones">' . $langs_row . '</div></div></section>'
           . '<section class="promises"><div class="wrap"><ul>' . $promise . '</ul></div></section>'
-          . '<section class="desk-teaser"><div class="wrap desk-in"><div class="desk-copy"><h2>' . h(t('dt_title')) . '</h2><p>' . h(t('dt_text')) . '</p><p>' . oss_badge() . '</p>'
+          . '<section class="desk-teaser"><div class="wrap desk-in"><div class="desk-copy"><h2>' . h(t('dt_title')) . '</h2><p>' . h(t('dt_text')) . '</p><p>' . oss_badge() . '</p>' . pkg_box()
           . '<p><a class="btn" href="/desktop">' . h(t('dt_go')) . '</a></p></div>' . window_shot('stats') . '</div></section>'
           . $share
           . '<section class="store-sec" id="store"><div class="wrap store-in"><img src="/assets/icon-192.png" alt="" width="96" height="96" class="app-icon" loading="lazy">'
@@ -284,7 +284,7 @@ function page_desktop(): array
     foreach (['stats' => 'dk1', 'compare' => 'dk2', 'tree' => 'dk3', 'lineage' => 'dk4', 'scroll' => 'dk5', 'terminal' => 'dk6'] as $g => $k) {
         $more .= '<li>' . glyph($g, 40) . '<div><h3>' . h(t($k)) . '</h3><p>' . h(t($k . '_t')) . '</p></div></li>';
     }
-    $html = '<section class="desk-hero"><div class="wrap"><div class="desk-head"><h1>' . h(t('desk_title')) . '</h1><p class="lead">' . h(t('desk_lead')) . '</p><p>' . oss_badge() . '</p></div>'
+    $html = '<section class="desk-hero"><div class="wrap"><div class="desk-head"><h1>' . h(t('desk_title')) . '</h1><p class="lead">' . h(t('desk_lead')) . '</p><p>' . oss_badge() . '</p>' . pkg_box('center') . '</div>'
           . window_shot('chain', t('ds_chain'), false) . '</div></section>'
           . '<section class="editions" id="editions"><div class="wrap ed-grid">'
           . $edition('isnady', 'Python · PySide6', t('ed_py'), 'pip install isnady', 'https://github.com/kotan-tech/isnady', 'https://pypi.org/project/isnady/', 'PyPI', [
@@ -329,6 +329,18 @@ function os_icon(string $os): string
         'mac' => '<path d="M9 9V6.5A2.5 2.5 0 1 0 6.5 9H17.5A2.5 2.5 0 1 0 15 6.5V17.5A2.5 2.5 0 1 0 17.5 15H6.5A2.5 2.5 0 1 0 9 17.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
     ];
     return '<span class="os" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">' . ($paths[$os] ?? '') . '</svg></span>';
+}
+
+/** pip, cargo and npm in one box with a tab for each, as on kotan.tech (2026-12-16). */
+function pkg_box(string $cls = ''): string
+{
+    $tabs = $panes = '';
+    foreach ([['pip', 'pip install isnady'], ['cargo', 'cargo install isnady-gui'], ['npm', 'npm install isnady']] as $i => [$tool, $code]) {
+        $tabs .= '<button type="button" role="tab" aria-selected="' . ($i ? 'false' : 'true') . '" data-pkg="' . $i . '">' . $tool . '</button>';
+        $panes .= '<div class="code" data-pkg-pane="' . $i . '"' . ($i ? ' hidden' : '') . '><code>' . h($code) . '</code>'
+                . '<button type="button" class="copy" data-copy="' . h($code) . '" data-done="' . h(t('copied')) . '">' . h(t('copy')) . '</button></div>';
+    }
+    return '<div class="pkg ' . h($cls) . '"><div class="pkg-tabs" role="tablist" aria-label="' . h(t('install_cmd')) . '">' . $tabs . '</div>' . $panes . '</div>';
 }
 
 function install_block(): string

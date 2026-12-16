@@ -64,7 +64,9 @@ foreach ($src->query("SELECT c.id, (SELECT count(*) FROM hadiths h WHERE h.colle
 $meta = [
     'books' => $src->query("SELECT count(*) FROM collections c WHERE EXISTS (SELECT 1 FROM hadiths h JOIN texts t ON t.hadith_id = h.id
                                                                         WHERE h.collection_id = c.id)")->fetchColumn(),
-    'hadith' => $src->query('SELECT count(*) FROM hadiths h WHERE EXISTS (SELECT 1 FROM texts t WHERE t.hadith_id = h.id)')->fetchColumn(),
+    // a hadith is the book's own Arabic text, as in the apps (240,726; a translation alone does not add one)
+    'hadith' => $src->query("SELECT count(*) FROM hadiths h WHERE EXISTS (SELECT 1 FROM texts t JOIN editions e ON e.id = t.edition_id
+                                                                         WHERE t.hadith_id = h.id AND e.language = 'Arabic')")->fetchColumn(),
     'texts' => $src->query('SELECT count(*) FROM texts')->fetchColumn(),
     'narrators' => $src->query('SELECT count(*) FROM persons')->fetchColumn(),
     'links' => $src->query('SELECT count(*) FROM isnad_links')->fetchColumn(),
