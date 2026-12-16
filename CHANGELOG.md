@@ -3,6 +3,16 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [Unreleased]
+
+- **The README brought up to date (2026-12-16: "tüm platformlardaki readme'leri güncel değillerse güncelleyebilir
+  miyiz").** The counts are the library's, a hadith being the book's own Arabic text: 43 books, 240,726 hadith
+  (Sunni 190,554, Shia 50,172), where it said 240,920, 190,731 and 50,189. The phone app is in closed testing on
+  Google Play. The screenshots are taken again from 0.8.27 (tools/make_screenshots.py): the sidebar says isnady in
+  Arabic and every count is the new one. A note for Windows on the launcher that an update from the window could
+  write with pythonww.exe, and the command that writes it again. js/README.md (npm) follows (tools/sync_readme.py);
+  PyPI and npm show it from the next release.
+
 ## [0.8.27] — 2026-12-15
 
 - **Read aloud no longer stutters while the window works (2026-12-15: "kasılmalar çok, mesela okurken başka sayfaya

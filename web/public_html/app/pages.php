@@ -300,12 +300,42 @@ function page_desktop(): array
                 ['mac', 'dl_mac_arm', 'isnady-rs-{v}-macos-arm64.dmg'],
                 ['mac', 'dl_mac_intel', 'isnady-rs-{v}-macos-x86_64.dmg']])
           . '</div></section>'
+          . cli_help()
           . '<section class="promises desk-more"><div class="wrap"><h2>' . h(t('desk_more')) . '</h2><ul>' . $more . '</ul></div></section>'
           . '<section class="desk-gallery"><div class="wrap"><h2>' . h(t('desk_screens')) . '</h2><p class="muted">' . h(t('same_window')) . '</p>'
           . '<div class="wgrid">' . $gallery . '</div></div></section>'
           . '<section class="desk-data"><div class="wrap data-in">' . glyph('open') . '<div><h2>' . h(t('data_ready')) . '</h2><p>' . h(t('data_ready_t')) . '</p></div>'
           . '<a class="btn" href="/download">' . h(t('download')) . '</a></div></section>';
     return [t('desk_title'), $html, 'desktop'];
+}
+
+/** How to use the command line (2026-12-16): closed, opened when wanted; the same commands for iy and iy-rs. */
+function cli_help(): string
+{
+    $l = lang();
+    $word = $l === 'tr' ? 'komşu' : ($l === 'ar' ? 'جاره' : 'neighbour');
+    $who = $l === 'tr' ? 'Ebu Hureyre' : 'Abu Hurayra';   // in Latin letters: a quoted Arabic name breaks the line's direction
+    $rows = [
+        ['cli_search', 'iy search ' . $word],
+        ['cli_filter', 'iy search --book bukhari --grade sahih ' . $word],
+        ['cli_chain', 'iy chain bukhari 1'],
+        ['cli_narrator', 'iy narrator "' . $who . '"'],
+        ['cli_book', 'iy book bukhari 1'],
+        ['cli_stats', 'iy stats corpus'],
+        ['cli_compare', 'iy compare bukhari muslim'],
+        ['cli_export', 'iy export hadith bukhari:1-10 --format pdf --output bukhari.pdf'],
+        ['cli_db', 'iy database download'],
+        ['cli_help', 'iy --help'],
+    ];
+    $out = '';
+    foreach ($rows as [$k, $code]) {
+        $out .= '<li><p>' . h(t($k)) . '</p><div class="code"><code dir="ltr">' . h($code) . '</code>'
+              . '<button type="button" class="copy" data-copy="' . h($code) . '" data-done="' . h(t('copied')) . '">' . h(t('copy')) . '</button></div></li>';
+    }
+    return '<section class="desk-cli" id="cli"><div class="wrap"><details class="cli">'
+         . '<summary>' . glyph('terminal', 40) . '<span><b>' . h(t('cli_title')) . '</b><small>iy · iy-rs</small></span>'
+         . '<svg class="chev" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>'
+         . '<div class="cli-body"><p class="cli-lead">' . h(t('cli_lead')) . '</p><ul class="cli-list">' . $out . '</ul></div></details></div></section>';
 }
 
 // the open source keyhole, where isnady is said to be free and open source (as on kotan.tech, 2026-12-14)
