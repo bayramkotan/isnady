@@ -7,7 +7,7 @@ const LANGS = [
     'tr' => ['Türkçe', '🇹🇷', 'ltr'], 'en' => ['English', '🇬🇧', 'ltr'], 'ar' => ['العربية', '🇸🇦', 'rtl'],
     'fr' => ['Français', '🇫🇷', 'ltr'], 'de' => ['Deutsch', '🇩🇪', 'ltr'], 'es' => ['Español', '🇪🇸', 'ltr'],
     'id' => ['Bahasa Indonesia', '🇮🇩', 'ltr'], 'ms' => ['Bahasa Melayu', '🇲🇾', 'ltr'], 'ru' => ['Русский', '🇷🇺', 'ltr'],
-    'kk' => ['Қазақша', '🇰🇿', 'ltr'], 'tt' => ['Татарча', '🏳', 'ltr'], 'az' => ['Azərbaycanca', '🇦🇿', 'ltr'],
+    'kk' => ['Қазақша', '🇰🇿', 'ltr'], 'tt' => ['Татарча', '🏳', 'ltr'], 'az' => ['Azərbaycan türkcəsi', '🇦🇿', 'ltr'],
     'uz' => ['Oʻzbekcha', '🇺🇿', 'ltr'], 'bs' => ['Bosanski', '🇧🇦', 'ltr'], 'sq' => ['Shqip', '🇦🇱', 'ltr'],
     'fa' => ['فارسی', '🇮🇷', 'rtl'], 'ur' => ['اردو', '🇵🇰', 'rtl'], 'bn' => ['বাংলা', '🇧🇩', 'ltr'], 'ta' => ['தமிழ்', '🇮🇳', 'ltr'],
 ];
