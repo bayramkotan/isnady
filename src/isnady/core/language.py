@@ -34,10 +34,16 @@ def set_content_languages(languages: list[str]) -> None:
     config.state_forget("reader.languages.")      # every book follows the new choice
 
 
+# with no order chosen: Turkish, then English, then the rest A to Z — Arabic always first (2026-12-17: "Dil ve arayüzde
+# her zaman Arapça başta olacak! Türkçeden de İngilizceden de; 2. sıra Türkçe ve 3. sıra İngilizce")
+DEFAULT_ORDER = ["Turkish", "English"]
+
+
 def order() -> list[str]:
     """The languages after Arabic in the order chosen (Bayram, 2026-10-24: "Dilleri (Arapca disinda) yerlerini
-    duzenleyebilmemiz lazim"); [] means A to Z."""
-    return [part for part in str(config.get("view.language_order") or "").split(",") if part and part != "Arabic"]
+    duzenleyebilmemiz lazim"); none chosen: Turkish, English, then A to Z."""
+    chosen = [part for part in str(config.get("view.language_order") or "").split(",") if part and part != "Arabic"]
+    return chosen or list(DEFAULT_ORDER)
 
 
 def set_order(languages: list[str]) -> None:

@@ -28,10 +28,12 @@ from functools import lru_cache
 from importlib import resources
 
 # code → (its own name, its English name, written right to left)
+# Arabic first, Turkish second, English third, everywhere a list of languages is shown (2026-12-17: "Dil ve arayüzde her
+# zaman Arapça başta olacak! 2. sıra Türkçe ve 3. sıra İngilizce")
 LANGUAGES: dict[str, tuple[str, str, bool]] = {
-    "en": ("English", "English", False),
-    "tr": ("Türkçe", "Turkish", False),
     "ar": ("العربية", "Arabic", True),
+    "tr": ("Türkçe", "Turkish", False),
+    "en": ("English", "English", False),
     "de": ("Deutsch", "German", False),
     "fr": ("Français", "French", False),
     "es": ("Español", "Spanish", False),

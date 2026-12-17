@@ -3,8 +3,12 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
-## [Unreleased]
+## [0.8.29] — 2026-12-17
 
+- **Arabic, Turkish, English (2026-12-17: "Dil ve arayüzde her zaman Arapça başta olacak! 2. sıra Türkçe ve 3. sıra
+  İngilizce").** The interface languages are listed Arabic, Turkish, English, then the others (core/i18n.py
+  LANGUAGES); a hadith's texts come Arabic, Turkish, English, then the rest A to Z unless another order was chosen in
+  Preferences (core/language.py DEFAULT_ORDER).
 - **isnady-data's three places in Data sources (2026-12-17: "kotan-tech github yok! ikinci sırada bayramkotan github,
   üçüncü sırada isnady.net data").** The Repository list opens with isnady-data — Kotan Tech GitHub (default), then
   isnady-data — GitHub (bayramkotan), then isnady-data — isnady.net, the other datasets after them. Each is the same
@@ -15,6 +19,9 @@ is taken from its section here.
   the colours change (3–4 s for every widget, the Preferences window's too), a text size or a voice redraws the page
   in view only; the computer's voices are asked for once, not for each of 34 languages (2.6 s); Data sources is drawn
   when its tab is first opened (1.5 s). Opening Preferences went from about 6 s to 1.4 s here.
+
+## [0.8.28] — 2026-12-17
+
 - **The data from Kotan Tech's GitHub first (2026-12-17: "dosya sunucunu birincil olanı kotan-tech github yap. Çünkü
   isnady.net üzerinde yoğun trafik oluyor").** Every file of isnady-data (database.json, the ready database, packs.json
   and the packs, a book's raw files) is read from kotan-tech/isnady-data on GitHub first, then bayramkotan/isnady-data,
