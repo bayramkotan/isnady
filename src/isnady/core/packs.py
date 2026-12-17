@@ -405,9 +405,6 @@ def import_books(conn: sqlite3.Connection, plans: list[dict], progress=None) -> 
     """Add these books from their packs. Returns (imported [(title, ImportReport)], failed [(plan, why)], whether the
     core was added — the narrators and the works that are not a hadith book, as the packs' date has them): a book
     that failed is read from its raw files by the caller. The derived tables are the caller's (imports.finish)."""
-    from isnady.core import log
-    from isnady.data.importers.base import ImportReport
-
     say = progress or (lambda _m: None)
     data = info()
     imported: list = []
@@ -429,10 +426,35 @@ def import_books(conn: sqlite3.Connection, plans: list[dict], progress=None) -> 
             core_added = True
         except Exception as exc:  # noqa: BLE001 — every book from its files
             return imported, [(p, str(exc)) for p in plans], False
-    for p in plans:
+    # every pack downloaded beside the work, six at a time, while the books are added one by one in their order
+    # (2026-12-17: "telefonda çok hızlı indirirken bu ne" — a first start waited for 110 packs one after the other,
+    # each its own connection to GitHub, with the database idle meanwhile)
+    from concurrent.futures import ThreadPoolExecutor
+
+    pool = ThreadPoolExecutor(max_workers=_PARALLEL, thread_name_prefix="isnady-pack")
+    ahead = [[pool.submit(_fetch, data, item, say) for item in [p["book"]] + [p["book"]["languages"][n]
+                                                                              for n in p["languages"]]]
+             for p in plans]
+    try:
+        return _add_each(conn, plans, ahead, data, core, build, same, imported, failed, core_added, say)
+    finally:
+        for jobs in ahead:
+            for job in jobs:
+                job.cancel()
+        pool.shutdown(wait=True)
+
+
+_PARALLEL = 6
+
+
+def _add_each(conn, plans, ahead, data, core, build, same, imported, failed, core_added, say):
+    from isnady.core import log
+    from isnady.data.importers.base import ImportReport
+
+    for p, jobs in zip(plans, ahead):
         entry, book = p["entry"], p["book"]
         try:
-            files = [_fetch(data, book, say)] + [_fetch(data, book["languages"][n], say) for n in p["languages"]]
+            files = [job.result() for job in jobs]
             say(tr("Adding {title}", title=entry.title))
             with log.timed("import", f"packs {entry.book} ({', '.join(p['languages']) or 'Arabic'})"):
                 if same:

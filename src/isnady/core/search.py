@@ -135,37 +135,63 @@ def _ensure_index(conn: sqlite3.Connection, progress: Callable[[str], None] | No
             _add_words(conn, None, rebuild=True)       # a database indexed before the word list existed
         conn.commit()
         return 0
-    say(tr("Indexing {missing} texts for search", missing=missing))
+    head = tr("Indexing {missing} texts for search", missing=missing)
+    say(head)
     # the texts to index, found once (each batch used to look for them again from the first text: slower and
     # slower as the index grew); many at once: their search index built in one statement, not row by row by the
     # trigger (the full isnady-data: 89 s → about 35 s, the same index)
     ids = [r[0] for r in conn.execute(
         "SELECT t.id FROM texts t LEFT JOIN text_norm n ON n.text_id = t.id WHERE n.text_id IS NULL ORDER BY t.id")]
     bulk = len(ids) >= _BULK and has_fts(conn)
-    # an empty index (a first import): FTS5 builds it from the table in one pass, faster still than in chunks
+    # an empty index (a first import): every word counted while the texts are normalised, not read again after
     fresh = bulk and conn.execute("SELECT 1 FROM text_norm LIMIT 1").fetchone() is None
     if bulk:
         conn.execute("DROP TRIGGER IF EXISTS text_norm_ai")
+        # 2026-12-17 ("yine çok çok çok uzun sürüyor"): a large cache and no merging of the index while it grows,
+        # merged once at the end — 340,747 texts: 46 s → about 30 s; the reader sees how far it is
+        conn.execute("PRAGMA cache_size = -262144")
+        conn.commit()                                    # a safety level is not changed inside a transaction
+        synchronous = conn.execute("PRAGMA synchronous").fetchone()[0]
+        conn.execute("PRAGMA synchronous = NORMAL")      # safe with WAL; no disk flush at every part
+        conn.execute("INSERT INTO texts_fts (texts_fts, rank) VALUES ('automerge', 0)")
+    parts = max(1, -(-len(ids) // _BATCH))
+    from collections import Counter
+
+    counts: Counter = Counter()
     added = 0
     try:
-        for start in range(0, len(ids), _BATCH):
+        for part, start in enumerate(range(0, len(ids), _BATCH), 1):
+            if bulk and parts > 1:
+                say(head + tr(" ({n} of {parts})", n=part, parts=parts))
             chunk = ids[start:start + _BATCH]
             rows = conn.execute(f"SELECT id, text FROM texts WHERE id IN ({','.join('?' * len(chunk))})",
                                 chunk).fetchall()
-            conn.executemany("INSERT INTO text_norm (text_id, norm) VALUES (?, ?)",
-                             [(r[0], normalize(r[1])) for r in rows])
-            if bulk and not fresh:
-                conn.execute(f"INSERT INTO texts_fts (rowid, norm) SELECT text_id, norm FROM text_norm "
-                             f"WHERE text_id IN ({','.join('?' * len(chunk))})", chunk)
-            conn.commit()
+            norms = [(r[0], normalize(r[1])) for r in rows]
+            conn.executemany("INSERT INTO text_norm (text_id, norm) VALUES (?, ?)", norms)
+            if bulk:
+                conn.executemany("INSERT INTO texts_fts (rowid, norm) VALUES (?, ?)", norms)
+            if fresh:
+                counts.update(_WORD_RE.findall("\n".join(norm for _i, norm in norms)))
+            if part % 20 == 0 or part == parts:
+                conn.commit()
             added += len(rows)
-        if fresh:
-            conn.execute("INSERT INTO texts_fts (texts_fts) VALUES ('rebuild')")
+        if bulk:
+            conn.execute("INSERT INTO texts_fts (texts_fts) VALUES ('optimize')")
             conn.commit()
-        # every word again on a first import, or when the word list is still empty (a database from before it)
-        _add_words(conn, ids, rebuild=fresh or conn.execute("SELECT 1 FROM words LIMIT 1").fetchone() is None)
+        if fresh:
+            conn.execute("DELETE FROM words")
+            conn.executemany("INSERT INTO words (word, n) VALUES (?, ?) ON CONFLICT(word) DO UPDATE SET n = n + "
+                             "excluded.n", counts.items())
+            conn.commit()
+        else:
+            # every word again when the word list is still empty (a database from before it), else the new ones
+            _add_words(conn, ids, rebuild=conn.execute("SELECT 1 FROM words LIMIT 1").fetchone() is None)
     finally:
         if bulk:
+            conn.execute("INSERT INTO texts_fts (texts_fts, rank) VALUES ('automerge', 4)")
+            conn.execute("PRAGMA cache_size = -2000")
+            conn.commit()
+            conn.execute(f"PRAGMA synchronous = {int(synchronous)}")
             _create_index_tables(conn)               # the trigger again, for the texts added one by one later
             conn.commit()
     return added
