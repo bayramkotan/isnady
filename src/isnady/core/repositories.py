@@ -29,7 +29,18 @@ SCHEMA = "isnady-catalog/1"
 DEFAULT_ID = "isnady"
 REFRESH_SECONDS = 24 * 3600
 CATALOG_TIMEOUT = 10            # seconds: a catalog is small; an unreachable server must not hold the window
-ORDER = ["isnady", "fawazahmed0", "thaqalayn", "open-hadith-data", "hadith-json", "lk-hadith-corpus",
+# isnady-data is kept in three places, each one a repository of its own in the list, in this order (2026-12-17: "birinci
+# kotan-tech github, ikinci sırada bayramkotan github, üçüncü sırada isnady.net data"): the same catalog, read from
+# that place; a file one of them lacks is taken from the next (data.fetch.mirrors)
+OWN = [
+    ("isnady", "isnady-data — Kotan Tech GitHub (default)",
+     "https://raw.githubusercontent.com/kotan-tech/isnady-data/main/", "https://github.com/kotan-tech/isnady-data"),
+    ("isnady-bayramkotan", "isnady-data — GitHub (bayramkotan)",
+     "https://raw.githubusercontent.com/bayramkotan/isnady-data/main/", "https://github.com/bayramkotan/isnady-data"),
+    ("isnady-net", "isnady-data — isnady.net", "https://isnady.net/data/", "https://isnady.net/data/"),
+]
+OWN_IDS = [o[0] for o in OWN]
+ORDER = [*OWN_IDS, "fawazahmed0", "thaqalayn", "open-hadith-data", "hadith-json", "lk-hadith-corpus",
          "huggingface-meeatif", "hadith-data-sets", "openiti"]
 
 
@@ -71,10 +82,36 @@ def _repo_of(cat: dict, builtin: bool, url: str | None = None) -> Repository:
                       default=cat["id"] == DEFAULT_ID)
 
 
+def is_own(repo_id: str | None) -> bool:
+    """One of the three places of isnady-data (OWN)."""
+    return (repo_id or DEFAULT_ID) in OWN_IDS
+
+
+def _shipped_id(repo_id: str) -> str:
+    """The catalog shipped with isnady that a repository falls back to: isnady-data's for each of its places."""
+    return DEFAULT_ID if is_own(repo_id) else repo_id
+
+
+def own_base(repo_id: str | None = None) -> str:
+    """Where the chosen place of isnady-data keeps its files (database.json, packs.json, catalog.json); Kotan Tech's
+    unless one of the other two places is chosen."""
+    if repo_id is None:
+        from isnady import config
+
+        repo_id = config.get("sources.repository") or DEFAULT_ID
+    return next((o[2] for o in OWN if o[0] == repo_id), OWN[0][2])
+
+
 def builtin_repositories() -> list[Repository]:
     cats = bundled()
-    ids = sorted(cats, key=lambda i: (ORDER.index(i) if i in ORDER else len(ORDER), i))
-    return [_repo_of(cats[i], True) for i in ids]
+    out = []
+    own = cats.get(DEFAULT_ID)
+    if own is not None:
+        for rid, name, base, home in OWN:
+            out.append(Repository(id=rid, name=name, url=base + "catalog.json", homepage=home,
+                                  description=own.get("description", ""), builtin=True, default=rid == DEFAULT_ID))
+    ids = sorted((i for i in cats if i != DEFAULT_ID), key=lambda i: (ORDER.index(i) if i in ORDER else len(ORDER), i))
+    return out + [_repo_of(cats[i], True) for i in ids]
 
 
 # ------------------------------------------------------------------ the user's repositories
@@ -242,14 +279,15 @@ def catalog(repo: Repository, refresh: bool = False) -> tuple[dict, str]:
         return _LAST[repo.id]
     cache = _cache_path(repo.id)
     fresh = cache.exists() and time.time() - cache.stat().st_mtime < REFRESH_SECONDS
-    if fresh and repo.id in bundled():
+    ship_id = _shipped_id(repo.id)
+    if fresh and ship_id in bundled():
         # the copy shipped with this isnady knows parts the saved one lacks (the library, LIB1): read it again now,
         # not a day later
         try:
             saved = json.loads(cache.read_text(encoding="utf-8"))
-            fresh = not any(k in bundled()[repo.id] and k not in saved for k in ("library", "quran"))
+            fresh = not any(k in bundled()[ship_id] and k not in saved for k in ("library", "quran"))
             # isnady-data moved to <kind>/<road>/ (0.7.3): a saved catalog of the old layout is read again now
-            ship = bundled()[repo.id]
+            ship = bundled()[ship_id]
             if fresh and _layout(ship) != _layout(saved):
                 fresh = False
         except (OSError, ValueError):
@@ -269,8 +307,8 @@ def catalog(repo: Repository, refresh: bool = False) -> tuple[dict, str]:
         except (OSError, ValueError):
             result = None
     if result is None:
-        if repo.id in bundled():
-            result = (bundled()[repo.id], "shipped")
+        if ship_id in bundled():
+            result = (bundled()[ship_id], "shipped")
         else:
             raise ResourceError(f"The catalog of {repo.name} cannot be read ({repo.url}).")
     _LAST[repo.id] = result

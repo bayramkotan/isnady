@@ -512,13 +512,8 @@ def _sheet(t: Tokens) -> str:
     """
 
 
-def apply(app: QApplication, mode: str | None = None) -> Tokens:
-    """Apply the chosen theme (system, light or dark; default: the saved choice)."""
-    global _current, _SYSTEM_UI_FONT
-    if _SYSTEM_UI_FONT is None:
-        _SYSTEM_UI_FONT = QFont(app.font())
-    if "Fusion" in QStyleFactory.keys() and app.style().name().lower() != "fusion":
-        app.setStyle("Fusion")          # once: setting a style again restyles every widget (UI5-P)
+def chosen(mode: str | None = None) -> Tokens:
+    """The colours the saved settings ask for, not applied (default: the saved theme)."""
     mode = mode or theme_mode()
     if mode in THEMES:
         base = THEMES[mode][2]
@@ -527,9 +522,23 @@ def apply(app: QApplication, mode: str | None = None) -> Tokens:
     if base in (LIGHT, DARK):           # the user's own colours belong to the Lapis pair
         which = "dark" if base.dark else "light"
         overrides = {token: config.get(f"colors.{which}.{token}") for token in config.COLOR_TOKENS}
-        _current = replace(base, **{k: v for k, v in overrides.items() if v})
-    else:
-        _current = base
+        return replace(base, **{k: v for k, v in overrides.items() if v})
+    return base
+
+
+def restyles(app: QApplication) -> bool:
+    """Would applying the saved settings give the application another style sheet (every widget styled again)?"""
+    return app.styleSheet() != stylesheet(chosen())
+
+
+def apply(app: QApplication, mode: str | None = None) -> Tokens:
+    """Apply the chosen theme (system, light or dark; default: the saved choice)."""
+    global _current, _SYSTEM_UI_FONT
+    if _SYSTEM_UI_FONT is None:
+        _SYSTEM_UI_FONT = QFont(app.font())
+    if "Fusion" in QStyleFactory.keys() and app.style().name().lower() != "fusion":
+        app.setStyle("Fusion")          # once: setting a style again restyles every widget (UI5-P)
+    _current = chosen(mode)
     family, size = config.get("ui.family"), float(config.get("ui.size"))
     family = family or _current.ui_family            # the user's own choice first, then the theme's face
     ui_font = QFont(family) if family else QFont(_SYSTEM_UI_FONT or app.font())
@@ -539,8 +548,15 @@ def apply(app: QApplication, mode: str | None = None) -> Tokens:
         ui_font.setPointSizeF(size)
     if app.font() != ui_font:
         app.setFont(ui_font)
-    app.setPalette(_palette(_current))
-    app.setStyleSheet(stylesheet(_current))
+    # only what changed (2026-12-17: "çok yavaş … ayarları çekerken bir şey değiştirirken"): a new style sheet makes
+    # Qt style every widget again, the Preferences window's hundreds too (3–4 s); a reading-text size, a voice or a
+    # language leaves the sheet as it was
+    palette = _palette(_current)
+    if app.palette() != palette:
+        app.setPalette(palette)
+    sheet = stylesheet(_current)
+    if app.styleSheet() != sheet:
+        app.setStyleSheet(sheet)
     _refont(app)
     return _current
 

@@ -117,7 +117,11 @@ def apply_pending() -> Path | None:
 
 # ------------------------------------------------------------------ the ready database of isnady-data (DB-READY)
 def info_location() -> str:
-    return os.environ.get("ISNADY_DATABASE_INFO") or INFO_URL
+    """ISNADY_DATABASE_INFO, else database.json at the place of isnady-data chosen in Data sources (Kotan Tech's by
+    default)."""
+    from isnady.core import repositories
+
+    return os.environ.get("ISNADY_DATABASE_INFO") or repositories.own_base() + "database.json"
 
 
 def megabytes(size: int) -> int:

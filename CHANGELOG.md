@@ -5,6 +5,16 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady-data's three places in Data sources (2026-12-17: "kotan-tech github yok! ikinci sırada bayramkotan github,
+  üçüncü sırada isnady.net data").** The Repository list opens with isnady-data — Kotan Tech GitHub (default), then
+  isnady-data — GitHub (bayramkotan), then isnady-data — isnady.net, the other datasets after them. Each is the same
+  catalog read from that place; database.json and packs.json are read at the place chosen, and a file it lacks comes
+  from the next (core/repositories.py OWN, own_base; data/fetch.py mirrors puts the place asked for first).
+- **Preferences no longer slow (2026-12-17: "çok yavaş … ayarları çekerken bir şey değiştirirken").** A change is
+  applied once the changes stop for a third of a second, not at every step; the style sheet is set again only when
+  the colours change (3–4 s for every widget, the Preferences window's too), a text size or a voice redraws the page
+  in view only; the computer's voices are asked for once, not for each of 34 languages (2.6 s); Data sources is drawn
+  when its tab is first opened (1.5 s). Opening Preferences went from about 6 s to 1.4 s here.
 - **The data from Kotan Tech's GitHub first (2026-12-17: "dosya sunucunu birincil olanı kotan-tech github yap. Çünkü
   isnady.net üzerinde yoğun trafik oluyor").** Every file of isnady-data (database.json, the ready database, packs.json
   and the packs, a book's raw files) is read from kotan-tech/isnady-data on GitHub first, then bayramkotan/isnady-data,

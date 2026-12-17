@@ -391,8 +391,10 @@ class Voice(QObject):
         code = LANG.get(language)
         if tts is None or not code:
             return False
-        want = QLocale(code).language()
-        return any(loc.language() == want for loc in tts.availableLocales())
+        # the computer's languages asked once: Preferences asked for each of 34 languages, 2–3 s (2026-12-17)
+        if getattr(self, "_locales", None) is None:
+            self._locales = {loc.language() for loc in tts.availableLocales()}
+        return QLocale(code).language() in self._locales
 
     def system_has(self, language: str) -> bool:
         return self._system_has(language)

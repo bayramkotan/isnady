@@ -279,7 +279,17 @@ class SourcesPage(QWidget):
         self.bar.setMaximumHeight(6)
         self.bar.setTextVisible(False)
         self.bar.hide()
-        self.refresh()
+        self._filled = False
+        # drawn when first shown, not when Preferences opens on another tab (2026-12-17: "çok yavaş"; 1.5 s of
+        # reading what each book's state is)
+
+    def showEvent(self, event) -> None:  # noqa: N802 (Qt's name)
+        super().showEvent(event)
+        if not self._filled:
+            from PySide6.QtCore import QTimer
+
+            self._filled = True
+            QTimer.singleShot(0, self.refresh)
 
     # ------------------------------------------------------------ building
     def _clear(self, layout=None) -> None:
@@ -296,6 +306,7 @@ class SourcesPage(QWidget):
                 item.layout().deleteLater()
 
     def refresh(self) -> None:
+        self._filled = True
         self._clear()
         self._buttons = []
         self._lang_checks = {}
@@ -688,7 +699,7 @@ class SourcesPage(QWidget):
         if entry.builtin:
             tag_bar = QWidget()
             tags = FlowLayout(tag_bar, spacing=8)        # wraps on a narrow window instead of widening the page
-            ours = entry.repo == repositories.DEFAULT_ID
+            ours = repositories.is_own(entry.repo)
             licence = (entry.license or tr("licence not stated"), "TagMuted",
                        tr("May be shared further (tier A/B)") if db.tier_for_license(entry.license) in "AB"
                        else tr("No licence allowing it to be shared further: for this computer (tier C)"))

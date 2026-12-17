@@ -1332,7 +1332,23 @@ class MainWindow(QMainWindow):
         self.statistics_page.refresh()
 
     def _apply_settings(self) -> None:
-        self._restyle(lambda: theme.apply(QApplication.instance()))
+        """Preferences changed something: applied once the changes stop for a moment, not at every step of a slider
+        or every key of a size (2026-12-17: "ayarları çekerken bir şey değiştirirken çok yavaş")."""
+        timer = getattr(self, "_settings_timer", None)
+        if timer is None:
+            timer = self._settings_timer = QTimer(self)
+            timer.setSingleShot(True)
+            timer.setInterval(350)
+            timer.timeout.connect(self._apply_settings_now)
+        timer.start()
+
+    def _apply_settings_now(self) -> None:
+        app = QApplication.instance()
+        if theme.restyles(app):
+            self._restyle(lambda: theme.apply(app))     # a new look: every page lets go first, then is drawn again
+        else:
+            theme.apply(app)                             # the same style sheet: the interface font, if it changed
+            self.retheme()                               # the page in view drawn again, the others when opened
         for mode, action in getattr(self, "_theme_actions", {}).items():
             action.setChecked(theme.theme_mode() == mode)
 

@@ -114,15 +114,15 @@ _OWNERS = ("kotan-tech", "bayramkotan")
 
 
 def mirrors(location: str) -> list[str]:
-    """The same isnady-data file on each place it is kept: Kotan Tech's copy on GitHub first, then bayramkotan's,
-    isnady.net last (2026-12-17: "dosya sunucunu birincil olanı kotan-tech github yap. Çünkü isnady.net üzerinde
-    yoğun trafik oluyor"). Any other location comes back alone."""
+    """The same isnady-data file on each place it is kept: the place asked for first, then the others in their order —
+    Kotan Tech's copy on GitHub, bayramkotan's, isnady.net last (2026-12-17: "dosya sunucunu birincil olanı kotan-tech
+    github yap. Çünkü isnady.net üzerinde yoğun trafik oluyor"). Any other location comes back alone."""
     for host in ("https://raw.githubusercontent.com/", "https://github.com/"):
         for owner in _OWNERS:
             head = f"{host}{owner}/isnady-data/"
             if location.startswith(head):
                 rest = location[len(head):]
-                found = [f"{host}{o}/isnady-data/{rest}" for o in _OWNERS]
+                found = [location] + [f"{host}{o}/isnady-data/{rest}" for o in _OWNERS if o != owner]
                 if rest.startswith("releases/download/") and rest.count("/") >= 3:
                     name = rest.rsplit("/", 1)[1]
                     found.append(f"https://isnady.net/data/{'packs/' if name.startswith('pack-') else ''}{name}")
@@ -132,7 +132,11 @@ def mirrors(location: str) -> list[str]:
         name = location[len(head):]
         if name.startswith("isnady-db-") and name.endswith(".zip"):
             tag = "db-" + name[len("isnady-db-"):-len(".zip")]
-            return [f"https://github.com/{o}/isnady-data/releases/download/{tag}/{name}" for o in _OWNERS] + [location]
+            return [location] + [f"https://github.com/{o}/isnady-data/releases/download/{tag}/{name}" for o in _OWNERS]
+        if not name.startswith("packs/"):
+            # isnady.net chosen in Data sources: isnady.net first, then GitHub's copies (isnady.net keeps the ready
+            # database and the packs; a raw file or the catalog it lacks comes from GitHub)
+            return [location] + [f"https://raw.githubusercontent.com/{o}/isnady-data/main/{name}" for o in _OWNERS]
     return [location]
 
 

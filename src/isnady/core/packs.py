@@ -51,7 +51,11 @@ def mode() -> str:
 
 
 def info_location() -> str:
-    return os.environ.get("ISNADY_PACKS_INFO") or INFO_URL
+    """ISNADY_PACKS_INFO, else packs.json at the place of isnady-data chosen in Data sources (Kotan Tech's by
+    default; the next places when it does not answer, fetch.mirrors)."""
+    from isnady.core import repositories
+
+    return os.environ.get("ISNADY_PACKS_INFO") or repositories.own_base() + "packs.json"
 
 
 _INFO: dict | None = None
@@ -72,14 +76,24 @@ def info(refresh: bool = False) -> dict | None:
     if not isinstance(data, dict) or data.get("format") != FORMAT or "books" not in data:
         return None
     base = str(data.get("base") or "")
-    # Kotan Tech's release first, whichever copy of packs.json was read (isnady.net is busy); the others after it
+    # the packs from the place packs.json was read at; on GitHub, Kotan Tech's release first; then each other place
+    # (packs.json's mirrors: kotan-tech, isnady.net; its own base, bayramkotan's release), in that order (_bases)
     others = data.get("mirrors") if isinstance(data.get("mirrors"), dict) else {}
-    if others.get("kotan-tech") and fetch.is_url(location):
+    if others.get("kotan-tech") and "raw.githubusercontent.com/" in location:
         base = str(others["kotan-tech"])
-    if not fetch.is_url(base) and not os.path.isabs(base):
-        base = urllib.parse.urljoin(location, base) if fetch.is_url(location) else \
-            str(Path(location).expanduser().parent / base)
-    data["_base"] = base if base.endswith(("/", os.sep)) else base + "/"
+
+    def whole(b: str) -> str:
+        if not fetch.is_url(b) and not os.path.isabs(b):
+            b = urllib.parse.urljoin(location, b) if fetch.is_url(location) else \
+                str(Path(location).expanduser().parent / b)
+        return b if b.endswith(("/", os.sep)) else b + "/"
+
+    data["_base"] = whole(base)
+    bases = [data["_base"]]
+    for b in [others.get("kotan-tech"), str(data.get("base") or ""), others.get("isnady.net")]:
+        if b and fetch.is_url(str(b)) and whole(str(b)) not in bases:
+            bases.append(whole(str(b)))
+    data["_bases"] = bases
     _INFO = data
     return data
 
@@ -108,7 +122,7 @@ def plan(entry, codes: list[str] | None, data: dict | None = None) -> dict | Non
 
     if mode() != "packs" or not entry.builtin or entry.kind != "hadith" or not entry.book:
         return None
-    if entry.repo and entry.repo != repositories.DEFAULT_ID:
+    if entry.repo and not repositories.is_own(entry.repo):
         return None
     data = data or info()
     if not data or data.get("schema") != SCHEMA_VERSION:
@@ -162,7 +176,16 @@ def _fetch(data: dict, item: dict, progress=None) -> Path:
         mb = max(1, round(item["size"] / 1e6))
         say(tr("Downloading {name} ({mb} MB)", name=item["file"], mb=mb))
         part = z.with_name(z.name + ".part")
-        fetch.save_to(data["_base"] + item["file"], part)
+        error = None
+        for base in data.get("_bases") or [data["_base"]]:
+            try:
+                fetch.save_to(base + item["file"], part)
+                error = None
+                break
+            except fetch.ResourceError as exc:
+                error = exc
+        if error is not None:
+            raise error
         if _sha(part) != item["sha256"]:
             part.unlink(missing_ok=True)
             raise ValueError(f"{item['file']}: sha256 does not match packs.json")
