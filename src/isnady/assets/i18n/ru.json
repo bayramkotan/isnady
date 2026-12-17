@@ -2615,5 +2615,13 @@
  "Search every language, or tick the ones to search": "Искать на всех языках или отметить, на каких искать",
  "{n} languages": "Языков: {n}",
  "More languages: {names} — import": "Ещё языки: {names} — импортировать",
- "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Эти книги есть в репозитории данных на других языках: {names}. Файл → Источники данных импортирует их (отметьте языки рядом с книгой); затем они появятся в этом списке."
+ "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Эти книги есть в репозитории данных на других языках: {names}. Файл → Источники данных импортирует их (отметьте языки рядом с книгой); затем они появятся в этом списке.",
+ "{path} starts a Python that does not exist (pythonww.exe), so the shortcut made from it does not open isnady; installing the same version again writes it anew.": "{path} запускает несуществующий Python (pythonww.exe), поэтому сделанный из него ярлык не открывает isnady; повторная установка той же версии записывает его заново.",
+ "{a} said it, {b} heard it": "{a} сказал, {b} услышал",
+ "{a} narrated it, {b} took it": "{a} передал, {b} принял",
+ "{a} informed, {b} took it": "{a} сообщил, {b} принял",
+ "{b} read it out, {a} listened": "{b} прочитал, {a} слушал",
+ "{a} wrote it, {b} took it": "{a} написал, {b} принял",
+ "{b} passed it on from {a}": "{b} передал от {a}",
+ "Chain order: the Prophet ﷺ at the top, or the book at the top": "Порядок иснада: Пророк ﷺ сверху или книга сверху"
 }

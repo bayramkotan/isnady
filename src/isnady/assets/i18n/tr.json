@@ -2615,5 +2615,13 @@
  "Search every language, or tick the ones to search": "Bütün dillerde arayın ya da aranacak dilleri işaretleyin",
  "{n} languages": "{n} dil",
  "More languages: {names} — import": "Başka diller: {names} — içe aktar",
- "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Bu kitaplar veri deposunda başka dillerde de var: {names}. Dosya → Veri Kaynakları bunları içe aktarır (kitabın yanındaki dilleri işaretleyin); sonra bu listede görünürler."
+ "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Bu kitaplar veri deposunda başka dillerde de var: {names}. Dosya → Veri Kaynakları bunları içe aktarır (kitabın yanındaki dilleri işaretleyin); sonra bu listede görünürler.",
+ "{path} starts a Python that does not exist (pythonww.exe), so the shortcut made from it does not open isnady; installing the same version again writes it anew.": "{path} var olmayan bir Python'u (pythonww.exe) başlatıyor, bu yüzden ondan yapılan kısayol isnady'yi açmıyor; aynı sürümü yeniden kurmak onu yeniden yazar.",
+ "{a} said it, {b} heard it": "{a} söyledi, {b} işitti",
+ "{a} narrated it, {b} took it": "{a} rivayet etti, {b} aldı",
+ "{a} informed, {b} took it": "{a} haber verdi, {b} aldı",
+ "{b} read it out, {a} listened": "{b} okudu, {a} dinledi",
+ "{a} wrote it, {b} took it": "{a} yazdı, {b} aldı",
+ "{b} passed it on from {a}": "{b} aktardı · kaynağı: {a}",
+ "Chain order: the Prophet ﷺ at the top, or the book at the top": "Senet sırası: Peygamber ﷺ en üstte ya da kitap en üstte"
 }

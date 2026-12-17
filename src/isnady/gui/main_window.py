@@ -495,6 +495,23 @@ class MainWindow(QMainWindow):
             # the written sources are counted in the background a little later, so their page opens at once
             if hasattr(self.sahifa_page, "warm"):
                 QTimer.singleShot(4000, self.sahifa_page.warm)
+            # Windows: shortcuts that start a broken pip launcher (pythonww.exe) written anew to start pythonw.exe
+            # -m isnady, quietly, in the background (2026-12-16)
+            import os
+
+            if os.name == "nt":
+                import threading
+
+                def mend() -> None:
+                    try:
+                        from isnady.core import log, shortcut
+
+                        for what, path in shortcut.repair():
+                            log.get("window").info("shortcut %s written anew: %s", what, path)
+                    except Exception:  # noqa: BLE001 — the shortcut stays as it was
+                        pass
+
+                threading.Thread(target=mend, daemon=True).start()
 
     def _warm_next(self) -> None:
         from PySide6.QtCore import QTimer

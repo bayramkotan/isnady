@@ -36,7 +36,8 @@ from pathlib import Path
 
 from isnady.core.i18n import tr
 
-INFO_URL = "https://raw.githubusercontent.com/bayramkotan/isnady-data/main/packs.json"
+# Kotan Tech first; fetch.mirrors falls back to bayramkotan, then isnady.net
+INFO_URL = "https://raw.githubusercontent.com/kotan-tech/isnady-data/main/packs.json"
 FORMAT = 1
 MODES = ("packs", "raw")
 ARABIC = "Arabic"
@@ -71,6 +72,10 @@ def info(refresh: bool = False) -> dict | None:
     if not isinstance(data, dict) or data.get("format") != FORMAT or "books" not in data:
         return None
     base = str(data.get("base") or "")
+    # Kotan Tech's release first, whichever copy of packs.json was read (isnady.net is busy); the others after it
+    others = data.get("mirrors") if isinstance(data.get("mirrors"), dict) else {}
+    if others.get("kotan-tech") and fetch.is_url(location):
+        base = str(others["kotan-tech"])
     if not fetch.is_url(base) and not os.path.isabs(base):
         base = urllib.parse.urljoin(location, base) if fetch.is_url(location) else \
             str(Path(location).expanduser().parent / base)

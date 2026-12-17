@@ -14,7 +14,7 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QSizePolicy, QVBoxLay
 
 from isnady.core import i18n
 from isnady.core import isnad as core_isnad
-from isnady.core.i18n import tr
+from isnady.core.i18n import N_, tr
 from isnady.gui import theme
 from isnady.gui.widgets import FlowLayout, expanding_width_policy
 
@@ -306,6 +306,24 @@ def is_guess(confidence: float | None) -> bool:
     return confidence is not None and confidence < 0.8
 
 
+# who passed the hadith on to whom, by the word of the chain: سمعت heard, حدثنا narrated, أخبرنا informed, عن from
+TELLS = {
+    "sami'tu": N_("{a} said it, {b} heard it"), "sami'a": N_("{a} said it, {b} heard it"),
+    "haddathana": N_("{a} narrated it, {b} took it"), "haddathani": N_("{a} narrated it, {b} took it"),
+    "akhbarana": N_("{a} informed, {b} took it"), "akhbarani": N_("{a} informed, {b} took it"),
+    "anba'ana": N_("{a} informed, {b} took it"), "anba'ani": N_("{a} informed, {b} took it"),
+    "qara'tu 'ala": N_("{b} read it out, {a} listened"), "quri'a 'ala": N_("{b} read it out, {a} listened"),
+    "kataba": N_("{a} wrote it, {b} took it"),
+}
+
+
+def tell(term: str | None, giver: str, taker: str) -> str:
+    """"Hz. Ömer söyledi, Alkame işitti": the road between two narrators in a sentence; "" without both names."""
+    if not (giver and taker):
+        return ""
+    return tr(TELLS.get(term or "", N_("{b} passed it on from {a}")), a=giver, b=taker)
+
+
 class ChainNode(QWidget):
     """One step of the vertical chain: the term that links it to the previous step, then the name."""
 
@@ -313,7 +331,7 @@ class ChainNode(QWidget):
                  last: bool = False, prophet: bool = False, full_name: str = "", latin: bool = False,
                  person: dict | None = None, candidates: int | None = None, on_person=None, note: str = "",
                  confidence: float | None = None, on_click=None, click_tip: str = "",
-                 reading_text: str = "") -> None:
+                 reading_text: str = "", tell: str = "") -> None:
         """reading_text: the name in Latin letters as the page reads it in the whole chain ("Ebû Süheyl'in babası",
         "Ebû Hüreyre (r.a.)"); by default read from the Arabic of this link alone."""
         super().__init__()
@@ -335,6 +353,12 @@ class ChainNode(QWidget):
             term_label.setTextFormat(Qt.TextFormat.RichText)
             term_label.setToolTip(f"{arabic}: {meaning}\n{why}")
             box.addWidget(term_label)
+        if tell:
+            # who gave it to whom, by the word of the chain (2026-12-16: "biraz daha anlaşılır yapılabilir")
+            told = QLabel(tell)
+            told.setObjectName("NodeTell")
+            told.setWordWrap(True)
+            box.addWidget(told)
         name = QLabel(title)
         name.setObjectName("NodeName")
         if latin:

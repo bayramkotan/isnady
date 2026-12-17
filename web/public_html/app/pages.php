@@ -350,9 +350,9 @@ function cli_help(): string
          . '<div class="cli-body"><p class="cli-lead">' . h(t('cli_lead')) . '</p>'
          . '<h3 class="cli-step">' . h(t('cli_step1')) . '</h3><p class="cli-lead">' . h(t('cli_step1_t')) . '</p>'
          . '<p class="cli-src-h">' . h(t('cli_sources')) . '</p><ol class="cli-src">'
-         . '<li><b>isnady.net</b><a href="https://isnady.net/data/">isnady.net/data</a></li>'
          . '<li><b>Kotan Tech</b><a href="https://github.com/kotan-tech/isnady-data/releases/latest">github.com/kotan-tech/isnady-data</a></li>'
-         . '<li><b>GitHub</b><a href="' . $rel . '">github.com/bayramkotan/isnady-data</a></li></ol>'
+         . '<li><b>GitHub</b><a href="' . $rel . '">github.com/bayramkotan/isnady-data</a></li>'
+         . '<li><b>isnady.net</b><a href="https://isnady.net/data/">isnady.net/data</a></li></ol>'
          . $list($data)
          . '<h3 class="cli-step">' . h(t('cli_step2')) . '</h3>' . $list($use)
          . '<div class="cli-fmt"><h3>' . h(t('cli_fmt_h')) . '</h3><p>' . h(t('cli_fmt_t')) . '</p></div>'

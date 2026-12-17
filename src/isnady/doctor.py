@@ -317,6 +317,20 @@ def remove_record_argv(left: Leftover) -> list[str]:
     return argv if _writable(left.location) else _as_admin(argv)
 
 
+def console_python(exe: str | None = None) -> str:
+    """The Python pip is run with: on Windows python.exe, never pythonw.exe beside it. pip's distlib names the Python
+    of a window launcher (isnady-gui.exe) by putting a "w" after "python" in the name of the Python that runs it, so
+    pip run with pythonw.exe wrote "pythonww.exe" into isnady-gui.exe and the shortcut no longer opened (2026-12-16,
+    Windows 11, Python 3.14: "Fatal Error in Launcher: Unable to create process using pythonww.exe")."""
+    exe = exe or sys.executable
+    path = Path(exe)
+    if path.name.lower() in ("pythonw.exe", "pythonww.exe"):
+        console = path.with_name("python.exe")
+        if console.exists() or os.name != "nt":
+            return str(console)
+    return exe
+
+
 def _pip_spec(latest: str | None) -> list[str]:
     """What pip is asked for: always without its cached copy of PyPI's list of versions — pip keeps that list for
     10 minutes, and right after a release it still said "already up to date" (2026-10-12, 0.2.6 published at 15:50,
@@ -333,11 +347,11 @@ def upgrade_argv(inst: Install, latest: str | None = None) -> list[str]:
     if inst.kind == "pipx":
         return ["pipx", "upgrade", "--pip-args=--no-cache-dir", PACKAGE]
     if inst.kind == "user":
-        return [sys.executable, "-m", "pip", "install", "--user", "-U", *spec] + extra
+        return [console_python(), "-m", "pip", "install", "--user", "-U", *spec] + extra
     if inst.kind == "venv":
-        return [sys.executable, "-m", "pip", "install", "-U", *spec]
+        return [console_python(), "-m", "pip", "install", "-U", *spec]
     # system: "-s" so pip looks at the system copy, not the user folder in front of it
-    argv = [sys.executable, "-s", "-m", "pip", "install", "-U", *spec] + extra
+    argv = [console_python(), "-s", "-m", "pip", "install", "-U", *spec] + extra
     return _as_admin(argv) if needs_admin(inst) else argv
 
 
@@ -411,9 +425,20 @@ def diagnose(check_pypi: bool = True) -> Report:
         exe = c.interpreter
         if c.version and newest and _vkey(c.version) < _vkey(newest) and exe and Path(exe).exists() \
                 and not _same_python(exe, sys.executable):
-            argv = [exe, "-m", "pip", "install", "-U", *_pip_spec(rep.latest)]
+            argv = [console_python(exe), "-m", "pip", "install", "-U", *_pip_spec(rep.latest)]
             if argv not in rep.fixes:
                 rep.fixes.append(argv)
+    # Windows: the window launcher pip wrote while run with pythonw.exe names pythonw"w".exe and does not start
+    from isnady.core import shortcut
+
+    broken = shortcut.broken_launcher()
+    if broken and running_version:
+        rep.problems.append(t("{path} starts a Python that does not exist (pythonww.exe), so the shortcut made from it "
+                              "does not open isnady; installing the same version again writes it anew.", path=broken))
+        argv = [console_python(), "-m", "pip", "install", "--force-reinstall", "--no-deps", "--no-cache-dir",
+                f"{PACKAGE}=={running_version}"]
+        system = [i for i in installs if i.kind == "system"]
+        rep.fixes.append(_as_admin(argv) if system and needs_admin(system[0]) else argv)
     user_bin = user_scripts_dir()
     if any(i.kind in ("user", "editable") for i in installs) and str(user_bin) not in os.environ.get("PATH", "") \
             and not rep.commands:
@@ -425,7 +450,7 @@ def install_argv(kind: str = "user") -> list[str]:
     extra = ["--break-system-packages"] if _externally_managed() else []
     if kind == "pipx" and shutil.which("pipx"):
         return ["pipx", "upgrade", PACKAGE]
-    return [sys.executable, "-m", "pip", "install", "--user", "-U", PACKAGE] + extra
+    return [console_python(), "-m", "pip", "install", "--user", "-U", PACKAGE] + extra
 
 
 RESCUE = "python3 -s -m isnady update" if os.name != "nt" else "py -s -m isnady update"

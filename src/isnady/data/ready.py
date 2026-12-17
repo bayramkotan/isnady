@@ -28,7 +28,8 @@ from pathlib import Path
 from isnady.data.paths import db_path
 
 INCOMING = ".incoming"
-INFO_URL = "https://raw.githubusercontent.com/bayramkotan/isnady-data/main/database.json"
+# Kotan Tech first; fetch.mirrors falls back to bayramkotan, then isnady.net
+INFO_URL = "https://raw.githubusercontent.com/kotan-tech/isnady-data/main/database.json"
 
 
 class ReadyError(Exception):

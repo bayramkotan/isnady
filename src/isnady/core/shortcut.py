@@ -31,6 +31,12 @@ def launch_command() -> tuple[str, list[str], str]:
             app = Path(sys.executable).resolve().parents[2]          # …/isnady.app/Contents/MacOS/isnady
             return str(app), [], "the macOS application"
         return sys.executable, [], "the application"
+    if os.name == "nt":
+        # pythonw.exe -m isnady, not pip's isnady-gui.exe: a launcher pip wrote while run with pythonw.exe names
+        # "pythonww.exe" and does not start (2026-12-16); this Python opens isnady whatever the launcher says
+        windowless = Path(sys.executable).with_name("pythonw.exe")
+        if windowless.exists():
+            return str(windowless), ["-m", "isnady"], "this Python"
     gui = shutil.which("isnady-gui")
     if gui:
         return gui, [], "the isnady-gui command"
@@ -40,6 +46,42 @@ def launch_command() -> tuple[str, list[str], str]:
         windowless = Path(python).with_name("pythonw.exe")
         python = str(windowless) if windowless.exists() else python
     return python, ["-m", "isnady"], "this Python"        # no arguments: python -m isnady opens the window
+
+
+def broken_launcher() -> Path | None:
+    """Windows: pip's isnady-gui.exe when it names "pythonww.exe" (pip run with pythonw.exe wrote it so, 2026-12-16);
+    None when it is fine or not there."""
+    if os.name != "nt" or getattr(sys, "frozen", False):
+        return None
+    gui = shutil.which("isnady-gui")
+    if not gui:
+        return None
+    try:
+        return Path(gui) if b"pythonww" in Path(gui).read_bytes().lower() else None
+    except OSError:
+        return None
+
+
+def shortcut_paths() -> list[Path]:
+    """The shortcuts isnady writes on Windows (desktop, Start menu) that are there."""
+    if os.name != "nt":
+        return []
+    start = Path(os.environ.get("APPDATA", str(Path.home() / "AppData/Roaming"))) / "Microsoft/Windows/Start Menu/Programs"
+    return [p for p in (desktop_dir() / "isnady.lnk", start / "isnady.lnk") if p.exists()]
+
+
+def repair() -> list[tuple[str, Path]]:
+    """At the start, on Windows: the shortcuts written before 0.8.28 started isnady-gui.exe; when that launcher is
+    broken they are written again to start pythonw.exe -m isnady. Nothing else is touched."""
+    if not broken_launcher():
+        return []
+    there = shortcut_paths()
+    if not there:
+        return []
+    program, args, _ = launch_command()
+    desktop = (desktop_dir() / "isnady.lnk") in there
+    menu = any(p.parent.name == "Programs" for p in there)
+    return _windows(program, args, desktop=desktop, menu=menu)
 
 
 def desktop_dir() -> Path:

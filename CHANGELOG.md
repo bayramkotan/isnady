@@ -3,8 +3,27 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
-## [Unreleased]
+## [0.8.28] — 2026-12-17
 
+- **The data from Kotan Tech's GitHub first (2026-12-17: "dosya sunucunu birincil olanı kotan-tech github yap. Çünkü
+  isnady.net üzerinde yoğun trafik oluyor").** Every file of isnady-data (database.json, the ready database, packs.json
+  and the packs, a book's raw files) is read from kotan-tech/isnady-data on GitHub first, then bayramkotan/isnady-data,
+  isnady.net last; a copy that does not answer hands over to the next (data/fetch.py mirrors). database.json and
+  packs.json are read at Kotan Tech's (data/ready.py, core/packs.py INFO_URL), and the packs from Kotan Tech's
+  release whichever copy of packs.json was read.
+- **The Prophet ﷺ at the top of the chain (2026-12-16: "Senette Peygamber sav her zaman yukarıda olsun (default)").**
+  Isnad Chains draws the chain from him down to the book; ⇅ beside Random hadith turns it round and is kept
+  (view.chain_order: prophet or book).
+- **Who gave it to whom (2026-12-16: "Omer ra --> 'dan işitti ---> kişi biraz daha anlaşılır yapılabilir").** Under
+  the word of each road a sentence by that word: سمعت "Hz. Ömer b. el-Hattâb (r.a.) söyledi, Alkame b. Vakkâs
+  el-Leysî işitti", حدثنا narrated … took it, أخبرنا / أنبأنا informed … took it, قرأت على read it out … listened, كتب
+  wrote it, عن and the others passed it on from (gui/chain_widgets.py tell), in every language of the window.
+- **Windows: the shortcut opens again after an update from the window (2026-12-16, "Fatal Error in Launcher: Unable
+  to create process using pythonww.exe").** pip is run with python.exe, never pythonw.exe beside it, whose name pip's
+  launcher maker turned into pythonww.exe (doctor.py console_python). A new shortcut starts pythonw.exe -m isnady, not
+  pip's isnady-gui.exe (core/shortcut.py). When the window opens and isnady-gui.exe names pythonww.exe, the shortcuts
+  on the desktop and in the Start menu are written anew, and checking the installation offers to install the
+  same version again, which writes the launcher anew (Help → Check Installation…).
 - **The README brought up to date (2026-12-16: "tüm platformlardaki readme'leri güncel değillerse güncelleyebilir
   miyiz").** The counts are the library's, a hadith being the book's own Arabic text: 43 books, 240,726 hadith
   (Sunni 190,554, Shia 50,172), where it said 240,920, 190,731 and 50,189. The phone app is in closed testing on

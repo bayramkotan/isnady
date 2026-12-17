@@ -2615,5 +2615,13 @@
  "Search every language, or tick the ones to search": "Har bir tilda qidirish yoki qidiriladiganlarini belgilash",
  "{n} languages": "{n} ta til",
  "More languages: {names} — import": "Ko‘proq tillar: {names} — import qilish",
- "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Bu kitoblar ma’lumotlar repozitoriyasida ko‘proq tillarda bor: {names}. Fayl → Ma’lumot manbalari ularni import qiladi (kitob yonidagi tillarni belgilang); so‘ng ular bu ro‘yxatda paydo bo‘ladi."
+ "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Bu kitoblar ma’lumotlar repozitoriyasida ko‘proq tillarda bor: {names}. Fayl → Ma’lumot manbalari ularni import qiladi (kitob yonidagi tillarni belgilang); so‘ng ular bu ro‘yxatda paydo bo‘ladi.",
+ "{path} starts a Python that does not exist (pythonww.exe), so the shortcut made from it does not open isnady; installing the same version again writes it anew.": "{path} mavjud bo‘lmagan Python’ni (pythonww.exe) ishga tushiradi, shu sababli undan yasalgan yorliq isnady’ni ochmaydi; xuddi shu versiyani qayta o‘rnatish uni yangidan yozadi.",
+ "{a} said it, {b} heard it": "{a} aytdi, {b} eshitdi",
+ "{a} narrated it, {b} took it": "{a} rivoyat qildi, {b} oldi",
+ "{a} informed, {b} took it": "{a} xabar berdi, {b} oldi",
+ "{b} read it out, {a} listened": "{b} o‘qidi, {a} tingladi",
+ "{a} wrote it, {b} took it": "{a} yozdi, {b} oldi",
+ "{b} passed it on from {a}": "{b} yetkazdi · manbasi: {a}",
+ "Chain order: the Prophet ﷺ at the top, or the book at the top": "Sanad tartibi: Payg‘ambar ﷺ tepada yoki kitob tepada"
 }

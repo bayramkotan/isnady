@@ -9,6 +9,7 @@ Keys
   view.sidebar                     the order of the sidebar sections, comma-separated ("" = isnady's order)
   log.level                        info | debug: how much logs/isnady.log says (core.log)
   view.language_order              the order of the texts' languages after Arabic, comma-separated ("" = A to Z)
+  view.chain_order                 prophet | book: what stands at the top of a drawn chain (prophet: the Prophet ﷺ)
   ui.family, ui.size               interface font ("" = system font)
   text.<script>.family             reading font for one script
   text.<script>.size               point size
@@ -103,6 +104,7 @@ def defaults() -> dict:
          "books.disabled": "",                # collections switched off (core.books), comma-separated keys
          "books.enabled": "",                 # second editions switched on (core.books), comma-separated keys
          "view.other_languages": "fold",      # texts in languages not chosen: "fold" behind an arrow, or "omit"
+         "view.chain_order": "prophet",       # the chain drawn from the Prophet ﷺ down to the book, or "book" (0.8.28)
          "view.sidebar": "",                  # the order of the sidebar (SIDEBAR); empty: isnady's
          "log.level": "info"}                 # how much the log says (core.log): info, or debug for more
     for script, (_label, _sample, family, size, line) in SCRIPTS.items():
@@ -225,6 +227,10 @@ def validate(key: str, value):
         return value
     if key in ("books.disabled", "books.enabled"):
         return ",".join(sorted({p.strip() for p in str(value).split(",") if p.strip()}))
+    if key == "view.chain_order":
+        if value not in ("prophet", "book"):
+            raise ConfigError("view.chain_order is prophet or book")
+        return value
     if key == "view.other_languages":
         if value not in ("fold", "omit"):
             raise ConfigError("view.other_languages must be fold or omit")

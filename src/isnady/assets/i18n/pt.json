@@ -2615,5 +2615,13 @@
  "Search every language, or tick the ones to search": "Pesquisar em todas as línguas, ou marcar aquelas onde pesquisar",
  "{n} languages": "{n} línguas",
  "More languages: {names} — import": "Mais línguas: {names} — importar",
- "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Estes livros estão no repositório de dados em mais línguas: {names}. Ficheiro → Fontes de dados importa-os (marque as línguas ao lado de um livro); depois aparecem nesta lista."
+ "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Estes livros estão no repositório de dados em mais línguas: {names}. Ficheiro → Fontes de dados importa-os (marque as línguas ao lado de um livro); depois aparecem nesta lista.",
+ "{path} starts a Python that does not exist (pythonww.exe), so the shortcut made from it does not open isnady; installing the same version again writes it anew.": "{path} inicia um Python que não existe (pythonww.exe), por isso o atalho feito com ele não abre o isnady; instalar de novo a mesma versão volta a escrevê-lo.",
+ "{a} said it, {b} heard it": "{a} disse, {b} ouviu",
+ "{a} narrated it, {b} took it": "{a} narrou, {b} recebeu",
+ "{a} informed, {b} took it": "{a} informou, {b} recebeu",
+ "{b} read it out, {a} listened": "{b} leu, {a} ouviu",
+ "{a} wrote it, {b} took it": "{a} escreveu, {b} recebeu",
+ "{b} passed it on from {a}": "{b} transmitiu de {a}",
+ "Chain order: the Prophet ﷺ at the top, or the book at the top": "Ordem da cadeia: o Profeta ﷺ em cima, ou o livro em cima"
 }

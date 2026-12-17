@@ -2615,5 +2615,13 @@
  "Search every language, or tick the ones to search": "Hər dildə axtar və ya axtarılacaqları işarələ",
  "{n} languages": "{n} dil",
  "More languages: {names} — import": "Daha çox dil: {names} — idxal et",
- "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Bu kitablar məlumat repozitoriyasında daha çox dildə var: {names}. Fayl → Məlumat mənbələri onları idxal edir (kitabın yanındakı dilləri işarələyin); sonra onlar bu siyahıda görünür."
+ "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Bu kitablar məlumat repozitoriyasında daha çox dildə var: {names}. Fayl → Məlumat mənbələri onları idxal edir (kitabın yanındakı dilləri işarələyin); sonra onlar bu siyahıda görünür.",
+ "{path} starts a Python that does not exist (pythonww.exe), so the shortcut made from it does not open isnady; installing the same version again writes it anew.": "{path} mövcud olmayan bir Python-u (pythonww.exe) başladır, ona görə ondan düzəldilən qısayol isnady-ni açmır; eyni versiyanı yenidən quraşdırmaq onu yenidən yazır.",
+ "{a} said it, {b} heard it": "{a} söylədi, {b} eşitdi",
+ "{a} narrated it, {b} took it": "{a} rəvayət etdi, {b} aldı",
+ "{a} informed, {b} took it": "{a} xəbər verdi, {b} aldı",
+ "{b} read it out, {a} listened": "{b} oxudu, {a} dinlədi",
+ "{a} wrote it, {b} took it": "{a} yazdı, {b} aldı",
+ "{b} passed it on from {a}": "{b} ötürdü · mənbəyi: {a}",
+ "Chain order: the Prophet ﷺ at the top, or the book at the top": "Sənəd sırası: Peyğəmbər ﷺ yuxarıda və ya kitab yuxarıda"
 }

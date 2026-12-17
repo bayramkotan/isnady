@@ -2615,5 +2615,13 @@
  "Search every language, or tick the ones to search": "প্রতিটি ভাষায় খুঁজুন, বা যেগুলোতে খুঁজবেন সেগুলোতে টিক দিন",
  "{n} languages": "{n}টি ভাষা",
  "More languages: {names} — import": "আরও ভাষা: {names} — আমদানি করুন",
- "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "এই বইগুলো ডেটা ভান্ডারে আরও ভাষায় আছে: {names}। ফাইল → ডেটা উৎস এগুলো আমদানি করে (বইয়ের পাশে ভাষাগুলোতে টিক দিন); তারপর এগুলো এই তালিকায় দেখা যায়।"
+ "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "এই বইগুলো ডেটা ভান্ডারে আরও ভাষায় আছে: {names}। ফাইল → ডেটা উৎস এগুলো আমদানি করে (বইয়ের পাশে ভাষাগুলোতে টিক দিন); তারপর এগুলো এই তালিকায় দেখা যায়।",
+ "{path} starts a Python that does not exist (pythonww.exe), so the shortcut made from it does not open isnady; installing the same version again writes it anew.": "{path} এমন একটি Python চালায় যা নেই (pythonww.exe), তাই এর থেকে তৈরি শর্টকাট isnady খোলে না; একই সংস্করণ আবার ইনস্টল করলে এটি নতুন করে লেখা হয়।",
+ "{a} said it, {b} heard it": "{a} বললেন, {b} শুনলেন",
+ "{a} narrated it, {b} took it": "{a} বর্ণনা করলেন, {b} গ্রহণ করলেন",
+ "{a} informed, {b} took it": "{a} সংবাদ দিলেন, {b} গ্রহণ করলেন",
+ "{b} read it out, {a} listened": "{b} পড়লেন, {a} শুনলেন",
+ "{a} wrote it, {b} took it": "{a} লিখলেন, {b} গ্রহণ করলেন",
+ "{b} passed it on from {a}": "{b} {a} থেকে বর্ণনা করলেন",
+ "Chain order: the Prophet ﷺ at the top, or the book at the top": "সনদের ক্রম: নবী ﷺ উপরে, অথবা কিতাব উপরে"
 }

@@ -483,6 +483,7 @@ def _sheet(t: Tokens) -> str:
     QFrame#Node {{ background: {t.surface}; border: 1px solid {t.border}; border-radius: 10px; }}
     QFrame#NodeProphet {{ background: {t.gilt}; border: 1px solid {t.gold}; border-radius: 10px; }}
     QLabel#NodeTerm {{ color: {t.gold}; font-size: 9pt; }}
+    QLabel#NodeTell {{ color: {t.muted}; font-size: 9pt; }}
     QLabel#NodeName {{ color: {t.ink}; }}
     QLabel#StatValue {{ color: {t.lapis}; font-size: 20pt; font-weight: 700; }}
     QPushButton#Link {{ background: transparent; color: {t.lapis}; border: none; padding: 2px 4px;

@@ -110,7 +110,47 @@ def forget_prefetched() -> None:
     _AHEAD.clear()
 
 
+_OWNERS = ("kotan-tech", "bayramkotan")
+
+
+def mirrors(location: str) -> list[str]:
+    """The same isnady-data file on each place it is kept: Kotan Tech's copy on GitHub first, then bayramkotan's,
+    isnady.net last (2026-12-17: "dosya sunucunu birincil olanı kotan-tech github yap. Çünkü isnady.net üzerinde
+    yoğun trafik oluyor"). Any other location comes back alone."""
+    for host in ("https://raw.githubusercontent.com/", "https://github.com/"):
+        for owner in _OWNERS:
+            head = f"{host}{owner}/isnady-data/"
+            if location.startswith(head):
+                rest = location[len(head):]
+                found = [f"{host}{o}/isnady-data/{rest}" for o in _OWNERS]
+                if rest.startswith("releases/download/") and rest.count("/") >= 3:
+                    name = rest.rsplit("/", 1)[1]
+                    found.append(f"https://isnady.net/data/{'packs/' if name.startswith('pack-') else ''}{name}")
+                return found
+    head = "https://isnady.net/data/"
+    if location.startswith(head):
+        name = location[len(head):]
+        if name.startswith("isnady-db-") and name.endswith(".zip"):
+            tag = "db-" + name[len("isnady-db-"):-len(".zip")]
+            return [f"https://github.com/{o}/isnady-data/releases/download/{tag}/{name}" for o in _OWNERS] + [location]
+    return [location]
+
+
 def _download(location: str, auth: Auth, timeout: float | None) -> bytes:
+    """Each copy of the file in turn (`mirrors`), the first that answers; the last one's error otherwise."""
+    if auth.kind != "none":
+        return _download_one(location, auth, timeout)
+    error: ResourceError | None = None
+    for each in mirrors(location):
+        try:
+            return _download_one(each, auth, timeout)
+        except ResourceError as exc:
+            error = exc
+    assert error is not None
+    raise error
+
+
+def _download_one(location: str, auth: Auth, timeout: float | None) -> bytes:
     request = _build_request(location, auth)
     try:
         with urllib.request.urlopen(request, timeout=timeout or TIMEOUT_SECONDS) as response:
@@ -161,7 +201,21 @@ def resolve(base: str, relative: str) -> str:
 
 def save_to(location: str, target: Path, progress=None, timeout: float | None = None) -> int:
     """A large file (the ready database) written to disk as it comes, not held in memory: a URL or a local file.
-    progress(done, total) after every MiB (total 0 when the server does not say). Returns the bytes written."""
+    progress(done, total) after every MiB (total 0 when the server does not say). Returns the bytes written. A copy of
+    isnady-data that does not answer, or stops, hands over to the next (`mirrors`)."""
+    if not is_url(location):
+        return _save_one(location, target, progress, timeout)
+    error: ResourceError | None = None
+    for each in mirrors(location):
+        try:
+            return _save_one(each, target, progress, timeout)
+        except ResourceError as exc:
+            error = exc
+    assert error is not None
+    raise error
+
+
+def _save_one(location: str, target: Path, progress=None, timeout: float | None = None) -> int:
     target = Path(target)
     target.parent.mkdir(parents=True, exist_ok=True)
     chunk = 1 << 20

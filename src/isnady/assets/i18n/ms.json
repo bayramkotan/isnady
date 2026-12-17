@@ -2615,5 +2615,13 @@
  "Search every language, or tick the ones to search": "Cari dalam setiap bahasa, atau tandakan yang hendak dicari",
  "{n} languages": "{n} bahasa",
  "More languages: {names} — import": "Lebih banyak bahasa: {names} — import",
- "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Kitab-kitab ini ada dalam repositori data dalam lebih banyak bahasa: {names}. Fail → Sumber Data mengimportnya (tandakan bahasa di sebelah kitab); kemudian ia muncul dalam senarai ini."
+ "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Kitab-kitab ini ada dalam repositori data dalam lebih banyak bahasa: {names}. Fail → Sumber Data mengimportnya (tandakan bahasa di sebelah kitab); kemudian ia muncul dalam senarai ini.",
+ "{path} starts a Python that does not exist (pythonww.exe), so the shortcut made from it does not open isnady; installing the same version again writes it anew.": "{path} memulakan Python yang tidak wujud (pythonww.exe), jadi pintasan yang dibuat daripadanya tidak membuka isnady; memasang semula versi yang sama menulisnya semula.",
+ "{a} said it, {b} heard it": "{a} mengatakannya, {b} mendengarnya",
+ "{a} narrated it, {b} took it": "{a} meriwayatkannya, {b} menerimanya",
+ "{a} informed, {b} took it": "{a} memberitahu, {b} menerimanya",
+ "{b} read it out, {a} listened": "{b} membacakannya, {a} mendengar",
+ "{a} wrote it, {b} took it": "{a} menulisnya, {b} menerimanya",
+ "{b} passed it on from {a}": "{b} menyampaikannya daripada {a}",
+ "Chain order: the Prophet ﷺ at the top, or the book at the top": "Susunan sanad: Nabi ﷺ di atas, atau kitab di atas"
 }
