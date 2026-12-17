@@ -3,7 +3,7 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
-## [0.8.28] — 2026-12-17
+## [Unreleased]
 
 - **The data from Kotan Tech's GitHub first (2026-12-17: "dosya sunucunu birincil olanı kotan-tech github yap. Çünkü
   isnady.net üzerinde yoğun trafik oluyor").** Every file of isnady-data (database.json, the ready database, packs.json
