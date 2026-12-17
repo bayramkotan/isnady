@@ -2143,6 +2143,8 @@ def cmd_isnad_tree(args) -> int:
 
 def cmd_compare(args) -> int:
     """iy compare A B [--json] (0.8.9): two books side by side."""
+    import json
+
     from isnady.core import compare as core_compare
 
     conn = _connect()

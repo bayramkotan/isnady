@@ -1598,7 +1598,7 @@
  "The languages each hadith is shown in, in this order: Arabic always first, the others as you put them — drag a language to its place or move it with the arrows. A text that matches your search is always shown. The same as Content in the sidebar.": "زبان‌هایی که هر حدیث به آن‌ها نشان داده می‌شود، به این ترتیب: عربی همیشه نخست، بقیه چنان‌که شما بچینید — زبانی را به جایش بکشید یا با پیکان‌ها جابه‌جا کنید. متنی که با جستجوی شما مطابقت دارد همیشه نشان داده می‌شود. همانند محتوا در نوار کناری.",
  "Move up": "بالا بردن",
  "Move down": "پایین بردن",
- "Arabic first, the others from A to Z": "عربی نخست، بقیه از الف تا ی",
+ "Arabic, Turkish, English first, the others from A to Z": "اول عربی، ترکی، انگلیسی؛ بقیه از الف تا ی",
  "always first": "همیشه نخست",
  "Fold the other languages behind an arrow on each hadith (▸ click to open)": "زبان‌های دیگر را پشت یک پیکان در هر حدیث جمع کن (▸ برای باز کردن کلیک کنید)",
  "Leave the other languages out": "زبان‌های دیگر را کنار بگذار",

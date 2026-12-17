@@ -3,7 +3,7 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
-## [Unreleased]
+## [0.8.30] — 2026-12-17
 
 - **Get updates from the prepared packs (2026-12-17: "çok çok yavaş bu … telefonda buna oranla oldukça hızlı").** On a
   first start every book of the repository is new, and Get updates read them all from their raw files, then read the
@@ -13,6 +13,10 @@ is taken from its section here.
 - **The Get updates question scrolls (2026-12-17: "kaydırma çubuğu olsa en fazla 5-6 tane görünse").** The list of
   books shows six rows and a scroll bar, with the count beside the question; Yes and No stay on screen however many
   books there are (gui/sources_page.py ask_with_list).
+- **The Default button of the languages tells the order it gives.** Its tip said Arabic first and the others from A to Z;
+  since 0.8.29 it is Arabic, Turkish, English, then the others from A to Z, and the tip says so (gui/preferences.py, 15 languages).
+- **iy compare A B --json** stopped on a missing import of json; it prints the comparison as JSON again (cli.py
+  cmd_compare).
 
 ## [0.8.29] — 2026-12-17
 

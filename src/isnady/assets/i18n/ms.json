@@ -1598,7 +1598,7 @@
  "The languages each hadith is shown in, in this order: Arabic always first, the others as you put them — drag a language to its place or move it with the arrows. A text that matches your search is always shown. The same as Content in the sidebar.": "Bahasa yang digunakan untuk menunjukkan setiap hadis, dalam susunan ini: Arab sentiasa pertama, yang lain mengikut susunan anda — seret bahasa ke tempatnya atau alihkannya dengan anak panah. Teks yang sepadan dengan carian anda sentiasa ditunjukkan. Sama seperti Kandungan dalam bar sisi.",
  "Move up": "Naikkan",
  "Move down": "Turunkan",
- "Arabic first, the others from A to Z": "Arab dahulu, yang lain dari A hingga Z",
+ "Arabic, Turkish, English first, the others from A to Z": "Arab, Turki, Inggeris dahulu; yang lain dari A hingga Z",
  "always first": "sentiasa pertama",
  "Fold the other languages behind an arrow on each hadith (▸ click to open)": "Lipat bahasa lain di sebalik anak panah pada setiap hadis (▸ klik untuk membuka)",
  "Leave the other languages out": "Tinggalkan bahasa lain",

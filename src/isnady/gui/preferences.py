@@ -1165,7 +1165,6 @@ class PreferencesDialog(QDialog):
         lay.addWidget(lead)
         # the order of the languages after Arabic (Bayram, 2026-10-24: "Dilleri (Arapca disinda) yerlerini
         # duzenleyebilmemiz lazim"): a list to tick and to drag, Arabic fixed at its head
-        chosen = language.content_languages()
         lang_row = QHBoxLayout()
         lang_row.setSpacing(14)
         listing = QListWidget()
@@ -1179,7 +1178,7 @@ class PreferencesDialog(QDialog):
         up = QPushButton("▲  " + tr("Move up"))
         down = QPushButton("▼  " + tr("Move down"))
         az = _default_button()
-        az.setToolTip(tr("Arabic first, the others from A to Z"))
+        az.setToolTip(tr("Arabic, Turkish, English first, the others from A to Z"))
         for b in (up, down, az):
             b.setCursor(Qt.CursorShape.PointingHandCursor)
             lang_buttons.addWidget(b)

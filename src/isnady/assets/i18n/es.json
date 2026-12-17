@@ -1598,7 +1598,7 @@
  "The languages each hadith is shown in, in this order: Arabic always first, the others as you put them — drag a language to its place or move it with the arrows. A text that matches your search is always shown. The same as Content in the sidebar.": "Los idiomas en que se muestra cada hadiz, en este orden: el árabe siempre primero, los demás como los coloques — arrastra un idioma a su lugar o muévelo con las flechas. Un texto que coincide con tu búsqueda siempre se muestra. Igual que Contenido en la barra lateral.",
  "Move up": "Subir",
  "Move down": "Bajar",
- "Arabic first, the others from A to Z": "El árabe primero, los demás de la A a la Z",
+ "Arabic, Turkish, English first, the others from A to Z": "Primero árabe, turco e inglés; los demás de la A a la Z",
  "always first": "siempre primero",
  "Fold the other languages behind an arrow on each hadith (▸ click to open)": "Plegar los demás idiomas tras una flecha en cada hadiz (▸ clic para abrir)",
  "Leave the other languages out": "Dejar fuera los demás idiomas",

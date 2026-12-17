@@ -1606,7 +1606,7 @@
  "The languages each hadith is shown in, in this order: Arabic always first, the others as you put them — drag a language to its place or move it with the arrows. A text that matches your search is always shown. The same as Content in the sidebar.": "The languages each hadith is shown in, in this order: Arabic always first, the others as you put them — drag a language to its place or move it with the arrows. A text that matches your search is always shown. The same as Content in the sidebar.",
  "Move up": "Move up",
  "Move down": "Move down",
- "Arabic first, the others from A to Z": "Arabic first, the others from A to Z",
+ "Arabic, Turkish, English first, the others from A to Z": "Arabic, Turkish, English first, the others from A to Z",
  "always first": "always first",
  "Fold the other languages behind an arrow on each hadith (▸ click to open)": "Fold the other languages behind an arrow on each hadith (▸ click to open)",
  "Leave the other languages out": "Leave the other languages out",
