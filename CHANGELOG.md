@@ -3,6 +3,17 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [Unreleased]
+
+- **Get updates from the prepared packs (2026-12-17: "çok çok yavaş bu … telefonda buna oranla oldukça hızlı").** On a
+  first start every book of the repository is new, and Get updates read them all from their raw files, then read the
+  chains of 240,739 hadith on this computer. A new book, or a language added to one, now comes from its pack like
+  Import all and the phone (chains read and narrators identified by isnady-data): seconds, not minutes. A changed book
+  and a book without a pack are still read from their files (core/catalog.py update).
+- **The Get updates question scrolls (2026-12-17: "kaydırma çubuğu olsa en fazla 5-6 tane görünse").** The list of
+  books shows six rows and a scroll bar, with the count beside the question; Yes and No stay on screen however many
+  books there are (gui/sources_page.py ask_with_list).
+
 ## [0.8.29] — 2026-12-17
 
 - **Arabic, Turkish, English (2026-12-17: "Dil ve arayüzde her zaman Arapça başta olacak! 2. sıra Türkçe ve 3. sıra

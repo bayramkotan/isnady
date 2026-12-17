@@ -484,10 +484,29 @@ def updates(conn: sqlite3.Connection, repo_id: str | None = None) -> list[dict]:
 def update(conn: sqlite3.Connection, items: list[dict] | None = None, progress=None):
     """Import what updates() found, in one go: the derived tables brought up to date once at the end."""
     items = updates(conn) if items is None else items
-    requests = [(i["entry"].title, request_for(i["entry"], i["languages"] or None)) for i in items]
-    if not requests:
+    if not items:
         return [], [], {}
-    imported, failed, narrators = run_many(conn, requests, progress)
+    # a new book, or a language added to one, from its pack like import_all (fast: its chains read and its narrators
+    # identified by isnady-data); a changed book and one without a pack from its raw files (2026-12-17: a first start
+    # read 240,739 chains here, the phone and Import all take minutes less)
+    plans = [p for p in (packs.plan(i["entry"], i["languages"] or None) for i in items if i["why"] != "changed")
+             if p is not None]
+    imported, _failed_packs, core_added = packs.import_books(conn, plans, progress) if plans else ([], [], False)
+    by_packs = {label for label, _r in imported}
+    requests = []
+    for i in items:
+        e = i["entry"]
+        if e.title in by_packs:
+            continue
+        if core_added and i["why"] == "new" and e.kind != "hadith" and status(conn, e)["imported"]:
+            imported.append((e.title, ImportReport(source_key=e.source_key)))     # it came with the narrators
+            continue
+        requests.append((e.title, request_for(e, i["languages"] or None)))
+    if requests:
+        more, failed, narrators = run_many(conn, requests, progress)
+        imported += more
+    else:
+        failed, narrators = [], finish(conn, progress)
     done = {label for label, _r in imported}
     entries = [i["entry"] for i in items]
     for e in entries:

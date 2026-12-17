@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
     QInputDialog,
     QLabel,
     QLineEdit,
+    QListWidget,
     QMessageBox,
     QProgressBar,
     QPushButton,
@@ -156,6 +157,34 @@ def ready_offer_text(info: dict) -> str:
     return tr("{date}: {books} books, {hadith:,} hadith, {narrators:,} narrators — every chain already read and every "
               "narrator already matched. {size:,} MB.", date=info.get("date") or "?", books=info["books"],
               hadith=info["hadith"], narrators=info["narrators"], size=ready.megabytes(info["size"]))
+
+
+def ask_with_list(parent, title: str, question: str, lines: list[str], shown: int = 6) -> bool:
+    """A yes/no question over a list: up to `shown` rows on view, the rest behind a scroll bar, the buttons always
+    on screen (2026-12-17: "Get updates" for 63 books ran off the screen on a first start)."""
+    dlg = QDialog(parent)
+    dlg.setWindowTitle(title)
+    lay = QVBoxLayout(dlg)
+    label = QLabel(question + (f"  ({len(lines)})" if len(lines) > shown else ""))
+    label.setWordWrap(True)
+    lay.addWidget(label)
+    view = QListWidget()
+    view.setUniformItemSizes(True)
+    view.setSelectionMode(QListWidget.SelectionMode.NoSelection)
+    view.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+    view.addItems(["• " + line for line in lines])
+    row = view.sizeHintForRow(0) if lines else view.fontMetrics().height()
+    view.setFixedHeight(min(len(lines), shown) * row + 2 * view.frameWidth() + 4)
+    view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded if len(lines) > shown
+                                    else Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+    view.setMinimumWidth(min(560, max(320, view.sizeHintForColumn(0) + 40)))
+    lay.addWidget(view)
+    buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Yes | QDialogButtonBox.StandardButton.No)
+    buttons.accepted.connect(dlg.accept)
+    buttons.rejected.connect(dlg.reject)
+    buttons.button(QDialogButtonBox.StandardButton.Yes).setDefault(True)
+    lay.addWidget(buttons)
+    return dlg.exec() == QDialog.DialogCode.Accepted
 
 
 def ask_quit_for_ready(parent) -> None:
@@ -437,9 +466,7 @@ class SourcesPage(QWidget):
         items = list(getattr(self, "_updates", {}).values())
         if not items:
             return
-        answer = QMessageBox.question(self, tr("Get updates"), tr("Bring these up to date?") + "\n\n" +
-                                      "\n".join("• " + self._why(i) for i in items))
-        if answer != QMessageBox.StandardButton.Yes:
+        if not ask_with_list(self, tr("Get updates"), tr("Bring these up to date?"), [self._why(i) for i in items]):
             return
         self._start(Worker("update", None, items), tr("Bringing {n} book(s) up to date…", n=len(items)))
 
