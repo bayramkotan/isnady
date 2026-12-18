@@ -9,7 +9,7 @@ define('ISNADY_DATA', getenv('ISNADY_WEB_DATA') ?: dirname(__DIR__, 2) . '/isnad
 define('ISNADY_DB', ISNADY_DATA . '/isnady.db');
 define('SITE_DB', ISNADY_DATA . '/site.db');
 define('DATABASE_JSON', ISNADY_DATA . '/database.json');
-define('SITE_VERSION', '0.0.31');
+define('SITE_VERSION', '0.0.32');
 // the desktop editions' version when GitHub cannot be asked (app/lib.php latest_release reads the latest Release)
-define('DESKTOP_VERSION', '0.8.35');
+define('DESKTOP_VERSION', '0.8.36');
 define('PAGE_SIZE', 50);

@@ -3,6 +3,12 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.36] — 2026-12-18
+
+- **isnady-rs 0.8.35 could not be published: its glossary test still counted seven articles of History and method;
+  with How isnady weighs a hadith there are eight.** This release carries both programs to 0.8.36 together, as
+  always; the Python isnady is the same as 0.8.35. isnady.net 0.0.32: DESKTOP_VERSION 0.8.36.
+
 ## [0.8.35] — 2026-12-18
 
 - **How isnady weighs a hadith: the algorithms in pictures (2026-12-18: "Eşleştirmenin çizimini, râvilerin
