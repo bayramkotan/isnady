@@ -22,9 +22,8 @@ from PySide6.QtWidgets import (
 from isnady.core import isnad as core_isnad
 from isnady.core import narrators as core_narrators
 from isnady.core.i18n import n_, tr
-from isnady.gui import theme
+from isnady.gui import hadith_panes, theme
 from isnady.core import traditions
-from isnady.gui.chain_widgets import ChainNode, end_chip
 from isnady.gui.hadith_nav import HadithNavigator
 from isnady.gui.widgets import TextBlock, expanding_width_policy
 
@@ -453,115 +452,14 @@ class IsnadPage(QWidget):
         self.scroll.verticalScrollBar().setValue(0)
 
     def _common_link_card(self, found: dict) -> QFrame:
-        """The common link (madar) of a hadith's narrations, the strand above him and the partial common links."""
-        card = QFrame()
-        card.setObjectName("Card")
-        box = QVBoxLayout(card)
-        box.setContentsMargins(26, 18, 26, 18)
-        box.setSpacing(6)
-        head = _label(tr("Where the chains of its narrations meet"), "CardTitle")
-        head.setFont(theme.reading_font(14, bold=True))
-        box.addWidget(head)
-        box.addWidget(_label(tr("{n} narrations of the same text (takhrij), {chains} of them with a chain read and "
-                                "identified at its top: {books}.", n=len(found["narrations"]), chains=found["chains"],
-                                books="; ".join(f"{x['book_name']} {x['number']}" for x in found["narrations"])),
-                             "Lead", wrap=True))
-        cl = found["common_link"]
-        if cl:
-            line = _label(tr("<b>Common link (madar):</b> {name} — every chain passes through him, and below him "
-                             "they part ({students} students).", name=html.escape(cl["name"]),
-                             students=cl["students"]), "Lead", wrap=True)
-            line.setTextFormat(Qt.TextFormat.RichText)
-            box.addWidget(line)
-            if found["strand"]:
-                box.addWidget(_label(tr("Above him the chains are one strand: {names}.",
-                                        names=" → ".join(x["name"] for x in found["strand"])), "Caption", wrap=True))
-        else:
-            box.addWidget(_label(tr("No common link: no narrator through whom every chain passes and below whom they "
-                                    "part."), "Lead", wrap=True))
-        if found["partial"]:
-            box.addWidget(_label(tr("Partial common links: {names}.", names="; ".join(
-                tr("{name} ({chains} chains, {students} students)", name=x["name"], chains=x["chains"],
-                   students=x["students"]) for x in found["partial"])), "Caption", wrap=True))
-        box.addWidget(_label(tr("Counted from the chains as they are read and identified here (a chain counts above its "
-                                "first unidentified narrator); no judgment on the hadith is drawn from it."),
-                             "Caption", wrap=True))
-        # 0.8.9: the same chains as one tree from the top, kept as a picture (iy isnad-tree)
-        save = QPushButton(tr("Save the isnad tree (SVG)…"))
-        save.setToolTip(tr("Every narration's chain as one tree from the top, the Prophet ﷺ and the Companion down to "
-                           "the book and its number, where they part and where they meet"))
-        first = found["narrations"][0]
-        save.clicked.connect(lambda: self._save_tree(first["hadith_id"], f"{first['book']} {first['number']}"))
-        row = QHBoxLayout()
-        row.addWidget(save)
-        row.addStretch(1)
-        box.addLayout(row)
-        return card
+        """The common link (madar) of a hadith's narrations (hadith_panes.common_link_card)."""
+        return hadith_panes.common_link_card(self.conn, found, self)
 
     def _save_tree(self, hadith_id: int, title: str) -> None:
-        """The isnad tree of the hadith as an SVG file (core.isnad_tree)."""
-        from PySide6.QtWidgets import QFileDialog
-
-        from isnady.core import isnad_tree
-
-        safe = "".join(ch if ch.isalnum() else "-" for ch in title)
-        path, _f = QFileDialog.getSaveFileName(self, tr("Save the isnad tree (SVG)…"), f"isnad-tree-{safe}.svg",
-                                               "SVG (*.svg)")
-        if not path:
-            return
-        tree = isnad_tree.build(self.conn, hadith_id)
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(isnad_tree.svg(tree, title))
+        hadith_panes.save_tree(self, self.conn, hadith_id, title)
 
     def _turuq_card(self, roads: dict) -> QFrame:
-        """How many roads the hadith has: gharib, aziz or mashhur by the count; mutawatir where al-Kattani says."""
-        card = QFrame()
-        card.setObjectName("Card")
-        box = QVBoxLayout(card)
-        box.setContentsMargins(26, 18, 26, 18)
-        box.setSpacing(6)
-        head = _label(tr("The number of its roads"), "CardTitle")
-        head.setFont(theme.reading_font(14, bold=True))
-        box.addWidget(head)
-        m = roads["mutawatir"]
-        if m:
-            line = _label(tr("<b>Mutawatir</b> — al-Kattani counts it so in his Nazm al-mutanathir (no. {n}, {chapter}).",
-                             n=m["n"], chapter=html.escape(m["chapter"])), "Lead", wrap=True)
-            line.setTextFormat(Qt.TextFormat.RichText)
-            box.addWidget(line)
-            said = _label(m["said"], "Caption", wrap=True)
-            said.setFont(theme.script_font("arabic", factor=0.6))
-            said.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
-            box.addWidget(said)
-        if roads["kind"]:
-            words = {"gharib": tr("<b>Gharib</b> (غريب): one narrator alone at some place of the chain."),
-                     "aziz": tr("<b>Aziz</b> (عزيز): never fewer than two narrators at any place of the chain."),
-                     "mashhur": tr("<b>Mashhur</b> (مشهور): more than two narrators at every place of the chain.")}
-            line = _label(words[roads["kind"]], "Lead", wrap=True)
-            line.setTextFormat(Qt.TextFormat.RichText)
-            box.addWidget(line)
-            box.addWidget(_label(tr("Narrators at each place of the chain, from the top: {counts}.", counts=", ".join(
-                f"{p['place']}: {p['count']}" for p in roads["places"])), "Caption", wrap=True))
-            if roads["alone"]:
-                box.addWidget(_label(tr("Alone at place {place}: {name}.", place=roads["alone"]["place"],
-                                        name=roads["alone"]["name"]), "Caption", wrap=True))
-            box.addWidget(_label(tr("Counted over {n} narrations of the same text and their {chains} chains read at "
-                                    "their top, in the imported books and with the identified narrators only (Ibn "
-                                    "Hajar's division; tawatur is not a number, it is said only where a scholar said "
-                                    "it).", n=roads["narrations"], chains=roads["chains"]), "Caption", wrap=True))
-        return card
-
-    @staticmethod
-    def _meeting_words(meeting: dict, links: list, i: int) -> str:
-        before = core_isnad.short_name(links[i - 1]["raw_name"]) if i else ""
-        here = core_isnad.short_name(links[i]["raw_name"])
-        if meeting["said"]:
-            return tr("The tahwil (ح): this road joins the others here — the text says they all narrate from {here} "
-                      "(\u201cكلهم عن …\u201d), and {before} is found narrating from him in {n} other hadith.",
-                      here=here, before=before, n=meeting["attested"])
-        return tr("The tahwil (ح): the text does not say where this road joins the others; it goes on here because "
-                  "{before} is found narrating from {here} in {n} other hadith of these books, in chains read whole.",
-                  before=before, here=here, n=meeting["attested"])
+        return hadith_panes.turuq_card(roads)
 
     def _flip_order(self) -> None:
         from isnady import config
@@ -572,113 +470,11 @@ class IsnadPage(QWidget):
             self.show_hadith(self._current["id"])
 
     def _draw_chain(self, chain: dict, info: dict) -> None:
-        """One chain between the compiler's book and whom it reaches, node by node: the Prophet ﷺ at the top by default
-        (2026-12-16: "Senette Peygamber sav her zaman yukarıda olsun (default)"), or the book (view.chain_order). The
-        word of each road stands at the top of the node below it, with who gave the hadith to whom."""
-        from isnady import config
-        from isnady.gui.chain_widgets import tell
-
-        up = str(config.get("view.chain_order") or "prophet") == "prophet"
-        # [what is drawn: a caption before the node, or the node's ChainNode arguments], in the book's order
-        steps: list[tuple[str, object]] = []
-        roads: list[tuple[str | None, str]] = []      # each link: its term and its name as the sentence reads it
-        if chain and (chain["links"] or chain["problem"] == core_isnad.DIRECT):
-            steps.append(("node", dict(title=info["book_name"], subtitle=tr("The compiler's book, where the chain "
-                                                                            "begins"), latin=True,
-                                       on_click=lambda h=info["id"]: self.open_in_book.emit(h),
-                                       click_tip=tr("Click to read this hadith in its book, among the hadith of its "
-                                                    "chapter"))))
-            links = chain["links"]
-            from isnady.core import i18n as _i18n
-
-            people = {link["person_id"]: core_narrators.describe(self.conn, link["person_id"])
-                      for link in links if link.get("person_id")}
-            # each name as the whole chain reads it: "his father" says whose (KIN1), a Companion has "(r.a.)"
-            names = core_isnad.chain_link_names(chain, "tr" if _i18n.language() == "tr" else "en", people)
-            if not links:
-                # al-Dehlawi's Forty, al-Mu'min: the words of the Prophet ﷺ or the Ma'sum with no narrator between
-                steps.append(("node", dict(title="…", subtitle=tr("The compiler gives no narrators between himself "
-                                                                  "and whom the words are from"))))
-            meeting = chain.get("meeting")
-            for i, link in enumerate(links):
-                if meeting and link["position"] == meeting["first_position"]:
-                    # where a tahwil road goes on as the other road does, and why there (ISN-TAH)
-                    steps.append(("caption", "⤷ " + self._meeting_words(meeting, links, i)))
-                person = people.get(link.get("person_id"))
-                nxt = links[i + 1]["raw_name"] if i + 1 < len(links) else ""
-                note = core_isnad.link_note(link["raw_name"], nxt)
-                look = None
-                if person is None and not note and link.get("candidates"):
-                    look = (lambda n=core_isnad.short_name(link["raw_name"]): self.find_narrator.emit(n))
-                said = names[i] if i < len(names) and names[i] and not _i18n.rtl() else \
-                    core_isnad.short_name(link["raw_name"])
-                roads.append((link["transmission"], said))
-                steps.append(("node", dict(title=core_isnad.short_name(link["raw_name"]), full_name=link["raw_name"],
-                                           person=person, candidates=link.get("candidates"),
-                                           on_person=self.open_narrator.emit, note=note,
-                                           confidence=link.get("match_confidence"), on_click=look,
-                                           click_tip=tr("Click to look for this name among the narrators"),
-                                           reading_text=names[i] if i < len(names) else "", link=i)))
-            if chain["reaches_prophet"] or chain.get("ends_with"):
-                key = chain.get("ends_with") or "prophet"
-                subtitle = tr("The Messenger of God") if key == "prophet" else core_isnad.end_label(chain)
-                from isnady.gui.chain_widgets import end_node
-
-                node = end_node(key)
-                life = node is not None
-                steps.append(("node", dict(
-                    title=end_chip(chain), subtitle=subtitle, prophet=True,
-                    on_click=(lambda n=node: self.open_tree.emit("quraysh", n)) if life else None,
-                    click_tip=tr("Click to read his life ﷺ and his place in the family of the Prophet ﷺ")
-                    if key == "prophet" else tr("Click to read his life and his place in the family of the Prophet ﷺ"))))
-            elif chain.get("raised"):
-                # "رفعه": the narrator raises it to the Ma'sum without the links between — a gap, shown as one
-                steps.append(("node", dict(title="رفعه", subtitle=tr("Raised (marfu'): the rest of the chain is left "
-                                                                     "out — whom it reaches is not named"))))
-            elif chain.get("problem") and chain["problem"] != core_isnad.BORROWED:
-                from isnady.gui.chain_widgets import stop_note
-
-                steps.append(("node", dict(title="…", subtitle=stop_note(chain))))
-        if not steps:
-            return
-        if up:
-            # from the top down: each caption still stands before its node
-            pairs, pending = [], []
-            for kind, what in steps:
-                if kind == "caption":
-                    pending.append(what)
-                else:
-                    pairs.append((pending, what))
-                    pending = []
-            steps = [x for caps, node in reversed(pairs) for x in [("caption", c) for c in caps] + [("node", node)]]
-        count = sum(1 for kind, _ in steps if kind == "node")
-        k = -1
-        for kind, what in steps:
-            if kind == "caption":
-                self.body_layout.addWidget(_label(what, "Caption", wrap=True))
-                continue
-            k += 1
-            nodes = count
-            args = dict(what)
-            i = args.pop("link", None)
-            args["first"], args["last"] = k == 0, k == nodes - 1
-            # the road above this node: in the book's order the link's own word (from the one before it); with the
-            # Prophet ﷺ on top the word of the link above, the road coming down to this one
-            term, sentence = None, ""
-            if not up and i is not None:
-                term = roads[i][0]
-                if i:
-                    sentence = tell(term, roads[i][1], roads[i - 1][1])
-            elif up:
-                above = (i + 1) if i is not None else (0 if args.get("latin") and k == nodes - 1 else None)
-                if above is not None and above < len(roads):
-                    term = roads[above][0]
-                    if i is not None:
-                        sentence = tell(term, roads[above][1], roads[i][1])
-            if sentence:
-                sentence = ("↓ " if up else "↑ ") + sentence
-            self.body_layout.addWidget(ChainNode(args.pop("title"), args.pop("subtitle", ""), term, tell=sentence,
-                                                 **args))
+        """One chain between the compiler's book and whom it reaches, node by node (hadith_panes.draw_chain; the same
+        thread as a card's Chain pane)."""
+        hadith_panes.draw_chain(self.body_layout.addWidget, self.conn, chain, info,
+                                on_book=self.open_in_book.emit, on_person=self.open_narrator.emit,
+                                on_find=self.find_narrator.emit, on_tree=self.open_tree.emit)
 
     def _verdict(self, chain: dict | None) -> QLabel:
         if chain is None:

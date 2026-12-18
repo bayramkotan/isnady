@@ -5,7 +5,7 @@ window redraws; nothing needs an Apply button. Each row has its own Default
 button and the dialog can reset everything.
 """
 
-from PySide6.QtCore import QSize, Qt, QTimer, Signal
+from PySide6.QtCore import QSize, Qt, QThread, QTimer, Signal
 from PySide6.QtGui import QColor, QFont
 from PySide6.QtWidgets import (
     QApplication,
@@ -177,6 +177,33 @@ def _default_button() -> QPushButton:
     button.setObjectName("Quiet")
     button.setCursor(Qt.CursorShape.PointingHandCursor)
     return button
+
+
+class _ResetJob(QThread):
+    """Settings → Reset: the books, or everything, deleted in a thread of its own with a connection of its own
+    (core.reset), ticking as each source goes."""
+
+    ticked = Signal(int, int)
+    done = Signal(object, str)          # what core.reset returned, or what went wrong
+
+    def __init__(self, kind: str) -> None:
+        super().__init__()
+        self.kind = kind
+
+    def run(self) -> None:
+        from isnady.core import progress, reset
+        from isnady.data import db
+
+        try:
+            with progress.watch(self.ticked.emit):
+                conn = db.connect()
+                try:
+                    result = reset.books(conn) if self.kind == "books" else reset.everything(conn)
+                finally:
+                    conn.close()
+            self.done.emit(result, "")
+        except Exception as exc:  # noqa: BLE001 — said in the window, never a crash of it
+            self.done.emit(None, f"{type(exc).__name__}: {exc}")
 
 
 class PreferencesDialog(QDialog):
@@ -851,19 +878,51 @@ class PreferencesDialog(QDialog):
             return
         if kind == "settings":
             n = reset.settings()
-            done = tr("{n} settings deleted; isnady is as at its first start.", n=n)
-        else:
-            from isnady.data import db
+            self._reset_done(kind, title, tr("{n} settings deleted; isnady is as at its first start.", n=n))
+            return
+        # the books go in a thread of their own, a bar filling as they go: the window no longer stops answering
+        # (2026-12-18: "Tercihler (Not Responding)" — "silerken bir progress bar çıksa harika olur")
+        from PySide6.QtWidgets import QProgressDialog
 
-            conn = db.connect()
-            try:
-                result = reset.books(conn) if kind == "books" else reset.everything(conn)
-            finally:
-                conn.close()
+        wait = QProgressDialog(tr("Deleting the books…"), "", 0, 0, self)
+        wait.setWindowTitle(title)
+        wait.setCancelButton(None)
+        wait.setWindowModality(Qt.WindowModality.WindowModal)
+        wait.setMinimumDuration(0)
+        wait.setAutoClose(False)
+        wait.setAutoReset(False)
+        wait.setMinimumWidth(420)
+        job = _ResetJob(kind)
+        self._resetting = job
+
+        def ticked(done: int, total: int) -> None:
+            books = total - 4                          # core.reset.books: each source, then four steps of tidying
+            wait.setMaximum(total)
+            wait.setValue(done)
+            wait.setLabelText(tr("Deleting the books… {n} of {total}", n=done, total=books) if done < books
+                              else tr("Making the database small again…"))
+
+        def finished(result, error: str) -> None:
+            self._resetting = None
+            wait.close()
+            wait.deleteLater()
+            if error:
+                QMessageBox.warning(self, title, tr("Failed: ") + error)
+                self.data_imported.emit()
+                return
             n = result if kind == "books" else result["books"]
-            done = (tr("{n} sources deleted.", n=n) if kind == "books"
-                    else tr("Everything deleted ({n} sources, the settings and the bookmarks).", n=n))
             self.data_imported.emit()
+            self._reset_done(kind, title, tr("{n} sources deleted.", n=n) if kind == "books"
+                             else tr("Everything deleted ({n} sources, the settings and the bookmarks).", n=n))
+        job.ticked.connect(ticked)
+        job.done.connect(finished)
+        job.finished.connect(job.deleteLater)
+        wait.show()
+        job.start()
+
+    def _reset_done(self, kind: str, title: str, done: str) -> None:
+        from PySide6.QtWidgets import QMessageBox
+
         if kind != "books":
             self._refresh()
             self.changed.emit()
@@ -890,12 +949,12 @@ class PreferencesDialog(QDialog):
         self._refresh()
 
     def reject(self) -> None:          # Escape / window close
-        if self.sources.busy():
-            return                     # an import is running; its own thread finishes it
+        if self.sources.busy() or getattr(self, "_resetting", None) is not None:
+            return                     # an import or a reset is running; its own thread finishes it
         super().reject()
 
     def accept(self) -> None:
-        if self.sources.busy():
+        if self.sources.busy() or getattr(self, "_resetting", None) is not None:
             return
         super().accept()
 

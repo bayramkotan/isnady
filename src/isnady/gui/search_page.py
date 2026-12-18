@@ -12,6 +12,7 @@ import sqlite3
 from PySide6.QtCore import QThread, Qt, QTimer, Signal
 from PySide6.QtGui import QGuiApplication, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
+    QButtonGroup,
     QCheckBox,
     QComboBox,
     QFrame,
@@ -165,9 +166,10 @@ class ResultCard(QFrame):
                  open_book=None, folded: list | None = None, chains: list | None = None,
                  on_person=None, on_name=None, on_end=None, on_languages=None, on_export=None,
                  verses: list | None = None, on_verse=None, verdict: dict | None = None, on_share=None,
-                 on_ref=None, on_listen=None, on_listen_chain=None, on_say=None) -> None:
+                 on_ref=None, on_listen=None, on_listen_chain=None, on_say=None, on_pane=None) -> None:
         """on_listen: the card's speaker (the whole card); on_listen_chain: its chain's; on_say(text): one text's
-        (0.8.23, read aloud each in its own)."""
+        (0.8.23, read aloud each in its own). on_pane(kind): the card's Chain, Years or Roads pane, made when it is
+        first opened (gui.hadith_panes)."""
         super().__init__()
         self.setObjectName("Card")
         # kept for the right-click menu (CTX1): the same actions as the links of the card
@@ -262,6 +264,8 @@ class ResultCard(QFrame):
             from isnady.gui.grade_band import VerdictBand
 
             box.addWidget(VerdictBand(verdict))
+        if drawn and on_pane is not None:
+            box = self._add_panes(box, drawn, on_pane)
         if related:
             # other narrations of the same hadith (YZ2, takhrij); each number opens that hadith's chain
             groups: dict = {}
@@ -380,6 +384,55 @@ class ResultCard(QFrame):
             row.addWidget(settings_link)
             row.addStretch(1)
             box.addLayout(row)
+
+    def _add_panes(self, box: QVBoxLayout, drawn: list, on_pane) -> QVBoxLayout:
+        """Text, Chain, Years, Roads: the panes of the card, as isnady-mobile has them (2026-12-18: "mobil deki gibi
+        … yollar, yıllar, zincir çok güzel"). The text is the card as it was; each other pane is made when first
+        opened. Returns the layout the text pane is filled in."""
+        row = QHBoxLayout()
+        row.setSpacing(6)
+        group = QButtonGroup(self)
+        group.setExclusive(True)
+        holder = QVBoxLayout()
+        holder.setContentsMargins(0, 0, 0, 0)
+        holder.setSpacing(0)
+        text = QWidget()
+        inner = QVBoxLayout(text)
+        inner.setContentsMargins(0, 0, 0, 0)
+        inner.setSpacing(10)
+        holder.addWidget(text)
+        panes = {"text": text}
+        chains = tr("Chain") + (f" · {len(drawn)}" if len(drawn) > 1 else "")
+        tips = {"text": tr("The text of the hadith, its chain in short and its grades"),
+                "chain": tr("The chain narrator by narrator: the word of each road, who gave it to whom and how often "
+                            "the two meet in the chains of the books"),
+                "years": tr("The chain laid on the years: each narrator at the year he died"),
+                "roads": tr("The strength of its roads, the number of its roads and where its chains meet")}
+
+        def show(key: str) -> None:
+            if key not in panes:
+                QGuiApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+                try:
+                    panes[key] = on_pane(key)
+                finally:
+                    QGuiApplication.restoreOverrideCursor()
+                holder.addWidget(panes[key])
+            for k, w in panes.items():
+                w.setVisible(k == key)
+        for key, label in (("text", tr("Text")), ("chain", chains), ("years", tr("Years")), ("roads", tr("Roads"))):
+            b = QPushButton(label)
+            b.setObjectName("Segment")
+            b.setCheckable(True)
+            b.setChecked(key == "text")
+            b.setCursor(Qt.CursorShape.PointingHandCursor)
+            b.setToolTip(tips[key])
+            b.clicked.connect(lambda _c=False, k=key: show(k))
+            group.addButton(b)
+            row.addWidget(b)
+        row.addStretch(1)
+        box.addLayout(row)
+        box.addLayout(holder)
+        return inner
 
     def contextMenuEvent(self, event) -> None:  # noqa: N802
         """Right-click on a hadith (CTX1): open it in its book or its chain, the other narrations, bookmark, copy, export."""
@@ -514,6 +567,7 @@ class SearchPage(QWidget):
     data_changed = Signal()
     wants_sources = Signal()          # "more languages": the main window opens File → Data Sources
     wants_languages = Signal()        # "Language settings" on a card: Settings → Books and languages
+    wants_bookmarks = Signal()        # "All" over the favourites of the start page: the Bookmarks page
     wants_export = Signal(str)        # "Export" on a card: File → Export… with that hadith ("bukhari:1")
     wants_search_export = Signal(str, dict)   # "Export these results": the words and every filter of the page
     retry_requested = Signal()        # "Try again" after a locked database: the window is built again
@@ -1139,6 +1193,8 @@ class SearchPage(QWidget):
             examples.addStretch(1)
             box.addSpacing(4)
             box.addLayout(examples)
+            if kind == "hadith" and hadith:
+                self._add_favourites(box)
             self._add_recent(box)
             if kind == "hadith" and hadith:
                 # how many hadith of each grade, each road on its own scale (GR-HEAD, 0.8.11)
@@ -1151,6 +1207,85 @@ class SearchPage(QWidget):
                     pass
         self.body_layout.addWidget(hero)
         self.body_layout.addStretch(1)
+
+    FAVOURITES = 8
+
+    def _add_favourites(self, box: QVBoxLayout) -> None:
+        """The hadith starred, the latest first, as small cards on the start page — as the phone keeps them under its
+        search (2026-12-18: "Ana ekranda Favorites olsun (telefonda var ama desktopda anlamadım)"); a click reads
+        the hadith in its book, All opens Bookmarks. Starring or unstarring one anywhere draws them again."""
+        from isnady.core import bookmarks as core_bookmarks
+        from isnady.gui.bookmarks_page import HUB
+
+        if not getattr(self, "_favourites_hooked", False):
+            self._favourites_hooked = True
+            HUB.changed.connect(lambda: self._show_start() if getattr(self, "_at_start", False) else None)
+        try:
+            items = [i for i in core_bookmarks.Store.load().items if i.kind == "hadith"]
+        except Exception:  # noqa: BLE001 — the start page is drawn without them
+            return
+        items.sort(key=lambda i: i.added, reverse=True)
+        t = theme.current()
+        box.addSpacing(18)
+        head = QHBoxLayout()
+        head.addWidget(_label("★  " + tr("Favourites"), "FilterTitle"))
+        if items:
+            every = QPushButton(tr("All ({n})", n=len(items)))
+            every.setObjectName("Quiet")
+            every.setCursor(Qt.CursorShape.PointingHandCursor)
+            every.setToolTip(tr("Every bookmark, in folders of your own (Bookmarks in the sidebar)"))
+            every.clicked.connect(self.wants_bookmarks.emit)
+            head.addSpacing(12)
+            head.addWidget(every)
+        head.addStretch(1)
+        box.addLayout(head)
+        if not items:
+            box.addWidget(_label(tr("Click ☆ on a hadith to keep it here."), "Caption", wrap=True))
+            return
+        holder = QWidget()
+        flow = FlowLayout(holder, spacing=10)
+        for item in items[:self.FAVOURITES]:
+            card = QFrame()
+            card.setObjectName("FavCard")
+            card.setStyleSheet(f"QFrame#FavCard {{ background: {t.surface}; border: 1px solid {t.border}; "
+                               f"border-radius: 10px; }} QFrame#FavCard:hover {{ border-color: {t.gold}; }}")
+            card.setCursor(Qt.CursorShape.PointingHandCursor)
+            card.setFixedSize(280, 90)
+            inner = QVBoxLayout(card)
+            inner.setContentsMargins(12, 8, 12, 8)
+            inner.setSpacing(3)
+            top = QLabel(f"<span style='color:{t.gold}'>★</span>&nbsp; <b>{html.escape(item.title)}</b>")
+            top.setTextFormat(Qt.TextFormat.RichText)
+            top.setStyleSheet("background: transparent; border: none;")
+            words = " ".join((item.subtitle or "").split())
+            lead = QLabel(words if len(words) <= 110 else words[:108].rsplit(" ", 1)[0] + " …")
+            lead.setWordWrap(True)
+            lead.setObjectName("Caption")
+            lead.setStyleSheet("background: transparent; border: none;")
+            lead.setFixedHeight(lead.fontMetrics().lineSpacing() * 3 + 2)       # three lines, never a cut one
+            arabic = any("\u0600" <= ch <= "\u06ff" for ch in (item.subtitle or "")[:40])
+            lead.setAlignment((Qt.AlignmentFlag.AlignRight if arabic else Qt.AlignmentFlag.AlignLeft)
+                              | Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignAbsolute)
+            for label in (top, lead):
+                label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+                inner.addWidget(label)
+            inner.addStretch(1)
+            card.setToolTip(item.title + ("\n" + item.note if item.note else ""))
+
+            def opened(e, ref=item.ref) -> None:
+                if e.button() == Qt.MouseButton.LeftButton:
+                    self._open_favourite(ref)
+            card.mouseReleaseEvent = opened
+            flow.addWidget(card)
+        holder.setMaximumWidth(1200)
+        box.addWidget(holder)
+
+    def _open_favourite(self, ref: str) -> None:
+        from isnady.core import bookmarks as core_bookmarks
+
+        hid = core_bookmarks.resolve_hadith(self._conn, ref) if self._conn is not None else None
+        if hid:
+            self.open_book.emit(hid)
 
     def _add_recent(self, box: QVBoxLayout) -> None:
         """The recent searches under the examples (S4): a click searches again; one link forgets them all."""
@@ -1466,9 +1601,22 @@ class SearchPage(QWidget):
                           on_share=lambda: self._share(result, chains, people, verdict, folded),
                           on_ref=self._open_ref, on_listen=lambda: self._listen(result, chains, people),
                           on_listen_chain=lambda: self._listen_chain(result, chains, people),
-                          on_say=lambda x: self._say(result, x, chains))
+                          on_say=lambda x: self._say(result, x, chains),
+                          on_pane=lambda kind, hid=result.hadith_id: self._pane(kind, hid))
         card.setProperty("hadith_id", result.hadith_id)
         return card
+
+    def _pane(self, kind: str, hid: int) -> QWidget:
+        """A card's Chain, Years or Roads pane (gui.hadith_panes), with the links of the page."""
+        from isnady.gui import hadith_panes
+
+        if kind == "chain":
+            return hadith_panes.chain_pane(self._conn, hid, on_book=self.open_book.emit,
+                                           on_person=self.open_narrator.emit, on_find=self.find_narrator.emit,
+                                           on_tree=self.open_tree.emit)
+        if kind == "years":
+            return hadith_panes.years_pane(self._conn, hid, on_person=self.open_narrator.emit)
+        return hadith_panes.roads_pane(self._conn, hid, self)
 
     def _listen(self, result, chains, people) -> None:
         """A card's speaker: the Arabic first, then each translation shown, each in its language (gui/voice.py) —

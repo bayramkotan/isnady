@@ -460,8 +460,11 @@ def _add_each(conn, plans, ahead, data, core, build, same, imported, failed, cor
     from isnady.core import log
     from isnady.data.importers.base import ImportReport
 
-    for p, jobs in zip(plans, ahead):
+    from isnady.core import progress
+
+    for k, (p, jobs) in enumerate(zip(plans, ahead)):
         entry, book = p["entry"], p["book"]
+        progress.tick(k, len(plans))
         try:
             files = []
             for item, new, job in jobs:
@@ -485,5 +488,6 @@ def _add_each(conn, plans, ahead, data, core, build, same, imported, failed, cor
         except Exception as exc:  # noqa: BLE001 — this book from its files
             log.get("import").warning("packs: %s: %s", entry.book, exc)
             failed.append((p, str(exc)))
+    progress.tick(len(plans), len(plans))
     return imported, failed, core_added
 

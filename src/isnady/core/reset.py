@@ -36,16 +36,31 @@ def books(conn: sqlite3.Connection) -> int:
     from isnady.core import cache, search
     from isnady.data import db
 
-    n = conn.execute("SELECT COUNT(*) FROM sources").fetchone()[0]
+    from isnady.core import progress
+
+    # one source after another, so that a window's bar fills as they go (2026-12-18: "silerken bir progress bar"):
+    # the same database at the end as one DELETE of them all
+    ids = [r[0] for r in conn.execute("SELECT id FROM sources ORDER BY id")]
+    n = len(ids)
+    steps = n + 4
+    for i, sid in enumerate(ids):
+        progress.tick(i, steps)
+        with conn:
+            conn.execute("DELETE FROM sources WHERE id = ?", (sid,))
+    progress.tick(n, steps)
     with conn:
-        conn.execute("DELETE FROM sources")
+        conn.execute("DELETE FROM sources")              # any added meanwhile
         conn.execute("DELETE FROM persons")              # a narrator outlives his source (ON DELETE SET NULL)
+    progress.tick(n + 1, steps)
     db.cleanup(conn)
+    progress.tick(n + 2, steps)
     search.rebuild_index(conn)                           # the search index and its word list, now empty
+    progress.tick(n + 3, steps)
     try:
         conn.execute("VACUUM")
     except sqlite3.Error:
         pass
+    progress.tick(steps, steps)
     cache.clear()
     from isnady.core import log
 

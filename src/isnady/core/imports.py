@@ -177,12 +177,14 @@ def _ahead(request: ImportRequest) -> None:
 
 
 def _import_each(conn, requests, say, imported, failed) -> None:
+    from isnady.core import progress
     from isnady.data.fetch import ResourceError
 
     for i, (label, request) in enumerate(requests, 1):
         for _label, later in requests[i - 1: i + AHEAD]:
             _ahead(later)
         say(f"[{i}/{len(requests)}] {label}")
+        progress.tick(i - 1, len(requests))
         try:
             importer = get_importer(request.format_id)
             source = SourceInfo(location=request.location, name=request.name, license=request.license,
@@ -190,3 +192,4 @@ def _import_each(conn, requests, say, imported, failed) -> None:
             imported.append((label, importer.run(conn, source, request.options, progress=say)))
         except (ResourceError, KeyError, ValueError) as exc:
             failed.append((label, str(exc.args[0] if exc.args else exc)))
+    progress.tick(len(requests), len(requests))

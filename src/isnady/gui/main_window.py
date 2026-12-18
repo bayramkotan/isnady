@@ -137,6 +137,42 @@ class _BrokenPage(QWidget):
         return _Nothing()
 
 
+
+class _NavDelegate:
+    """The Books row of the sidebar with a small "+ Add books" under it while the library has books this computer
+    has not (2026-12-18: "Kitaplar kısmında az kitap (hepsi yüklü değilse) varsa hemen altında küçük bir ibare ve
+    ikon olsun … add books/kitap ekle"); a click on it opens File → Data Sources."""
+
+    EXTRA = 22
+
+
+def _nav_delegate(window):
+    from PySide6.QtCore import QRect
+    from PySide6.QtGui import QColor, QFont
+    from PySide6.QtWidgets import QStyledItemDelegate, QStyleOptionViewItem
+
+    class Delegate(QStyledItemDelegate):
+        def paint(self, painter, option, index) -> None:
+            text = window._add_books_text
+            if not text or index.row() != window._books_row():
+                super().paint(painter, option, index)
+                return
+            opt = QStyleOptionViewItem(option)
+            opt.rect = option.rect.adjusted(0, 0, 0, -_NavDelegate.EXTRA)
+            super().paint(painter, opt, index)
+            t = theme.current()
+            painter.save()
+            font = QFont(option.font)
+            font.setPointSizeF(max(7.5, font.pointSizeF() * 0.82))
+            painter.setFont(font)
+            painter.setPen(QColor(t.gold))
+            strip = window._add_books_rect(option.rect)
+            painter.drawText(QRect(strip), int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter), text)
+            painter.restore()
+
+    return Delegate(window.nav)
+
+
 class MainWindow(QMainWindow):
     language_switched = Signal()          # another interface language chosen: main.py builds the window again
 
@@ -193,6 +229,9 @@ class MainWindow(QMainWindow):
         self.nav.setObjectName("Nav")
         self.nav.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.nav.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self._add_books_text = ""
+        self.nav.setItemDelegate(_nav_delegate(self))
+        self.nav.viewport().setMouseTracking(True)       # the hand over "+ Add books" (eventFilter)
         side.addWidget(self.nav, 1)
 
         # shown only when the check at start finds another copy of isnady (see check_installation_later)
@@ -339,6 +378,7 @@ class MainWindow(QMainWindow):
         self.search_page.find_narrator.connect(self._find_narrator)
         self.search_page.wants_sources.connect(lambda: self._preferences("sources"))
         self.search_page.wants_languages.connect(lambda: self._preferences("books"))
+        self.search_page.wants_bookmarks.connect(lambda: self.nav.setCurrentRow(self._row("bookmarks")))
         self.search_page.wants_export.connect(lambda ref: self.export_dialog("hadith", refs=ref))
         self.search_page.wants_search_export.connect(
             lambda words, filters: self.export_dialog("search", query=words, search=filters))
@@ -383,6 +423,7 @@ class MainWindow(QMainWindow):
         self.nav.currentRowChanged.connect(self._section_shown)
         self.nav.setCurrentRow(0)
         QApplication.instance().installEventFilter(self)       # the mouse's back and forward buttons
+        QTimer.singleShot(1500, self.update_add_books)        # "+ Add books" under Books, when some are missing
 
         central = QWidget()
         row = QHBoxLayout(central)
@@ -554,7 +595,7 @@ class MainWindow(QMainWindow):
         for key in self._order:
             sign = theme.NAV_SIGNS.get(key, "") if theme.current().nav_signs else ""
             self.nav.addItem((sign + "   " if sign else "") + tr(labels[key]))
-            self.nav.item(self.nav.count() - 1).setSizeHint(QSize(0, 44 if sign else 38))
+            self.nav.item(self.nav.count() - 1).setSizeHint(QSize(0, self._nav_height(key, sign)))
             self.pages.addWidget(self._page_of[key])
         self.nav.blockSignals(False)
 
@@ -568,7 +609,54 @@ class MainWindow(QMainWindow):
                 continue
             sign = theme.NAV_SIGNS.get(key, "") if signs else ""
             item.setText((sign + "   " if sign else "") + tr(labels[key]))
-            item.setSizeHint(QSize(0, 44 if sign else 38))
+            item.setSizeHint(QSize(0, self._nav_height(key, sign)))
+
+    def _nav_height(self, key: str, sign: str) -> int:
+        return (44 if sign else 38) + (_NavDelegate.EXTRA if key == "books" and self._add_books_text else 0)
+
+    def _books_row(self) -> int:
+        order = getattr(self, "_order", [])
+        return order.index("books") if "books" in order else -1
+
+    def _add_books_rect(self, rect):
+        """Where "+ Add books" stands in the Books row: under its name, as far in as the name."""
+        from PySide6.QtCore import QRect
+
+        return QRect(rect.left() + 12 + 16 + (30 if theme.current().nav_signs else 0),
+                     rect.bottom() - _NavDelegate.EXTRA - 2, rect.width() - 60, _NavDelegate.EXTRA)
+
+    def update_add_books(self) -> None:
+        """How many books of the library are not on this computer: "+ Add books" under Books while there are."""
+        missing = 0
+        conn = self.search_page.connection()
+        if conn is not None:
+            try:
+                from isnady.core import catalog
+
+                have = {r[0] for r in conn.execute("SELECT key FROM sources")}
+                missing = sum(1 for e in catalog.builtin_entries()
+                              if e.kind != "quran" and e.source_key and e.source_key not in have)
+            except Exception:  # noqa: BLE001 — the repository not readable: nothing said
+                missing = 0
+        text = ("＋  " + tr("Add books") + f"  ({missing})") if missing else ""
+        self._missing_books = missing
+        if text == self._add_books_text:
+            return
+        self._add_books_text = text
+        row = self._books_row()
+        item = self.nav.item(row) if row >= 0 else None
+        if item is not None:
+            sign = theme.NAV_SIGNS.get("books", "") if theme.current().nav_signs else ""
+            item.setSizeHint(QSize(0, self._nav_height("books", sign)))
+        self.nav.viewport().update()
+
+    def _on_add_books(self, pos) -> bool:
+        if not self._add_books_text:
+            return False
+        item = self.nav.itemAt(pos)
+        if item is None or self.nav.row(item) != self._books_row():
+            return False
+        return self._add_books_rect(self.nav.visualItemRect(item)).adjusted(-8, 0, 0, 2).contains(pos)
 
     def apply_sidebar_order(self) -> None:
         """Preferences → Sidebar changed the order: the same page stays in view, the shortcuts follow the order."""
@@ -1010,6 +1098,24 @@ class MainWindow(QMainWindow):
         self._update_history_buttons()
 
     def eventFilter(self, obj, event) -> bool:  # noqa: N802 (Qt name)
+        if self._add_books_text and obj is self.nav.viewport():
+            kind = event.type()
+            if kind in (QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonRelease, QEvent.Type.MouseMove):
+                on = self._on_add_books(event.position().toPoint())
+                if kind == QEvent.Type.MouseMove:
+                    self.nav.viewport().setCursor(Qt.CursorShape.PointingHandCursor if on
+                                                  else Qt.CursorShape.ArrowCursor)
+                elif on:
+                    if kind == QEvent.Type.MouseButtonRelease and event.button() == Qt.MouseButton.LeftButton:
+                        QTimer.singleShot(0, lambda: self._preferences("sources"))
+                    return True
+            elif kind == QEvent.Type.ToolTip and self._on_add_books(event.pos()):
+                from PySide6.QtWidgets import QToolTip
+
+                QToolTip.showText(event.globalPos(), tr("{n} books of the library are not on this computer yet. "
+                                                        "Click to add them (File → Data Sources).",
+                                                        n=self._missing_books), self.nav)
+                return True
         if event.type() == QEvent.Type.MouseButtonPress and self.isActiveWindow():
             if event.button() == Qt.MouseButton.BackButton:
                 self._go_history(-1)
@@ -1310,6 +1416,8 @@ class MainWindow(QMainWindow):
         sources_page._LIVE_WORKERS.add(worker)
         worker.finished.connect(lambda w=worker: (sources_page._LIVE_WORKERS.discard(w), w.deleteLater()))
         worker.progress.connect(lambda m: self._import_label.setText(m))
+        self._import_bar.setRange(0, 0)
+        sources_page.follow(self._import_bar, worker)
         worker.done.connect(finished)
         worker.start()
 
@@ -1324,6 +1432,7 @@ class MainWindow(QMainWindow):
     def _data_imported(self) -> None:
         """A source was imported or removed from Data sources: bring every page up to date."""
         self.search_page._sync_with_database(force=True)
+        self.update_add_books()
         for key in self._lazy:
             self._refresh_or_later(key)
         if hasattr(self.sahifa_page, "warm"):          # counted again in the background, not when it is opened

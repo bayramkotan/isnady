@@ -423,6 +423,17 @@ class BooksPage(QWidget):
         status = _label(tr("Importing {title}…", title=name), "Lead")
         self.body_layout.addWidget(status)
         job.progress.connect(lambda m: status.setText(m))
+        from PySide6.QtWidgets import QProgressBar
+
+        from isnady.gui.sources_page import follow
+
+        bar = QProgressBar()                     # fills as it goes (2026-12-18: "yüklerken … bir progress bar")
+        bar.setRange(0, 0)
+        bar.setMaximumHeight(10)
+        bar.setMaximumWidth(520)
+        bar.setTextVisible(False)
+        self.body_layout.addWidget(bar)
+        follow(bar, job)
         job.done.connect(lambda ok, msg, key=entry.book: self._imported_waiting(ok, msg, key))
         self._import_job = job
         job.start()

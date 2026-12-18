@@ -3,6 +3,32 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.34] — 2026-12-18
+
+- **A hadith's card with its Chain, Years and Roads, as on the phone (2026-12-18: "isnady desktop da neden mobil (ki
+  orada yollar, yıllar, zincir çok güzel) deki gibi yapmadın").** Each card of Search and of the reader has four
+  panes: Text (the card as it was), Chain, Years and Roads, each drawn when first opened (gui/hadith_panes.py):
+  - **Chain:** the thread from the Prophet ﷺ down to the book (or the book at the top, ⇅): each narrator with his
+    critic's verdict, rank, tabaqa and death, the word of each road, who gave the hadith to whom, and how often the
+    two meet in the chains of the books ("met in 312 chains"); the same thread as the Isnad Chains page, which now
+    says the meetings too;
+  - **Years:** the chain laid on the years, each narrator at the year he died, the years between each two over the
+    line, a death not known set between the two around it and marked ~; a click opens the narrator;
+  - **Roads:** the strength of its roads in full (0.8.33), the number of its roads and where the chains of its
+    narrations meet.
+- **A bar that fills (2026-12-18: "yüklerken silerken bir progress bar çıksa harika olur").** Settings → Reset deletes
+  the books in a thread of its own, source by source, with a bar and "12 of 50": the window no longer stops answering
+  ("Tercihler (Not Responding)"). Adding books fills the bar of Data Sources, of the foot of the window and of a book
+  imported from the shelf, book by book and part by part of the search index (core/progress.py: ticks heard only
+  where a window watches; what iy prints is unchanged).
+- **Favourites on the start page (2026-12-18: "Ana ekranda Favorites olsun").** The hadith starred, the latest first,
+  as small cards under the examples of Search, as the phone keeps them; a click reads the hadith in its book, All
+  opens Bookmarks; starring or unstarring one draws them again.
+- **"+ Add books" under Books (2026-12-18: "Kitaplar kısmında az kitap (hepsi yüklü değilse) varsa hemen altında küçük
+  bir ibare ve ikon olsun").** While the library has books this computer has not, a small line under Books in the
+  sidebar says how many and opens File → Data Sources.
+- 22 new words in the 15 languages.
+
 ## [0.8.33] — 2026-12-18
 
 - **The strength of a hadith's roads (2026-12-18: "bu hadisin doğruluğunu bu grafik üzerinden en bilimsel nasıl

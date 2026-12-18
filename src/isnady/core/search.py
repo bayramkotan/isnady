@@ -157,12 +157,15 @@ def _ensure_index(conn: sqlite3.Connection, progress: Callable[[str], None] | No
     parts = max(1, -(-len(ids) // _BATCH))
     from collections import Counter
 
+    from isnady.core import progress
+
     counts: Counter = Counter()
     added = 0
     try:
         for part, start in enumerate(range(0, len(ids), _BATCH), 1):
             if bulk and parts > 1:
                 say(head + tr(" ({n} of {parts})", n=part, parts=parts))
+                progress.tick(part - 1, parts)
             chunk = ids[start:start + _BATCH]
             rows = conn.execute(f"SELECT id, text FROM texts WHERE id IN ({','.join('?' * len(chunk))})",
                                 chunk).fetchall()
@@ -175,6 +178,8 @@ def _ensure_index(conn: sqlite3.Connection, progress: Callable[[str], None] | No
             if part % 20 == 0 or part == parts:
                 conn.commit()
             added += len(rows)
+        if bulk and parts > 1:
+            progress.tick(parts, parts)
         if bulk:
             conn.execute("INSERT INTO texts_fts (texts_fts) VALUES ('optimize')")
             conn.commit()

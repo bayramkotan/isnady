@@ -50,12 +50,20 @@ _LIVE_WORKERS: set = set()
 class Worker(QThread):
     progress = Signal(str)
     done = Signal(bool, str)
+    ticked = Signal(int, int)      # how far the work is (core.progress): done of total — a bar that fills
+
 
     def __init__(self, action: str, entry: catalog.Entry | None, languages=None, auth=None) -> None:
         super().__init__()
         self.action, self.entry, self.languages, self.auth = action, entry, languages, auth
 
     def run(self) -> None:
+        from isnady.core import progress
+
+        with progress.watch(self.ticked.emit):
+            self._run()
+
+    def _run(self) -> None:
         if self.action == "ready_download":               # DB-READY: isnady-data's ready database (self.languages)
             self._ready_download()
             return
@@ -133,6 +141,8 @@ class Worker(QThread):
             if mb == shown[0]:
                 return
             shown[0] = mb
+            if total:
+                self.ticked.emit(mb, max(1, ready.megabytes(total)))
             self.progress.emit(tr("Downloading the ready database… {done:,} of {total:,} MB", done=mb,
                                   total=ready.megabytes(total)) if total else
                                tr("Downloading the ready database… {done:,} MB", done=mb))
@@ -148,6 +158,20 @@ class Worker(QThread):
         self.done.emit(True, tr("The ready database is downloaded: {books} books, {hadith:,} hadith. It takes the place "
                                 "of your database at the next start of isnady.", books=info["books"],
                                 hadith=info["hadith"]))
+
+
+def follow(bar: QProgressBar, worker: "Worker") -> None:
+    """The bar fills as the worker ticks (books added, parts of the index, megabytes); between two counted stretches
+    of work it only moves (busy)."""
+    def ticked(done: int, total: int) -> None:
+        if done >= total:
+            bar.setRange(0, 0)
+        else:
+            if bar.maximum() != total:
+                bar.setRange(0, total)
+            bar.setValue(done)
+    worker.ticked.connect(ticked)
+    worker.done.connect(lambda *_a: bar.setRange(0, 0))
 
 
 def ready_offer_text(info: dict) -> str:
@@ -305,7 +329,7 @@ class SourcesPage(QWidget):
         self.status.setWordWrap(True)
         self.bar = QProgressBar()
         self.bar.setRange(0, 0)
-        self.bar.setMaximumHeight(6)
+        self.bar.setMaximumHeight(10)
         self.bar.setTextVisible(False)
         self.bar.hide()
         self._filled = False
@@ -951,6 +975,8 @@ class SourcesPage(QWidget):
         self.status.setText(first_message)
         self._set_busy(True)
         worker.progress.connect(self.status.setText)
+        self.bar.setRange(0, 0)
+        follow(self.bar, worker)
         worker.done.connect(self._finished)
         worker.start()
 
