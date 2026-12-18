@@ -8,6 +8,7 @@ gösterilirse mükemmel olur."
     python tools/build_learn_figures.py --data PATH/isnady.db   # count the examples again from a full database
     python tools/build_learn_figures.py                          # write the SVGs from figures/data.json
     python tools/build_learn_figures.py --check                  # exit 1 when a written SVG is not what it would be
+    python tools/build_learn_figures.py --mobile ../isnady-mobile  # the phone's eight, 440 wide (--check too)
 
 The numbers are counted by isnady's own core (strength, turuq, narrators) on a database with every book imported and
 kept in src/isnady/assets/learn/figures/data.json, so the figures are drawn without a database and the same on every
@@ -343,6 +344,15 @@ class Svg:
 
     def head(self, title, note=None) -> float:
         x, anchor = (W - 28, "end") if self.lang == "ar" else (28, "start")
+        if narrow():                          # the phone (isnady-mobile): smaller, and wrapped
+            y = 34
+            for line in wrap(title, int((W - 56) / 8.6)):
+                self.text(x, y, line, 16, anchor=anchor, weight=700)
+                y += 21
+            for line in wrap(note or "", int((W - 56) / 6.2)):
+                self.text(x, y + 2, line, 12, self.th["muted"], anchor)
+                y += 17
+            return y + 16
         self.text(x, 40, title, 19, anchor=anchor, weight=700)
         if note:
             self.text(x, 64, note, 12.5, self.th["muted"], anchor)
@@ -354,6 +364,21 @@ class Svg:
         body = "\n".join(self.out)
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}">\n'
                 f'<rect width="{W}" height="{h}" rx="14" fill="{self.th["bg"]}"/>\n{body}\n</svg>\n')
+
+
+def narrow() -> bool:
+    """Drawing for the phone (W 440, `--mobile`): the same figures laid out in one column."""
+    return W < 600
+
+
+def wrap(text: str, width: int) -> list[str]:
+    lines: list[str] = []
+    for word in text.split():
+        if lines and len(lines[-1]) + 1 + len(word) <= width:
+            lines[-1] += " " + word
+        else:
+            lines.append(word)
+    return lines
 
 
 def level(p: int) -> int:
@@ -622,6 +647,8 @@ def fig_range(d: dict, th: dict, lang: str) -> str:
 def fig_scale(d: dict, th: dict, lang: str) -> str:
     g = Svg(th, lang)
     y = g.head(tx("sc_title", lang), tx("sc_note", lang))
+    if narrow():
+        return scale_narrow(g, d, y)
     x0, x1 = 230, W - 40
     sp = lambda v: x0 + (x1 - x0) * v / 100  # noqa: E731
     rows = d["weighed"]
@@ -650,6 +677,8 @@ def fig_chain(h: dict, th: dict, lang: str) -> str:
     while at is not None:
         chain.append(nodes[at])
         at = kids.get(at)
+    if narrow():
+        return chain_narrow(Svg(th, lang), h, chain)
     bw, lh, cx = 250, 50, 28 + 125
     x0, x1 = 330, W - 70
     sp = lambda v: x0 + (x1 - x0) * v / 100  # noqa: E731
@@ -689,6 +718,68 @@ def fig_chain(h: dict, th: dict, lang: str) -> str:
     for i, s in enumerate(notes):
         g.text(28, yy + 34 + i * 18, s, 11.5, th["muted"])
     return g.done(yy + 34 + len(notes) * 18 + 4)
+
+
+def scale_narrow(g: Svg, d: dict, y: float) -> str:
+    th, lang = g.th, g.lang
+    x0, x1 = 28, W - 28
+    sp = lambda v: x0 + (x1 - x0) * v / 100  # noqa: E731
+    rows = d["weighed"]
+    bands(g, x0, x1, y - 4, y + len(rows) * 62 + 10, True, lang)
+    for i, h in enumerate(rows):
+        yy = y + 30 + i * 62
+        col = th["lv"][word_level(h["percent"])]
+        g.text(x0 + 4, yy, f"{h['book'][lang]} {h['number']}", 12.5, weight=700)
+        g.text(x0 + 4, yy + 16, f"{tx(KIND_WORD[h['word']], lang)} · {pc(h['percent'], lang)} ({h['low']}–{h['high']})",
+               11.5, col, weight=700)
+        g.rect(sp(h["low"]), yy + 26, sp(h["high"]) - sp(h["low"]), 7, col, rx=3.5, opacity=0.45)
+        g.circle(sp(h["percent"]), yy + 29.5, 7, col, th["bg"])
+    axis(g, x0, x1, y + len(rows) * 62 + 12, lang)
+    return g.done(y + len(rows) * 62 + 50)
+
+
+def chain_narrow(g: Svg, h: dict, chain: list) -> str:
+    """One road on the phone: each narrator full width, under him what reaches below him (R so far)."""
+    th, lang = g.th, g.lang
+    y = g.head(f"{h['book'][lang]} {h['number']}: {tx(KIND_WORD[h['word']], lang)} {pc(h['percent'], lang)} "
+               f"({h['low']}–{h['high']})", tx("ch_r", lang))
+    x0, x1, lh = 28, W - 28, 62
+    run = 1.0
+    for i, n in enumerate(chain):
+        yy = y + i * lh
+        if i:
+            g.line(W / 2, yy - lh + 34, W / 2, yy, th["line"], 2.5)
+        if n["kind"] == "prophet":
+            g.rect(x0, yy, x1 - x0, 34, th["gold"], rx=10)
+            g.text(W / 2, yy + 22, tx("prophet", lang), 13, th["on"], "middle", 700)
+            continue
+        if n["kind"] == "book":
+            g.rect(x0, yy, x1 - x0, 34, th["book"], rx=10, stroke=th["line"])
+            g.text(W / 2, yy + 22, book_label(n, lang), 12.5, th["ink"], "middle", 700)
+        else:
+            col = th["lv"][level(n["percent"])]
+            if n["known"]:
+                g.rect(x0, yy, x1 - x0, 34, col, rx=10)
+                ink = th["on"]
+            else:
+                g.rect(x0, yy, x1 - x0, 34, th["bg"], rx=10, stroke=col, dash=True, sw=2)
+                ink = col
+            g.text(x0 + 10, yy + 22, pc(n["percent"], lang), 12, ink, "start", 700)
+            g.text(x1 - 10, yy + 23, short(n["label"], 30), 14, ink, "end", 700, arabic=True)
+            run *= n["r"]
+        p = int(run * 100 + 0.5)
+        col = th["lv"][word_level(p)]
+        g.rect(x0, yy + 40, x1 - x0 - 48, 6, th["soft"], rx=3)
+        g.rect(x0, yy + 40, (x1 - x0 - 48) * p / 100, 6, col, rx=3)
+        g.text(x1, yy + 47, pc(p, lang), 11, col, "end", 700)
+    yy = y + len(chain) * lh
+    notes = [tx("tr_unknown", lang)] if any(not n["known"] for n in chain if n["kind"] in ("narrator", "unread")) else []
+    out = 0
+    for s in notes:
+        for line in wrap(s, int((W - 56) / 6)):
+            g.text(28, yy + 6 + out * 16, line, 11, th["muted"])
+            out += 1
+    return g.done(yy + 6 + out * 16 + 8)
 
 
 def fig_tree(h: dict, th: dict, lang: str) -> str:
@@ -784,10 +875,10 @@ def fig_counted(c: dict, th: dict, lang: str) -> str:
         rows.append(names)
     below = rows.pop() if len(rows) > depth else []
     fewest = min(len(r) for r in rows)
-    lab = 110
-    x0, x1 = 28 + lab, W - 60
+    lab = 0 if narrow() else 110
+    x0, x1 = (20, W - 20) if narrow() else (28 + lab, W - 60)
     pos: dict = {}
-    rh = 86
+    rh = 96 if narrow() else 86
     top = y + 50
     cx = (x0 + x1) / 2
     g.rect(cx - 70, y, 140, 34, th["gold"], rx=10)
@@ -824,12 +915,16 @@ def fig_counted(c: dict, th: dict, lang: str) -> str:
     for k, names in enumerate(rows):
         yy = top + k * rh
         alone = len(names) == fewest
-        g.rect(20, yy - 6, W - 40, 48, th["lv"][word_level(100 if len(names) > 2 else 80 if len(names) == 2 else 60)],
-               rx=10, opacity=0.10 if alone else 0.04)
-        g.text(28, yy + 16, tx("tq_place", lang, n=k + 1), 12, th["muted"])
-        g.text(28, yy + 33, f"× {len(names)}", 14, th["ink"], weight=700)
+        band = th["lv"][word_level(100 if len(names) > 2 else 80 if len(names) == 2 else 60)]
+        if narrow():
+            g.rect(12, yy - 26, W - 24, 70, band, rx=10, opacity=0.10 if alone else 0.04)
+            g.text(20, yy - 9, f"{tx('tq_place', lang, n=k + 1)} · × {len(names)}", 11.5, th["muted"], weight=700)
+        else:
+            g.rect(20, yy - 6, W - 40, 48, band, rx=10, opacity=0.10 if alone else 0.04)
+            g.text(28, yy + 16, tx("tq_place", lang, n=k + 1), 12, th["muted"])
+            g.text(28, yy + 33, f"× {len(names)}", 14, th["ink"], weight=700)
         step = (x1 - x0) / len(names)
-        bw = min(step - 10, 210)
+        bw = min(step - (6 if narrow() else 10), 210)
         for nm in names:
             x, _ = pos[(k, nm)]
             g.rect(x - bw / 2, yy, bw, 36, th["brand"], rx=10)
@@ -842,7 +937,8 @@ def fig_counted(c: dict, th: dict, lang: str) -> str:
             x = x0 + step * (i + 0.5)
             g.rect(x - bw / 2, yy - 10, bw, 30, th["bg"], rx=9, stroke=th["line"], dash=True)
             g.text(x, yy + 10, short(nm, int((bw - 10) / 7)), 12, th["muted"], "middle", 400, arabic=True)
-        g.text(28, yy + 10, tx("tq_below", lang), 11, th["muted"])
+        if not narrow():
+            g.text(28, yy + 10, tx("tq_below", lang), 11, th["muted"])
         yy += 46
     g.text(W / 2, yy + 4, tx("tq_fewest", lang, n=fewest, k=tx(kind, lang)), 15, th["brand"], "middle", 700)
     g.text(W / 2, yy + 24, f"{num(c['chains'], lang)} {tx('chains', lang)}", 12, th["muted"], "middle")
@@ -884,8 +980,36 @@ def site_json() -> str:
                       ensure_ascii=False, indent=1) + "\n"
 
 
+MOBILE = ("scale", "tree_strong", "tree_good", "tree_weak", "tree_very_weak", "gharib", "aziz", "mashhur")
+
+
+def render_mobile() -> dict[str, str]:
+    """The phone's figures (isnady-mobile, the plain Learn: ⛔ desktop in full, the phone simple): the four words, the
+    four trees and the three counts, 440 wide."""
+    global W
+    d = json.loads(DATA.read_text(encoding="utf-8"))
+    wide, W = W, 440
+    try:
+        return {f"{theme}/{lang}/{fid}.svg": FIGURES[fid](d, th, lang)
+                for theme, th in THEMES.items() for lang in LANGS for fid in MOBILE}
+    finally:
+        W = wide
+
+
 def main() -> int:
     args = sys.argv[1:]
+    if "--mobile" in args:                   # python tools/build_learn_figures.py --mobile ../isnady-mobile [--check]
+        base = Path(args[args.index("--mobile") + 1]) / "ui" / "img" / "learn"
+        bad = 0
+        for rel, text in render_mobile().items():
+            p = base / rel
+            if "--check" in args:
+                bad += not p.exists() or p.read_text(encoding="utf-8") != text
+            else:
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text, encoding="utf-8", newline="\n")
+        print(f"{bad} phone figures not in step" if bad else f"the phone figures: {base}")
+        return 1 if bad else 0
     if "--data" in args:
         db = args[args.index("--data") + 1]
         FIG.mkdir(parents=True, exist_ok=True)
