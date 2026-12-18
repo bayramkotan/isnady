@@ -442,6 +442,13 @@ class IsnadPage(QWidget):
         if roads["mutawatir"] or roads["kind"]:
             self.body_layout.addSpacing(14)
             self.body_layout.addWidget(self._turuq_card(roads))
+        # 0.8.33: the strength of its roads on its isnad tree (core.strength), in full
+        from isnady.gui import strength_card
+
+        found_card = strength_card.card(self.conn, hid)
+        if found_card is not None:
+            self.body_layout.addSpacing(14)
+            self.body_layout.addWidget(found_card)
         self.body_layout.addStretch(1)
         self.scroll.verticalScrollBar().setValue(0)
 

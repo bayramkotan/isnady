@@ -30,8 +30,10 @@ def _chain(conn: sqlite3.Connection, hadith_id: int) -> tuple[list[tuple[int | N
 
 
 def build(conn: sqlite3.Connection, hadith_id: int) -> dict:
-    """{method, narrations, nodes: [{id, parent, label, kind, chains, depth, x}], width, height} — the trie of the
-    chains from the top; kind "prophet", "narrator" (identified), "unread" (not identified) or "book" (a leaf)."""
+    """{method, narrations, nodes: [{id, parent, label, kind, chains, depth, x, person}], width, height} — the trie of
+    the chains from the top; kind "prophet", "narrator" (identified), "unread" (not identified) or "book" (a leaf);
+    person: the narrator's id (core.strength reads his verdict), None for the others; a book has its hadith's id
+    (hadith)."""
     from isnady.core import common_link, takhrij, titles
 
     here = conn.execute("SELECT c.key, c.name, h.number FROM hadiths h JOIN collections c ON c.id = h.collection_id "
@@ -45,13 +47,13 @@ def build(conn: sqlite3.Connection, hadith_id: int) -> dict:
     children: dict[int, list[int]] = {}
     index: dict[tuple[int, str], int] = {}          # (parent, key) → node
 
-    def child(parent: int, key: str, label: str, kind: str, depth: int) -> int:
+    def child(parent: int, key: str, label: str, kind: str, depth: int, person: int | None = None) -> int:
         found = index.get((parent, key))
         if found is not None:
             nodes[found]["chains"] += 1
             return found
         nodes.append({"id": len(nodes), "parent": parent, "label": label, "kind": kind, "chains": 1, "depth": depth,
-                      "x": 0})
+                      "x": 0, "person": person, "hadith": None})
         index[(parent, key)] = len(nodes) - 1
         children.setdefault(parent, []).append(len(nodes) - 1)
         return len(nodes) - 1
@@ -71,11 +73,11 @@ def build(conn: sqlite3.Connection, hadith_id: int) -> dict:
             if pid is not None:
                 if pid not in names:
                     names[pid] = common_link._name(conn, pid) or raw
-                at = child(at, f"p{pid}", names[pid], "narrator", depth)
+                at = child(at, f"p{pid}", names[pid], "narrator", depth, pid)
             else:
                 at = child(at, f"r{k}:{pos}", raw, "unread", depth)
             depth += 1
-        child(at, f"b{k}", f"{book_name} {number}", "book", depth)
+        nodes[child(at, f"b{k}", f"{book_name} {number}", "book", depth)]["hadith"] = hid
     # leaves left to right in the order they were met; a knot over the middle of its first and last leaf
     leaf = 0
 

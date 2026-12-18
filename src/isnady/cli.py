@@ -2112,6 +2112,63 @@ def cmd_common_link(args) -> int:
     return 0
 
 
+def strength_lines(conn, found: dict, title: str) -> list[str]:
+    """The words iy strength prints (core.strength), the same in iy-rs."""
+    nodes = {n["id"]: n for n in found["nodes"]}
+    out = [f"{title} — the strength of its roads ({found['method']}: a model of the chains, not a verdict)"]
+    out.append(f"{found['narrations']} narration(s); {found['unknown']} narrator(s) without a verdict of their own "
+               "stand as the narrators of their book")
+    out.append(f"Estimate: {found['percent']}% (range {found['low']}%–{found['high']}%) — {found['word']}"
+               + (", uncertain" if found["uncertain"] else ""))
+    if found["trunk"] and found["ceiling"] < 100:
+        out.append("Trunk: " + " ← ".join(nodes[k]["label"] for k in found["trunk"])
+                   + f" — no number of roads makes it stronger than {found['ceiling']}%")
+    out.append("Roads:")
+    for r in found["roads"]:
+        weak = nodes.get(r["weakest"])
+        out.append(f"  {r['book']}: {r['percent']}%"
+                   + (f" — weakest: {weak['label']} ({weak['percent']}%)" if weak else "")
+                   + (" — cut short: the narrators dropped count as one unknown man" if r["cut"] else ""))
+    if found["decisive"]:
+        out.append("Decisive narrators (the result with each at the foot and at the top of his range):")
+        for d in found["decisive"]:
+            out.append(f"  {nodes[d['knot']]['label']}: {d['low']}%–{d['high']}%")
+    for key, p in found["priors"].items():
+        out.append(f"Book: {key} — its identified narrators {p['r']}% ({p['low']}%–{p['high']}%), {p['links']} links")
+    return out
+
+
+def cmd_strength(args) -> int:
+    """iy strength BOOK NUMBER [--json] (0.8.33): how likely the words reached the books from the Prophet ﷺ through at
+    least one road of the hadith's tree (core.strength) — a model of the chains, not a verdict."""
+    import json
+
+    from isnady.core import strength
+
+    conn = _connect()
+    hid = core_isnad.hadith_id(conn, args.book, args.number)
+    if hid is None:
+        _no_number(conn, args.book, args.number)
+        conn.close()
+        return 1
+    core_isnad.ensure_isnads(conn)
+    core_narrators.link_narrators(conn)
+    found = strength.analyse(conn, hid)
+    if not found["reaches"]:
+        conn.close()
+        print("No road of this hadith reaches the Prophet ﷺ: the strength is computed for the roads that do.")
+        return 1
+    if args.json:
+        conn.close()
+        order = ("method", "reaches", "narrations", "percent", "low", "high", "word", "uncertain", "trunk", "ceiling",
+                 "roads", "decisive", "unknown", "priors", "nodes")
+        print(json.dumps({k: found[k] for k in order}, ensure_ascii=False, indent=1))
+        return 0
+    print("\n".join(strength_lines(conn, found, f"{args.book} {args.number}")))
+    conn.close()
+    return 0
+
+
 def cmd_isnad_tree(args) -> int:
     """iy isnad-tree BOOK NUMBER [-o FILE] (0.8.9): the chains of a hadith's narrations as one tree, as SVG."""
     from isnady.core import isnad_tree
@@ -3036,6 +3093,12 @@ def build_parser() -> argparse.ArgumentParser:
     it.add_argument("number")
     it.add_argument("-o", "--output", help="write the SVG to this file (without it, to the screen)")
     it.set_defaults(func=cmd_isnad_tree)
+    sg = sub.add_parser("strength", help="how likely the words reached the books from the Prophet through at least one "
+                                         "road of the hadith's isnad tree: a model of the chains, not a verdict")
+    sg.add_argument("book")
+    sg.add_argument("number")
+    sg.add_argument("--json", action="store_true", help="the figures as JSON")
+    sg.set_defaults(func=cmd_strength)
     cp = sub.add_parser("compare", help="two books side by side: their hadith, chains, identified links, narrators, "
                                         "and the narrators they share")
     cp.add_argument("a")
