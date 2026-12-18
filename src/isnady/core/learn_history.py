@@ -80,6 +80,29 @@ def diagram(diagram_id: str) -> dict | None:
     return diagrams().get(diagram_id)
 
 
+def figures() -> dict:
+    """The figures of the articles (0.8.35, "How isnady weighs a hadith"): {id: title in each language}; a section
+    shows one by its block "figure:<id>", drawn from assets/learn/figures/<light|dark>/<ar|tr|en>/<id>.svg
+    (tools/build_learn_figures.py)."""
+    return _data().get("figures", {})
+
+
+def figure_title(figure_id: str, lang: str) -> str:
+    return say(figures().get(figure_id, {}), lang) or figure_id
+
+
+def figure_path(figure_id: str, lang: str, dark: bool):
+    """The SVG of a figure in a language (English where it has none) and a theme, or None."""
+    from importlib import resources
+
+    base = resources.files("isnady") / "assets" / "learn" / "figures" / ("dark" if dark else "light")
+    for code in (lang, "en"):
+        p = base / code / f"{figure_id}.svg"
+        if p.is_file():
+            return p
+    return None
+
+
 def diagram_lines(diagram_id: str, lang: str, width: int = 100) -> list[str]:
     """A diagram as lines of text (`iy learn`; isnady-rs prints the same, word for word): a tree indented, a flow as
     numbered steps with what happens when a step fails, the lanes period by period, the chains with their breaks."""
@@ -312,7 +335,7 @@ def block(conn, kind: str, lang: str) -> list[tuple[str, str, str]]:
     """A block of live numbers as rows (label, value, note) in a language; [] when nothing is imported."""
     L = lambda k: label(k, lang)  # noqa: E731
     rows: list[tuple[str, str, str]] = []
-    if kind.startswith("diagram:"):                 # drawn, not counted (diagram_lines, gui.learn_diagram)
+    if kind.startswith(("diagram:", "figure:")):    # drawn, not counted (diagram_lines, gui.learn_diagram, figures)
         return rows
     if kind == "timeline":
         for e in timeline():

@@ -1,0 +1,903 @@
+{
+ "about": "Counted by tools/build_learn_figures.py --data from a database with every book imported.",
+ "ident": {
+  "steps": [
+   17,
+   6,
+   6,
+   1
+  ],
+  "seen": 78,
+  "others": 0
+ },
+ "meet": {
+  "name": "نافع أبو عبد الله المدني",
+  "teachers": [
+   [
+    "عبد الله بن عمر",
+    4226
+   ]
+  ],
+  "students": [
+   [
+    "موسى بن عقبة",
+    234
+   ],
+   [
+    "عبيد الله بن عمر",
+    196
+   ],
+   [
+    "مالك بن أنس بن مالك",
+    160
+   ],
+   [
+    "عبد الملك بن عبد العزيز",
+    123
+   ],
+   [
+    "إسماعيل بن أمية بن عمرو",
+    52
+   ],
+   [
+    "محمد بن إسحاق بن يسار",
+    42
+   ]
+  ]
+ },
+ "priors": [
+  {
+   "book": {
+    "ar": "صحيح البخاري",
+    "tr": "Sahîh-i Buhârî",
+    "en": "Sahih al-Bukhari"
+   },
+   "r": 98,
+   "low": 97,
+   "high": 100,
+   "links": 16454,
+   "shia": false
+  },
+  {
+   "book": {
+    "ar": "صحيح مسلم",
+    "tr": "Sahîh-i Müslim",
+    "en": "Sahih Muslim"
+   },
+   "r": 98,
+   "low": 93,
+   "high": 100,
+   "links": 35307,
+   "shia": false
+  },
+  {
+   "book": {
+    "ar": "موطأ مالك",
+    "tr": "Muvatta'",
+    "en": "Muwatta Malik"
+   },
+   "r": 98,
+   "low": 97,
+   "high": 100,
+   "links": 1435,
+   "shia": false
+  },
+  {
+   "book": {
+    "ar": "سنن النسائي",
+    "tr": "Sünen-i Nesâî",
+    "en": "Sunan al-Nasa'i"
+   },
+   "r": 97,
+   "low": 93,
+   "high": 100,
+   "links": 15044,
+   "shia": false
+  },
+  {
+   "book": {
+    "ar": "سنن أبي داود",
+    "tr": "Sünen-i Ebû Dâvûd",
+    "en": "Sunan Abi Dawud"
+   },
+   "r": 97,
+   "low": 86,
+   "high": 100,
+   "links": 16123,
+   "shia": false
+  },
+  {
+   "book": {
+    "ar": "مسند أحمد بن حنبل",
+    "tr": "Müsned-i Ahmed b. Hanbel",
+    "en": "Musnad Ahmad ibn Hanbal"
+   },
+   "r": 96,
+   "low": 86,
+   "high": 100,
+   "links": 43072,
+   "shia": false
+  },
+  {
+   "book": {
+    "ar": "جامع الترمذي",
+    "tr": "Sünen-i Tirmizî",
+    "en": "Jami' al-Tirmidhi"
+   },
+   "r": 96,
+   "low": 86,
+   "high": 100,
+   "links": 13272,
+   "shia": false
+  },
+  {
+   "book": {
+    "ar": "سنن ابن ماجه",
+    "tr": "Sünen-i İbn Mâce",
+    "en": "Sunan Ibn Majah"
+   },
+   "r": 95,
+   "low": 86,
+   "high": 100,
+   "links": 15451,
+   "shia": false
+  },
+  {
+   "book": {
+    "ar": "الاستبصار",
+    "tr": "al-Istibsar",
+    "en": "al-Istibsar"
+   },
+   "r": 97,
+   "low": 90,
+   "high": 100,
+   "links": 18449,
+   "shia": true
+  },
+  {
+   "book": {
+    "ar": "تهذيب الأحكام",
+    "tr": "Tahdhib al-Ahkam",
+    "en": "Tahdhib al-Ahkam"
+   },
+   "r": 97,
+   "low": 90,
+   "high": 100,
+   "links": 41076,
+   "shia": true
+  },
+  {
+   "book": {
+    "ar": "من لا يحضره الفقيه",
+    "tr": "Man La Yahduruhu al-Faqih",
+    "en": "Man La Yahduruhu al-Faqih"
+   },
+   "r": 96,
+   "low": 90,
+   "high": 100,
+   "links": 8859,
+   "shia": true
+  },
+  {
+   "book": {
+    "ar": "الكافي",
+    "tr": "el-Kâfî",
+    "en": "al-Kafi"
+   },
+   "r": 94,
+   "low": 40,
+   "high": 100,
+   "links": 27756,
+   "shia": true
+  }
+ ],
+ "weighed": [
+  {
+   "book": {
+    "ar": "صحيح البخاري",
+    "tr": "Sahîh-i Buhârî",
+    "en": "Sahih al-Bukhari"
+   },
+   "number": "2333",
+   "percent": 98,
+   "low": 96,
+   "high": 100,
+   "word": "Strong",
+   "uncertain": false,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": -1,
+     "kind": "prophet",
+     "percent": 100,
+     "r": 1.0,
+     "known": true,
+     "cut": false,
+     "rank": null,
+     "label": ""
+    },
+    {
+     "id": 1,
+     "parent": 0,
+     "kind": "narrator",
+     "percent": 100,
+     "r": 0.995,
+     "known": true,
+     "cut": false,
+     "rank": 1,
+     "label": "عبد الله بن عمر"
+    },
+    {
+     "id": 2,
+     "parent": 1,
+     "kind": "narrator",
+     "percent": 99,
+     "r": 0.99,
+     "known": true,
+     "cut": false,
+     "rank": 2,
+     "label": "نافع أبو عبد الله المدني"
+    },
+    {
+     "id": 3,
+     "parent": 2,
+     "kind": "narrator",
+     "percent": 99,
+     "r": 0.99,
+     "known": true,
+     "cut": false,
+     "rank": 2,
+     "label": "موسى بن عقبة"
+    },
+    {
+     "id": 4,
+     "parent": 3,
+     "kind": "narrator",
+     "percent": 99,
+     "r": 0.985,
+     "known": true,
+     "cut": false,
+     "rank": 3,
+     "label": "أنس بن عياض بن ضمرة"
+    },
+    {
+     "id": 5,
+     "parent": 4,
+     "kind": "narrator",
+     "percent": 96,
+     "r": 0.96,
+     "known": true,
+     "cut": false,
+     "rank": 4,
+     "label": "إبراهيم بن المنذر بن عبد"
+    },
+    {
+     "id": 6,
+     "parent": 5,
+     "kind": "book",
+     "percent": 100,
+     "r": 1.0,
+     "known": true,
+     "cut": false,
+     "rank": null,
+     "label": "",
+     "book": {
+      "ar": "صحيح البخاري",
+      "tr": "Sahîh-i Buhârî",
+      "en": "Sahih al-Bukhari"
+     },
+     "number": "2333"
+    },
+    {
+     "id": 7,
+     "parent": 2,
+     "kind": "narrator",
+     "percent": 99,
+     "r": 0.985,
+     "known": true,
+     "cut": false,
+     "rank": 3,
+     "label": "إسماعيل بن إبراهيم بن عقبة"
+    },
+    {
+     "id": 8,
+     "parent": 7,
+     "kind": "narrator",
+     "percent": 99,
+     "r": 0.99,
+     "known": true,
+     "cut": false,
+     "rank": 2,
+     "label": "سعيد بن الحكم بن محمد"
+    },
+    {
+     "id": 9,
+     "parent": 8,
+     "kind": "book",
+     "percent": 100,
+     "r": 1.0,
+     "known": true,
+     "cut": false,
+     "rank": null,
+     "label": "",
+     "book": {
+      "ar": "صحيح البخاري",
+      "tr": "Sahîh-i Buhârî",
+      "en": "Sahih al-Bukhari"
+     },
+     "number": "5974"
+    }
+   ],
+   "roads": [
+    92,
+    96
+   ],
+   "decisive": [
+    {
+     "name": "نافع أبو عبد الله المدني",
+     "low": 97,
+     "high": 99
+    },
+    {
+     "name": "عبد الله بن عمر",
+     "low": 98,
+     "high": 99
+    }
+   ]
+  },
+  {
+   "book": {
+    "ar": "جامع الترمذي",
+    "tr": "Sünen-i Tirmizî",
+    "en": "Jami' al-Tirmidhi"
+   },
+   "number": "85",
+   "percent": 89,
+   "low": 81,
+   "high": 95,
+   "word": "Good",
+   "uncertain": false,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": -1,
+     "kind": "prophet",
+     "percent": 100,
+     "r": 1.0,
+     "known": true,
+     "cut": false,
+     "rank": null,
+     "label": ""
+    },
+    {
+     "id": 1,
+     "parent": 0,
+     "kind": "narrator",
+     "percent": 100,
+     "r": 0.995,
+     "known": true,
+     "cut": false,
+     "rank": 1,
+     "label": "طلق بن علي بن المنذر"
+    },
+    {
+     "id": 2,
+     "parent": 1,
+     "kind": "narrator",
+     "percent": 96,
+     "r": 0.96,
+     "known": true,
+     "cut": false,
+     "rank": 4,
+     "label": "قيس بن طلق بن علي"
+    },
+    {
+     "id": 3,
+     "parent": 2,
+     "kind": "narrator",
+     "percent": 99,
+     "r": 0.985,
+     "known": true,
+     "cut": false,
+     "rank": 3,
+     "label": "عبد الله بن بدر"
+    },
+    {
+     "id": 4,
+     "parent": 3,
+     "kind": "narrator",
+     "percent": 96,
+     "r": 0.96,
+     "known": true,
+     "cut": false,
+     "rank": 4,
+     "label": "ملازم بن عمرو بن عبد"
+    },
+    {
+     "id": 5,
+     "parent": 4,
+     "kind": "narrator",
+     "percent": 99,
+     "r": 0.985,
+     "known": true,
+     "cut": false,
+     "rank": 3,
+     "label": "هناد بن السري بن مصعب"
+    },
+    {
+     "id": 6,
+     "parent": 5,
+     "kind": "book",
+     "percent": 100,
+     "r": 1.0,
+     "known": true,
+     "cut": false,
+     "rank": null,
+     "label": "",
+     "book": {
+      "ar": "جامع الترمذي",
+      "tr": "Sünen-i Tirmizî",
+      "en": "Jami' al-Tirmidhi"
+     },
+     "number": "85"
+    }
+   ],
+   "roads": [
+    89
+   ],
+   "decisive": [
+    {
+     "name": "قيس بن طلق بن علي",
+     "low": 86,
+     "high": 91
+    },
+    {
+     "name": "ملازم بن عمرو",
+     "low": 86,
+     "high": 91
+    },
+    {
+     "name": "عبد الله بن بدر",
+     "low": 88,
+     "high": 90
+    },
+    {
+     "name": "هناد بن السري بن مصعب",
+     "low": 88,
+     "high": 90
+    }
+   ]
+  },
+  {
+   "book": {
+    "ar": "جامع الترمذي",
+    "tr": "Sünen-i Tirmizî",
+    "en": "Jami' al-Tirmidhi"
+   },
+   "number": "4",
+   "percent": 74,
+   "low": 46,
+   "high": 91,
+   "word": "Weak",
+   "uncertain": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": -1,
+     "kind": "prophet",
+     "percent": 100,
+     "r": 1.0,
+     "known": true,
+     "cut": false,
+     "rank": null,
+     "label": ""
+    },
+    {
+     "id": 1,
+     "parent": 0,
+     "kind": "narrator",
+     "percent": 100,
+     "r": 0.995,
+     "known": true,
+     "cut": false,
+     "rank": 1,
+     "label": "جابر بن عبد الله"
+    },
+    {
+     "id": 2,
+     "parent": 1,
+     "kind": "narrator",
+     "percent": 99,
+     "r": 0.99,
+     "known": true,
+     "cut": false,
+     "rank": 2,
+     "label": "مجاهد بن جبر أبو الحجاج"
+    },
+    {
+     "id": 3,
+     "parent": 2,
+     "kind": "narrator",
+     "percent": 85,
+     "r": 0.85,
+     "known": true,
+     "cut": false,
+     "rank": 6,
+     "label": "أبو يحيى القتات الكوفي اسمه"
+    },
+    {
+     "id": 4,
+     "parent": 3,
+     "kind": "narrator",
+     "percent": 96,
+     "r": 0.959024,
+     "known": false,
+     "cut": false,
+     "rank": null,
+     "label": "سليمان بن قرم بن معاذ"
+    },
+    {
+     "id": 5,
+     "parent": 4,
+     "kind": "unread",
+     "percent": 96,
+     "r": 0.959024,
+     "known": false,
+     "cut": false,
+     "rank": null,
+     "label": "الْحُسَيْنُ بْنُ مُحَمَّدٍ"
+    },
+    {
+     "id": 6,
+     "parent": 5,
+     "kind": "unread",
+     "percent": 96,
+     "r": 0.959024,
+     "known": false,
+     "cut": false,
+     "rank": null,
+     "label": "أَبُو بَكْرٍ، مُحَمَّدُ بْنُ زَنْجَوَيْهِ الْبَغْدَادِيُّ"
+    },
+    {
+     "id": 7,
+     "parent": 6,
+     "kind": "book",
+     "percent": 100,
+     "r": 1.0,
+     "known": true,
+     "cut": false,
+     "rank": null,
+     "label": "",
+     "book": {
+      "ar": "جامع الترمذي",
+      "tr": "Sünen-i Tirmizî",
+      "en": "Jami' al-Tirmidhi"
+     },
+     "number": "4"
+    }
+   ],
+   "roads": [
+    74
+   ],
+   "decisive": [
+    {
+     "name": "أبو يحيى القتات الكوفي",
+     "low": 65,
+     "high": 80
+    },
+    {
+     "name": "سليمان بن قرم بن معاذ",
+     "low": 66,
+     "high": 77
+    },
+    {
+     "name": "الْحُسَيْنُ بْنُ مُحَمَّدٍ",
+     "low": 66,
+     "high": 77
+    },
+    {
+     "name": "أَبُو بَكْرٍ، مُحَمَّدُ",
+     "low": 66,
+     "high": 77
+    },
+    {
+     "name": "جابر بن عبد الله",
+     "low": 73,
+     "high": 74
+    }
+   ]
+  },
+  {
+   "book": {
+    "ar": "جامع الترمذي",
+    "tr": "Sünen-i Tirmizî",
+    "en": "Jami' al-Tirmidhi"
+   },
+   "number": "347",
+   "percent": 17,
+   "low": 6,
+   "high": 33,
+   "word": "Very weak",
+   "uncertain": false,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": -1,
+     "kind": "prophet",
+     "percent": 100,
+     "r": 1.0,
+     "known": true,
+     "cut": false,
+     "rank": null,
+     "label": ""
+    },
+    {
+     "id": 1,
+     "parent": 0,
+     "kind": "narrator",
+     "percent": 100,
+     "r": 0.995,
+     "known": true,
+     "cut": false,
+     "rank": 1,
+     "label": "عبد الله بن عمر"
+    },
+    {
+     "id": 2,
+     "parent": 1,
+     "kind": "narrator",
+     "percent": 99,
+     "r": 0.99,
+     "known": true,
+     "cut": false,
+     "rank": 2,
+     "label": "نافع أبو عبد الله المدني"
+    },
+    {
+     "id": 3,
+     "parent": 2,
+     "kind": "unread",
+     "percent": 96,
+     "r": 0.959024,
+     "known": false,
+     "cut": false,
+     "rank": null,
+     "label": "دَاوُدَ بْنِ حُصَيْنٍ"
+    },
+    {
+     "id": 4,
+     "parent": 3,
+     "kind": "narrator",
+     "percent": 30,
+     "r": 0.3,
+     "known": true,
+     "cut": false,
+     "rank": 10,
+     "label": "زيد بن جبيرة بن محمود"
+    },
+    {
+     "id": 5,
+     "parent": 4,
+     "kind": "narrator",
+     "percent": 60,
+     "r": 0.6,
+     "known": true,
+     "cut": false,
+     "rank": 8,
+     "label": "سويد بن عبد العزيز"
+    },
+    {
+     "id": 6,
+     "parent": 5,
+     "kind": "narrator",
+     "percent": 99,
+     "r": 0.99,
+     "known": true,
+     "cut": false,
+     "rank": 2,
+     "label": "علي بن حجر بن إياس"
+    },
+    {
+     "id": 7,
+     "parent": 6,
+     "kind": "book",
+     "percent": 100,
+     "r": 1.0,
+     "known": true,
+     "cut": false,
+     "rank": null,
+     "label": "",
+     "book": {
+      "ar": "جامع الترمذي",
+      "tr": "Sünen-i Tirmizî",
+      "en": "Jami' al-Tirmidhi"
+     },
+     "number": "347"
+    }
+   ],
+   "roads": [
+    17
+   ],
+   "decisive": [
+    {
+     "name": "زيد بن جبيرة بن محمود",
+     "low": 8,
+     "high": 25
+    },
+    {
+     "name": "سويد بن عبد العزيز",
+     "low": 13,
+     "high": 21
+    },
+    {
+     "name": "دَاوُدَ بْنِ حُصَيْنٍ",
+     "low": 15,
+     "high": 18
+    }
+   ]
+  }
+ ],
+ "counted": [
+  {
+   "book": {
+    "ar": "صحيح البخاري",
+    "tr": "Sahîh-i Buhârî",
+    "en": "Sahih al-Bukhari"
+   },
+   "number": "1",
+   "kind": "gharib",
+   "chains": 9,
+   "places": [
+    1,
+    1,
+    1
+   ],
+   "paths": [
+    [
+     "عمر بن الخطاب بن نفيل",
+     "علقمة بن وقاص الليثي المدني",
+     "محمد بن إبراهيم بن الحارث",
+     "يحيى بن سعيد بن قيس"
+    ],
+    [
+     "عمر بن الخطاب بن نفيل",
+     "علقمة بن وقاص الليثي المدني",
+     "محمد بن إبراهيم بن الحارث"
+    ],
+    [
+     "عمر بن الخطاب بن نفيل",
+     "علقمة بن وقاص الليثي المدني",
+     "محمد بن إبراهيم بن الحارث"
+    ],
+    [
+     "عمر بن الخطاب بن نفيل",
+     "علقمة بن وقاص الليثي المدني",
+     "محمد بن إبراهيم بن الحارث"
+    ],
+    [
+     "عمر بن الخطاب بن نفيل",
+     "علقمة بن وقاص الليثي المدني",
+     "محمد بن إبراهيم بن الحارث"
+    ],
+    [
+     "عمر بن الخطاب بن نفيل",
+     "علقمة بن وقاص الليثي المدني",
+     "محمد بن إبراهيم بن الحارث"
+    ],
+    [
+     "عمر بن الخطاب بن نفيل",
+     "علقمة بن وقاص الليثي المدني",
+     "محمد بن إبراهيم بن الحارث"
+    ],
+    [
+     "عمر بن الخطاب بن نفيل",
+     "علقمة بن وقاص الليثي المدني",
+     "محمد بن إبراهيم بن الحارث"
+    ],
+    [
+     "عمر بن الخطاب بن نفيل",
+     "علقمة بن وقاص الليثي المدني",
+     "محمد بن إبراهيم بن الحارث"
+    ]
+   ]
+  },
+  {
+   "book": {
+    "ar": "صحيح البخاري",
+    "tr": "Sahîh-i Buhârî",
+    "en": "Sahih al-Bukhari"
+   },
+   "number": "388",
+   "kind": "aziz",
+   "chains": 7,
+   "places": [
+    2,
+    4
+   ],
+   "paths": [
+    [
+     "المغيرة بن شعبة بن مسعود",
+     "مسروق بن الأجدع بن مالك"
+    ],
+    [
+     "المغيرة بن شعبة بن مسعود",
+     "عامر بن شراحيل الشعبي"
+    ],
+    [
+     "جرير بن عبد الله",
+     "ربعي بن حراش أبو مريم"
+    ],
+    [
+     "جرير بن عبد الله",
+     "ربعي بن حراش أبو مريم",
+     "حماد بن أبي سليمان مسلم"
+    ],
+    [
+     "المغيرة بن شعبة بن مسعود",
+     "عروة بن المغيرة بن شعبة",
+     "عامر بن شراحيل الشعبي"
+    ],
+    [
+     "المغيرة بن شعبة بن مسعود",
+     "عروة بن المغيرة بن شعبة",
+     "عامر بن شراحيل الشعبي"
+    ],
+    [
+     "المغيرة بن شعبة بن مسعود",
+     "عروة بن المغيرة بن شعبة",
+     "عامر بن شراحيل الشعبي"
+    ]
+   ]
+  },
+  {
+   "book": {
+    "ar": "صحيح البخاري",
+    "tr": "Sahîh-i Buhârî",
+    "en": "Sahih al-Bukhari"
+   },
+   "number": "1843",
+   "kind": "mashhur",
+   "chains": 8,
+   "places": [
+    3,
+    3
+   ],
+   "paths": [
+    [
+     "عبد الله بن عباس",
+     "جابر بن زيد أبو الشعثاء",
+     "عمرو بن دينار المكي"
+    ],
+    [
+     "عبد الله بن عمر",
+     "عبد الله بن دينار العدوي"
+    ],
+    [
+     "جابر بن عبد الله",
+     "محمد بن مسلم بن تدرس"
+    ],
+    [
+     "جابر بن عبد الله",
+     "محمد بن مسلم بن تدرس"
+    ],
+    [
+     "عبد الله بن عباس",
+     "جابر بن زيد أبو الشعثاء"
+    ],
+    [
+     "عبد الله بن عباس",
+     "جابر بن زيد أبو الشعثاء",
+     "عمرو بن دينار المكي"
+    ],
+    [
+     "عبد الله بن عباس",
+     "جابر بن زيد أبو الشعثاء"
+    ],
+    [
+     "عبد الله بن عباس",
+     "جابر بن زيد أبو الشعثاء"
+    ]
+   ]
+  }
+ ]
+}

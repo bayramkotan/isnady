@@ -263,7 +263,7 @@ function roads_pane(int $hid, string $key): string
         return '<p class="lead">' . h(t('st_none')) . '</p>';
     }
     if ($a['reaches']) {
-        $out .= '<details class="card method"><summary>' . h(t('st_how')) . '</summary><p>' . h(t('st_method')) . '</p>' . rank_table() . '</details>';
+        $out .= '<details class="card method"><summary>' . h(t('st_how')) . '</summary><p>' . h(t('st_method')) . '</p>' . rank_table() . '<p><a href="' . h(url('learn')) . '">' . h(t('learn_how')) . '</a></p></details>';
     }
     return $out;
 }

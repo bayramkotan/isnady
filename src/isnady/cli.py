@@ -1499,7 +1499,7 @@ def cmd_learn(args) -> int:
     if not args.article:
         for a in H.articles():
             print(f"  {a['id']:10} {H.say(a['title'], lang)}")
-        print("Read one: iy learn tadwin   (writing, method, numbers; --lang tr|en|ar)")
+        print("Read one: iy learn weighing   (tadwin, writing, method, numbers; --lang tr|en|ar)")
         return 0
     a = H.get(args.article) or next(iter(H.search(args.article, lang)), None)
     if a is None:
@@ -1524,6 +1524,9 @@ def cmd_learn(args) -> int:
             print()
             for line in H.diagram_lines(sec["block"].split(":", 1)[1], lang, width):
                 print(line)
+        elif str(sec.get("block") or "").startswith("figure:"):      # a picture (0.8.35): its title
+            print()
+            print(f"  [{H.label('figure', lang)}: {H.figure_title(sec['block'].split(':', 1)[1], lang)}]")
         elif sec.get("block"):
             if conn is None and sec["block"] != "timeline":
                 conn = _connect()
@@ -2973,7 +2976,7 @@ def build_parser() -> argparse.ArgumentParser:
     tm.set_defaults(func=cmd_term)
     ln = sub.add_parser("learn", help="history and method of hadith: how they were written down and gathered, the "
                                      "logic of verification, the numbers of the books imported (counted live)")
-    ln.add_argument("article", nargs="?", help="tadwin, writing, method or numbers (none: the list)")
+    ln.add_argument("article", nargs="?", help="weighing, tadwin, writing, method or numbers (none: the list)")
     ln.add_argument("--lang", choices=["en", "tr", "ar"], help="the language (default: the interface language)")
     ln.add_argument("--width", type=int, default=100, help="characters per line")
     ln.set_defaults(func=cmd_learn)

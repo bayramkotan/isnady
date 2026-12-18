@@ -64,6 +64,11 @@ def main() -> None:
     if synced.returncode != 0:
         fail("js/README.md is not in step with README.md — run  python tools/sync_readme.py  and commit")
     print(synced.stdout.strip())
+    figures = subprocess.run([sys.executable, str(ROOT / "tools/build_learn_figures.py"), "--check"], capture_output=True,
+                             text=True)
+    if figures.returncode != 0:
+        fail("the figures of Learn are not in step — run  python tools/build_learn_figures.py  and commit\n" + figures.stdout)
+    print(figures.stdout.strip().splitlines()[-1])
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     m = re.search(rf"^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## \[|\Z)", changelog, re.S | re.M)
     if not m or not m.group(1).strip():

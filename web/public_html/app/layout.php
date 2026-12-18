@@ -25,7 +25,7 @@ function layout(string $title, string $body, string $active = ''): string
     $dir = LANGS[$lang][2];
     $tabs = '';
     $menu = ['/' => ['home', 'nav_app'], '/desktop' => ['desktop', 'nav_desktop'], '/books' => ['books', 'nav_library'],
-             '/search' => ['search', 'search'], '/seyyid' => ['seyyid', 'seyyid'], '/download' => ['download', 'data']];
+             '/search' => ['search', 'search'], '/learn' => ['learn', 'nav_learn'], '/seyyid' => ['seyyid', 'seyyid'], '/download' => ['download', 'data']];
     if (!seyyid_open()) {
         unset($menu['/seyyid']);                    // closed until opened (app/seyyid.php)
     }

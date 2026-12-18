@@ -463,3 +463,58 @@ class DiagramView(QWidget):
         p.setBrush(colour)
         p.drawPolygon(QPolygonF([b, left, right]))
         p.setBrush(Qt.BrushStyle.NoBrush)
+
+
+class FigureView(QWidget):
+    """A figure of an article (0.8.35, "How isnady weighs a hadith"): the SVG of tools/build_learn_figures.py — the
+    same file isnady-rs and isnady.net draw — scaled to the page's width, light or dark with the theme, in the
+    reader's language (English where it has none)."""
+
+    MAX = 980
+
+    def __init__(self, figure_id: str, lang: str, parent=None) -> None:
+        super().__init__(parent)
+        self.figure_id, self.lang = figure_id, lang
+        self._dark: bool | None = None
+        self._svg = None
+        self._load()
+        policy = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
+        policy.setHeightForWidth(True)
+        self.setSizePolicy(policy)
+        self.setToolTip(learn_history.figure_title(figure_id, lang))
+
+    def _load(self) -> None:
+        from PySide6.QtSvg import QSvgRenderer
+
+        dark = theme.current().dark
+        if dark == self._dark and self._svg is not None:
+            return
+        self._dark = dark
+        path = learn_history.figure_path(self.figure_id, self.lang, dark)
+        self._svg = QSvgRenderer(str(path)) if path is not None else QSvgRenderer()
+
+    def _ratio(self) -> float:
+        size = self._svg.defaultSize()
+        return size.height() / size.width() if size.width() > 0 else 0.5
+
+    def hasHeightForWidth(self) -> bool:
+        return True
+
+    def heightForWidth(self, width: int) -> int:
+        return int(min(width, self.MAX) * self._ratio() + 0.5)
+
+    def sizeHint(self) -> QSize:
+        return QSize(760, int(760 * self._ratio()))
+
+    def paintEvent(self, _event) -> None:
+        self._load()
+        if not self._svg.isValid():
+            return
+        w = min(self.width(), self.MAX)
+        h = w * self._ratio()
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setRenderHint(QPainter.RenderHint.TextAntialiasing)
+        self._svg.render(p, QRectF((self.width() - w) / 2, 0, w, h))
+        p.end()
+

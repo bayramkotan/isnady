@@ -17,6 +17,8 @@ const T = [
     'nav_app' => ['tr' => 'Mobil uygulama', 'en' => 'Mobile app', 'ar' => 'تطبيق الجوال'],
     'nav_desktop' => ['tr' => 'Masaüstü', 'en' => 'Desktop', 'ar' => 'سطح المكتب'],
     'nav_library' => ['tr' => 'Kütüphane', 'en' => 'Library', 'ar' => 'المكتبة'],
+    'nav_learn' => ['tr' => 'Öğren', 'en' => 'Learn', 'ar' => 'تعلّم'],
+    'learn_how' => ['tr' => 'Bu sayılar nasıl hesaplanıyor: algoritmalar resimlerle', 'en' => 'How these numbers are computed: the algorithms in pictures', 'ar' => 'كيف تُحسب هذه الأرقام: الخوارزميات بالصور'],
     'get_app' => ['tr' => 'Uygulamayı edinin', 'en' => 'Get the app', 'ar' => 'احصل على التطبيق'],
     'lang_bar' => ['tr' => 'Sitenin dili', 'en' => 'Site language', 'ar' => 'لغة الموقع'],
     'menu' => ['tr' => 'Menü', 'en' => 'Menu', 'ar' => 'القائمة'],

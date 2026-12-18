@@ -268,7 +268,8 @@ function roads_band(): string
     return '<section class="roads-band" id="roads"><div class="wrap">'
          . '<div class="rb-copy"><p class="rb-kicker">' . h(t('rw_kicker')) . '</p><h2>' . h(t('rw_title')) . '</h2><p>' . h(t('rw_text')) . '</p>'
          . '<ul class="ticks">' . $li . '</ul>'
-         . (db() ? '<p><a class="btn" href="' . h(url('hadith/bukhari/2945')) . '#pane-roads">' . h(t('rw_try')) . '</a></p>' : '') . '</div>'
+         . '<p>' . (db() ? '<a class="btn" href="' . h(url('hadith/bukhari/2945')) . '#pane-roads">' . h(t('rw_try')) . '</a> ' : '')
+         . '<a class="rb-how" href="' . h(url('learn')) . '">' . h(t('learn_how')) . '</a></p></div>'
          . '<div class="rb-phones">' . $phones . '</div></div></section>';
 }
 
@@ -280,7 +281,7 @@ function desk_roads(): string
         $li .= '<li>' . h(t($k)) . '</li>';
     }
     return '<section class="roads-band desk"><div class="wrap"><div class="rb-copy"><p class="rb-kicker">' . h(t('rw_kicker')) . '</p><h2>' . h(t('rw_title')) . '</h2>'
-         . '<p>' . h(t('dr_text')) . '</p><ul class="ticks">' . $li . '</ul></div>'
+         . '<p>' . h(t('dr_text')) . '</p><ul class="ticks">' . $li . '</ul><p><a class="rb-how" href="' . h(url('learn')) . '">' . h(t('learn_how')) . '</a></p></div>'
          . '<div class="rb-windows">' . window_shot('droads', t('sc_roads')) . window_shot('dchain', t('sc_walk')) . window_shot('dyears', t('sc_years')) . '</div></div></section>';
 }
 

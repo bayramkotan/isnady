@@ -547,6 +547,12 @@ class LearnPage(QWidget):
         lay = QVBoxLayout(frame)
         lay.setContentsMargins(16, 12, 16, 12)
         key = (kind, self.lang)
+        if kind.startswith("figure:"):             # a picture of the algorithms (0.8.35, gui.learn_diagram)
+            from isnady.gui.learn_diagram import FigureView
+
+            lay.setContentsMargins(10, 10, 10, 10)
+            lay.addWidget(FigureView(kind.split(":", 1)[1], self.lang))
+            return frame
         if kind.startswith("diagram:"):            # a drawing, not numbers (0.8.13, gui.learn_diagram)
             from isnady.gui.learn_diagram import DiagramView
 

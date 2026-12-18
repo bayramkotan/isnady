@@ -3,6 +3,31 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.35] — 2026-12-18
+
+- **How isnady weighs a hadith: the algorithms in pictures (2026-12-18: "Eşleştirmenin çizimini, râvilerin
+  istatistiğinin bir formülü ve algoritmasını detaylıca sunabilir miyiz? … Grafik ağırlıklı gösterimler olacak daha
+  çok. Learn kısmında garîb, güçlü… bunların örnekleri grafiklerle gösterilirse mükemmel olur").** A new article of
+  Learn → History and method, in English, Turkish and Arabic, with fifteen figures drawn on hadith of the books:
+  - **who a narrator is:** the evidence of the identification in its order, on "مالك عن نافع عن ابن عمر" — 17 men
+    named Nafi', 6 in al-Bukhari, 6 by generation, 1 seen 78 times between Malik and Ibn 'Umar;
+  - **how often two narrators meet:** Nafi' and his teacher and students, each line as thick as their chains;
+  - **the reliability r** of Ibn Hajar's twelve ranks with its range; **one road** (R = r₁ · … · rₙ) over ten links;
+    **roads that hold each other up** (R = r · (1 − Π (1 − R))) on a small tree and for k roads of 60%;
+  - **a narrator no verdict covers:** the narrators of each book that stand for him; **the range and who decides
+    it** (al-Tirmidhi 4); **four hadith on the scale** of Strong, Good, Weak and Very weak, and each one's tree or
+    chain with R link by link (al-Bukhari 2333, al-Tirmidhi 85, 4 and 347);
+  - **gharib, 'aziz, mashhur:** the places of the chain counted on al-Bukhari 1, 388 and 1843.
+  Each figure is an SVG (src/isnady/assets/learn/figures, light and dark, ar/tr/en) drawn by gui/learn_diagram.py
+  FigureView, scaled to the page and changing with the theme; `iy learn weighing` prints the text and each figure's
+  title. tools/build_learn_figures.py writes them — the same files for isnady-rs and isnady.net — from the numbers
+  core/strength, core/turuq and core/narrators count on a database with every book (figures/data.json; `--data DB`
+  counts them again, `--check` for the release).
+- **The README** shows the same figures with the formulas, in a section of its own, so GitHub, PyPI and npm show how
+  isnady computes.
+- **isnady.net 0.0.31:** a Learn page (/learn) with the article and its figures, light or dark with the site, linked
+  from the home page, the desktop page and every hadith's Roads.
+
 ## [0.8.34] — 2026-12-18
 
 - **A hadith's card with its Chain, Years and Roads, as on the phone (2026-12-18: "isnady desktop da neden mobil (ki
