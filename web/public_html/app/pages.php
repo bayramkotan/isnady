@@ -230,6 +230,7 @@ function page_home(): array
           . phone('narrator', 'light', 'back l', null, false) . phone('home', 'light', 'front', null, false) . phone('chain', 'dark', 'back r', null, false)
           . '</div></div></section>'
           . '<section class="figband"><div class="wrap"><dl class="figures">' . $figs . '</dl></div></section>'
+          . roads_band()
           . $feature('chain', t('f1_title'), t('f1_text'), phone('chain'), ['f1_b1', 'f1_b2', 'f1_b3'])
           . $feature('narrator', t('f2_title'), t('f2_text'), phone('sheet'), [], true)
           . $feature('books', t('f3_title', ['n' => $books]), t('f3_text'), phone('books'))
@@ -251,6 +252,36 @@ function page_home(): array
           . '<h2>' . h(t('store_title')) . '</h2><p>' . h(t('store_text')) . '</p>' . store_buttons() . '</div></section>'
           . '<section class="faq" id="faq"><div class="wrap faq-in"><h2>' . h(t('faq_title')) . '</h2><div class="qa">' . $faq . '</div></div></section>';
     return ['', $html, 'home'];
+}
+
+/** The band of the home page (0.0.30): the roads of a hadith weighed — Chain, Years, Roads and the isnad tree, four phones. */
+function roads_band(): string
+{
+    $li = '';
+    foreach (['rw_b1', 'rw_b2', 'rw_b3', 'rw_b4'] as $k) {
+        $li .= '<li>' . h(t($k)) . '</li>';
+    }
+    $phones = '';
+    foreach ([['walk', 'light'], ['years', 'light'], ['roads', 'dark'], ['tree', 'light']] as [$pg, $sc]) {
+        $phones .= '<figure>' . phone($pg, $sc, 'sm') . '<figcaption>' . h(t('sc_' . $pg)) . '</figcaption></figure>';
+    }
+    return '<section class="roads-band" id="roads"><div class="wrap">'
+         . '<div class="rb-copy"><p class="rb-kicker">' . h(t('rw_kicker')) . '</p><h2>' . h(t('rw_title')) . '</h2><p>' . h(t('rw_text')) . '</p>'
+         . '<ul class="ticks">' . $li . '</ul>'
+         . (db() ? '<p><a class="btn" href="' . h(url('hadith/bukhari/2945')) . '#pane-roads">' . h(t('rw_try')) . '</a></p>' : '') . '</div>'
+         . '<div class="rb-phones">' . $phones . '</div></div></section>';
+}
+
+/** The desktop page's band (0.0.30): a hadith's card with its Chain, Years and Roads in full. */
+function desk_roads(): string
+{
+    $li = '';
+    foreach (['rw_b1', 'rw_b2', 'rw_b3', 'dr_b4'] as $k) {
+        $li .= '<li>' . h(t($k)) . '</li>';
+    }
+    return '<section class="roads-band desk"><div class="wrap"><div class="rb-copy"><p class="rb-kicker">' . h(t('rw_kicker')) . '</p><h2>' . h(t('rw_title')) . '</h2>'
+         . '<p>' . h(t('dr_text')) . '</p><ul class="ticks">' . $li . '</ul></div>'
+         . '<div class="rb-windows">' . window_shot('droads', t('sc_roads')) . window_shot('dchain', t('sc_walk')) . window_shot('dyears', t('sc_years')) . '</div></div></section>';
 }
 
 function page_desktop(): array
@@ -301,6 +332,7 @@ function page_desktop(): array
                 ['mac', 'dl_mac_intel', 'isnady-rs-{v}-macos-x86_64.dmg']])
           . '</div></section>'
           . cli_help()
+          . desk_roads()
           . '<section class="promises desk-more"><div class="wrap"><h2>' . h(t('desk_more')) . '</h2><ul>' . $more . '</ul></div></section>'
           . '<section class="desk-gallery"><div class="wrap"><h2>' . h(t('desk_screens')) . '</h2><p class="muted">' . h(t('same_window')) . '</p>'
           . '<div class="wgrid">' . $gallery . '</div></div></section>'
@@ -610,8 +642,10 @@ function page_hadith(string $key, string $number): array
         $main .= '<section class="grades-box"><h2>' . h(t('grades')) . '</h2><ul class="grades">' . $g . '</ul></section>';
     }
     $chains = chains_html((int) $hd['id'], $b['tradition']);
-    $html = $head . '<div class="hd-grid' . ($chains ? '' : ' solo') . '"><div class="hd-main">' . $main . '</div>'
+    $text = '<div class="hd-grid' . ($chains ? '' : ' solo') . '"><div class="hd-main">' . $main . '</div>'
           . ($chains ? '<aside class="hd-side">' . $chains . '</aside>' : '') . '</div>';
+    // 0.0.30: Text, Chain, Years, Roads — as on the phone and the desktop (app/panes.php)
+    $html = $head . ($chains ? panes_html((int) $hd['id'], $b['tradition'], $text, $key) : $text);
     $prev = q1('SELECT number FROM hadiths WHERE collection_id = ? AND (number_sort < ? OR (number_sort = ? AND number < ?))
                 ORDER BY number_sort DESC, number DESC LIMIT 1', [$b['id'], $hd['number_sort'], $hd['number_sort'], $hd['number']]);
     $next = q1('SELECT number FROM hadiths WHERE collection_id = ? AND (number_sort > ? OR (number_sort = ? AND number > ?))
@@ -752,8 +786,12 @@ function hadith_results(string $qtext, string $book): string
     }
     $html = '<p class="count">' . n($total) . ' ' . h(t('results')) . '</p><div class="hlist">';
     foreach ($rows as $r) {
-        $html .= '<a class="hitem" href="' . h(url("hadith/{$r['key']}/{$r['number']}")) . '"><span class="num">' . h($r['name'])
-               . ' · ' . h($r['number']) . '</span><span class="txt" dir="auto">' . highlight($texts[$r['tid']] ?? '', $terms, 160) . '</span></a>';
+        // each found hadith with its panes at hand (0.0.30): its chain, its years, the strength of its roads
+        $u = url("hadith/{$r['key']}/{$r['number']}");
+        $html .= '<div class="hwrap"><a class="hitem" href="' . h($u) . '"><span class="num">' . h($r['name'])
+               . ' · ' . h($r['number']) . '</span><span class="txt" dir="auto">' . highlight($texts[$r['tid']] ?? '', $terms, 160) . '</span></a>'
+               . '<nav class="hpanes"><a href="' . h($u) . '#pane-chain">' . h(t('chain')) . '</a><a href="' . h($u) . '#pane-years">'
+               . h(t('tab_years')) . '</a><a href="' . h($u) . '#pane-roads">' . h(t('tab_roads')) . '</a></nav></div>';
     }
     return $html . '</div>' . pager($page, $total);
 }

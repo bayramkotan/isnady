@@ -15,6 +15,8 @@ require __DIR__ . '/app/i18n.php';
 require __DIR__ . '/app/lib.php';
 require __DIR__ . '/app/layout.php';
 require __DIR__ . '/app/pages.php';
+require __DIR__ . '/app/strength.php';
+require __DIR__ . '/app/panes.php';
 require __DIR__ . '/app/seyyid.php';
 require __DIR__ . '/app/legal.php';
 

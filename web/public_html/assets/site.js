@@ -70,3 +70,11 @@ document.querySelectorAll('.seg-tabs [data-show]').forEach(function (b) {
     if (e.key === 'Escape' && pick.open) { pick.open = false; pick.querySelector('summary').focus(); }
   });
 })();
+
+// 0.0.30: a link to a hadith's pane (#pane-roads …) opens it
+(function () {
+  const m = /^#pane-(text|chain|years|roads)$/.exec(location.hash);
+  if (!m) return;
+  const r = document.getElementById('pane-' + m[1]);
+  if (r) { r.checked = true; const t = document.querySelector('.pane-tabs'); if (t) t.scrollIntoView({ block: 'start' }); }
+})();
