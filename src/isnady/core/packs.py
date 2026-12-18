@@ -165,13 +165,19 @@ def _folder(data: dict) -> Path:
     return here
 
 
+def _fresh(data: dict, item: dict) -> bool:
+    """This pack is here already, whole (its size and sha256 as packs.json has them)."""
+    z = _folder(data) / item["file"]
+    return z.exists() and z.stat().st_size == item["size"] and _sha(z) == item["sha256"]
+
+
 def _fetch(data: dict, item: dict, progress=None) -> Path:
     """A pack's pack.db, downloaded (or kept from before) and checked."""
     from isnady.data import fetch
 
     folder = _folder(data)
     z = folder / item["file"]
-    if not z.exists() or z.stat().st_size != item["size"] or _sha(z) != item["sha256"]:
+    if not _fresh(data, item):
         say = progress or (lambda _m: None)
         mb = max(1, round(item["size"] / 1e6))
         say(tr("Downloading {name} ({mb} MB)", name=item["file"], mb=mb))
@@ -431,15 +437,18 @@ def import_books(conn: sqlite3.Connection, plans: list[dict], progress=None) -> 
     # each its own connection to GitHub, with the database idle meanwhile)
     from concurrent.futures import ThreadPoolExecutor
 
+    # the downloads say nothing on their threads: the messages come here in the books' order, one for each pack that
+    # was not here yet, as when they came one by one (the parity of iy and iy-rs compares them word for word)
     pool = ThreadPoolExecutor(max_workers=_PARALLEL, thread_name_prefix="isnady-pack")
-    ahead = [[pool.submit(_fetch, data, item, say) for item in [p["book"]] + [p["book"]["languages"][n]
-                                                                              for n in p["languages"]]]
-             for p in plans]
+    ahead = []
+    for p in plans:
+        items = [p["book"]] + [p["book"]["languages"][n] for n in p["languages"]]
+        ahead.append([(item, not _fresh(data, item), pool.submit(_fetch, data, item)) for item in items])
     try:
         return _add_each(conn, plans, ahead, data, core, build, same, imported, failed, core_added, say)
     finally:
         for jobs in ahead:
-            for job in jobs:
+            for _item, _new, job in jobs:
                 job.cancel()
         pool.shutdown(wait=True)
 
@@ -454,7 +463,11 @@ def _add_each(conn, plans, ahead, data, core, build, same, imported, failed, cor
     for p, jobs in zip(plans, ahead):
         entry, book = p["entry"], p["book"]
         try:
-            files = [job.result() for job in jobs]
+            files = []
+            for item, new, job in jobs:
+                if new:
+                    say(tr("Downloading {name} ({mb} MB)", name=item["file"], mb=max(1, round(item["size"] / 1e6))))
+                files.append(job.result())
             say(tr("Adding {title}", title=entry.title))
             with log.timed("import", f"packs {entry.book} ({', '.join(p['languages']) or 'Arabic'})"):
                 if same:

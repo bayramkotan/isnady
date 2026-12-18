@@ -3,6 +3,13 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.32] — 2026-12-18
+
+- **The download messages in the books' order again.** Since 0.8.31 the packs come six at a time, and the line
+  "Downloading …" came from the download threads: in any order, and in isnady-rs not at all for a pack already done.
+  Whether a pack must come is now decided before the downloads start, and its line is said in the books' order as
+  when they came one by one; the downloads themselves stay six at a time (core/packs.py import_books, _fresh).
+
 ## [0.8.31] — 2026-12-17
 
 - **The packs come six at a time (2026-12-17: "yine çok çok çok uzun sürüyor! telefonda çok hızlı indirirken bu
