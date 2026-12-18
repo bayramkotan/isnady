@@ -20,6 +20,7 @@ require __DIR__ . '/app/panes.php';
 require __DIR__ . '/app/seyyid.php';
 require __DIR__ . '/app/legal.php';
 require __DIR__ . '/app/learn.php';
+require __DIR__ . '/app/accounts.php';
 
 lang();
 $path = trim(rawurldecode(strtok($_SERVER['REQUEST_URI'] ?? '/', '?')), '/');
@@ -27,8 +28,14 @@ $parts = $path === '' ? [] : explode('/', $path);
 
 try {
     $seyyid = seyyid_route($parts);          // the seyyid lineages need no database (app/seyyid.php)
+    $account = $seyyid === null ? acc_route($parts) : null;   // the accounts and the admin panel (app/accounts.php)
     if ($seyyid !== null) {
         [$title, $body, $active] = $seyyid;
+    } elseif ($account !== null) {
+        [$title, $body, $active] = $account;
+        header('Cache-Control: private, no-store');
+        header('X-Frame-Options: DENY');
+        header('X-Robots-Tag: noindex');
     } elseif (in_array($parts, [['privacy'], ['terms'], ['privacy.html'], ['terms.html']], true)) {
         [$title, $body, $active] = page_legal(str_starts_with($parts[0], 'privacy') ? 'privacy' : 'terms');   // no database
     } elseif ($parts === ['learn']) {

@@ -60,6 +60,30 @@ The review password is set once over SSH (asked, not shown; only its hash is kep
 bash ~/isnady-web/deploy/seyyid_password.sh
 ```
 
+## Accounts and the admin panel (/join, /signin, /account, /messages, /translations, /admin)
+
+Since isnady.net 0.0.33 visitors can open an account: only a **username and an e-mail** are required, the e-mail is
+verified by a link sent to it, and a password is optional (without one, **/signin** sends a sign-in link to the
+e-mail). The profile may carry the languages one speaks, a display name, country, city, a few words and a website.
+Users write to each other and to the team by username or by e-mail (writing to `admin` reaches the team), see who is
+online, and share a translation isnady does not have for a whole book or a part of it (a file up to 50 MB, or a
+link). **/admin** shows the users (search, suspend, make admin), the messages to the team, the translations with
+their status (received, being reviewed, accepted, not accepted — the user is told by e-mail), the reserved names
+(admin, bayram, kotan, isnady, support, … — nobody can sign up with them) and the e-mail log.
+
+Everything lives in `isnady-db/accounts/` beside the site (users.db, the uploaded files, mail.json), outside
+public_html, so `update_site.sh` never touches it. Two things are done once over SSH:
+
+```bash
+# 1. the e-mail: open the mailbox no-reply@isnady.net in hPanel → Emails, then (its password asked, not shown)
+bash ~/isnady-web/deploy/mail_setup.sh
+# 2. the team's admin accounts (the password asked; the name is reserved at the same time)
+bash ~/isnady-web/deploy/admin_account.sh bayram you@example.com
+```
+
+Hostinger's SMTP is `smtp.hostinger.com:465`; `MAIL_HOST`, `MAIL_PORT` and `MAIL_FROM` change it. /admin/mail sends a
+test e-mail and shows what was sent.
+
 ## Updating
 
 - New site files: `bash ~/isnady-web/deploy/update_site.sh`

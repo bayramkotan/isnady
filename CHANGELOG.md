@@ -3,6 +3,17 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [Unreleased]
+
+- **isnady.net 0.0.33: accounts and an admin panel (2026-12-18: "isnady'ye admin panel, kullanıcı girişleri
+  yapalım … sadece username ve email. Email doğrulama olacak … meal paylaşmak ister … admin panelden bunları takip
+  edeceğiz").** Sign up with a username and an e-mail (verified by a link), sign in with an optional password or a
+  link sent to the e-mail; a profile with the languages one speaks; messages between users and to the team by
+  username or e-mail, with who is online; translations shared for a whole book or a part; /admin for the users, the
+  team's messages, the translations and their status, the reserved names and the e-mail. The accounts live in
+  isnady-db/accounts beside the site, never replaced by an update; deploy/mail_setup.sh and deploy/admin_account.sh
+  set the e-mail (no-reply@isnady.net) and the admins once.
+
 ## [0.8.36] — 2026-12-18
 
 - **isnady-rs 0.8.35 could not be published: its glossary test still counted seven articles of History and method;

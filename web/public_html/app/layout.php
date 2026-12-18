@@ -51,6 +51,7 @@ function layout(string $title, string $body, string $active = ''): string
     }
     $alternates .= "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://isnady.net/\">\n";
     $get = h(t('get_app'));
+    $acct = acc_masthead();
     $full = h($full);
     $c = fn (string $k) => h(t($k));
     $globe = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 5.8 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
@@ -92,7 +93,7 @@ function layout(string $title, string $body, string $active = ''): string
     <nav class="tabs" aria-label="isnady">{$tabs}</nav>
     <div class="tools">
       <button class="theme" type="button" aria-label="{$theme}" title="{$theme}" onclick="isnadyTheme()"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
-      <a class="get" href="/#store">{$get}</a>
+      {$acct}<a class="get" href="/#store">{$get}</a>
     </div>
   </div>
 </header>
