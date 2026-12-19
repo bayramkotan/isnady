@@ -2972,7 +2972,9 @@ def build_parser() -> argparse.ArgumentParser:
     tm = sub.add_parser("term", help="the glossary: a term of hadith and its sciences, or a search")
     tm.add_argument("name", nargs="?", help="e.g. sahih, mursal, tadlis, kunya")
     tm.add_argument("--search", help="words to look for in names and definitions")
-    tm.add_argument("--lang", choices=["en", "tr", "ar"], default="en")
+    # the glossary's fifteen languages (core.learn.LANGUAGES, 2026-12-19)
+    tm.add_argument("--lang", choices=["ar", "tr", "en", "de", "fr", "es", "pt", "ru", "id", "ms", "ur", "bn", "fa", "az",
+                                       "uz"], default="en")
     tm.set_defaults(func=cmd_term)
     ln = sub.add_parser("learn", help="history and method of hadith: how they were written down and gathered, the "
                                      "logic of verification, the numbers of the books imported (counted live)")

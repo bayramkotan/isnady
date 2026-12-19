@@ -5,16 +5,8 @@ is taken from its section here.
 
 ## [Unreleased]
 
-- **Learn: the 81 terms in all fifteen interface languages (2026-12-19: "Learn kısmında neden sadece 3 dil var?
-  Biz display dillerini yaptığımızda bunları neden güncellemedin?").** The interface had been translated, the
-  glossary not: its terms stood in English, Turkish and Arabic alone. Every term now has its name, its short
-  definition and its longer text, and every category its name, also in German, French, Spanish, Portuguese, Russian,
-  Indonesian, Malay, Urdu, Bengali, Persian, Azerbaijani Turkish and Uzbek. The glossary follows the interface language
-  (English where it has not got it): the three language buttons above the list are gone, since the interface and the
-  texts' languages are already set in the side bar ("zaten meal ve interface var"). Persian and Urdu read from the right as Arabic does. The names in the new languages sit under a
-  term's `name` (a term's `id` is its key, so Indonesian could not stand beside it — with the interface in
-  Indonesian the old code even showed the key). Search looks in every language's names. The articles follow in the
-  next step.
+- **isnady.net 0.0.40: the desktop version 0.8.37 (2026-12-19).** DESKTOP_VERSION 0.8.37: the download page links
+  to the new files.
 - **isnady.net 0.0.39: no empty boxes on the desktop page (2026-12-19, two screenshots with arrows at the gaps).** In
   the roads band the big Strength of the roads window spanned two rows and stood taller than its picture, leaving an
   empty box under it; it now runs the full width with the two others side by side under it. The screens gallery had
@@ -80,6 +72,21 @@ is taken from its section here.
   team's messages, the translations and their status, the reserved names and the e-mail. The accounts live in
   isnady-db/accounts beside the site, never replaced by an update; deploy/mail_setup.sh and deploy/admin_account.sh
   set the e-mail (no-reply@isnady.net) and the admins once.
+
+## [0.8.37] — 2026-12-19
+
+- **Learn: the 81 terms in all fifteen interface languages (2026-12-19: "Learn kısmında neden sadece 3 dil var? Biz
+  display dillerini yaptığımızda bunları neden güncellemedin?").** The interface had been translated, the glossary
+  not: its terms stood in English, Turkish and Arabic alone. Every term now has its name, its short definition and its
+  longer text, and every category its name, also in German, French, Spanish, Portuguese, Russian, Indonesian, Malay,
+  Urdu, Bengali, Persian, Azerbaijani Turkish and Uzbek. The glossary follows the interface language (English where it
+  has not got it): the three language buttons above the list are gone, since the interface and the texts' languages
+  are already set in the side bar ("zaten meal ve interface var"). Persian and Urdu read from the right as Arabic
+  does. The names in the new languages sit under a term's `name` (a term's `id` is its key, so Indonesian could not
+  stand beside it — with the interface in Indonesian the old code even showed the key). Search looks in every
+  language's names; `iy term --lang` takes the fifteen. The articles follow in the next step.
+- **Released together with isnady-rs 0.8.37**, which brings the same fifteen languages to its Learn and builds its
+  macOS Apple silicon files on macos-14 (the macos-15 runner of 0.8.36 was not acquired).
 
 ## [0.8.36] — 2026-12-18
 
