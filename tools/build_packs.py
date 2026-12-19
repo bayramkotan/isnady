@@ -12,7 +12,11 @@ adds the rows.
     verdicts) and the works that are not a hadith book (the rijal works, the Sira, the Sahifa), core_meta;
   * pack-<book>.zip — a hadith book: its collection, hadith, numbers, chapters, the Arabic, the chains and the
     narrators found in them, the grades, the book's own tree of chapters;
-  * pack-<book>-<language>.zip — one translation of a book: its edition, texts and chapter titles.
+  * pack-<book>-<language>.zip — one translation of a book: its edition, texts and chapter titles;
+  * pack-takhrij.zip — the narrations of the same hadith across the books (takhrij, isnady.core.takhrij), matched
+    once here over every book (Bayram, 2026-12-19, the phone matching 229,443 texts for minutes on the Roads tab:
+    "Neden bu işlenmiş bilgiyi de çekmiyoruz?"). Its pairs go by book and number, not by id: a phone adds those of
+    the books it has, whatever date its database is of, and again after a book is added or removed.
 
 Each zip holds pack.db: the same tables as isnady.db, with the rows of that pack and their ids as they are in the
 ready database of the same date — the packs of one date fit each other and that ready database, and only them
@@ -72,12 +76,13 @@ def _fill(pack: sqlite3.Connection, table: str, where: str, args: tuple = ()) ->
 
 
 def _finish(path: Path, out: Path, kind: str, key: str, tables: list[str], stamp: str, schema: int,
-            extra: dict | None = None) -> dict:
-    """pack.db zipped as out; the entry of packs.json."""
+            extra: dict | None = None, more: dict | None = None) -> dict:
+    """pack.db zipped as out; the entry of packs.json (extra: more of it; more: more of the pack's own _pack)."""
     conn = sqlite3.connect(path)
     conn.execute("CREATE TABLE _pack (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
     meta = {"format": str(FORMAT), "kind": kind, "key": key, "build": stamp, "schema": str(schema),
             "tables": ",".join(dict.fromkeys(tables))}
+    meta.update(more or {})
     conn.executemany("INSERT INTO _pack VALUES (?, ?)", list(meta.items()))
     conn.commit()
     conn.execute("VACUUM")
@@ -179,16 +184,92 @@ def build(db: Path, out: Path, stamp: str, base: str = "") -> dict:
         books[key] = entry
         size = entry["size"] + sum(x["size"] for x in langs.values())
         print(f"  {key}: {n_hadith:,} hadith, {len(langs)} translation(s), {size / 1e6:,.1f} MB")
+    takhrij = _takhrij(src, db, tmp, out, stamp, schema)
     src.close()
     os.rmdir(tmp)
     info = {"format": FORMAT, "date": stamp, "schema": schema, "base": base, "core": core, "books": books}
+    if takhrij:
+        info["takhrij"] = takhrij
     (out / "packs.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return info
 
 
+TAKHRIJ = ["books", "pairs"]
+
+
+def _takhrij(src: sqlite3.Connection, db: Path, tmp: Path, out: Path, stamp: str, schema: int) -> dict | None:
+    """pack-takhrij.zip: every pair of hadith_relations (isnady-takhrij) as book and number; None without any."""
+    there = src.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'hadith_relations'").fetchone()
+    pairs = src.execute("SELECT COUNT(*) FROM hadith_relations WHERE method LIKE 'isnady-takhrij%'").fetchone()[0] \
+        if there else 0
+    if not pairs:
+        print("  no takhrij in the database: no pack-takhrij.zip (the phones match the books themselves)")
+        return None
+    path = tmp / "takhrij.db"
+    conn = sqlite3.connect(path)
+    conn.execute("PRAGMA journal_mode = OFF")
+    conn.execute("PRAGMA synchronous = OFF")
+    conn.executescript("""
+        CREATE TABLE books (id INTEGER PRIMARY KEY, key TEXT NOT NULL UNIQUE);
+        CREATE TABLE pairs (book_a INTEGER NOT NULL, number_a TEXT NOT NULL, book_b INTEGER NOT NULL,
+                            number_b TEXT NOT NULL, kind TEXT NOT NULL, score REAL NOT NULL);""")
+    conn.execute("ATTACH DATABASE ? AS s", (str(db),))
+    conn.execute("INSERT INTO books SELECT id, key FROM s.collections")
+    conn.execute("""INSERT INTO pairs SELECT ha.collection_id, ha.number, hb.collection_id, hb.number, r.kind, r.score
+                    FROM s.hadith_relations r JOIN s.hadiths ha ON ha.id = r.hadith_a JOIN s.hadiths hb ON hb.id = r.hadith_b
+                    WHERE r.method LIKE 'isnady-takhrij%' ORDER BY ha.collection_id, ha.number_sort, hb.collection_id""")
+    method = conn.execute("SELECT method FROM s.hadith_relations WHERE method LIKE 'isnady-takhrij%' LIMIT 1").fetchone()[0]
+    same = conn.execute("SELECT COUNT(*) FROM pairs WHERE kind = 'same'").fetchone()[0]
+    conn.commit()
+    conn.execute("DETACH DATABASE s")
+    conn.close()
+    entry = _finish(path, out / "pack-takhrij.zip", "takhrij", "takhrij", TAKHRIJ, stamp, schema,
+                    {"pairs": pairs, "same": same, "same_report": pairs - same, "method": method}, {"method": method})
+    print(f"  takhrij: {pairs:,} pairs ({same:,} the same hadith), {entry['size'] / 1e6:,.1f} MB")
+    return entry
+
+
 # ------------------------------------------------------------------ adding a pack, as the apps do
+def apply_takhrij(conn: sqlite3.Connection, pack_db: Path) -> int:
+    """The pairs of pack-takhrij whose two hadith are both in the database, by book and number, in place of the
+    takhrij there was (the apps do the same, in Rust); how many."""
+    conn.execute("ATTACH DATABASE ? AS p", (str(pack_db),))
+    try:
+        method = conn.execute("SELECT value FROM p._pack WHERE key = 'method'").fetchone()[0]
+        conn.execute("BEGIN")
+        try:
+            conn.execute("DELETE FROM hadith_relations WHERE method LIKE 'isnady-takhrij%'")
+            cur = conn.execute(
+                """INSERT OR IGNORE INTO hadith_relations (hadith_a, hadith_b, kind, score, method)
+                   SELECT MIN(ha.id, hb.id), MAX(ha.id, hb.id), r.kind, r.score, ?
+                   FROM p.pairs r
+                   JOIN p.books ba ON ba.id = r.book_a JOIN collections ca ON ca.key = ba.key
+                   JOIN hadiths ha ON ha.collection_id = ca.id AND ha.number = r.number_a
+                   JOIN p.books bb ON bb.id = r.book_b JOIN collections cb ON cb.key = bb.key
+                   JOIN hadiths hb ON hb.collection_id = cb.id AND hb.number = r.number_b""", (method,))
+            conn.execute("COMMIT")
+        except Exception:
+            if conn.in_transaction:
+                conn.execute("ROLLBACK")
+            raise
+        return cur.rowcount
+    finally:
+        conn.execute("DETACH DATABASE p")
+
+
+def _kind(pack_db: Path) -> str:
+    p = sqlite3.connect(pack_db)
+    try:
+        row = p.execute("SELECT value FROM _pack WHERE key = 'kind'").fetchone()
+    finally:
+        p.close()
+    return row[0] if row else ""
+
 def apply(conn: sqlite3.Connection, pack_db: Path) -> None:
     """Add one pack's rows to an isnady database (the apps do the same, in Rust)."""
+    if _kind(pack_db) == "takhrij":
+        apply_takhrij(conn, pack_db)
+        return
     conn.execute("ATTACH DATABASE ? AS p", (str(pack_db),))
     try:
         meta = dict(conn.execute("SELECT key, value FROM p._pack").fetchall())
@@ -249,6 +330,8 @@ def check(db: Path, out: Path, only: list[str] | None = None) -> bool:
         add(info["books"][k])
         for lang in info["books"][k]["languages"].values():
             add(lang)
+    if info.get("takhrij"):
+        add(info["takhrij"])
     ok = True
     bad = conn.execute("PRAGMA foreign_key_check").fetchall()
     if bad:
@@ -264,6 +347,15 @@ def check(db: Path, out: Path, only: list[str] | None = None) -> bool:
             theirs = conn.execute(f"SELECT COUNT(*) FROM s.{t}{only_data}").fetchone()[0]
             if mine != theirs:
                 print(f"  {t}: {mine:,} rows from the packs, {theirs:,} in the database")
+                ok = False
+        if info.get("takhrij"):
+            # the same pairs as the database's, by their ids (the packs keep the ids of the database they came from)
+            q = ("SELECT hadith_a, hadith_b, kind, score FROM {}.hadith_relations WHERE method LIKE 'isnady-takhrij%' "
+                 "EXCEPT SELECT hadith_a, hadith_b, kind, score FROM {}.hadith_relations WHERE method LIKE 'isnady-takhrij%'")
+            lost = conn.execute(f"SELECT COUNT(*) FROM ({q.format('s', 'main')})").fetchone()[0]
+            more = conn.execute(f"SELECT COUNT(*) FROM ({q.format('main', 's')})").fetchone()[0]
+            if lost or more:
+                print(f"  hadith_relations: {lost:,} pairs of the database not from the packs, {more:,} not in it")
                 ok = False
         diff = conn.execute("SELECT COUNT(*) FROM main.work_nodes m JOIN s.work_nodes o ON o.id = m.id "
                             "WHERE m.hadith_id IS NOT o.hadith_id").fetchone()[0]

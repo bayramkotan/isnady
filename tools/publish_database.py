@@ -16,6 +16,11 @@
     packs.json, checked against the database before anything is zipped. The ready database carries the date of
     its packs (core_meta "pack_build"): a phone with it can add a book's translation as a pack. --no-packs leaves
     them out.
+  * the narrations of the same hadith across the books (takhrij) are matched again on the copy, over exactly the
+    books it carries, and go into the ready database and into pack-takhrij.zip: a phone takes them instead of
+    comparing every text itself for minutes (Bayram, 2026-12-19: "Neden bu işlenmiş bilgiyi de çekmiyoruz?").
+    It needs numpy and scipy (pip install "isnady[ai]"); without them, or with --no-takhrij, there is no
+    takhrij pack and the phones match the books themselves, as before.
 
 Every hadith book and rijal work of the catalog must be in the database first (Bayram, 2026-12-10: the ready
 database of 2026-11-29 held 36 books, the catalog 43 and 5 rijal works, and the phone showed the others as
@@ -86,6 +91,26 @@ def _missing_languages(repo: Path, conn: sqlite3.Connection) -> dict[str, list[s
     return out
 
 
+def _takhrij(conn: sqlite3.Connection) -> None:
+    """The same hadith matched across the books of the copy, once for every phone (isnady.core.takhrij)."""
+    from isnady.core import takhrij
+
+    print("Matching the same hadith across the books (takhrij), once for every phone …")
+
+    def say(text: str) -> None:
+        print(f"  {text}", end="\r" if text[:1].isdigit() or text.startswith("Compared") else "\n", flush=True)
+
+    try:
+        meta = takhrij.build(conn, say)
+    except takhrij.NotAvailable as exc:
+        conn.execute("DELETE FROM hadith_relations WHERE method LIKE 'isnady-takhrij%'")
+        conn.commit()
+        print(f"WARNING: no takhrij pack: {exc}", file=sys.stderr)
+        return
+    print(f"  {meta['same']:,} pairs of the same hadith, {meta['same_report']:,} probably the same report "
+          f"({meta['seconds']} s)")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("repo", help="the isnady-data folder (a git clone)")
@@ -93,6 +118,8 @@ def main() -> int:
     ap.add_argument("--allow-missing", action="store_true",
                     help="publish even when books or rijal works of the catalog are not in the database")
     ap.add_argument("--no-packs", action="store_true", help="the ready database alone, without the packs")
+    ap.add_argument("--no-takhrij", action="store_true",
+                    help="do not match the same hadith across the books (no takhrij in it, no pack-takhrij.zip)")
     a = ap.parse_args()
     sys.path.insert(0, str(ROOT / "src"))
     from isnady.data import db
@@ -154,6 +181,8 @@ def main() -> int:
         conn.commit()
         db.cleanup(conn)
         conn.execute("VACUUM")
+    if not a.no_takhrij:
+        _takhrij(conn)
     one = lambda sql: conn.execute(sql).fetchone()[0]  # noqa: E731
     info = {"date": stamp, "schema": one("PRAGMA user_version"), "books": one("SELECT COUNT(*) FROM collections"),
             "hadith": one("SELECT COUNT(*) FROM hadiths"), "texts": one("SELECT COUNT(*) FROM texts"),
