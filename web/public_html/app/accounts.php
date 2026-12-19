@@ -13,6 +13,7 @@ declare(strict_types=1);
 if (!defined('ISNADY_DATA')) {
     require __DIR__ . '/config.php';
 }
+require_once __DIR__ . '/totp.php';
 
 define('ACC_DIR', ISNADY_DATA . '/accounts');
 define('ACC_ONLINE', 300);                      // seen in the last five minutes: online
@@ -22,6 +23,16 @@ const ACC_RESERVED = ['admin', 'administrator', 'bayram', 'kotan', 'kotantech', 
                       'webmaster', 'postmaster', 'abuse', 'security', 'api', 'www', 'mail', 'null', 'undefined'];
 const ACC_FILE_TYPES = ['txt', 'md', 'csv', 'tsv', 'json', 'xml', 'html', 'htm', 'doc', 'docx', 'odt', 'rtf', 'pdf', 'epub',
                         'zip', '7z', 'xls', 'xlsx', 'ods'];
+// 0.0.34 (2026-12-19: "admin atama, super admin…"): the roles and what each may do. The super admin is made only
+// over SSH (deploy/admin_account.sh --super) and never from the panel; staff (every role but user) must use the
+// two-step sign-in, and staff never sign in by an e-mailed link
+const ACC_RANK = ['user' => 0, 'moderator' => 1, 'editor' => 1, 'admin' => 2, 'super' => 3];
+const ACC_PERMS = [
+    'super' => ['*'],
+    'admin' => ['overview', 'users', 'users.manage', 'messages', 'translations', 'export', 'reserved', 'mail', 'log'],
+    'editor' => ['overview', 'translations'],
+    'moderator' => ['overview', 'users', 'users.limit', 'messages'],
+];
 // the languages a user may say he speaks: the site's nineteen and others the hadith are read in
 const ACC_LANGS = [
     'ar' => 'العربية', 'tr' => 'Türkçe', 'en' => 'English', 'fr' => 'Français', 'de' => 'Deutsch', 'es' => 'Español',
@@ -134,9 +145,44 @@ const AC_T = [
     'mail_tr_subject' => ['tr' => 'isnady: meal başvurunuz — {status}', 'en' => 'isnady: your translation — {status}', 'ar' => 'isnady: ترجمتك — {status}'],
     'mail_tr_body' => ['tr' => "Selâm {u},\n\nGönderdiğiniz meal ({book}) için durum: {status}\n{note}\nAyrıntı: {link}\n\nisnady · Kotan Tech", 'en' => "Salam {u},\n\nThe translation you sent ({book}) is now: {status}\n{note}\nDetails: {link}\n\nisnady · Kotan Tech", 'ar' => "السلام عليكم يا {u}،\n\nحالة الترجمة التي أرسلتها ({book}): {status}\n{note}\nالتفاصيل: {link}\n\nisnady · Kotan Tech"],
     'privacy_title' => ['tr' => 'isnady.net hesapları ve verileriniz', 'en' => 'isnady.net accounts and your data', 'ar' => 'حسابات isnady.net وبياناتك'],
-    'privacy_text' => ['tr' => ["Hesap isteğe bağlıdır; isnady uygulamaları ve sitenin kitapları hesapsız çalışır.", "Hesap açınca kullanıcı adınızı ve e-postanızı, sizin yazdığınız profil bilgilerini (görünen ad, diller, ülke, şehir, hakkınızda, web sitesi), mesajlarınızı, gönderdiğiniz meal dosyalarını, son görülme zamanınızı ve şifre koyduysanız şifrenin özetini (şifrenin kendisini değil) saklarız. IP adresleri yalnız kötüye kullanımı sınırlamak için, özetlenerek ve kısa süre tutulur.", "E-posta adresiniz başka kullanıcılara gösterilmez; size e-postanızla yazılabilmesi için yalnız eşleştirmede kullanılır. E-postayı yalnız doğrulama, giriş bağlantısı, mesaj bildirimi (kapatılabilir) ve meal başvurunuzun durumu için göndeririz; reklam ve paylaşım yoktur.", "Veriler Kotan Tech'in isnady.net sunucusunda tutulur. Hesabınızı Hesabım sayfasından istediğiniz an silebilirsiniz; hesabınız, profiliniz ve mesajlarınız silinir. Sorular: info@kotan.tech"],
-                       'en' => ["An account is optional; the isnady apps and the site's books work without one.", "With an account we keep your username and e-mail, the profile you write (display name, languages, country, city, about, website), your messages, the translation files you send, when you were last seen, and, if you set a password, its hash (never the password itself). IP addresses are kept only to limit abuse, hashed and for a short time.", "Your e-mail is not shown to other users; it is used only to find you when someone writes to your e-mail. We send e-mail only for verification, sign-in links, message notices (which you can turn off) and the status of a translation you sent; no advertising, no sharing.", "The data is kept on Kotan Tech's isnady.net server. You can delete your account at any time on My account; your account, profile and messages are deleted. Questions: info@kotan.tech"],
-                       'ar' => ["الحساب اختياري؛ تطبيقات isnady وكتب الموقع تعمل دونه.", "عند فتح حساب نحفظ اسم المستخدم والبريد، وما تكتبه في ملفك (الاسم الظاهر، اللغات، البلد، المدينة، النبذة، الموقع)، ورسائلك، وملفات الترجمة التي ترسلها، ووقت آخر ظهور، وإن وضعت كلمة مرور فبصمتها (لا الكلمة نفسها). عناوين IP تُحفظ لمنع الإساءة فقط، مبصومة ولمدة قصيرة.", "لا يُعرض بريدك على المستخدمين الآخرين؛ يُستعمل فقط ليصل إليك من يكتب إلى بريدك. لا نرسل بريدًا إلا للتحقق وروابط الدخول وتنبيهات الرسائل (ويمكن إيقافها) وحالة ترجمتك؛ لا إعلان ولا مشاركة.", "تُحفظ البيانات على خادم isnady.net لدى Kotan Tech. يمكنك حذف حسابك متى شئت من صفحة حسابي؛ فيُحذف حسابك وملفك ورسائلك. للأسئلة: info@kotan.tech"]],
+    'privacy_text' => ['tr' => ["Hesap isteğe bağlıdır; isnady uygulamaları ve sitenin kitapları hesapsız çalışır.", "Hesap açınca kullanıcı adınızı ve e-postanızı, sizin yazdığınız profil bilgilerini (görünen ad, diller, ülke, şehir, hakkınızda, web sitesi), mesajlarınızı, gönderdiğiniz meal dosyalarını, son görülme zamanınızı ve şifre koyduysanız şifrenin özetini (şifrenin kendisini değil) saklarız. IP adresleri yalnız kötüye kullanımı sınırlamak için, özetlenerek tutulur. Giriş yaptığınız cihazların tarayıcı adını ve son 200 giriş denemenizi (tarih, başarılı/başarısız) saklarız; bunları Hesabım sayfasından görür ve kapatabilirsiniz. İki adımlı doğrulamayı açarsanız anahtarı ve kurtarma kodlarının özetini saklarız.", "E-posta adresiniz başka kullanıcılara gösterilmez; size e-postanızla yazılabilmesi için yalnız eşleştirmede kullanılır. E-postayı yalnız doğrulama, giriş bağlantısı, mesaj bildirimi (kapatılabilir) ve meal başvurunuzun durumu için göndeririz; reklam ve paylaşım yoktur.", "Veriler Kotan Tech'in isnady.net sunucusunda tutulur. Hesabınızı Hesabım sayfasından istediğiniz an silebilirsiniz; hesabınız, profiliniz ve mesajlarınız silinir. Sorular: info@kotan.tech"],
+                       'en' => ["An account is optional; the isnady apps and the site's books work without one.", "With an account we keep your username and e-mail, the profile you write (display name, languages, country, city, about, website), your messages, the translation files you send, when you were last seen, and, if you set a password, its hash (never the password itself). IP addresses are kept only to limit abuse, and only hashed. We keep the browser name of the devices you are signed in on and your last 200 sign-in attempts (date, success or not); you see and end them on My account. With the two-step sign-in on, we keep its key and the hashes of your recovery codes.", "Your e-mail is not shown to other users; it is used only to find you when someone writes to your e-mail. We send e-mail only for verification, sign-in links, message notices (which you can turn off) and the status of a translation you sent; no advertising, no sharing.", "The data is kept on Kotan Tech's isnady.net server. You can delete your account at any time on My account; your account, profile and messages are deleted. Questions: info@kotan.tech"],
+                       'ar' => ["الحساب اختياري؛ تطبيقات isnady وكتب الموقع تعمل دونه.", "عند فتح حساب نحفظ اسم المستخدم والبريد، وما تكتبه في ملفك (الاسم الظاهر، اللغات، البلد، المدينة، النبذة، الموقع)، ورسائلك، وملفات الترجمة التي ترسلها، ووقت آخر ظهور، وإن وضعت كلمة مرور فبصمتها (لا الكلمة نفسها). عناوين IP تُحفظ لمنع الإساءة فقط، مبصومة. نحفظ اسم متصفح الأجهزة التي دخلت منها وآخر 200 محاولة دخول (التاريخ، ونجاحها أو لا)؛ تراها وتنهيها من صفحة حسابي. عند تفعيل التحقق بخطوتين نحفظ مفتاحه وبصمات رموز الاسترداد.", "لا يُعرض بريدك على المستخدمين الآخرين؛ يُستعمل فقط ليصل إليك من يكتب إلى بريدك. لا نرسل بريدًا إلا للتحقق وروابط الدخول وتنبيهات الرسائل (ويمكن إيقافها) وحالة ترجمتك؛ لا إعلان ولا مشاركة.", "تُحفظ البيانات على خادم isnady.net لدى Kotan Tech. يمكنك حذف حسابك متى شئت من صفحة حسابي؛ فيُحذف حسابك وملفك ورسائلك. للأسئلة: info@kotan.tech"]],
+    // 0.0.34: two-step sign-in, sessions, bans
+    'banned_until' => ['tr' => 'Bu hesap şu tarihe kadar yasaklı: {d}', 'en' => 'This account is banned until {d}', 'ar' => 'هذا الحساب محظور حتى {d}'],
+    'forever' => ['tr' => 'süresiz', 'en' => 'further notice', 'ar' => 'أجل غير مسمّى'],
+    'staff_password' => ['tr' => 'Ekip hesapları bağlantıyla değil, şifre ve doğrulama koduyla girer.', 'en' => 'Staff accounts sign in with the password and the code, not by a link.', 'ar' => 'يدخل حساب الفريق بكلمة المرور والرمز، لا بالرابط.'],
+    'reset_now' => ['tr' => 'Şimdi yeni bir şifre koyun.', 'en' => 'Now set a new password.', 'ar' => 'ضع الآن كلمة مرور جديدة.'],
+    'mfa_title' => ['tr' => 'İki adımlı doğrulama', 'en' => 'Two-step sign-in', 'ar' => 'التحقق بخطوتين'],
+    'mfa_lead' => ['tr' => 'Doğrulayıcı uygulamanızdaki 6 haneli kodu yazın.', 'en' => 'Write the six-digit code from your authenticator app.', 'ar' => 'اكتب الرمز المكوّن من ستة أرقام من تطبيق المصادقة.'],
+    'mfa_again' => ['tr' => 'Bu işlem için kodunuzu bir kez daha yazın.', 'en' => 'Write your code once more for this action.', 'ar' => 'اكتب رمزك مرة أخرى لهذا الإجراء.'],
+    'mfa_code' => ['tr' => 'Kod (ya da kurtarma kodu)', 'en' => 'Code (or a recovery code)', 'ar' => 'الرمز (أو رمز استرداد)'],
+    'mfa_verify' => ['tr' => 'Doğrula', 'en' => 'Verify', 'ar' => 'تحقّق'],
+    'mfa_lost' => ['tr' => 'Telefonunuz yoksa kurtarma kodlarınızdan birini yazın. Onlar da yoksa ekibe info@kotan.tech adresinden yazın.', 'en' => 'Without your phone, write one of your recovery codes. Without those, write to the team at info@kotan.tech.', 'ar' => 'إن لم يكن هاتفك معك فاكتب أحد رموز الاسترداد، وإلا فراسل الفريق على info@kotan.tech.'],
+    'code_wrong' => ['tr' => 'Kod yanlış ya da süresi geçmiş.', 'en' => 'The code is wrong or has expired.', 'ar' => 'الرمز خطأ أو انتهت مدته.'],
+    'recovery_used' => ['tr' => 'Bir kurtarma kodu kullanıldı; {n} kod kaldı.', 'en' => 'A recovery code was used; {n} are left.', 'ar' => 'استُعمل رمز استرداد؛ بقي {n}.'],
+    'recovery_title' => ['tr' => 'Kurtarma kodlarınız', 'en' => 'Your recovery codes', 'ar' => 'رموز الاسترداد'],
+    'recovery_lead' => ['tr' => 'Bunları bir yere kaydedin: telefonunuz yanınızda değilken her biri bir kez giriş açar. Bir daha gösterilmezler.', 'en' => 'Keep these somewhere safe: each opens one sign-in when your phone is not at hand. They are not shown again.', 'ar' => 'احفظها في مكان آمن: كل رمز يفتح دخولًا واحدًا حين لا يكون هاتفك معك. لن تُعرض مرة أخرى.'],
+    'recovery_left' => ['tr' => '{n} kurtarma kodu kaldı', 'en' => '{n} recovery codes left', 'ar' => 'بقي {n} من رموز الاسترداد'],
+    'recovery_new' => ['tr' => 'Yeni kurtarma kodları', 'en' => 'New recovery codes', 'ar' => 'رموز استرداد جديدة'],
+    'copy' => ['tr' => 'Kopyala', 'en' => 'Copy', 'ar' => 'انسخ'],
+    'mfa_is_on' => ['tr' => 'Açık: girişte şifreden sonra kod sorulur.', 'en' => 'On: a code is asked after the password.', 'ar' => 'مفعّل: يُطلب رمز بعد كلمة المرور.'],
+    'mfa_is_off' => ['tr' => 'Kapalı. Açarsanız girişte telefonunuzdaki kod da sorulur.', 'en' => 'Off. Turned on, sign-in also asks for the code on your phone.', 'ar' => 'غير مفعّل. عند تفعيله يُطلب أيضًا الرمز من هاتفك.'],
+    'mfa_required' => ['tr' => 'Ekip hesaplarında iki adımlı doğrulama zorunludur; kurulmadan yönetim paneli açılmaz.', 'en' => 'Two-step sign-in is required for staff accounts; the admin panel does not open without it.', 'ar' => 'التحقق بخطوتين إلزامي لحسابات الفريق؛ لا تُفتح لوحة الإدارة دونه.'],
+    'mfa_off' => ['tr' => 'Kapat', 'en' => 'Turn off', 'ar' => 'إيقاف'],
+    'mfa_on' => ['tr' => 'Aç', 'en' => 'Turn on', 'ar' => 'تفعيل'],
+    'mfa_setup' => ['tr' => 'Kur', 'en' => 'Set up', 'ar' => 'إعداد'],
+    'mfa_manage' => ['tr' => 'Yönet', 'en' => 'Manage', 'ar' => 'إدارة'],
+    'mfa_s1' => ['tr' => 'Telefonunuza bir doğrulayıcı uygulama kurun (Google Authenticator, Microsoft Authenticator, Aegis…).', 'en' => 'Install an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, Aegis…).', 'ar' => 'ثبّت تطبيق مصادقة على هاتفك (Google Authenticator أو Microsoft Authenticator أو Aegis…).'],
+    'mfa_s2' => ['tr' => 'Uygulamada “Ekle”ye basıp bu QR kodu okutun.', 'en' => 'Tap Add in the app and scan this QR code.', 'ar' => 'اضغط «إضافة» في التطبيق وامسح رمز QR هذا.'],
+    'mfa_s3' => ['tr' => 'Uygulamanın gösterdiği 6 haneli kodu yazıp Aç düğmesine basın.', 'en' => 'Write the six-digit code the app shows and press Turn on.', 'ar' => 'اكتب الرمز ذا الأرقام الستة الذي يظهر واضغط «تفعيل».'],
+    'mfa_key' => ['tr' => 'QR okutamıyorsanız bu anahtarı elle girin:', 'en' => 'If you cannot scan it, enter this key by hand:', 'ar' => 'إن تعذّر المسح فأدخل هذا المفتاح يدويًا:'],
+    'sessions' => ['tr' => 'Açık oturumlar', 'en' => 'Signed-in devices', 'ar' => 'الأجهزة المتصلة'],
+    'this_device' => ['tr' => 'bu cihaz', 'en' => 'this device', 'ar' => 'هذا الجهاز'],
+    'end' => ['tr' => 'Kapat', 'en' => 'Sign out', 'ar' => 'إنهاء'],
+    'end_others' => ['tr' => 'Diğerlerini kapat', 'en' => 'Sign out the others', 'ar' => 'أنهِ الأخرى'],
+    'mail_reset_subject' => ['tr' => 'isnady: şifrenizi yenileyin', 'en' => 'isnady: set a new password', 'ar' => 'isnady: ضع كلمة مرور جديدة'],
+    'mail_reset_body' => ['tr' => "Selâm {u},\n\nisnady ekibi hesabınız için şifre yenileme bağlantısı gönderdi. Bağlantıya tıklayıp yeni şifrenizi koyun ({m} dakika geçerli, bir kez):\n\n{link}\n\nBunu beklemiyorsanız bu e-postayı silebilirsiniz.\n\nisnady · Kotan Tech", 'en' => "Salam {u},\n\nThe isnady team sent you a link to set a new password. Click it and set your new password (it works once, for {m} minutes):\n\n{link}\n\nIf you did not expect this, delete this e-mail.\n\nisnady · Kotan Tech", 'ar' => "السلام عليكم يا {u}،\n\nأرسل إليك فريق isnady رابطًا لوضع كلمة مرور جديدة. اضغطه وضع كلمة مرورك الجديدة (مرة واحدة، صالح {m} دقيقة):\n\n{link}\n\nإن لم تتوقع هذا فاحذف الرسالة.\n\nisnady · Kotan Tech"],
     // the admin panel
     'a_overview' => ['tr' => 'Genel bakış', 'en' => 'Overview', 'ar' => 'نظرة عامة'],
     'a_users' => ['tr' => 'Kullanıcılar', 'en' => 'Users', 'ar' => 'المستخدمون'],
@@ -174,7 +220,8 @@ const AC_T = [
 
 function at(string $key, array $vars = []): string
 {
-    $s = AC_T[$key][lang()] ?? AC_T[$key]['en'] ?? $key;
+    $row = AC_T[$key] ?? (defined('AD_T') ? (AD_T[$key] ?? null) : null);
+    $s = $row[lang()] ?? $row['en'] ?? $key;
     if (is_array($s)) {
         $s = implode("\n", $s);
     }
@@ -227,6 +274,28 @@ function acc_db(): PDO
         CREATE INDEX IF NOT EXISTS attempts_ip ON attempts(ip, action, at);
         CREATE TABLE IF NOT EXISTS mail_log (id INTEGER PRIMARY KEY, at INTEGER NOT NULL, to_addr TEXT NOT NULL,
             subject TEXT NOT NULL, ok INTEGER NOT NULL, error TEXT NOT NULL DEFAULT '');
+    ");
+    // 0.0.34: two-step sign-in, bans, the bin, sessions, the sign-in history and the log of the staff's actions
+    $cols = array_column($pdo->query('PRAGMA table_info(users)')->fetchAll(), 'name');
+    foreach (['totp_secret' => "TEXT NOT NULL DEFAULT ''", 'totp_on' => 'INTEGER NOT NULL DEFAULT 0',
+              'totp_last' => 'INTEGER NOT NULL DEFAULT 0', 'recovery' => "TEXT NOT NULL DEFAULT '[]'",
+              'banned_until' => 'INTEGER NOT NULL DEFAULT 0', 'ban_reason' => "TEXT NOT NULL DEFAULT ''",
+              'deleted_at' => 'INTEGER NOT NULL DEFAULT 0'] as $col => $def) {
+        if (!in_array($col, $cols, true)) {
+            $pdo->exec("ALTER TABLE users ADD COLUMN $col $def");
+        }
+    }
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            created_at INTEGER NOT NULL, last_seen INTEGER NOT NULL, agent TEXT NOT NULL DEFAULT '', ip TEXT NOT NULL DEFAULT '',
+            keep_hash TEXT NOT NULL DEFAULT '');
+        CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+        CREATE TABLE IF NOT EXISTS logins (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            at INTEGER NOT NULL, ok INTEGER NOT NULL, method TEXT NOT NULL, ip TEXT NOT NULL DEFAULT '', agent TEXT NOT NULL DEFAULT '');
+        CREATE INDEX IF NOT EXISTS logins_user ON logins(user_id, at);
+        CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY, at INTEGER NOT NULL, actor_id INTEGER, actor TEXT NOT NULL,
+            action TEXT NOT NULL, target_id INTEGER, target TEXT NOT NULL DEFAULT '', detail TEXT NOT NULL DEFAULT '');
+        CREATE INDEX IF NOT EXISTS audit_at ON audit(at);
     ");
     if (!(int) $pdo->query('SELECT COUNT(*) FROM reserved')->fetchColumn()) {
         $ins = $pdo->prepare('INSERT OR IGNORE INTO reserved(name) VALUES (?)');
@@ -306,48 +375,114 @@ function acc_user(): ?array
     }
     acc_session();
     $id = (int) ($_SESSION['uid'] ?? 0);
+    // a session ended from another device, or by the staff, is gone from the table: it ends here too (0.0.34)
+    if ($id && !aq1('SELECT 1 FROM sessions WHERE id = ? AND user_id = ?', [(string) ($_SESSION['sid'] ?? ''), $id])) {
+        $id = 0;
+        unset($_SESSION['uid'], $_SESSION['sid'], $_SESSION['mfa_at']);
+    }
     if (!$id && isset($_COOKIE['isnady_keep']) && is_string($_COOKIE['isnady_keep'])) {
-        $t = aq1("SELECT user_id FROM tokens WHERE hash = ? AND kind = 'keep' AND expires_at > ?",
-                 [hash('sha256', $_COOKIE['isnady_keep']), time()]);
+        $kh = hash('sha256', $_COOKIE['isnady_keep']);
+        $t = aq1("SELECT user_id FROM tokens WHERE hash = ? AND kind = 'keep' AND expires_at > ?", [$kh, time()]);
         if ($t) {
             $id = (int) $t['user_id'];
             session_regenerate_id(true);
             $_SESSION['uid'] = $id;
+            $_SESSION['sid'] = acc_session_open($id, $kh);
         }
     }
     if ($id) {
         $u = aq1('SELECT * FROM users WHERE id = ?', [$id]);
-        if ($u && !$u['blocked']) {
+        if ($u && acc_state($u) === '') {
             $me = $u;
             if (time() - (int) $u['last_seen'] > 60) {
                 ax('UPDATE users SET last_seen = ? WHERE id = ?', [time(), $id]);
+                ax('UPDATE sessions SET last_seen = ? WHERE id = ?', [time(), (string) $_SESSION['sid']]);
             }
         } else {
-            unset($_SESSION['uid']);
+            unset($_SESSION['uid'], $_SESSION['sid']);
         }
     }
     return $me;
 }
 
-function acc_login(array $u, bool $keep = true): void
+/** A session of its own for each sign-in: listed on My account and in the panel, and ended from there. */
+function acc_session_open(int $uid, string $keepHash = ''): string
+{
+    $sid = bin2hex(random_bytes(16));
+    ax('INSERT INTO sessions(id, user_id, created_at, last_seen, agent, ip, keep_hash) VALUES (?, ?, ?, ?, ?, ?, ?)',
+       [$sid, $uid, time(), time(), mb_substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 250), acc_ip(), $keepHash]);
+    return $sid;
+}
+
+/** End sessions: one, or all of a user's but one; their 'keep me signed in' goes with them. */
+function acc_sessions_end(int $uid, ?string $only = null, ?string $except = null): void
+{
+    $rows = aq('SELECT id, keep_hash FROM sessions WHERE user_id = ?', [$uid]);
+    foreach ($rows as $r) {
+        if (($only !== null && $r['id'] !== $only) || ($except !== null && $r['id'] === $except)) {
+            continue;
+        }
+        ax('DELETE FROM sessions WHERE id = ?', [$r['id']]);
+        if ($r['keep_hash'] !== '') {
+            ax('DELETE FROM tokens WHERE hash = ?', [$r['keep_hash']]);
+        }
+    }
+    if ($only === null && $except === null) {
+        ax("DELETE FROM tokens WHERE user_id = ? AND kind = 'keep'", [$uid]);
+    }
+}
+
+function acc_login(array $u, bool $keep = true, string $method = 'password'): void
 {
     acc_session();
     session_regenerate_id(true);
+    unset($_SESSION['mfa_uid'], $_SESSION['mfa_keep'], $_SESSION['mfa_next'], $_SESSION['mfa_method']);
     $_SESSION['uid'] = (int) $u['id'];
     $_SESSION['token'] = bin2hex(random_bytes(16));
+    if ((int) $u['totp_on']) {
+        $_SESSION['mfa_at'] = time();
+    }
+    $kh = '';
     if ($keep) {
         $raw = bin2hex(random_bytes(24));
-        ax("INSERT INTO tokens(hash, user_id, kind, expires_at) VALUES (?, ?, 'keep', ?)",
-           [hash('sha256', $raw), $u['id'], time() + 60 * 86400]);
+        $kh = hash('sha256', $raw);
+        ax("INSERT INTO tokens(hash, user_id, kind, expires_at) VALUES (?, ?, 'keep', ?)", [$kh, $u['id'], time() + 60 * 86400]);
         setcookie('isnady_keep', $raw, ['expires' => time() + 60 * 86400, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']),
                                         'httponly' => true, 'samesite' => 'Lax']);
     }
+    $_SESSION['sid'] = acc_session_open((int) $u['id'], $kh);
+    acc_login_note((int) $u['id'], true, $method);
     ax('UPDATE users SET last_seen = ?, ui_lang = ? WHERE id = ?', [time(), lang(), $u['id']]);
+}
+
+function acc_login_note(int $uid, bool $ok, string $method): void
+{
+    ax('INSERT INTO logins(user_id, at, ok, method, ip, agent) VALUES (?, ?, ?, ?, ?, ?)',
+       [$uid, time(), $ok ? 1 : 0, $method, acc_ip(), mb_substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 250)]);
+    ax('DELETE FROM logins WHERE user_id = ? AND id <= (SELECT MAX(id) - 200 FROM logins WHERE user_id = ?)', [$uid, $uid]);
+}
+
+/** After the password (or a link): the code of the authenticator app, when the account has it on. */
+function acc_login_or_code(array $u, bool $keep, string $next, string $method): array
+{
+    if ((int) $u['totp_on']) {
+        acc_session();
+        $_SESSION['mfa_uid'] = (int) $u['id'];
+        $_SESSION['mfa_keep'] = $keep;
+        $_SESSION['mfa_next'] = $next;
+        $_SESSION['mfa_method'] = $method;
+        return acc_redirect('/signin/code');
+    }
+    acc_login($u, $keep, $method);
+    return acc_redirect($next);
 }
 
 function acc_logout(): void
 {
     acc_session();
+    if (!empty($_SESSION['sid'])) {
+        ax('DELETE FROM sessions WHERE id = ?', [(string) $_SESSION['sid']]);
+    }
     if (isset($_COOKIE['isnady_keep']) && is_string($_COOKIE['isnady_keep'])) {
         ax('DELETE FROM tokens WHERE hash = ?', [hash('sha256', $_COOKIE['isnady_keep'])]);
     }
@@ -416,13 +551,87 @@ function acc_find(string $who): ?array
     if ($who === '') {
         return null;
     }
-    return aq1('SELECT * FROM users WHERE username = ? OR email = ?', [ltrim($who, '@'), $who]);
+    return aq1('SELECT * FROM users WHERE (username = ? OR email = ?) AND deleted_at = 0', [ltrim($who, '@'), $who]);
+}
+
+/** '' when the account may be used; else why not: deleted (in the bin), deactivated, banned. */
+function acc_state(array $u): string
+{
+    if ((int) $u['deleted_at']) {
+        return 'deleted';
+    }
+    if ((int) $u['blocked']) {
+        return 'deactivated';
+    }
+    $b = (int) $u['banned_until'];
+    if ($b === -1 || $b > time()) {
+        return 'banned';
+    }
+    return '';
+}
+
+/** Why the account cannot sign in, in words. */
+function acc_state_text(array $u): string
+{
+    return match (acc_state($u)) {
+        'banned' => at('banned_until', ['d' => (int) $u['banned_until'] === -1 ? at('forever') : date('Y-m-d H:i', (int) $u['banned_until'])])
+                    . ($u['ban_reason'] !== '' ? ' — ' . $u['ban_reason'] : ''),
+        'deleted' => at('wrong'),
+        default => at('blocked'),
+    };
+}
+
+function acc_staff(?array $u = null): bool
+{
+    $u ??= acc_user();
+    return $u !== null && ($u['role'] ?? 'user') !== 'user';
+}
+
+function acc_can(string $perm, ?array $u = null): bool
+{
+    $u ??= acc_user();
+    if (!$u) {
+        return false;
+    }
+    $p = ACC_PERMS[$u['role']] ?? [];
+    return in_array('*', $p, true) || in_array($perm, $p, true);
+}
+
+/** May the actor act on the target? Only on someone of a lower rank; never on himself; a super admin on anyone but
+ *  another super admin (those are changed only over SSH). */
+function acc_outranks(array $actor, array $target): bool
+{
+    if ((int) $actor['id'] === (int) $target['id']) {
+        return false;
+    }
+    if ($actor['role'] === 'super') {
+        return $target['role'] !== 'super';
+    }
+    return (ACC_RANK[$actor['role']] ?? 0) > (ACC_RANK[$target['role']] ?? 0);
+}
+
+/** The log of the staff's actions: who, when, what, on whom. */
+function acc_log(string $action, ?array $target = null, string $detail = ''): void
+{
+    $me = acc_user();
+    ax('INSERT INTO audit(at, actor_id, actor, action, target_id, target, detail) VALUES (?, ?, ?, ?, ?, ?, ?)',
+       [time(), $me['id'] ?? null, $me ? $me['username'] : 'ssh', $action, $target['id'] ?? null, $target['username'] ?? '', mb_substr($detail, 0, 500)]);
 }
 
 /** @name, kept left to right inside Arabic text. */
 function acc_at(string $name): string
 {
     return '<bdi dir="ltr">@' . h($name) . '</bdi>';
+}
+
+/** A browser's name in a few words: "Chrome · Android", "Firefox · Linux". */
+function acc_agent(string $ua): string
+{
+    $b = preg_match('~Edg/~', $ua) ? 'Edge' : (preg_match('~OPR/|Opera~', $ua) ? 'Opera' : (preg_match('~Firefox/~', $ua) ? 'Firefox'
+       : (preg_match('~Chrome/~', $ua) ? 'Chrome' : (preg_match('~Safari/~', $ua) ? 'Safari' : (preg_match('~curl|python|php~i', $ua) ? 'Script' : '?')))));
+    $o = preg_match('~Android~', $ua) ? 'Android' : (preg_match('~iPhone|iPad~', $ua) ? 'iOS' : (preg_match('~Windows~', $ua) ? 'Windows'
+       : (preg_match('~Mac OS~', $ua) ? 'macOS' : (preg_match('~Linux~', $ua) ? 'Linux' : ''))));
+    return $b . ($o !== '' ? ' · ' . $o : '');
 }
 
 function acc_name(array $u): string
@@ -432,8 +641,7 @@ function acc_name(array $u): string
 
 function acc_admin(?array $u = null): bool
 {
-    $u ??= acc_user();
-    return $u !== null && $u['role'] === 'admin';
+    return acc_staff($u);
 }
 
 function acc_when(int $t): string
@@ -596,6 +804,8 @@ function acc_route(array $parts): ?array
     return match (true) {
         $parts === ['join'] => acc_page_join(),
         $parts === ['signin'] => acc_page_signin(),
+        $parts === ['signin', 'code'] => acc_page_code(),
+        $parts === ['account', 'mfa'] => acc_page_mfa(),
         $parts === ['signout'] => acc_page_signout(),
         count($parts) === 2 && $p0 === 'auth' => acc_page_auth($parts[1]),
         $parts === ['account'] => acc_page_account(),
@@ -708,7 +918,8 @@ function acc_page_signin(): array
                 $err = at('too_many');
             } else {
                 $u = acc_find($who);
-                if ($u && !$u['blocked']) {
+                // staff sign in with the password and the code only, never by a link (0.0.34)
+                if ($u && acc_state($u) === '' && !acc_staff($u)) {
                     $raw = acc_token((int) $u['id'], 'login', 20 * 60);
                     acc_mail_in($u, 'mail_login', ['u' => $u['username'], 'm' => 20, 'link' => acc_abs('/auth/' . $raw)]);
                 }
@@ -719,17 +930,20 @@ function acc_page_signin(): array
         } else {
             $u = acc_find($who);
             if ($u && $u['password_hash'] && password_verify((string) ($_POST['password'] ?? ''), $u['password_hash'])) {
-                if ($u['blocked']) {
-                    $err = at('blocked');
+                if (acc_state($u) !== '') {
+                    $err = acc_state_text($u);
+                    acc_login_note((int) $u['id'], false, 'password');
                 } else {
                     if (password_needs_rehash($u['password_hash'], PASSWORD_DEFAULT)) {
                         ax('UPDATE users SET password_hash = ? WHERE id = ?', [password_hash((string) $_POST['password'], PASSWORD_DEFAULT), $u['id']]);
                     }
-                    acc_login($u, !empty($_POST['keep']));
                     $next = (string) ($_POST['next'] ?? '');
-                    return acc_redirect(str_starts_with($next, '/') && !str_starts_with($next, '//') ? $next : '/account');
+                    return acc_login_or_code($u, !empty($_POST['keep']), str_starts_with($next, '/') && !str_starts_with($next, '//') ? $next : '/account', 'password');
                 }
             } else {
+                if ($u) {
+                    acc_login_note((int) $u['id'], false, 'password');
+                }
                 $err = at('wrong');
             }
         }
@@ -759,14 +973,18 @@ function acc_page_signout(): array
 function acc_page_auth(string $raw): array
 {
     $t = aq1('SELECT * FROM tokens WHERE hash = ? AND expires_at > ?', [hash('sha256', $raw), time()]);
-    if (!$t || !in_array($t['kind'], ['verify', 'login', 'email'], true)) {
+    if (!$t || !in_array($t['kind'], ['verify', 'login', 'email', 'reset'], true)) {
         acc_flash(at('link_bad'), 'bad');
         return acc_redirect('/signin');
     }
     $u = aq1('SELECT * FROM users WHERE id = ?', [$t['user_id']]);
     ax('DELETE FROM tokens WHERE hash = ?', [$t['hash']]);
-    if (!$u || $u['blocked']) {
-        acc_flash(at('blocked'), 'bad');
+    if (!$u || acc_state($u) !== '') {
+        acc_flash($u ? acc_state_text($u) : at('link_bad'), 'bad');
+        return acc_redirect('/signin');
+    }
+    if ($t['kind'] === 'login' && acc_staff($u)) {
+        acc_flash(at('staff_password'), 'bad');
         return acc_redirect('/signin');
     }
     if ($t['kind'] === 'email' && $t['data'] !== '') {
@@ -778,9 +996,154 @@ function acc_page_auth(string $raw): array
     } elseif (!$u['verified_at']) {
         ax('UPDATE users SET verified_at = ? WHERE id = ?', [time(), $u['id']]);   // a link that reached the inbox verifies it
     }
-    acc_login($u);
-    acc_flash($t['kind'] === 'login' ? at('sign_in') . ' ✓' : at('verified'));
-    return acc_redirect('/account');
+    acc_flash(match ($t['kind']) { 'login' => at('sign_in') . ' ✓', 'reset' => at('reset_now'), default => at('verified') });
+    return acc_login_or_code($u, true, $t['kind'] === 'reset' ? '/account#password' : '/account', $t['kind'] === 'login' ? 'link' : $t['kind']);
+}
+
+/** The second step: the six digits of the authenticator app, or one of the recovery codes. Also asked again before
+ *  the staff's weightiest actions when the last code is older than twelve hours (?again=1). */
+function acc_page_code(): array
+{
+    $again = !empty($_GET['again']) || !empty($_POST['again']);
+    $me = acc_user();
+    $uid = $again && $me ? (int) $me['id'] : (int) ($_SESSION['mfa_uid'] ?? 0);
+    $u = $uid ? aq1('SELECT * FROM users WHERE id = ?', [$uid]) : null;
+    if (!$u || !(int) $u['totp_on']) {
+        return acc_redirect($me ? '/account' : '/signin');
+    }
+    $next = (string) ($again ? ($_GET['next'] ?? $_POST['next'] ?? '/admin') : ($_SESSION['mfa_next'] ?? '/account'));
+    if (!str_starts_with($next, '/') || str_starts_with($next, '//')) {
+        $next = '/account';
+    }
+    $err = '';
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+        $code = trim((string) ($_POST['code'] ?? ''));
+        if (!acc_post_ok()) {
+            $err = at('bad_form');
+        } elseif (acc_limited('code', 10, 900)) {
+            $err = at('too_many');
+        } elseif (($step = totp_check($u['totp_secret'], $code, (int) $u['totp_last'])) !== null) {
+            ax('UPDATE users SET totp_last = ? WHERE id = ?', [$step, $u['id']]);
+            if ($again) {
+                $_SESSION['mfa_at'] = time();
+                return acc_redirect($next);
+            }
+            acc_login($u, (bool) ($_SESSION['mfa_keep'] ?? true), (string) ($_SESSION['mfa_method'] ?? 'password') . '+code');
+            return acc_redirect($next);
+        } else {
+            // a recovery code: each works once
+            $left = json_decode($u['recovery'], true) ?: [];
+            $hit = null;
+            foreach ($left as $i => $hash) {
+                if (password_verify(strtolower(str_replace(' ', '', $code)), $hash)) {
+                    $hit = $i;
+                    break;
+                }
+            }
+            if ($hit !== null) {
+                unset($left[$hit]);
+                ax('UPDATE users SET recovery = ? WHERE id = ?', [json_encode(array_values($left)), $u['id']]);
+                acc_flash(at('recovery_used', ['n' => count($left)]), 'warn');
+                if ($again) {
+                    $_SESSION['mfa_at'] = time();
+                    return acc_redirect($next);
+                }
+                acc_login($u, (bool) ($_SESSION['mfa_keep'] ?? true), 'recovery');
+                return acc_redirect($next);
+            }
+            acc_login_note((int) $u['id'], false, 'code');
+            $err = at('code_wrong');
+        }
+    }
+    $form = '<form class="acc-card acc-narrow" method="post" action="/signin/code">' . acc_field() . acc_trap()
+          . ($again ? '<input type="hidden" name="again" value="1"><input type="hidden" name="next" value="' . h($next) . '">' : '')
+          . '<h1>' . h(at('mfa_title')) . '</h1><p class="acc-lead">' . h(at($again ? 'mfa_again' : 'mfa_lead')) . '</p>'
+          . ($err ? '<p class="acc-note bad">' . h($err) . '</p>' : '')
+          . '<label class="acc-f"><span>' . h(at('mfa_code')) . '</span><input class="acc-code" name="code" inputmode="numeric" autocomplete="one-time-code" required autofocus maxlength="20"></label>'
+          . '<button class="acc-go">' . h(at('mfa_verify')) . '</button>'
+          . '<p class="acc-small">' . h(at('mfa_lost')) . '</p></form>';
+    return acc_shell(at('mfa_title'), $form);
+}
+
+/** Two-step sign-in on My account: set up with the QR code and a first code, then the ten recovery codes once. */
+function acc_page_mfa(): array
+{
+    if ($r = acc_need_user()) {
+        return $r;
+    }
+    $me = acc_user();
+    $err = '';
+    if (acc_post_ok()) {
+        $do = (string) ($_POST['do'] ?? '');
+        $code = (string) ($_POST['code'] ?? '');
+        if ($do === 'enable' && !(int) $me['totp_on']) {
+            $secret = (string) ($_SESSION['mfa_new'] ?? '');
+            if ($secret !== '' && ($step = totp_check($secret, $code)) !== null) {
+                $codes = totp_recovery();
+                ax('UPDATE users SET totp_secret = ?, totp_on = 1, totp_last = ?, recovery = ? WHERE id = ?',
+                   [$secret, $step, json_encode(array_map(fn ($c) => password_hash($c, PASSWORD_DEFAULT), $codes)), $me['id']]);
+                unset($_SESSION['mfa_new']);
+                $_SESSION['mfa_at'] = time();
+                $_SESSION['mfa_codes'] = $codes;
+                acc_log('mfa.on', $me);
+                return acc_redirect('/account/mfa');
+            }
+            $err = at('code_wrong');
+        } elseif (in_array($do, ['disable', 'codes'], true) && (int) $me['totp_on']) {
+            if (($step = totp_check($me['totp_secret'], $code, (int) $me['totp_last'])) === null) {
+                $err = at('code_wrong');
+            } elseif ($do === 'disable' && acc_staff($me)) {
+                $err = at('mfa_required');
+            } elseif ($do === 'disable') {
+                ax("UPDATE users SET totp_on = 0, totp_secret = '', recovery = '[]', totp_last = ? WHERE id = ?", [$step, $me['id']]);
+                acc_log('mfa.off', $me);
+                acc_flash(at('saved'));
+                return acc_redirect('/account');
+            } else {
+                $codes = totp_recovery();
+                ax('UPDATE users SET recovery = ?, totp_last = ? WHERE id = ?',
+                   [json_encode(array_map(fn ($c) => password_hash($c, PASSWORD_DEFAULT), $codes)), $step, $me['id']]);
+                $_SESSION['mfa_codes'] = $codes;
+                return acc_redirect('/account/mfa');
+            }
+        }
+    }
+    $me = aq1('SELECT * FROM users WHERE id = ?', [$me['id']]);
+    $html = '<h1>' . h(at('mfa_title')) . '</h1>';
+    if (!empty($_SESSION['mfa_codes'])) {
+        $codes = $_SESSION['mfa_codes'];
+        unset($_SESSION['mfa_codes']);
+        $html .= '<section class="acc-card"><h2>' . h(at('recovery_title')) . '</h2><p class="acc-lead">' . h(at('recovery_lead')) . '</p>'
+               . '<ol class="acc-codes">' . implode('', array_map(fn ($c) => '<li><code>' . h($c) . '</code></li>', $codes)) . '</ol>'
+               . '<button type="button" class="acc-alt" data-copy="' . h(implode(' ', $codes)) . '" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText(this.dataset.copy.split(&quot; &quot;).join(&quot;\\n&quot;));this.textContent=&quot;✓&quot;">' . h(at('copy')) . '</button></section>';
+    }
+    if ((int) $me['totp_on']) {
+        $left = count(json_decode($me['recovery'], true) ?: []);
+        $html .= '<p class="acc-note ok">' . h(at('mfa_is_on')) . ' · ' . h(at('recovery_left', ['n' => $left])) . '</p>'
+               . ($err ? '<p class="acc-note bad">' . h($err) . '</p>' : '')
+               . '<form class="acc-card" method="post" action="/account/mfa">' . acc_field()
+               . acc_input('code', at('mfa_code'), '', 'text', 'inputmode="numeric" autocomplete="one-time-code" required maxlength="6" class="acc-code"')
+               . '<button class="acc-go" name="do" value="codes">' . h(at('recovery_new')) . '</button> '
+               . (acc_staff($me) ? '<p class="acc-small">' . h(at('mfa_required')) . '</p>' : '<button class="acc-link" name="do" value="disable">' . h(at('mfa_off')) . '</button>')
+               . '</form>';
+    } else {
+        if (empty($_SESSION['mfa_new'])) {
+            $_SESSION['mfa_new'] = totp_secret();
+        }
+        $secret = $_SESSION['mfa_new'];
+        $uri = totp_uri($secret, $me['username']);
+        $html .= (acc_staff($me) ? '<p class="acc-note warn">' . h(at('mfa_required')) . '</p>' : '')
+               . ($err ? '<p class="acc-note bad">' . h($err) . '</p>' : '')
+               . '<section class="acc-card acc-mfa"><div class="acc-qr" id="acc-qr" data-uri="' . h($uri) . '"></div><div>'
+               . '<ol class="acc-steps"><li>' . h(at('mfa_s1')) . '</li><li>' . h(at('mfa_s2')) . '</li><li>' . h(at('mfa_s3')) . '</li></ol>'
+               . '<p class="acc-small">' . h(at('mfa_key')) . '</p><p><code class="acc-secret">' . h(trim(chunk_split($secret, 4, ' '))) . '</code></p>'
+               . '<form method="post" action="/account/mfa">' . acc_field() . '<input type="hidden" name="do" value="enable">'
+               . acc_input('code', at('mfa_code'), '', 'text', 'inputmode="numeric" autocomplete="one-time-code" required maxlength="6" class="acc-code"')
+               . '<button class="acc-go">' . h(at('mfa_on')) . '</button></form></div></section>'
+               . '<script src="/assets/qrcode.js"></script><script>(function(){var e=document.getElementById("acc-qr");if(!e||!window.qrcode)return;'
+               . 'var q=qrcode(0,"M");q.addData(e.dataset.uri);q.make();e.innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true});})();</script>';
+    }
+    return acc_shell(at('mfa_title'), $html, 'account');
 }
 
 function acc_need_user(): ?array
@@ -828,7 +1191,7 @@ function acc_page_account(): array
             }
         } elseif ($do === 'password') {
             $pw = (string) ($_POST['password'] ?? '');
-            if (!empty($_POST['remove'])) {
+            if (!empty($_POST['remove']) && !acc_staff($me)) {
                 ax('UPDATE users SET password_hash = NULL WHERE id = ?', [$me['id']]);
                 acc_flash(at('saved'));
             } elseif (mb_strlen($pw) < 10) {
@@ -838,8 +1201,14 @@ function acc_page_account(): array
                 ax("DELETE FROM tokens WHERE user_id = ? AND kind = 'keep'", [$me['id']]);
                 acc_flash(at('saved'));
             }
+        } elseif ($do === 'end') {
+            acc_sessions_end((int) $me['id'], (string) ($_POST['sid'] ?? ''));
+            acc_flash(at('saved'));
+        } elseif ($do === 'end_others') {
+            acc_sessions_end((int) $me['id'], null, (string) ($_SESSION['sid'] ?? ''));
+            acc_flash(at('saved'));
         } elseif ($do === 'delete' && strtolower(trim((string) ($_POST['confirm'] ?? ''))) === strtolower($me['username'])
-                  && $me['role'] !== 'admin') {
+                  && !acc_staff($me)) {
             foreach (aq('SELECT file_path FROM translations WHERE user_id = ?', [$me['id']]) as $row) {
                 if ($row['file_path'] !== '') {
                     @unlink(ACC_DIR . '/uploads/' . basename($row['file_path']));
@@ -874,12 +1243,26 @@ function acc_page_account(): array
           . '<button class="acc-go">' . h(at('save')) . '</button></form>'
           . '<div class="acc-two"><form class="acc-card" method="post" action="/account">' . acc_field() . '<input type="hidden" name="do" value="email">'
           . '<h2>' . h(at('change_email')) . '</h2>' . acc_input('email', at('email'), '', 'email', 'required') . '<button class="acc-go">' . h(at('save')) . '</button></form>'
-          . '<form class="acc-card" method="post" action="/account">' . acc_field() . '<input type="hidden" name="do" value="password">'
+          . '<form class="acc-card" id="password" method="post" action="/account">' . acc_field() . '<input type="hidden" name="do" value="password">'
           . '<h2>' . h(at('set_password')) . '</h2>' . acc_input('password', at('password'), '', 'password', 'minlength="10" autocomplete="new-password"')
           . '<button class="acc-go">' . h(at('save')) . '</button>'
-          . ($me['password_hash'] ? ' <button class="acc-link" name="remove" value="1" formnovalidate>' . h(at('remove_password')) . '</button>' : '')
+          . ($me['password_hash'] && !acc_staff($me) ? ' <button class="acc-link" name="remove" value="1" formnovalidate>' . h(at('remove_password')) . '</button>' : '')
           . '</form></div>';
-    if ($me['role'] !== 'admin') {
+    // two-step sign-in and the sessions (0.0.34)
+    $html .= '<section class="acc-card acc-row"><div><h2>' . h(at('mfa_title')) . '</h2><p class="acc-small">'
+           . h((int) $me['totp_on'] ? at('mfa_is_on') : at('mfa_is_off')) . '</p></div><a class="acc-alt" href="/account/mfa">'
+           . h((int) $me['totp_on'] ? at('mfa_manage') : at('mfa_setup')) . '</a></section>';
+    $rows = '';
+    foreach (aq('SELECT * FROM sessions WHERE user_id = ? ORDER BY last_seen DESC', [$me['id']]) as $se) {
+        $this1 = $se['id'] === ($_SESSION['sid'] ?? '');
+        $rows .= '<li><span class="acc-who">' . h(acc_agent($se['agent'])) . ($this1 ? ' <span class="acc-tag">' . h(at('this_device')) . '</span>' : '')
+               . '</span><span class="acc-when">' . h(at('a_last_seen')) . ': ' . h(acc_when((int) $se['last_seen'])) . '</span>'
+               . ($this1 ? '' : '<form method="post" action="/account" class="inline">' . acc_field() . '<input type="hidden" name="do" value="end"><input type="hidden" name="sid" value="' . h($se['id']) . '"><button class="acc-mini">' . h(at('end')) . '</button></form>') . '</li>';
+    }
+    $html .= '<section class="acc-card"><div class="acc-head"><h2>' . h(at('sessions')) . '</h2><form method="post" action="/account">' . acc_field()
+           . '<input type="hidden" name="do" value="end_others"><button class="acc-mini">' . h(at('end_others')) . '</button></form></div>'
+           . '<ul class="acc-sess">' . $rows . '</ul></section>';
+    if (!acc_staff($me)) {
         $html .= '<details class="acc-card acc-danger"><summary>' . h(at('delete_account')) . '</summary><form method="post" action="/account">'
                . acc_field() . '<input type="hidden" name="do" value="delete">' . acc_input('confirm', at('delete_confirm'), '', 'text', 'required autocomplete="off"')
                . '<button class="acc-go danger">' . h(at('delete_account')) . '</button></form></details>';
@@ -912,13 +1295,13 @@ function acc_page_messages(array $rest): array
         $peer = acc_find($to);
         if (!$peer && in_array(strtolower(ltrim(trim($to), '@')), ['admin', 'team', 'isnady', 'support', 'info'], true)) {
             // the team's names lead to the first admin when no account carries them; the panel shows every admin's mail
-            $peer = aq1("SELECT * FROM users WHERE role = 'admin' AND blocked = 0 ORDER BY id LIMIT 1");
+            $peer = aq1("SELECT * FROM users WHERE role IN ('super', 'admin') AND blocked = 0 AND deleted_at = 0 ORDER BY role = 'super' DESC, id LIMIT 1");
         }
         $subject = mb_substr(trim((string) ($_POST['subject'] ?? '')), 0, 150);
         $body = mb_substr(trim((string) $_POST['body']), 0, 10000);
         if (!$me['verified_at']) {
             $err = at('need_verified');
-        } elseif (!$peer || !$peer['verified_at'] || $peer['blocked'] || (int) $peer['id'] === (int) $me['id']) {
+        } elseif (!$peer || !$peer['verified_at'] || acc_state($peer) !== '' || (int) $peer['id'] === (int) $me['id']) {
             $err = at('no_user');
         } elseif ($body === '') {
             $err = at('message');
@@ -1109,191 +1492,6 @@ function acc_page_translations(): array
     return acc_shell(at('translations'), $html, 'translations');
 }
 
-// ------------------------------------------------------------------------------------------------- the admin panel
-
-function acc_page_admin(array $rest): array
-{
-    if ($r = acc_need_user()) {
-        return $r;
-    }
-    $me = acc_user();
-    if (!acc_admin($me)) {
-        http_response_code(403);
-        return acc_shell(at('admin'), '<p class="acc-note bad">' . h(at('a_only')) . '</p>', 'admin');
-    }
-    $sec = $rest[0] ?? '';
-    // the file of a translation
-    if ($sec === 'file' && isset($rest[1])) {
-        $t = aq1('SELECT * FROM translations WHERE id = ?', [(int) $rest[1]]);
-        $path = $t ? ACC_DIR . '/uploads/' . basename($t['file_path']) : '';
-        if ($t && $t['file_path'] !== '' && is_file($path)) {
-            header('Content-Type: application/octet-stream');
-            header('Content-Length: ' . filesize($path));
-            header('Content-Disposition: attachment; filename="' . str_replace(['"', "\r", "\n"], '', $t['file_name']) . '"');
-            readfile($path);
-            exit;
-        }
-        return acc_shell(at('admin'), '<p class="acc-note bad">404</p>', 'admin');
-    }
-    if (acc_post_ok()) {
-        $do = (string) ($_POST['do'] ?? '');
-        $id = (int) ($_POST['id'] ?? 0);
-        if ($do === 'block' && $id !== (int) $me['id']) {
-            ax('UPDATE users SET blocked = 1 - blocked WHERE id = ?', [$id]);
-            ax("DELETE FROM tokens WHERE user_id = ? AND kind = 'keep'", [$id]);
-        } elseif ($do === 'role' && $id !== (int) $me['id']) {
-            ax("UPDATE users SET role = CASE role WHEN 'admin' THEN 'user' ELSE 'admin' END WHERE id = ?", [$id]);
-        } elseif ($do === 'status') {
-            $t = aq1('SELECT * FROM translations WHERE id = ?', [$id]);
-            $st = (string) ($_POST['status'] ?? '');
-            if ($t && in_array($st, ['received', 'reviewing', 'accepted', 'rejected'], true)) {
-                $note = mb_substr(trim((string) ($_POST['note'] ?? '')), 0, 2000);
-                ax('UPDATE translations SET status = ?, admin_note = ?, updated_at = ? WHERE id = ?', [$st, $note, time(), $id]);
-                $u = aq1('SELECT * FROM users WHERE id = ?', [$t['user_id']]);
-                if ($u && ($st !== $t['status'] || $note !== $t['admin_note'])) {
-                    $GLOBALS['ACC_FORCE_LANG'] = in_array($u['ui_lang'], ['ar', 'tr', 'en'], true) ? $u['ui_lang'] : 'en';
-                    $label = acc_say('st_' . $st, []);
-                    unset($GLOBALS['ACC_FORCE_LANG']);
-                    acc_mail_in($u, 'mail_tr', ['u' => $u['username'], 'book' => $t['book_title'], 'status' => $label,
-                                                'note' => $note !== '' ? "\n" . $note . "\n" : '', 'link' => acc_abs('/translations')]);
-                }
-            }
-        } elseif ($do === 'reserve') {
-            $name = strtolower(trim((string) ($_POST['name'] ?? '')));
-            if (acc_username_ok($name)) {
-                ax('INSERT OR IGNORE INTO reserved(name) VALUES (?)', [$name]);
-            }
-        } elseif ($do === 'unreserve') {
-            ax('DELETE FROM reserved WHERE name = ?', [(string) ($_POST['name'] ?? '')]);
-        } elseif ($do === 'test') {
-            $ok = acc_mail($me['email'], 'isnady: test', "Salam,\n\nThe e-mail of isnady.net works.\n\n" . date('r'));
-            acc_flash($ok ? at('sent') : 'SMTP ✗', $ok ? 'ok' : 'bad');
-        }
-        return acc_redirect('/admin' . ($sec !== '' ? '/' . $sec : '') . (isset($_GET['q']) ? '?q=' . rawurlencode((string) $_GET['q']) : ''));
-    }
-    $tabs = ['' => at('a_overview'), 'users' => at('a_users'), 'messages' => at('a_messages'), 'translations' => at('a_translations'),
-             'reserved' => at('a_reserved'), 'mail' => at('a_mail')];
-    $nav = '<nav class="acc-tabs">';
-    foreach ($tabs as $k => $label) {
-        $nav .= '<a href="/admin' . ($k !== '' ? '/' . $k : '') . '"' . ($sec === $k ? ' aria-current="page"' : '') . '>' . h($label) . '</a>';
-    }
-    $nav .= '</nav>';
-    $admins = array_column(aq("SELECT id FROM users WHERE role = 'admin'"), 'id');
-    $in = $admins ? implode(',', array_map('intval', $admins)) : '0';
-    $btn = fn (string $do, int $id, string $label, string $cls = '') => '<form method="post" class="inline">' . acc_field()
-        . '<input type="hidden" name="do" value="' . $do . '"><input type="hidden" name="id" value="' . $id . '"><button class="acc-mini ' . $cls . '">' . h($label) . '</button></form>';
-
-    $html = '<h1>' . h(at('admin')) . '</h1>' . $nav;
-    if ($sec === '') {
-        $n = fn (string $sql, array $p = []) => (int) (aq1($sql, $p)['n'] ?? 0);
-        $cards = [
-            [at('a_total'), $n('SELECT COUNT(*) AS n FROM users')],
-            [at('a_verified'), $n('SELECT COUNT(*) AS n FROM users WHERE verified_at IS NOT NULL')],
-            [at('a_online'), $n('SELECT COUNT(*) AS n FROM users WHERE last_seen > ?', [time() - ACC_ONLINE])],
-            [at('a_week'), $n('SELECT COUNT(*) AS n FROM users WHERE created_at > ?', [time() - 7 * 86400])],
-            [at('a_unread'), $n("SELECT COUNT(*) AS n FROM messages WHERE to_id IN ($in) AND read_at IS NULL")],
-            [at('a_open'), $n("SELECT COUNT(*) AS n FROM translations WHERE status IN ('received', 'reviewing')")],
-        ];
-        $html .= '<div class="acc-stats">';
-        foreach ($cards as [$label, $value]) {
-            $html .= '<div class="acc-stat"><b>' . n($value) . '</b><span>' . h($label) . '</span></div>';
-        }
-        $html .= '</div>';
-        // who is on the site now, and the languages the users speak
-        $online = aq('SELECT username, last_seen FROM users WHERE last_seen > ? ORDER BY last_seen DESC LIMIT 50', [time() - ACC_ONLINE]);
-        $html .= '<div class="acc-two"><section class="acc-card"><h2>' . h(at('a_online')) . '</h2>'
-               . ($online ? '<p>' . implode(' ', array_map(fn ($u) => '<a class="acc-chip" href="/admin/users?q=' . h($u['username']) . '">' . acc_at($u['username']) . '</a>', $online)) . '</p>' : '<p>—</p>')
-               . '</section><section class="acc-card"><h2>' . h(at('a_langs')) . '</h2>';
-        $count = [];
-        foreach (aq('SELECT languages FROM users') as $u) {
-            foreach (json_decode($u['languages'], true) ?: [] as $l) {
-                $count[$l] = ($count[$l] ?? 0) + 1;
-            }
-        }
-        arsort($count);
-        $max = $count ? max($count) : 1;
-        foreach (array_slice($count, 0, 15, true) as $l => $c) {
-            $html .= '<div class="acc-bar"><span>' . h(ACC_LANGS[$l] ?? $l) . '</span><i style="width:' . round(100 * $c / $max) . '%"></i><b>' . $c . '</b></div>';
-        }
-        $html .= ($count ? '' : '<p>—</p>') . '</section></div>';
-    } elseif ($sec === 'users') {
-        $q = trim((string) ($_GET['q'] ?? ''));
-        $rows = $q === '' ? aq('SELECT * FROM users ORDER BY created_at DESC LIMIT 300')
-            : aq('SELECT * FROM users WHERE username LIKE ? OR email LIKE ? OR display_name LIKE ? ORDER BY created_at DESC LIMIT 300',
-                 array_fill(0, 3, '%' . $q . '%'));
-        $html .= '<form class="acc-search" method="get" action="/admin/users"><input name="q" value="' . h($q) . '" placeholder="' . h(at('a_search')) . '"><button class="acc-mini">⌕</button></form>'
-               . '<div class="acc-scroll"><table class="acc-table"><tr><th>' . h(at('username')) . '</th><th>' . h(at('email')) . '</th><th>'
-               . h(at('languages')) . '</th><th>' . h(at('a_joined')) . '</th><th>' . h(at('a_last_seen')) . '</th><th></th></tr>';
-        foreach ($rows as $u) {
-            $langs = implode(', ', array_map(fn ($l) => ACC_LANGS[$l] ?? $l, json_decode($u['languages'], true) ?: []));
-            $html .= '<tr' . ($u['blocked'] ? ' class="acc-off"' : '') . '><td><b>' . acc_at($u['username']) . '</b>' . (acc_online($u) ? ' <span class="acc-dot"></span>' : '')
-                   . ($u['role'] === 'admin' ? ' <span class="acc-tag">admin</span>' : '') . ($u['display_name'] !== '' ? '<br><small>' . h($u['display_name']) . '</small>' : '')
-                   . ($u['country'] . $u['city'] !== '' ? '<br><small>' . h(trim($u['city'] . ', ' . $u['country'], ', ')) . '</small>' : '') . '</td><td>' . h($u['email'])
-                   . ($u['verified_at'] ? ' ✓' : ' <small>(' . h(at('not_verified')) . ')</small>') . '</td><td><small>' . h($langs) . '</small></td><td>'
-                   . h(acc_when((int) $u['created_at'])) . '</td><td>' . h(acc_when((int) $u['last_seen'])) . '</td><td class="acc-acts">'
-                   . '<a class="acc-mini" href="/messages/@' . h($u['username']) . '">' . h(at('a_message_user')) . '</a>'
-                   . ((int) $u['id'] !== (int) $me['id'] ? $btn('block', (int) $u['id'], $u['blocked'] ? at('a_unblock') : at('a_block'), 'danger')
-                       . $btn('role', (int) $u['id'], $u['role'] === 'admin' ? at('a_drop_admin') : at('a_make_admin')) : '') . '</td></tr>';
-        }
-        $html .= '</table></div>';
-    } elseif ($sec === 'messages') {
-        $rows = aq("SELECT m.*, f.username AS f_name, t.username AS t_name FROM messages m JOIN users f ON f.id = m.from_id
-                    JOIN users t ON t.id = m.to_id WHERE m.to_id IN ($in) ORDER BY m.created_at DESC LIMIT 300");
-        $html .= $rows ? '<ul class="acc-list">' : '<p class="acc-card acc-empty">' . h(at('no_messages')) . '</p>';
-        foreach ($rows as $m) {
-            $html .= '<li><a href="/messages/@' . h($m['f_name']) . '"><span class="acc-who">' . acc_at($m['f_name']) . ' → ' . acc_at($m['t_name'])
-                   . '</span><span class="acc-subj">' . h($m['subject']) . ' — ' . h(mb_substr($m['body'], 0, 120)) . '</span><span class="acc-when">'
-                   . h(acc_when((int) $m['created_at'])) . '</span>' . ($m['read_at'] ? '' : '<b class="acc-badge">•</b>') . '</a></li>';
-        }
-        $html .= $rows ? '</ul>' : '';
-    } elseif ($sec === 'translations') {
-        $rows = aq('SELECT t.*, u.username FROM translations t JOIN users u ON u.id = t.user_id ORDER BY
-                    CASE t.status WHEN \'received\' THEN 0 WHEN \'reviewing\' THEN 1 ELSE 2 END, t.created_at DESC LIMIT 300');
-        if (!$rows) {
-            $html .= '<p class="acc-card acc-empty">—</p>';
-        }
-        foreach ($rows as $t) {
-            $sel = '';
-            foreach (['received', 'reviewing', 'accepted', 'rejected'] as $s) {
-                $sel .= '<option value="' . $s . '"' . ($t['status'] === $s ? ' selected' : '') . '>' . h(acc_status($s)) . '</option>';
-            }
-            $html .= '<section class="acc-card acc-tr"><div class="acc-tr-h"><b>' . h($t['book_title']) . '</b> · ' . h(ACC_LANGS[$t['language']] ?? $t['language'])
-                   . ' · <span class="acc-st ' . h($t['status']) . '">' . h(acc_status($t['status'])) . '</span></div><p class="acc-small">'
-                   . acc_at($t['username']) . ' · ' . h(acc_when((int) $t['created_at'])) . ' · ' . h($t['scope'] === 'part' ? at('scope_part') . ': ' . $t['part'] : at('scope_all'))
-                   . ($t['translator'] !== '' ? ' · ' . h(at('translator')) . ': ' . h($t['translator']) : '') . '</p>'
-                   . ($t['rights'] !== '' ? '<p class="acc-small">' . h(at('rights')) . ': ' . h($t['rights']) . '</p>' : '')
-                   . ($t['notes'] !== '' ? '<p>' . nl2br(h($t['notes'])) . '</p>' : '')
-                   . '<p>' . ($t['file_path'] !== '' ? '<a class="acc-mini" href="/admin/file/' . (int) $t['id'] . '">' . h(at('a_download')) . ': ' . h($t['file_name'])
-                       . ' (' . n(round($t['file_size'] / 1024)) . ' KB)</a>' : '') . ($t['link'] !== '' ? ' <a href="' . h($t['link']) . '" rel="noopener nofollow" target="_blank">' . h($t['link']) . '</a>' : '')
-                   . ' <a class="acc-mini" href="/messages/@' . h($t['username']) . '">' . h(at('a_message_user')) . '</a></p>'
-                   . '<form method="post" class="acc-tr-f">' . acc_field() . '<input type="hidden" name="do" value="status"><input type="hidden" name="id" value="' . (int) $t['id'] . '">'
-                   . '<select name="status">' . $sel . '</select><input name="note" value="' . h($t['admin_note']) . '" placeholder="' . h(at('a_note')) . '">'
-                   . '<button class="acc-mini">' . h(at('save')) . '</button></form></section>';
-        }
-    } elseif ($sec === 'reserved') {
-        $html .= '<p class="acc-lead">' . h(at('a_reserved_note')) . '</p><form method="post" class="acc-search">' . acc_field()
-               . '<input type="hidden" name="do" value="reserve"><input name="name" placeholder="' . h(at('username')) . '" required>'
-               . '<button class="acc-mini">' . h(at('a_add')) . '</button></form><p>';
-        foreach (aq('SELECT name FROM reserved ORDER BY name') as $r) {
-            $html .= '<form method="post" class="inline acc-chip">' . acc_field() . '<input type="hidden" name="do" value="unreserve">'
-                   . '<input type="hidden" name="name" value="' . h($r['name']) . '">' . h($r['name']) . ' <button title="' . h(at('a_remove')) . '">×</button></form>';
-        }
-        $html .= '</p>';
-    } elseif ($sec === 'mail') {
-        $c = acc_mail_config();
-        $html .= '<p class="acc-note ' . ($c ? 'ok' : 'warn') . '">' . h($c ? at('a_mail_ok', ['from' => $c['from'] ?? $c['user'], 'host' => $c['host']]) : at('a_mail_none')) . '</p>'
-               . '<form method="post">' . acc_field() . '<input type="hidden" name="do" value="test"><button class="acc-go">' . h(at('a_mail_test')) . '</button></form>'
-               . '<h2>' . h(at('a_mail_log')) . '</h2><div class="acc-scroll"><table class="acc-table"><tr><th>' . h(at('date')) . '</th><th>' . h(at('email'))
-               . '</th><th>' . h(at('subject')) . '</th><th></th></tr>';
-        foreach (aq('SELECT * FROM mail_log ORDER BY id DESC LIMIT 100') as $m) {
-            $html .= '<tr><td>' . h(acc_when((int) $m['at'])) . '</td><td>' . h($m['to_addr']) . '</td><td>' . h($m['subject']) . '</td><td>'
-                   . ($m['ok'] ? '✓' : '✗ <small>' . h($m['error']) . '</small>') . '</td></tr>';
-        }
-        $html .= '</table></div>';
-    }
-    return acc_shell(at('admin'), $html, 'admin');
-}
-
 /** The masthead's link: Sign in, or the user's name with the count of unread messages. */
 function acc_masthead(): string
 {
@@ -1307,35 +1505,103 @@ function acc_masthead(): string
 
 // ------------------------------------------------------------------------------------------------- the terminal
 
-// php app/accounts.php --admin NAME EMAIL   (the password on standard input; deploy/admin_account.sh asks it)
+// The terminal (deploy/*.sh run these over SSH):
+//   php app/accounts.php --admin NAME EMAIL [--super]   open an admin (or super admin) or raise an account; the password
+//                                                       on standard input (empty: an existing account keeps its own)
+//   php app/accounts.php --role NAME ROLE               user, moderator, editor, admin, super
+//   php app/accounts.php --reset-mfa NAME               the two-step sign-in off (a lost phone)
+//   php app/accounts.php --backup [auto]                a backup of the accounts (the daily cron job)
+//   php app/accounts.php --restore FILE                 restore a backup (the present state is backed up first)
 if (PHP_SAPI === 'cli' && isset($argv[0]) && realpath($argv[0]) === __FILE__) {
-    if (($argv[1] ?? '') !== '--admin' || count($argv) < 4) {
-        fwrite(STDERR, "usage: php app/accounts.php --admin NAME EMAIL  (the password on standard input)\n");
-        exit(2);
-    }
     if (!function_exists('lang')) {
         function lang(): string
         {
             return 'en';
         }
     }
-    $name = strtolower($argv[2]);
-    $email = $argv[3];
-    $pw = trim((string) stream_get_contents(STDIN));
-    if (!acc_username_ok($name) || !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($pw) < 10) {
-        fwrite(STDERR, "a name of 3-24 small letters, digits, . _ -; a valid e-mail; a password of 10 characters or more\n");
-        exit(1);
+    if (!function_exists('h')) {
+        function h($s): string
+        {
+            return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
+        }
     }
-    ax('INSERT OR IGNORE INTO reserved(name) VALUES (?)', [$name]);
-    $u = aq1('SELECT * FROM users WHERE username = ? OR email = ?', [$name, $email]);
-    if ($u) {
-        ax("UPDATE users SET role = 'admin', password_hash = ?, verified_at = COALESCE(verified_at, ?), blocked = 0 WHERE id = ?",
-           [password_hash($pw, PASSWORD_DEFAULT), time(), $u['id']]);
-        echo "@{$u['username']} is an admin now (password set).\n";
-    } else {
-        ax("INSERT INTO users(username, email, verified_at, password_hash, role, created_at) VALUES (?, ?, ?, ?, 'admin', ?)",
-           [$name, $email, time(), password_hash($pw, PASSWORD_DEFAULT), time()]);
-        echo "@$name is opened as an admin.\n";
+    require_once __DIR__ . '/admin.php';
+    $cmd = $argv[1] ?? '';
+    $find = function (string $name): array {
+        $u = aq1('SELECT * FROM users WHERE username = ?', [strtolower($name)]);
+        if (!$u) {
+            fwrite(STDERR, "no user @$name\n");
+            exit(1);
+        }
+        return $u;
+    };
+    $log = fn (string $action, array $u, string $detail = '') => ax('INSERT INTO audit(at, actor_id, actor, action, target_id, target, detail) VALUES (?, NULL, ?, ?, ?, ?, ?)',
+                                                                    [time(), 'ssh', $action, $u['id'], $u['username'], $detail]);
+    switch ($cmd) {
+        case '--admin':
+            if (count($argv) < 4) {
+                fwrite(STDERR, "usage: php app/accounts.php --admin NAME EMAIL [--super]\n");
+                exit(2);
+            }
+            $name = strtolower($argv[2]);
+            $email = $argv[3];
+            $role = in_array('--super', $argv, true) ? 'super' : 'admin';
+            $pw = trim((string) stream_get_contents(STDIN));
+            $u = aq1('SELECT * FROM users WHERE username = ? OR email = ?', [$name, $email]);
+            if (!acc_username_ok($name) || !filter_var($email, FILTER_VALIDATE_EMAIL) || ($pw !== '' && mb_strlen($pw) < 10) || (!$u && $pw === '')) {
+                fwrite(STDERR, "a name of 3-24 small letters, digits, . _ -; a valid e-mail; a password of 10 characters or more\n");
+                exit(1);
+            }
+            ax('INSERT OR IGNORE INTO reserved(name) VALUES (?)', [$name]);
+            if ($u) {
+                ax("UPDATE users SET role = ?, verified_at = COALESCE(verified_at, ?), blocked = 0, banned_until = 0, deleted_at = 0 WHERE id = ?", [$role, time(), $u['id']]);
+                if ($pw !== '') {
+                    ax('UPDATE users SET password_hash = ? WHERE id = ?', [password_hash($pw, PASSWORD_DEFAULT), $u['id']]);
+                }
+                $log('user.role', $u, $u['role'] . ' → ' . $role);
+                echo "@{$u['username']} is $role now" . ($pw !== '' ? ' (password set)' : '') . ".\n";
+            } else {
+                ax("INSERT INTO users(username, email, verified_at, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+                   [$name, $email, time(), password_hash($pw, PASSWORD_DEFAULT), $role, time()]);
+                $log('user.create', $find($name), $role);
+                echo "@$name is opened as $role.\n";
+            }
+            echo "Sign in at https://isnady.net/signin, then set up the two-step sign-in (My account → Two-step sign-in).\n";
+            break;
+        case '--role':
+            $u = $find($argv[2] ?? '');
+            $role = $argv[3] ?? '';
+            if (!isset(ACC_RANK[$role])) {
+                fwrite(STDERR, "roles: " . implode(', ', array_keys(ACC_RANK)) . "\n");
+                exit(2);
+            }
+            ax('UPDATE users SET role = ? WHERE id = ?', [$role, $u['id']]);
+            $log('user.role', $u, $u['role'] . ' → ' . $role);
+            echo "@{$u['username']}: {$u['role']} → $role\n";
+            break;
+        case '--reset-mfa':
+            $u = $find($argv[2] ?? '');
+            ax("UPDATE users SET totp_on = 0, totp_secret = '', recovery = '[]' WHERE id = ?", [$u['id']]);
+            acc_sessions_end((int) $u['id']);
+            $log('user.mfa_reset', $u);
+            echo "@{$u['username']}: two-step sign-in is off; set it up again after signing in.\n";
+            break;
+        case '--backup':
+            $purged = acc_purge_bin();
+            $f = acc_backup_make(($argv[2] ?? '') === 'auto' ? 'auto' : 'manual');
+            echo "backup: " . acc_backup_dir() . "/$f" . ($purged ? " ($purged accounts left the bin)" : '') . "\n";
+            break;
+        case '--restore':
+            if (empty($argv[2])) {
+                fwrite(STDERR, "usage: php app/accounts.php --restore FILE\n");
+                exit(2);
+            }
+            $before = acc_backup_restore($argv[2]);
+            echo "restored " . basename($argv[2]) . " (the state before it: $before)\n";
+            break;
+        default:
+            fwrite(STDERR, "usage: php app/accounts.php --admin NAME EMAIL [--super] | --role NAME ROLE | --reset-mfa NAME | --backup | --restore FILE\n");
+            exit(2);
     }
     @chmod(ACC_DIR . '/users.db', 0600);
 }

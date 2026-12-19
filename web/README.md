@@ -84,6 +84,22 @@ bash ~/isnady-web/deploy/admin_account.sh bayram you@example.com
 Hostinger's SMTP is `smtp.hostinger.com:465`; `MAIL_HOST`, `MAIL_PORT` and `MAIL_FROM` change it. /admin/mail sends a
 test e-mail and shows what was sent.
 
+### The admin panel (0.0.34)
+
+- **Roles:** super admin (only over SSH: `admin_account.sh NAME EMAIL --super`), admin, editor (translations),
+  moderator (messages, bans of users). Staff must turn on the two-step sign-in (My account → Two-step sign-in, an
+  authenticator app and ten recovery codes) before /admin opens; staff never sign in by an e-mailed link.
+- **Users:** a page for each, with a password reset link, deactivate, ban (days or until lifted, with a reason),
+  rename, change the e-mail, sign out all devices, reset the two-step sign-in, delete (thirty days in the bin),
+  restore, delete for good, role. Everything goes into the activity log.
+- **Backups:** /admin/backups makes one (users.db + uploads, one zip in `isnady-db/accounts/backups`, the last 30
+  kept). Daily, by an hPanel Cron Job: `bash $HOME/isnady-web/deploy/accounts_backup.sh >/dev/null 2>&1`. Restore over
+  SSH only: `ssh -t … 'bash ~/isnady-web/deploy/accounts_restore.sh accounts-….zip'` (the present state is backed up
+  first). To the computer: `scp -P 65002 u947586552@82.25.96.82:domains/isnady.net/isnady-db/accounts/backups/*.zip .`
+- **Export:** /admin/export — the accounts as CSV/JSON; the hadith (library, books or a range; languages; chains,
+  narrators, grades) as JSON, JSONL, CSV, XLSX, SQLite or TEI XML.
+- **A lost phone:** `ssh -t … 'bash ~/isnady-web/deploy/mfa_reset.sh NAME'`.
+
 ## Updating
 
 - New site files: `bash ~/isnady-web/deploy/update_site.sh`

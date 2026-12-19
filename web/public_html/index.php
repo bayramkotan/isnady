@@ -21,6 +21,7 @@ require __DIR__ . '/app/seyyid.php';
 require __DIR__ . '/app/legal.php';
 require __DIR__ . '/app/learn.php';
 require __DIR__ . '/app/accounts.php';
+require __DIR__ . '/app/admin.php';
 
 lang();
 $path = trim(rawurldecode(strtok($_SERVER['REQUEST_URI'] ?? '/', '?')), '/');

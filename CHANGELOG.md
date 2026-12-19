@@ -5,6 +5,23 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady.net 0.0.34: the admin panel as the team wants it (2026-12-19: "admin atama, super admin…"; "kullanıcı
+  şifresini yenile, deaktive et, banla, adını değiştir, emailini değiştir…"; "db'yi nasıl yedekleyeceğiz bu
+  arayüzden?"; "kullanıcı silme, hadisleri bütün olarak, dil olarak, kitap olarak… export etme").** Roles: super admin
+  (made only over SSH), admin, editor (the translations), moderator (messages, bans of users); nobody acts on an
+  equal or higher rank. Two-step sign-in with an authenticator app (QR code, ten recovery codes), required for every
+  staff account, which never signs in by an e-mailed link; the weightiest actions ask the code again after twelve
+  hours. A page for each user: profile, sessions, sign-in history, the log about him, and the actions — password
+  reset link, deactivate, ban for days or until lifted with a reason shown at sign-in, rename (the old name
+  reserved), change the e-mail (verified again), sign out all devices, reset the two-step sign-in, delete to a bin
+  of thirty days, restore, delete for good, change the role. Signed-in devices on My account, each ended from there.
+  The activity log of every staff action. Backups of the accounts from the panel (users.db and the uploads in one
+  zip, the last thirty kept), a daily one by deploy/accounts_backup.sh in a cron job, restored only over SSH
+  (deploy/accounts_restore.sh, the present state backed up first). Export: users, messages, translations and the log
+  as CSV or JSON; the hadith — the whole library, books, or a range of numbers, the languages chosen, chains,
+  narrators and grades — as JSON, JSONL, CSV, XLSX, SQLite or TEI XML in one zip. deploy/mfa_reset.sh for a lost
+  phone; admin_account.sh --super.
+
 - **isnady.net 0.0.33: accounts and an admin panel (2026-12-18: "isnady'ye admin panel, kullanıcı girişleri
   yapalım … sadece username ve email. Email doğrulama olacak … meal paylaşmak ister … admin panelden bunları takip
   edeceğiz").** Sign up with a username and an e-mail (verified by a link), sign in with an optional password or a
