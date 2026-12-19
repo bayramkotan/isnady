@@ -5,6 +5,8 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady.net 0.0.41: the desktop version 0.8.38 (2026-12-19).** DESKTOP_VERSION 0.8.38: the download page links
+  to the new files.
 - **isnady.net 0.0.40: the desktop version 0.8.37 (2026-12-19).** DESKTOP_VERSION 0.8.37: the download page links
   to the new files.
 - **isnady.net 0.0.39: no empty boxes on the desktop page (2026-12-19, two screenshots with arrows at the gaps).** In
@@ -72,6 +74,19 @@ is taken from its section here.
   team's messages, the translations and their status, the reserved names and the e-mail. The accounts live in
   isnady-db/accounts beside the site, never replaced by an update; deploy/mail_setup.sh and deploy/admin_account.sh
   set the e-mail (no-reply@isnady.net) and the admins once.
+
+## [0.8.38] — 2026-12-19
+
+- **Get updates brings every language a book has (2026-12-19: "download yapmak istemiyorum. Bir sonraki seferde bütün
+  diller olsun").** A book's languages were offered only when the repository had added them since the book came in,
+  and only those the reader already read elsewhere: a Bukhari that came in Arabic, Turkish and English never got its
+  Bengali, French, Indonesian, Russian, Tamil and Urdu without downloading the whole ready database again. Get updates
+  now offers every language the repository has for a book and the reader has not — all of them with the texts'
+  languages on every language, else the ones chosen — and they come from the ready packages, book by book. Once they
+  are in, Export, the readers, search and the statistics have them too.
+- **Released together with isnady-rs 0.8.38**, the same change in its Get updates. (The 0.8.37 notes say isnady-rs
+  built Apple silicon on macos-14: that runner is retired and 0.8.37 was built on macos-26.) isnady.net 0.0.41:
+  DESKTOP_VERSION 0.8.38.
 
 ## [0.8.37] — 2026-12-19
 

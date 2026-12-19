@@ -443,17 +443,15 @@ def remember(conn: sqlite3.Connection, entries: list[Entry], forget: bool = Fals
 def updates(conn: sqlite3.Connection, repo_id: str | None = None) -> list[dict]:
     """What the repository has that is not here yet: [{"entry", "why": "new"|"changed"|"languages", "languages"}].
     Every book that is not here is new, except one the reader removed himself."""
+    from isnady.core import language
+
     entries = [e for e in builtin_entries(repo_id) if e.kind != "quran"]
     state = _state()
     books = state.setdefault("books", {})
     removed = set(state.get("removed", []))
-    reads = set()                                   # the languages the reader has in the imported books
-    rows = []
-    for e in entries:
-        st = status(conn, e)
-        rows.append((e, st))
-        if st["imported"] and e.kind == "hadith":
-            reads |= set(_codes(st))
+    # the languages wanted: every one ("İçerik: bütün diller"), or those chosen for the texts
+    chosen = {code_for(lang) for lang in language.content_languages()}
+    rows = [(e, status(conn, e)) for e in entries]
     out, changed_state = [], False
     for e, st in rows:
         key = _key(e)
@@ -470,9 +468,11 @@ def updates(conn: sqlite3.Connection, repo_id: str | None = None) -> list[dict]:
             out.append({"entry": e, "why": "changed", "languages": _codes(st)})
             continue
         if e.kind == "hadith" and e.languages:
-            # a language the repository ADDED to this book since it was imported, and one the reader reads
-            extra = [c for c in e.languages if c in reads and c not in _codes(st)
-                     and c not in rec.get("offered", e.languages)]
+            # every language the repository has for this book and the reader has not, among those wanted — not only
+            # those added since the import: a book that came in Arabic, Turkish and English never got its French,
+            # Russian… (Bayram, 2026-12-19: "download yapmak istemiyorum. Bir sonraki seferde bütün diller olsun")
+            have = _codes(st)
+            extra = [c for c in e.languages if c not in have and (not chosen or c in chosen)]
             if extra:
                 out.append({"entry": e, "why": "languages", "languages": sorted(set(_codes(st)) | set(extra)),
                             "new": extra})
