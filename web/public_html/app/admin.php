@@ -108,6 +108,48 @@ const AD_T = [
     'a_u_langs' => ['tr' => 'Diller', 'en' => 'Languages', 'ar' => 'اللغات'],
     'a_u_about' => ['tr' => 'Hakkında', 'en' => 'About', 'ar' => 'نبذة'],
     'a_u_unverified' => ['tr' => 'doğrulanmadı', 'en' => 'not verified', 'ar' => 'غير متحقق'],
+    // 0.0.35: the panel made compact
+    'a_announce' => ['tr' => 'Duyuru', 'en' => 'Announcement', 'ar' => 'إعلان'],
+    'a_search_title' => ['tr' => 'Arama', 'en' => 'Search', 'ar' => 'بحث'],
+    'a_find' => ['tr' => 'Kullanıcı, mesaj, meal ya da günlükte ara…', 'en' => 'Search users, messages, translations, the log…', 'ar' => 'ابحث في المستخدمين والرسائل والترجمات والسجل…'],
+    'a_g_general' => ['tr' => 'Genel', 'en' => 'General', 'ar' => 'عام'],
+    'a_g_people' => ['tr' => 'Kişiler', 'en' => 'People', 'ar' => 'الأشخاص'],
+    'a_g_content' => ['tr' => 'İçerik', 'en' => 'Content', 'ar' => 'المحتوى'],
+    'a_g_system' => ['tr' => 'Sistem', 'en' => 'System', 'ar' => 'النظام'],
+    'a_bulk_done' => ['tr' => '{n} kullanıcıya uygulandı; {m} atlandı (yetki yok).', 'en' => 'Done for {n} users; {m} skipped (not allowed).', 'ar' => 'نُفّذ على {n}؛ وتُخطّي {m} (دون صلاحية).'],
+    'a_an_need' => ['tr' => 'Konu ve mesaj yazın.', 'en' => 'Write a subject and a message.', 'ar' => 'اكتب الموضوع والرسالة.'],
+    'a_an_sent' => ['tr' => 'Duyuru {n} kişiye gönderildi.', 'en' => 'The announcement went to {n} people.', 'ar' => 'أُرسل الإعلان إلى {n}.'],
+    'a_an_all' => ['tr' => 'Herkes (doğrulanmış)', 'en' => 'Everyone (verified)', 'ar' => 'الجميع (المتحققون)'],
+    'a_an_lang' => ['tr' => '{l} konuşanlar', 'en' => 'Who speak {l}', 'ar' => 'المتحدثون بـ{l}'],
+    'a_an_lead' => ['tr' => 'Seçtiğiniz kullanıcıların Mesajlar kutusuna sizin adınızla gider; isterseniz e-postayla da haber verilir (bildirimi açık olanlara).', 'en' => 'Goes to the Messages of the users chosen, from you; if wanted, they are told by e-mail too (those who keep notices on).', 'ar' => 'تصل إلى رسائل المستخدمين المختارين باسمك، ويمكن إعلامهم بالبريد أيضًا (لمن فعّل التنبيه).'],
+    'a_an_who' => ['tr' => 'Kime', 'en' => 'To', 'ar' => 'إلى'],
+    'a_an_mail' => ['tr' => 'E-postayla da haber ver', 'en' => 'Tell them by e-mail too', 'ar' => 'أعلمهم بالبريد أيضًا'],
+    'a_an_past' => ['tr' => 'Gönderilen duyurular', 'en' => 'Announcements sent', 'ar' => 'الإعلانات المرسلة'],
+    'a_fails' => ['tr' => 'Son 24 saatte hatalı giriş', 'en' => 'Failed sign-ins, 24 h', 'ar' => 'دخول فاشل، 24 ساعة'],
+    'a_todo' => ['tr' => 'Bekleyenler', 'en' => 'Waiting for you', 'ar' => 'بانتظارك'],
+    'a_nothing' => ['tr' => 'Bekleyen bir şey yok.', 'en' => 'Nothing is waiting.', 'ar' => 'لا شيء بالانتظار.'],
+    'a_newest' => ['tr' => 'En yeni üyeler', 'en' => 'Newest members', 'ar' => 'أحدث الأعضاء'],
+    'a_sort_new' => ['tr' => 'En yeni', 'en' => 'Newest', 'ar' => 'الأحدث'],
+    'a_sort_old' => ['tr' => 'En eski', 'en' => 'Oldest', 'ar' => 'الأقدم'],
+    'a_sort_seen' => ['tr' => 'Son görülen', 'en' => 'Last seen', 'ar' => 'آخر ظهور'],
+    'a_sort_name' => ['tr' => 'Ada göre', 'en' => 'By name', 'ar' => 'بالاسم'],
+    'a_n_users' => ['tr' => '{n} kullanıcı', 'en' => '{n} users', 'ar' => '{n} مستخدم'],
+    'a_ban7' => ['tr' => '7 gün yasakla', 'en' => 'Ban 7 days', 'ar' => 'احظر 7 أيام'],
+    'a_verify' => ['tr' => 'Doğrulanmış say', 'en' => 'Mark verified', 'ar' => 'اعتبره متحققًا'],
+    'a_delete_short' => ['tr' => 'Çöp kutusuna', 'en' => 'To the bin', 'ar' => 'إلى السلة'],
+    'a_chosen' => ['tr' => 'seçili', 'en' => 'chosen', 'ar' => 'مختار'],
+    'a_nobody' => ['tr' => 'Bu süzgece uyan kullanıcı yok.', 'en' => 'No user fits this filter.', 'ar' => 'لا مستخدم يطابق هذا التصفية.'],
+    'a_purge_note' => ['tr' => 'Hesap, mesajları ve dosyaları şimdi tamamen silinir; geri alınamaz.', 'en' => 'The account, its messages and files are deleted now for good; this cannot be undone.', 'ar' => 'يُحذف الحساب ورسائله وملفاته الآن نهائيًا؛ لا رجعة فيه.'],
+    'a_more' => ['tr' => 'Diğer', 'en' => 'More', 'ar' => 'المزيد'],
+    'a_note_staff' => ['tr' => 'Ekip notu (yalnız ekip görür)', 'en' => 'Staff note (only the staff see it)', 'ar' => 'ملاحظة الفريق (يراها الفريق فقط)'],
+    'a_note_hint' => ['tr' => 'Örn. "Mütercim, Buhârî Boşnakça mealini gönderdi"', 'en' => 'E.g. "Translator, sent the Bosnian al-Bukhari"', 'ar' => 'مثلًا: «مترجم، أرسل ترجمة البخاري البوسنية»'],
+    'a_since' => ['tr' => 'açılış', 'en' => 'since', 'ar' => 'منذ'],
+    'a_mark_read' => ['tr' => 'Hepsini okundu say', 'en' => 'Mark all read', 'ar' => 'اعتبر الكل مقروءًا'],
+    'a_tr_open' => ['tr' => 'Bekleyen', 'en' => 'Waiting', 'ar' => 'بانتظار'],
+    'a_tr_done' => ['tr' => 'Sonuçlanan', 'en' => 'Decided', 'ar' => 'محسومة'],
+    'a_x_list_note' => ['tr' => 'Kullanıcılar sayfasındaki ⇩ CSV, o anki süzgeçle listeyi indirir.', 'en' => 'The ⇩ CSV on the Users page downloads the list as filtered.', 'ar' => 'زر ⇩ CSV في صفحة المستخدمين ينزّل القائمة بحسب التصفية.'],
+    'a_x_range' => ['tr' => 'Numara aralığı', 'en' => 'Numbers', 'ar' => 'نطاق الأرقام'],
+    'a_backup_how' => ['tr' => 'Günlük yedek ve geri yükleme nasıl yapılır', 'en' => 'Daily backups and restoring', 'ar' => 'النسخ اليومي والاسترجاع'],
     'a_signups' => ['tr' => 'Son 30 günde katılanlar', 'en' => 'Sign-ups in the last 30 days', 'ar' => 'المنضمّون في آخر 30 يومًا'],
 ];
 
@@ -524,6 +566,14 @@ function acc_export_hadith(array $books, int $from, int $to, array $langs, bool 
 
 // ------------------------------------------------------------------------------------------------- the panel
 
+// 0.0.35 (2026-12-19: "daha çok geliştirmemiz lazım, çok pratik gelmedi. Daha kolay yönetilmesini istiyorum";
+// "compact değil. Daha fazla özellik olsun ama kolay ulaşılır olsun"): a side bar in groups with counts, one search
+// over users, messages, translations and the log, dense tables, sorting and pages, a ⋯ menu on every row, choose
+// many and act on them at once, the user's page as tabs with its actions in small windows, the staff's own notes on
+// a user, and announcements to everyone or to a part of the users.
+
+const ACC_PAGE = 50;
+
 function acc_page_admin(array $rest): array
 {
     if ($r = acc_need_user()) {
@@ -542,7 +592,8 @@ function acc_page_admin(array $rest): array
     acc_purge_bin();
     $sec = $rest[0] ?? '';
     $here = '/admin' . ($sec !== '' ? '/' . $sec : '') . (isset($rest[1]) ? '/' . $rest[1] : '');
-    $again = fn () => acc_redirect('/signin/code?again=1&next=' . rawurlencode($here . (!empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '')));
+    $qs = !empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '';
+    $again = fn () => acc_redirect('/signin/code?again=1&next=' . rawurlencode($here . $qs));
 
     // downloads
     if ($sec === 'file' && isset($rest[1]) && acc_can('translations')) {
@@ -565,6 +616,22 @@ function acc_page_admin(array $rest): array
         }
         return acc_redirect('/admin/backups');
     }
+    if ($sec === 'users' && ($rest[1] ?? '') === 'csv' && acc_can('export')) {
+        if (!acc_fresh()) {
+            return $again();
+        }
+        [$rows] = acc_users_query(10000, 0);
+        $tmp = sys_get_temp_dir() . '/isnady-users-' . bin2hex(random_bytes(5)) . '.csv';
+        $csv = "\xEF\xBB\xBF" . acc_csv_line(['id', 'username', 'email', 'verified', 'role', 'state', 'display_name', 'languages', 'country', 'city', 'joined', 'last_seen']);
+        foreach ($rows as $u) {
+            $csv .= acc_csv_line([$u['id'], $u['username'], $u['email'], $u['verified_at'] ? 'yes' : 'no', $u['role'], acc_state($u) ?: 'active', $u['display_name'],
+                                  implode(' ', json_decode($u['languages'], true) ?: []), $u['country'], $u['city'], acc_when((int) $u['created_at']), acc_when((int) $u['last_seen'])]);
+        }
+        file_put_contents($tmp, $csv);
+        acc_log('export.users_list', null, (string) count($rows));
+        register_shutdown_function(fn () => @unlink($tmp));
+        acc_send_file($tmp, 'isnady-users-' . date('Ymd') . '.csv', 'text/csv; charset=UTF-8');
+    }
 
     if (acc_post_ok()) {
         $out = acc_admin_post($me, $sec, $rest);
@@ -574,38 +641,92 @@ function acc_page_admin(array $rest): array
         if (is_array($out)) {
             return $out;
         }
-        return acc_redirect($out ?: $here);
+        return acc_redirect($out ?: $here . $qs);
     }
 
-    $tabs = ['' => ['a_overview', 'overview'], 'users' => ['a_users', 'users'], 'messages' => ['a_messages', 'messages'],
-             'translations' => ['a_translations', 'translations'], 'export' => ['a_export', 'export'], 'backups' => ['a_backups', '*'],
-             'reserved' => ['a_reserved', 'reserved'], 'mail' => ['a_mail', 'mail'], 'log' => ['a_log', 'log']];
-    $active = $sec === 'user' ? 'users' : $sec;
-    if (!isset($tabs[$active]) || !acc_can($tabs[$active][1], $me)) {
-        $active = '';
+    $nav = acc_admin_nav($me, $sec === 'user' ? 'users' : $sec);
+    $sections = ['users' => 'users', 'user' => 'users', 'messages' => 'messages', 'translations' => 'translations', 'announce' => 'users.manage',
+                 'export' => 'export', 'backups' => '*', 'reserved' => 'reserved', 'mail' => 'mail', 'log' => 'log', 'search' => 'overview'];
+    if ($sec !== '' && (!isset($sections[$sec]) || !acc_can($sections[$sec], $me))) {
         $sec = '';
     }
-    $nav = '<nav class="acc-tabs">';
-    foreach ($tabs as $k => [$label, $perm]) {
-        if (acc_can($perm, $me)) {
-            $nav .= '<a href="/admin' . ($k !== '' ? '/' . $k : '') . '"' . ($active === $k ? ' aria-current="page"' : '') . '>' . h(at($label)) . '</a>';
+    [$title, $body] = match ($sec) {
+        'users' => [at('a_users'), acc_admin_users($me)],
+        'user' => ['', acc_admin_user($me, (int) ($rest[1] ?? 0))],
+        'messages' => [at('a_messages'), acc_admin_messages()],
+        'translations' => [at('a_translations'), acc_admin_translations()],
+        'announce' => [at('a_announce'), acc_admin_announce()],
+        'export' => [at('a_export'), acc_admin_export()],
+        'backups' => [at('a_backups'), acc_admin_backups()],
+        'reserved' => [at('a_reserved'), acc_admin_reserved()],
+        'mail' => [at('a_mail'), acc_admin_mail()],
+        'log' => [at('a_log'), acc_admin_log()],
+        'search' => [at('a_search_title'), acc_admin_search($me)],
+        default => [at('a_overview'), acc_admin_overview($me)],
+    };
+    $q = h((string) ($_GET['q'] ?? ''));
+    $top = '<div class="adm-top"><form class="adm-find" method="get" action="/admin/search" role="search"><span aria-hidden="true">⌕</span>'
+         . '<input name="q" value="' . ($sec === 'search' ? $q : '') . '" placeholder="' . h(at('a_find')) . '" aria-label="' . h(at('a_find')) . '"><kbd>/</kbd></form>'
+         . '<span class="acc-pill role-' . h($me['role']) . '">' . h(acc_role_name($me['role'])) . '</span></div>';
+    $html = '<div class="adm">' . $nav . '<div class="adm-main">' . $top . ($title !== '' ? '<h1 class="adm-h">' . h($title) . '</h1>' : '') . acc_flash() . $body . '</div></div>'
+          . '<script>' . acc_admin_js() . '</script>';
+    return [at('admin'), '<div class="acc acc-wide">' . $html . '</div>', 'account'];
+}
+
+/** The side bar: groups, each page with its count of what waits. */
+function acc_admin_nav(array $me, string $active): string
+{
+    $staff = "SELECT id FROM users WHERE role != 'user'";
+    $c = fn (string $sql, array $p = []) => (int) (aq1($sql, $p)['n'] ?? 0);
+    $unread = acc_can('messages') ? $c("SELECT COUNT(*) AS n FROM messages WHERE to_id IN ($staff) AND read_at IS NULL") : 0;
+    $open = acc_can('translations') ? $c("SELECT COUNT(*) AS n FROM translations WHERE status IN ('received', 'reviewing')") : 0;
+    $bin = acc_can('users') ? $c('SELECT COUNT(*) AS n FROM users WHERE deleted_at > 0') : 0;
+    $users = acc_can('users') ? $c('SELECT COUNT(*) AS n FROM users WHERE deleted_at = 0') : 0;
+    $groups = [
+        'a_g_general' => [['', 'a_overview', 'overview', '◫', 0], ['log', 'a_log', 'log', '≡', 0]],
+        'a_g_people' => [['users', 'a_users', 'users', '◉', $users], ['users?s=staff', 'a_staff', 'users', '★', 0], ['users?s=banned', 'a_banned', 'users', '⊘', 0], ['users?s=bin', 'a_bin', 'users', '⌫', $bin]],
+        'a_g_content' => [['messages', 'a_messages', 'messages', '✉', $unread], ['translations', 'a_translations', 'translations', '❡', $open], ['announce', 'a_announce', 'users.manage', '✦', 0]],
+        'a_g_system' => [['export', 'a_export', 'export', '⇩', 0], ['backups', 'a_backups', '*', '⛁', 0], ['reserved', 'a_reserved', 'reserved', '#', 0], ['mail', 'a_mail', 'mail', '@', 0]],
+    ];
+    $s = (string) ($_GET['s'] ?? '');
+    $html = '<nav class="adm-nav" aria-label="' . h(at('admin')) . '"><a class="adm-brand" href="/admin">' . h(at('admin')) . '</a>';
+    foreach ($groups as $g => $items) {
+        $links = '';
+        foreach ($items as [$href, $label, $perm, $ico, $n]) {
+            if (!acc_can($perm, $me)) {
+                continue;
+            }
+            [$path, $query] = array_pad(explode('?s=', $href), 2, '');
+            $on = $active === $path && ($path !== 'users' || $s === $query);
+            $links .= '<a href="/admin' . ($href !== '' ? '/' . $href : '') . '"' . ($on ? ' aria-current="page"' : '') . '><i aria-hidden="true">' . $ico . '</i><span>' . h(at($label)) . '</span>'
+                    . ($n ? '<b class="adm-n' . (in_array($href, ['messages', 'translations'], true) ? ' hot' : '') . '">' . n($n) . '</b>' : '') . '</a>';
+        }
+        if ($links !== '') {
+            $html .= '<div class="adm-g"><span>' . h(at($g)) . '</span>' . $links . '</div>';
         }
     }
-    $nav .= '</nav>';
-    $head = '<div class="acc-adm-head"><h1>' . h(at('admin')) . '</h1><span class="acc-pill role-' . h($me['role']) . '">' . h(acc_role_name($me['role'])) . '</span></div>';
-    $body = match ($sec) {
-        'users' => acc_admin_users(),
-        'user' => acc_admin_user($me, (int) ($rest[1] ?? 0)),
-        'messages' => acc_admin_messages(),
-        'translations' => acc_admin_translations(),
-        'export' => acc_admin_export(),
-        'backups' => acc_admin_backups(),
-        'reserved' => acc_admin_reserved(),
-        'mail' => acc_admin_mail(),
-        'log' => acc_admin_log(),
-        default => acc_admin_overview(),
-    };
-    return acc_shell(at('admin'), $head . $nav . $body, 'admin');
+    return $html . '<a class="adm-out" href="/account">← ' . h(at('account')) . '</a></nav>';
+}
+
+/** A little script: "/" to the search, the ⋯ menus closing each other, "choose all", the bulk bar, dialogs. */
+function acc_admin_js(): string
+{
+    return <<<'JS'
+(function(){
+document.addEventListener('keydown',function(e){if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){var f=document.querySelector('.adm-find input');if(f){e.preventDefault();f.focus();}}});
+document.addEventListener('click',function(e){document.querySelectorAll('details.adm-menu[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});
+ var o=e.target.closest('[data-dialog]');if(o){var d=document.getElementById(o.dataset.dialog);if(d&&d.showModal){e.preventDefault();d.showModal();}}
+ var c=e.target.closest('[data-close]');if(c){var dd=c.closest('dialog');if(dd)dd.close();}});
+var all=document.querySelector('#adm-all'),bar=document.querySelector('.adm-bulk');
+function sync(){if(!bar)return;var n=document.querySelectorAll('input[name="ids[]"]:checked').length;bar.hidden=!n;var k=bar.querySelector('.adm-bulk-n');if(k)k.textContent=n;}
+if(all)all.addEventListener('change',function(){document.querySelectorAll('input[name="ids[]"]').forEach(function(x){x.checked=all.checked;});sync();});
+document.addEventListener('change',function(e){if(e.target.name==='ids[]')sync();});
+document.querySelectorAll('.adm-tabs a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var id=a.getAttribute('href').slice(1);
+ document.querySelectorAll('.adm-tabs a').forEach(function(x){x.toggleAttribute('aria-current',x===a);});document.querySelectorAll('.adm-pane').forEach(function(p){p.hidden=p.id!==id;});history.replaceState(null,'','#'+id);});});
+if(location.hash){var t=document.querySelector('.adm-tabs a[href="'+location.hash+'"]');if(t)t.click();}
+document.querySelectorAll('form[data-confirm]').forEach(function(f){f.addEventListener('submit',function(e){if(!confirm(f.dataset.confirm))e.preventDefault();});});
+})();
+JS;
 }
 
 function acc_hidden(array $kv): string
@@ -617,136 +738,156 @@ function acc_hidden(array $kv): string
     return $s;
 }
 
+/** One action on one user, by the panel or in bulk: [done, message]. */
+function acc_user_action(array $me, array $u, string $do, array $in): array
+{
+    $limit = ['deactivate', 'activate', 'ban', 'unban', 'end_sessions'];
+    $ok = acc_outranks($me, $u) && (acc_can('users.manage', $me) || (acc_can('users.limit', $me) && in_array($do, $limit, true)));
+    if (in_array($do, ['role', 'purge'], true)) {
+        $ok = $me['role'] === 'super' && $u['role'] !== 'super' && (int) $u['id'] !== (int) $me['id'];
+    }
+    if ($do === 'mfa_reset' && $u['role'] !== 'user') {
+        $ok = $ok && $me['role'] === 'super';
+    }
+    if ($do === 'note') {
+        $ok = acc_can('users', $me);
+    }
+    if (!$ok) {
+        return [false, at('a_cannot')];
+    }
+    switch ($do) {
+        case 'reset':
+            $raw = acc_token((int) $u['id'], 'reset', 60 * 60);
+            acc_mail_in($u, 'mail_reset', ['u' => $u['username'], 'm' => 60, 'link' => acc_abs('/auth/' . $raw)]);
+            acc_log('user.reset_link', $u);
+            return [true, at('a_reset_sent')];
+        case 'deactivate':
+        case 'activate':
+            ax('UPDATE users SET blocked = ? WHERE id = ?', [$do === 'deactivate' ? 1 : 0, $u['id']]);
+            if ($do === 'deactivate') {
+                acc_sessions_end((int) $u['id']);
+            }
+            acc_log('user.' . $do, $u);
+            return [true, at('a_done')];
+        case 'ban':
+            $days = (int) ($in['days'] ?? 7);
+            $until = $days <= 0 ? -1 : time() + $days * 86400;
+            $why = mb_substr(trim((string) ($in['reason'] ?? '')), 0, 300);
+            ax('UPDATE users SET banned_until = ?, ban_reason = ? WHERE id = ?', [$until, $why, $u['id']]);
+            acc_sessions_end((int) $u['id']);
+            acc_log('user.ban', $u, ($days <= 0 ? 'forever' : $days . ' days') . ($why !== '' ? ': ' . $why : ''));
+            return [true, at('a_done')];
+        case 'unban':
+            ax("UPDATE users SET banned_until = 0, ban_reason = '' WHERE id = ?", [$u['id']]);
+            acc_log('user.unban', $u);
+            return [true, at('a_done')];
+        case 'rename':
+            $new = strtolower(trim((string) ($in['username'] ?? '')));
+            if (!acc_username_ok($new)) {
+                return [false, at('u_rule')];
+            }
+            if (acc_reserved($new) || aq1('SELECT 1 FROM users WHERE username = ? AND id != ?', [$new, $u['id']])) {
+                return [false, at('u_taken')];
+            }
+            ax('UPDATE users SET username = ? WHERE id = ?', [$new, $u['id']]);
+            ax('INSERT OR IGNORE INTO reserved(name) VALUES (?)', [$u['username']]);
+            acc_log('user.rename', array_merge($u, ['username' => $new]), $u['username'] . ' → ' . $new);
+            return [true, at('a_done')];
+        case 'email':
+            $e = trim((string) ($in['email'] ?? ''));
+            if (!filter_var($e, FILTER_VALIDATE_EMAIL)) {
+                return [false, at('e_bad')];
+            }
+            if (aq1('SELECT 1 FROM users WHERE email = ? AND id != ?', [$e, $u['id']])) {
+                return [false, at('e_taken')];
+            }
+            ax('UPDATE users SET email = ?, verified_at = NULL WHERE id = ?', [$e, $u['id']]);
+            acc_send_verify(array_merge($u, ['email' => $e]));
+            acc_log('user.email', $u, $u['email'] . ' → ' . $e);
+            return [true, at('a_done')];
+        case 'verify':
+            ax('UPDATE users SET verified_at = COALESCE(verified_at, ?) WHERE id = ?', [time(), $u['id']]);
+            acc_log('user.verify', $u);
+            return [true, at('a_done')];
+        case 'end_sessions':
+            acc_sessions_end((int) $u['id']);
+            acc_log('user.sign_out', $u);
+            return [true, at('a_done')];
+        case 'mfa_reset':
+            ax("UPDATE users SET totp_on = 0, totp_secret = '', recovery = '[]' WHERE id = ?", [$u['id']]);
+            acc_sessions_end((int) $u['id']);
+            acc_log('user.mfa_reset', $u);
+            return [true, at('a_done')];
+        case 'delete':
+            ax('UPDATE users SET deleted_at = ? WHERE id = ? AND deleted_at = 0', [time(), $u['id']]);
+            acc_sessions_end((int) $u['id']);
+            acc_log('user.delete', $u);
+            return [true, at('a_done')];
+        case 'restore':
+            ax('UPDATE users SET deleted_at = 0 WHERE id = ?', [$u['id']]);
+            acc_log('user.restore', $u);
+            return [true, at('a_done')];
+        case 'purge':
+            acc_log('user.purge', $u);
+            acc_purge_bin((int) $u['id']);
+            return [true, at('a_done')];
+        case 'role':
+            $role = (string) ($in['role'] ?? 'user');
+            if (!in_array($role, ['user', 'moderator', 'editor', 'admin'], true)) {
+                return [false, at('a_cannot')];
+            }
+            ax('UPDATE users SET role = ? WHERE id = ?', [$role, $u['id']]);
+            acc_log('user.role', $u, $u['role'] . ' → ' . $role);
+            return [true, at('a_done')];
+        case 'note':
+            ax('UPDATE users SET staff_note = ? WHERE id = ?', [mb_substr(trim((string) ($in['note'] ?? '')), 0, 4000), $u['id']]);
+            acc_log('user.note', $u);
+            return [true, at('saved')];
+    }
+    return [false, at('a_cannot')];
+}
+
 /** Every change made in the panel: returns where to go next, 'again' when the code must be asked again first, or a
  *  page (a download). */
 function acc_admin_post(array $me, string $sec, array $rest)
 {
     $do = (string) ($_POST['do'] ?? '');
-    $weighty = ['role', 'purge', 'mfa_reset', 'backup', 'backup_del', 'export_accounts', 'export_hadith'];
-    if (in_array($do, $weighty, true) && !acc_fresh()) {
+    $act = (string) ($_POST['act'] ?? '');
+    $weighty = ['role', 'purge', 'mfa_reset', 'backup', 'backup_del', 'export_accounts', 'export_hadith', 'announce'];
+    if ((in_array($do, $weighty, true) || ($do === 'bulk' && in_array($act, ['role', 'purge'], true))) && !acc_fresh()) {
         return 'again';
     }
-    // actions on one user
+    $back = (string) ($_POST['back'] ?? '');
+    $back = str_starts_with($back, '/admin') ? $back : '';
+    // one user
     if (isset($_POST['uid'])) {
         $u = aq1('SELECT * FROM users WHERE id = ?', [(int) $_POST['uid']]);
         if (!$u) {
             return '/admin/users';
         }
-        $back = '/admin/user/' . $u['id'];
-        $limit = ['deactivate', 'activate', 'ban', 'unban', 'end_sessions'];
-        $ok = acc_outranks($me, $u) && (acc_can('users.manage', $me) || (acc_can('users.limit', $me) && in_array($do, $limit, true)));
-        if ($do === 'role' || $do === 'purge') {
-            $ok = $me['role'] === 'super' && $u['role'] !== 'super' && (int) $u['id'] !== (int) $me['id'];
+        if (in_array($do, ['delete', 'purge'], true) && strtolower(trim((string) ($_POST['confirm'] ?? ''))) !== strtolower($u['username'])) {
+            acc_flash(at('a_confirm'), 'bad');
+            return $back ?: '/admin/user/' . $u['id'];
         }
-        if ($do === 'mfa_reset' && $u['role'] !== 'user') {
-            $ok = $ok && $me['role'] === 'super';
+        [$ok, $msg] = acc_user_action($me, $u, $do, $_POST);
+        acc_flash($msg, $ok ? 'ok' : 'bad');
+        return $do === 'purge' && $ok ? '/admin/users?s=bin' : ($back ?: '/admin/user/' . $u['id']);
+    }
+    // many users at once
+    if ($do === 'bulk') {
+        $ids = array_slice(array_map('intval', (array) ($_POST['ids'] ?? [])), 0, 500);
+        $done = 0;
+        $skipped = 0;
+        foreach ($ids as $id) {
+            $u = aq1('SELECT * FROM users WHERE id = ?', [$id]);
+            if (!$u) {
+                continue;
+            }
+            [$ok] = acc_user_action($me, $u, $act, $_POST);
+            $ok ? $done++ : $skipped++;
         }
-        if (!$ok) {
-            acc_flash(at('a_cannot'), 'bad');
-            return $back;
-        }
-        switch ($do) {
-            case 'reset':
-                $raw = acc_token((int) $u['id'], 'reset', 60 * 60);
-                acc_mail_in($u, 'mail_reset', ['u' => $u['username'], 'm' => 60, 'link' => acc_abs('/auth/' . $raw)]);
-                acc_log('user.reset_link', $u);
-                acc_flash(at('a_reset_sent'));
-                break;
-            case 'deactivate':
-            case 'activate':
-                ax('UPDATE users SET blocked = ? WHERE id = ?', [$do === 'deactivate' ? 1 : 0, $u['id']]);
-                if ($do === 'deactivate') {
-                    acc_sessions_end((int) $u['id']);
-                }
-                acc_log('user.' . $do, $u);
-                acc_flash(at('a_done'));
-                break;
-            case 'ban':
-                $days = (int) ($_POST['days'] ?? 7);
-                $until = $days <= 0 ? -1 : time() + $days * 86400;
-                $why = mb_substr(trim((string) ($_POST['reason'] ?? '')), 0, 300);
-                ax('UPDATE users SET banned_until = ?, ban_reason = ? WHERE id = ?', [$until, $why, $u['id']]);
-                acc_sessions_end((int) $u['id']);
-                acc_log('user.ban', $u, ($days <= 0 ? 'forever' : $days . ' days') . ($why !== '' ? ': ' . $why : ''));
-                acc_flash(at('a_done'));
-                break;
-            case 'unban':
-                ax("UPDATE users SET banned_until = 0, ban_reason = '' WHERE id = ?", [$u['id']]);
-                acc_log('user.unban', $u);
-                acc_flash(at('a_done'));
-                break;
-            case 'rename':
-                $new = strtolower(trim((string) ($_POST['username'] ?? '')));
-                if (!acc_username_ok($new)) {
-                    acc_flash(at('u_rule'), 'bad');
-                } elseif (acc_reserved($new) || aq1('SELECT 1 FROM users WHERE username = ? AND id != ?', [$new, $u['id']])) {
-                    acc_flash(at('u_taken'), 'bad');
-                } else {
-                    ax('UPDATE users SET username = ? WHERE id = ?', [$new, $u['id']]);
-                    ax('INSERT OR IGNORE INTO reserved(name) VALUES (?)', [$u['username']]);
-                    acc_log('user.rename', array_merge($u, ['username' => $new]), $u['username'] . ' → ' . $new);
-                    acc_flash(at('a_done'));
-                }
-                break;
-            case 'email':
-                $e = trim((string) ($_POST['email'] ?? ''));
-                if (!filter_var($e, FILTER_VALIDATE_EMAIL)) {
-                    acc_flash(at('e_bad'), 'bad');
-                } elseif (aq1('SELECT 1 FROM users WHERE email = ? AND id != ?', [$e, $u['id']])) {
-                    acc_flash(at('e_taken'), 'bad');
-                } else {
-                    ax('UPDATE users SET email = ?, verified_at = NULL WHERE id = ?', [$e, $u['id']]);
-                    acc_send_verify(array_merge($u, ['email' => $e]));
-                    acc_log('user.email', $u, $u['email'] . ' → ' . $e);
-                    acc_flash(at('a_done'));
-                }
-                break;
-            case 'end_sessions':
-                acc_sessions_end((int) $u['id']);
-                acc_log('user.sign_out', $u);
-                acc_flash(at('a_done'));
-                break;
-            case 'mfa_reset':
-                ax("UPDATE users SET totp_on = 0, totp_secret = '', recovery = '[]' WHERE id = ?", [$u['id']]);
-                acc_sessions_end((int) $u['id']);
-                acc_log('user.mfa_reset', $u);
-                acc_flash(at('a_done'));
-                break;
-            case 'delete':
-                if (strtolower(trim((string) ($_POST['confirm'] ?? ''))) !== strtolower($u['username'])) {
-                    acc_flash(at('a_confirm'), 'bad');
-                    break;
-                }
-                ax('UPDATE users SET deleted_at = ? WHERE id = ?', [time(), $u['id']]);
-                acc_sessions_end((int) $u['id']);
-                acc_log('user.delete', $u);
-                acc_flash(at('a_done'));
-                break;
-            case 'restore':
-                ax('UPDATE users SET deleted_at = 0 WHERE id = ?', [$u['id']]);
-                acc_log('user.restore', $u);
-                acc_flash(at('a_done'));
-                break;
-            case 'purge':
-                if (strtolower(trim((string) ($_POST['confirm'] ?? ''))) !== strtolower($u['username'])) {
-                    acc_flash(at('a_confirm'), 'bad');
-                    break;
-                }
-                acc_log('user.purge', $u);
-                acc_purge_bin((int) $u['id']);
-                acc_flash(at('a_done'));
-                return '/admin/users?s=bin';
-            case 'role':
-                $role = (string) ($_POST['role'] ?? 'user');
-                if (!in_array($role, ['user', 'moderator', 'editor', 'admin'], true)) {
-                    break;
-                }
-                ax('UPDATE users SET role = ? WHERE id = ?', [$role, $u['id']]);
-                acc_log('user.role', $u, $u['role'] . ' → ' . $role);
-                acc_flash(at('a_done'));
-                break;
-        }
-        return $back;
+        acc_flash(at('a_bulk_done', ['n' => $done, 'm' => $skipped]), $skipped ? 'warn' : 'ok');
+        return $back ?: '/admin/users';
     }
     switch ($do) {
         case 'status':
@@ -767,8 +908,46 @@ function acc_admin_post(array $me, string $sec, array $rest)
                                                 'note' => $note !== '' ? "\n" . $note . "\n" : '', 'link' => acc_abs('/translations')]);
                     acc_log('translation.status', $u, $t['book_title'] . ': ' . $st);
                 }
+                acc_flash(at('saved'));
             }
             break;
+        case 'read':
+            if (acc_can('messages', $me)) {
+                ax("UPDATE messages SET read_at = ? WHERE read_at IS NULL AND to_id IN (SELECT id FROM users WHERE role != 'user')", [time()]);
+                acc_flash(at('a_done'));
+            }
+            break;
+        case 'announce':
+            if (!acc_can('users.manage', $me)) {
+                break;
+            }
+            $subject = mb_substr(trim((string) ($_POST['subject'] ?? '')), 0, 150);
+            $body = mb_substr(trim((string) ($_POST['body'] ?? '')), 0, 10000);
+            if ($subject === '' || $body === '') {
+                acc_flash(at('a_an_need'), 'bad');
+                return '/admin/announce';
+            }
+            $who = (string) ($_POST['who'] ?? 'all');
+            $where = 'deleted_at = 0 AND blocked = 0 AND verified_at IS NOT NULL AND id != ?';
+            $p = [$me['id']];
+            if ($who === 'staff') {
+                $where .= " AND role != 'user'";
+            } elseif (str_starts_with($who, 'lang:')) {
+                $where .= ' AND languages LIKE ?';
+                $p[] = '%"' . substr($who, 5) . '"%';
+            }
+            $mail = !empty($_POST['mail']);
+            $n = 0;
+            foreach (aq("SELECT * FROM users WHERE $where", $p) as $u) {
+                ax('INSERT INTO messages(from_id, to_id, subject, body, created_at) VALUES (?, ?, ?, ?, ?)', [$me['id'], $u['id'], $subject, $body, time()]);
+                if ($mail && (int) $u['notify']) {
+                    acc_mail_in($u, 'mail_msg', ['u' => $u['username'], 'from' => '@' . $me['username'], 'subject' => $subject, 'link' => acc_abs('/messages/@' . $me['username'])]);
+                }
+                $n++;
+            }
+            acc_log('announce', null, $who . ' · ' . $n . ' · ' . $subject);
+            acc_flash(at('a_an_sent', ['n' => $n]));
+            return '/admin/announce';
         case 'reserve':
             $name = strtolower(trim((string) ($_POST['name'] ?? '')));
             if (acc_can('reserved', $me) && acc_username_ok($name)) {
@@ -822,44 +1001,51 @@ function acc_admin_post(array $me, string $sec, array $rest)
                 session_write_close();
                 [$zip, $n] = acc_export_hadith($books, max(0, (int) ($_POST['from'] ?? 0)), max(0, (int) ($_POST['to'] ?? 0)), $langs,
                                                !empty($_POST['chains']), !empty($_POST['grades']), $fmt);
+                acc_session();
                 if (!$n) {
                     @unlink($zip);
-                    acc_session();
                     acc_flash(at('a_x_empty'), 'warn');
                     return '/admin/export';
                 }
-                acc_session();
                 acc_log('export.hadith', null, ($books ? implode(',', $books) : 'all') . ' · ' . implode(',', $langs) . ' · ' . $fmt . ' · ' . $n);
                 register_shutdown_function(fn () => @unlink($zip));
                 acc_send_file($zip, 'isnady-hadith-' . ($books && count($books) === 1 ? $books[0] : 'library') . '-' . $fmt . '.zip');
             }
             break;
     }
-    return '';
+    return $back;
 }
 
-function acc_admin_overview(): string
+// ------------------------------------------------------------------------------------------------- the pages
+
+function acc_admin_overview(array $me): string
 {
     $n = fn (string $sql, array $p = []) => (int) (aq1($sql, $p)['n'] ?? 0);
     $staff = "SELECT id FROM users WHERE role != 'user'";
-    $cards = [
+    $kpi = [
         [at('a_total'), $n('SELECT COUNT(*) AS n FROM users WHERE deleted_at = 0'), '/admin/users'],
-        [at('a_verified'), $n('SELECT COUNT(*) AS n FROM users WHERE verified_at IS NOT NULL AND deleted_at = 0'), '/admin/users'],
-        [at('a_online'), $n('SELECT COUNT(*) AS n FROM users WHERE last_seen > ? AND deleted_at = 0', [time() - ACC_ONLINE]), '/admin/users'],
-        [at('a_week'), $n('SELECT COUNT(*) AS n FROM users WHERE created_at > ?', [time() - 7 * 86400]), '/admin/users'],
-        [at('a_unread'), $n("SELECT COUNT(*) AS n FROM messages WHERE to_id IN ($staff) AND read_at IS NULL"), acc_can('messages') ? '/admin/messages' : ''],
-        [at('a_open'), $n("SELECT COUNT(*) AS n FROM translations WHERE status IN ('received', 'reviewing')"), acc_can('translations') ? '/admin/translations' : ''],
-        [at('a_staff_n'), $n("SELECT COUNT(*) AS n FROM users WHERE role != 'user' AND deleted_at = 0"), '/admin/users?s=staff'],
+        [at('a_online'), $n('SELECT COUNT(*) AS n FROM users WHERE last_seen > ? AND deleted_at = 0', [time() - ACC_ONLINE]), '/admin/users?sort=seen'],
+        [at('a_week'), $n('SELECT COUNT(*) AS n FROM users WHERE created_at > ?', [time() - 7 * 86400]), '/admin/users?sort=new'],
+        [at('a_unverified'), $n('SELECT COUNT(*) AS n FROM users WHERE verified_at IS NULL AND deleted_at = 0'), '/admin/users?s=unverified'],
+        [at('a_unread'), $n("SELECT COUNT(*) AS n FROM messages WHERE to_id IN ($staff) AND read_at IS NULL"), '/admin/messages'],
+        [at('a_open'), $n("SELECT COUNT(*) AS n FROM translations WHERE status IN ('received', 'reviewing')"), '/admin/translations'],
         [at('a_banned_n'), $n('SELECT COUNT(*) AS n FROM users WHERE deleted_at = 0 AND (blocked = 1 OR banned_until = -1 OR banned_until > ?)', [time()]), '/admin/users?s=banned'],
-        [at('a_bin_n'), $n('SELECT COUNT(*) AS n FROM users WHERE deleted_at > 0'), '/admin/users?s=bin'],
+        [at('a_fails'), $n('SELECT COUNT(*) AS n FROM logins WHERE ok = 0 AND at > ?', [time() - 86400]), ''],
     ];
-    $html = '<div class="acc-stats">';
-    foreach ($cards as [$label, $value, $href]) {
-        $inner = '<b>' . n($value) . '</b><span>' . h($label) . '</span>';
-        $html .= $href !== '' && acc_can('users') ? '<a class="acc-stat" href="' . h($href) . '">' . $inner . '</a>' : '<div class="acc-stat">' . $inner . '</div>';
+    $html = '<div class="adm-kpi">';
+    foreach ($kpi as [$label, $value, $href]) {
+        $in = '<b>' . n($value) . '</b><span>' . h($label) . '</span>';
+        $html .= $href !== '' ? '<a href="' . h($href) . '">' . $in . '</a>' : '<div>' . $in . '</div>';
     }
     $html .= '</div>';
-    // sign-ups, day by day, the last thirty days
+    // what waits for the team, then the sign-ups and the latest
+    $todo = [];
+    foreach (aq("SELECT t.id, t.book_title, u.username FROM translations t JOIN users u ON u.id = t.user_id WHERE t.status = 'received' ORDER BY t.created_at LIMIT 5") as $t) {
+        $todo[] = '<a href="/admin/translations#tr' . (int) $t['id'] . '"><i>❡</i>' . h($t['book_title']) . ' <small>' . acc_at($t['username']) . '</small></a>';
+    }
+    foreach (aq("SELECT m.subject, f.username FROM messages m JOIN users f ON f.id = m.from_id WHERE m.to_id IN ($staff) AND m.read_at IS NULL ORDER BY m.created_at LIMIT 5") as $m) {
+        $todo[] = '<a href="/messages/@' . h($m['username']) . '"><i>✉</i>' . h($m['subject']) . ' <small>' . acc_at($m['username']) . '</small></a>';
+    }
     $days = [];
     for ($i = 29; $i >= 0; $i--) {
         $days[date('Y-m-d', time() - $i * 86400)] = 0;
@@ -873,66 +1059,150 @@ function acc_admin_overview(): string
     $max = max(1, max($days));
     $bars = '';
     foreach ($days as $d => $c) {
-        $bars .= '<i style="height:' . max(2, round(100 * $c / $max)) . '%" title="' . h($d . ': ' . $c) . '"></i>';
+        $bars .= '<i style="height:' . max(3, round(100 * $c / $max)) . '%" title="' . h($d . ': ' . $c) . '"></i>';
     }
-    $html .= '<section class="acc-card"><h2>' . h(at('a_signups')) . '</h2><div class="acc-spark">' . $bars . '</div></section>';
-    $online = aq('SELECT id, username FROM users WHERE last_seen > ? AND deleted_at = 0 ORDER BY last_seen DESC LIMIT 50', [time() - ACC_ONLINE]);
-    $html .= '<div class="acc-two"><section class="acc-card"><h2>' . h(at('a_online')) . '</h2>'
-           . ($online ? '<p>' . implode(' ', array_map(fn ($u) => '<a class="acc-chip" href="/admin/user/' . (int) $u['id'] . '">' . acc_at($u['username']) . '</a>', $online)) . '</p>' : '<p class="acc-small">—</p>')
-           . '</section><section class="acc-card"><h2>' . h(at('a_langs')) . '</h2>';
-    $count = [];
-    foreach (aq('SELECT languages FROM users WHERE deleted_at = 0') as $u) {
-        foreach (json_decode($u['languages'], true) ?: [] as $l) {
-            $count[$l] = ($count[$l] ?? 0) + 1;
-        }
-    }
-    arsort($count);
-    $mx = $count ? max($count) : 1;
-    foreach (array_slice($count, 0, 12, true) as $l => $c) {
-        $html .= '<div class="acc-bar"><span>' . h(ACC_LANGS[$l] ?? $l) . '</span><i style="width:' . round(100 * $c / $mx) . '%"></i><b>' . $c . '</b></div>';
-    }
-    $html .= ($count ? '' : '<p class="acc-small">—</p>') . '</section></div>';
-    if (acc_can('log')) {
-        $html .= '<section class="acc-card"><div class="acc-head"><h2>' . h(at('a_recent_log')) . '</h2><a class="acc-mini" href="/admin/log">' . h(at('a_log')) . '</a></div>'
+    $html .= '<div class="adm-cols"><section class="adm-box"><h2>' . h(at('a_todo')) . '</h2>' . ($todo ? '<div class="adm-todo">' . implode('', $todo) . '</div>' : '<p class="acc-small">' . h(at('a_nothing')) . '</p>') . '</section>'
+           . '<section class="adm-box"><h2>' . h(at('a_signups')) . '</h2><div class="acc-spark">' . $bars . '</div></section></div>';
+    $newest = aq('SELECT * FROM users WHERE deleted_at = 0 ORDER BY created_at DESC LIMIT 6');
+    $online = aq('SELECT * FROM users WHERE last_seen > ? AND deleted_at = 0 ORDER BY last_seen DESC LIMIT 12', [time() - ACC_ONLINE]);
+    $mini = fn (array $rows, string $when) => $rows ? '<ul class="adm-mini">' . implode('', array_map(fn ($u) => '<li><a href="/admin/user/' . (int) $u['id'] . '">' . acc_at($u['username']) . '</a> ' . acc_status_pill($u)
+        . '<span>' . h(acc_when((int) $u[$when])) . '</span></li>', $rows)) . '</ul>' : '<p class="acc-small">—</p>';
+    $html .= '<div class="adm-cols"><section class="adm-box"><h2>' . h(at('a_newest')) . '</h2>' . $mini($newest, 'created_at') . '</section>'
+           . '<section class="adm-box"><h2>' . h(at('a_online')) . '</h2>' . $mini($online, 'last_seen') . '</section></div>';
+    if (acc_can('log', $me)) {
+        $html .= '<section class="adm-box"><div class="adm-box-h"><h2>' . h(at('a_recent_log')) . '</h2><a class="acc-mini" href="/admin/log">' . h(at('a_all')) . '</a></div>'
                . acc_log_table(aq('SELECT * FROM audit ORDER BY id DESC LIMIT 8')) . '</section>';
     }
     return $html;
 }
 
-function acc_admin_users(): string
+/** The users as filtered, sorted and paged by the query string: [rows, total]. */
+function acc_users_query(int $limit, int $offset): array
 {
     $q = trim((string) ($_GET['q'] ?? ''));
     $s = (string) ($_GET['s'] ?? '');
-    $where = ['1 = 1'];
+    $where = [];
     $p = [];
-    match ($s) {
-        'staff' => $where[] = "role != 'user' AND deleted_at = 0",
-        'banned' => [$where[] = 'deleted_at = 0 AND (banned_until = -1 OR banned_until > ?)', $p[] = time()],
-        'deactivated' => $where[] = 'deleted_at = 0 AND blocked = 1',
-        'bin' => $where[] = 'deleted_at > 0',
-        'unverified' => $where[] = 'deleted_at = 0 AND verified_at IS NULL',
-        default => $where[] = 'deleted_at = 0',
-    };
+    switch ($s) {
+        case 'staff': $where[] = "role != 'user' AND deleted_at = 0"; break;
+        case 'banned': $where[] = 'deleted_at = 0 AND (blocked = 1 OR banned_until = -1 OR banned_until > ?)'; $p[] = time(); break;
+        case 'bin': $where[] = 'deleted_at > 0'; break;
+        case 'unverified': $where[] = 'deleted_at = 0 AND verified_at IS NULL'; break;
+        case 'online': $where[] = 'deleted_at = 0 AND last_seen > ?'; $p[] = time() - ACC_ONLINE; break;
+        default: $where[] = 'deleted_at = 0';
+    }
     if ($q !== '') {
-        $where[] = '(username LIKE ? OR email LIKE ? OR display_name LIKE ?)';
-        array_push($p, "%$q%", "%$q%", "%$q%");
+        $where[] = '(username LIKE ? OR email LIKE ? OR display_name LIKE ? OR country LIKE ? OR city LIKE ?)';
+        array_push($p, "%$q%", "%$q%", "%$q%", "%$q%", "%$q%");
     }
-    $rows = aq('SELECT * FROM users WHERE ' . implode(' AND ', $where) . ' ORDER BY created_at DESC LIMIT 300', $p);
-    $filters = ['' => 'a_all', 'staff' => 'a_staff', 'banned' => 'a_banned', 'deactivated' => 'a_deactivated', 'unverified' => 'a_unverified', 'bin' => 'a_bin'];
-    $html = '<div class="acc-toolbar"><form class="acc-search" method="get" action="/admin/users"><input type="hidden" name="s" value="' . h($s) . '"><input name="q" value="' . h($q) . '" placeholder="' . h(at('a_search')) . '"><button class="acc-mini">⌕</button></form><div class="acc-filters">';
+    $lang = (string) ($_GET['speaks'] ?? '');
+    if ($lang !== '' && isset(ACC_LANGS[$lang])) {
+        $where[] = 'languages LIKE ?';
+        $p[] = '%"' . $lang . '"%';
+    }
+    $order = match ((string) ($_GET['sort'] ?? '')) {
+        'name' => 'username COLLATE NOCASE',
+        'seen' => 'last_seen DESC',
+        'old' => 'created_at',
+        default => 'created_at DESC',
+    };
+    $w = implode(' AND ', $where);
+    $total = (int) (aq1("SELECT COUNT(*) AS n FROM users WHERE $w", $p)['n'] ?? 0);
+    return [aq("SELECT * FROM users WHERE $w ORDER BY $order LIMIT $limit OFFSET $offset", $p), $total];
+}
+
+function acc_admin_users(array $me): string
+{
+    $page = max(1, (int) ($_GET['p'] ?? 1));
+    [$rows, $total] = acc_users_query(ACC_PAGE, ($page - 1) * ACC_PAGE);
+    $s = (string) ($_GET['s'] ?? '');
+    $keep = fn (array $over) => '/admin/users?' . http_build_query(array_filter(array_merge(['s' => $s, 'q' => $_GET['q'] ?? '', 'sort' => $_GET['sort'] ?? '', 'speaks' => $_GET['speaks'] ?? ''], $over), fn ($v) => $v !== '' && $v !== null));
+    $back = $keep(['p' => $page > 1 ? $page : '']);
+    $filters = ['' => 'a_all', 'online' => 'a_online', 'staff' => 'a_staff', 'unverified' => 'a_unverified', 'banned' => 'a_banned', 'bin' => 'a_bin'];
+    $chips = '';
     foreach ($filters as $k => $label) {
-        $html .= '<a class="acc-chip' . ($s === $k ? ' on' : '') . '" href="/admin/users' . ($k !== '' ? '?s=' . $k : '') . '">' . h(at($label)) . '</a>';
+        $chips .= '<a class="acc-chip' . ($s === $k ? ' on' : '') . '" href="' . h($keep(['s' => $k, 'p' => ''])) . '">' . h(at($label)) . '</a>';
     }
-    $html .= '</div></div><div class="acc-scroll"><table class="acc-table acc-users"><tr><th>' . h(at('username')) . '</th><th>' . h(at('email')) . '</th><th>'
-           . h(at('a_u_langs')) . '</th><th>' . h(at('a_joined')) . '</th><th>' . h(at('a_last_seen')) . '</th></tr>';
+    $langOpts = '<option value="">' . h(at('a_u_langs')) . '</option>';
+    foreach (ACC_LANGS as $code => $name) {
+        $langOpts .= '<option value="' . $code . '"' . (($_GET['speaks'] ?? '') === $code ? ' selected' : '') . '>' . h($name) . '</option>';
+    }
+    $sorts = ['' => 'a_sort_new', 'old' => 'a_sort_old', 'seen' => 'a_sort_seen', 'name' => 'a_sort_name'];
+    $sortOpts = '';
+    foreach ($sorts as $k => $label) {
+        $sortOpts .= '<option value="' . $k . '"' . (($_GET['sort'] ?? '') === $k ? ' selected' : '') . '>' . h(at($label)) . '</option>';
+    }
+    $html = '<div class="adm-bar"><form class="adm-filter" method="get" action="/admin/users"><input type="hidden" name="s" value="' . h($s) . '">'
+          . '<input name="q" value="' . h((string) ($_GET['q'] ?? '')) . '" placeholder="' . h(at('a_search')) . '"><select name="speaks" onchange="this.form.submit()">' . $langOpts . '</select>'
+          . '<select name="sort" onchange="this.form.submit()">' . $sortOpts . '</select><button class="acc-mini">⌕</button></form>'
+          . (acc_can('export', $me) ? '<a class="acc-mini" href="' . h(str_replace('/admin/users?', '/admin/users/csv?', $keep([]))) . '">⇩ CSV</a>' : '') . '</div>'
+          . '<div class="adm-chips">' . $chips . '<span class="adm-count">' . h(at('a_n_users', ['n' => n($total)])) . '</span></div>';
+    $canBulk = acc_can('users.limit', $me) || acc_can('users.manage', $me);
+    $html .= '<form method="post" id="adm-bulk">' . acc_hidden(['do' => 'bulk', 'back' => $back]);
+    if ($canBulk) {
+        $acts = $s === 'bin' ? ['restore' => 'a_restore'] : ['ban' => 'a_ban7', 'unban' => 'a_unban', 'deactivate' => 'a_deactivate', 'activate' => 'a_activate', 'end_sessions' => 'a_end_sessions', 'verify' => 'a_verify', 'delete' => 'a_delete_short'];
+        if ($me['role'] === 'super' && $s === 'bin') {
+            $acts['purge'] = 'a_purge';
+        }
+        $btns = '';
+        foreach ($acts as $a => $label) {
+            $danger = in_array($a, ['ban', 'deactivate', 'delete', 'purge'], true);
+            $btns .= '<button class="acc-mini' . ($danger ? ' danger' : '') . '" name="act" value="' . $a . '"' . ($danger ? ' onclick="return confirm(this.textContent+\'?\')"' : '') . '>' . h(at($label)) . '</button>';
+        }
+        if ($me['role'] === 'super' && $s !== 'bin') {
+            $ro = '';
+            foreach (['user', 'moderator', 'editor', 'admin'] as $r) {
+                $ro .= '<option value="' . $r . '">' . h(acc_role_name($r)) . '</option>';
+            }
+            $btns .= '<span class="adm-role"><select name="role">' . $ro . '</select><button class="acc-mini" name="act" value="role">' . h(at('a_set_role')) . '</button></span>';
+        }
+        $html .= '<div class="adm-bulk" hidden><b><span class="adm-bulk-n">0</span> ' . h(at('a_chosen')) . '</b><input type="hidden" name="days" value="7">' . $btns . '</div>';
+    }
+    $html .= '<div class="acc-scroll"><table class="adm-table"><thead><tr>' . ($canBulk ? '<th class="adm-ck"><input type="checkbox" id="adm-all" aria-label="' . h(at('a_all')) . '"></th>' : '')
+           . '<th>' . h(at('username')) . '</th><th>' . h(at('email')) . '</th><th>' . h(at('a_u_langs')) . '</th><th>' . h(at('a_joined')) . '</th><th>' . h(at('a_last_seen')) . '</th><th></th></tr></thead><tbody>';
     foreach ($rows as $u) {
-        $langs = implode(', ', array_map(fn ($l) => ACC_LANGS[$l] ?? $l, json_decode($u['languages'], true) ?: []));
-        $html .= '<tr' . (acc_state($u) !== '' ? ' class="acc-off"' : '') . '><td><a class="acc-ulink" href="/admin/user/' . (int) $u['id'] . '"><b>' . acc_at($u['username']) . '</b></a>'
-               . (acc_online($u) ? ' <span class="acc-dot"></span>' : '') . ' ' . acc_status_pill($u)
-               . ($u['display_name'] !== '' ? '<br><small>' . h($u['display_name']) . '</small>' : '') . '</td><td>' . h($u['email']) . '</td><td><small>' . h($langs) . '</small></td><td>'
-               . h(acc_when((int) $u['created_at'])) . '</td><td>' . h(acc_when((int) $u['last_seen'])) . '</td></tr>';
+        $langs = implode(', ', array_map(fn ($l) => ACC_LANGS[$l] ?? $l, array_slice(json_decode($u['languages'], true) ?: [], 0, 3)));
+        $html .= '<tr' . (acc_state($u) !== '' ? ' class="acc-off"' : '') . '>' . ($canBulk ? '<td class="adm-ck">' . (acc_outranks($me, $u) ? '<input type="checkbox" name="ids[]" value="' . (int) $u['id'] . '">' : '') . '</td>' : '')
+               . '<td><a class="adm-u" href="/admin/user/' . (int) $u['id'] . '"><span class="adm-av" aria-hidden="true">' . h(mb_strtoupper(mb_substr($u['username'], 0, 1))) . '</span><span><b>' . acc_at($u['username']) . '</b>'
+               . (acc_online($u) ? ' <span class="acc-dot"></span>' : '') . ($u['display_name'] !== '' ? '<small>' . h($u['display_name']) . '</small>' : '') . '</span></a> ' . acc_status_pill($u) . '</td>'
+               . '<td class="adm-mail">' . h($u['email']) . ($u['verified_at'] ? '' : ' <small class="adm-warn">!</small>') . '</td><td><small>' . h($langs) . '</small></td>'
+               . '<td><small>' . h(acc_when((int) $u['created_at'])) . '</small></td><td><small>' . h(acc_when((int) $u['last_seen'])) . '</small></td><td class="adm-row-act">' . acc_row_menu($me, $u, $back) . '</td></tr>';
     }
-    return $html . '</table></div>' . (!$rows ? '<p class="acc-card acc-empty">—</p>' : '');
+    $html .= '</tbody></table></div></form>' . implode('', $GLOBALS['ACC_ROW_FORMS'] ?? []) . (!$rows ? '<p class="adm-empty">' . h(at('a_nobody')) . '</p>' : '');
+    $pages = (int) ceil($total / ACC_PAGE);
+    if ($pages > 1) {
+        $html .= '<nav class="adm-pages">' . ($page > 1 ? '<a class="acc-mini" href="' . h($keep(['p' => $page - 1])) . '">‹</a>' : '') . '<span>' . $page . ' / ' . $pages . '</span>'
+               . ($page < $pages ? '<a class="acc-mini" href="' . h($keep(['p' => $page + 1])) . '">›</a>' : '') . '</nav>';
+    }
+    return $html;
+}
+
+/** The ⋯ menu of a row: the quick actions, each one press (buttons of the bulk form with this one user). */
+function acc_row_menu(array $me, array $u, string $back): string
+{
+    $items = '<a href="/admin/user/' . (int) $u['id'] . '">' . h(at('a_open_user')) . '</a><a href="/messages/@' . h($u['username']) . '">' . h(at('a_message_user')) . '</a>';
+    $can = acc_outranks($me, $u);
+    $manage = $can && acc_can('users.manage', $me);
+    $limit = $can && ($manage || acc_can('users.limit', $me));
+    $one = fn (string $act, string $label, string $cls = '') => '<button form="adm-one-' . (int) $u['id'] . '" name="do" value="' . $act . '"' . ($cls ? ' class="' . $cls . '"' : '') . '>' . h($label) . '</button>';
+    $st = acc_state($u);
+    if ($st === 'deleted') {
+        $items .= $manage ? $one('restore', at('a_restore')) : '';
+    } else {
+        if ($manage) {
+            $items .= $one('reset', at('a_reset_link')) . (!$u['verified_at'] ? $one('verify', at('a_verify')) : '');
+        }
+        if ($limit) {
+            $items .= $one('end_sessions', at('a_end_sessions'))
+                    . ($st === 'banned' ? $one('unban', at('a_unban')) : $one('ban', at('a_ban7'), 'danger'))
+                    . ((int) $u['blocked'] ? $one('activate', at('a_activate')) : $one('deactivate', at('a_deactivate'), 'danger'));
+        }
+    }
+    // the form of the row stands outside the table's form (forms cannot nest): acc_row_forms() prints it
+    if ($limit || $manage) {
+        $GLOBALS['ACC_ROW_FORMS'][] = '<form method="post" id="adm-one-' . (int) $u['id'] . '" class="adm-hidden">' . acc_hidden(['uid' => $u['id'], 'days' => 7, 'back' => $back]) . '</form>';
+    }
+    return '<details class="adm-menu"><summary aria-label="' . h(at('a_actions')) . '">⋯</summary><div>' . $items . '</div></details>';
 }
 
 function acc_admin_user(array $me, int $id): string
@@ -942,93 +1212,147 @@ function acc_admin_user(array $me, int $id): string
         return '<p class="acc-note bad">404</p>';
     }
     $hid = fn (string $do, array $more = []) => acc_hidden(array_merge(['do' => $do, 'uid' => $u['id']], $more));
-    $btn = fn (string $do, string $label, string $cls = '') => '<form method="post" class="inline">' . $hid($do) . '<button class="acc-mini ' . $cls . '">' . h($label) . '</button></form>';
     $can = acc_outranks($me, $u);
     $manage = $can && acc_can('users.manage', $me);
     $limit = $can && ($manage || acc_can('users.limit', $me));
     $super = $me['role'] === 'super' && $u['role'] !== 'super' && (int) $u['id'] !== (int) $me['id'];
-    $langs = implode(', ', array_map(fn ($l) => ACC_LANGS[$l] ?? $l, json_decode($u['languages'], true) ?: []));
+    $st = acc_state($u);
+    $btn = fn (string $do, string $label, string $cls = '') => '<form method="post" class="inline">' . $hid($do) . '<button class="adm-btn ' . $cls . '">' . h($label) . '</button></form>';
+    $dlg = fn (string $id, string $label, string $cls = '') => '<button type="button" class="adm-btn ' . $cls . '" data-dialog="' . $id . '">' . h($label) . '</button>';
+    // the head: who, state, and the actions in one row
+    $acts = '<a class="adm-btn" href="/messages/@' . h($u['username']) . '">✉ ' . h(at('a_message_user')) . '</a>';
+    $dialogs = '';
+    $box = fn (string $id, string $title, string $inner) => '<dialog id="' . $id . '" class="adm-dlg"><form method="post"><div class="adm-dlg-h"><h3>' . h($title) . '</h3><button type="button" class="adm-x" data-close aria-label="×">×</button></div>' . $inner . '</form></dialog>';
+    if ($st === 'deleted') {
+        $acts .= $manage ? $btn('restore', at('a_restore')) : '';
+        if ($super) {
+            $acts .= $dlg('d-purge', at('a_purge'), 'danger');
+            $dialogs .= $box('d-purge', at('a_purge'), $hid('purge') . '<p class="acc-hint">' . h(at('a_purge_note')) . '</p>' . acc_input('confirm', at('a_confirm'), '', 'text', 'required autocomplete="off"') . '<button class="acc-go danger">' . h(at('a_purge')) . '</button>');
+        }
+    } else {
+        if ($manage) {
+            $acts .= $btn('reset', at('a_reset_link')) . (!$u['verified_at'] ? $btn('verify', at('a_verify')) : '');
+        }
+        if ($limit) {
+            $acts .= $btn('end_sessions', at('a_end_sessions'))
+                   . ($st === 'banned' ? $btn('unban', at('a_unban')) : $dlg('d-ban', at('a_ban'), 'danger'))
+                   . ((int) $u['blocked'] ? $btn('activate', at('a_activate')) : $btn('deactivate', at('a_deactivate'), 'danger'));
+            $opts = '';
+            foreach ([1, 7, 30, 90, 365, 0] as $d) {
+                $opts .= '<option value="' . $d . '"' . ($d === 7 ? ' selected' : '') . '>' . h($d ? at('a_days', ['n' => $d]) : at('a_forever')) . '</option>';
+            }
+            $dialogs .= $box('d-ban', at('a_ban'), $hid('ban') . '<label class="acc-f"><span>' . h(at('a_ban_for')) . '</span><select name="days">' . $opts . '</select></label>'
+                      . acc_input('reason', at('a_reason'), '', 'text', 'maxlength="300"') . '<button class="acc-go danger">' . h(at('a_ban')) . '</button>');
+        }
+        $more = '';
+        if ($manage) {
+            $more .= '<button type="button" data-dialog="d-rename">' . h(at('a_rename')) . '</button><button type="button" data-dialog="d-email">' . h(at('a_email')) . '</button>';
+            $dialogs .= $box('d-rename', at('a_rename'), $hid('rename') . acc_input('username', at('username'), $u['username'], 'text', 'required pattern="[a-z0-9._\-]{3,24}" autocapitalize="none"')
+                      . '<p class="acc-hint">' . h(at('a_rename_note')) . '</p><button class="acc-go">' . h(at('save')) . '</button>')
+                      . $box('d-email', at('a_email'), $hid('email') . acc_input('email', at('email'), $u['email'], 'email', 'required') . '<p class="acc-hint">' . h(at('a_email_note')) . '</p><button class="acc-go">' . h(at('save')) . '</button>');
+            if ((int) $u['totp_on'] && ($u['role'] === 'user' || $me['role'] === 'super')) {
+                $more .= '<button form="f-mfa">' . h(at('a_mfa_reset')) . '</button>';
+                $dialogs .= '<form method="post" id="f-mfa" class="adm-hidden" data-confirm="' . h(at('a_mfa_reset')) . '?">' . $hid('mfa_reset') . '</form>';
+            }
+        }
+        if ($super) {
+            $more .= '<button type="button" data-dialog="d-role">' . h(at('a_set_role')) . '</button>';
+            $ro = '';
+            foreach (['user', 'moderator', 'editor', 'admin'] as $r) {
+                $ro .= '<option value="' . $r . '"' . ($u['role'] === $r ? ' selected' : '') . '>' . h(acc_role_name($r)) . '</option>';
+            }
+            $dialogs .= $box('d-role', at('a_set_role'), $hid('role') . '<label class="acc-f"><span>' . h(at('a_role')) . '</span><select name="role">' . $ro . '</select></label><p class="acc-hint">' . h(at('a_role_note')) . '</p><button class="acc-go">' . h(at('save')) . '</button>');
+        }
+        if ($manage) {
+            $more .= '<button type="button" class="danger" data-dialog="d-delete">' . h(at('a_delete')) . '</button>';
+            $dialogs .= $box('d-delete', at('a_delete'), $hid('delete') . '<p class="acc-hint">' . h(at('a_delete_note', ['n' => ACC_BIN_DAYS])) . '</p>' . acc_input('confirm', at('a_confirm'), '', 'text', 'required autocomplete="off"') . '<button class="acc-go danger">' . h(at('a_delete')) . '</button>');
+        }
+        if ($more !== '') {
+            $acts .= '<details class="adm-menu adm-more"><summary class="adm-btn">' . h(at('a_more')) . ' ▾</summary><div>' . $more . '</div></details>';
+        }
+    }
     $nm = (int) (aq1('SELECT COUNT(*) AS n FROM messages WHERE from_id = ? OR to_id = ?', [$u['id'], $u['id']])['n'] ?? 0);
     $nt = (int) (aq1('SELECT COUNT(*) AS n FROM translations WHERE user_id = ?', [$u['id']])['n'] ?? 0);
-    $st = acc_state($u);
-    $html = '<p class="acc-small"><a href="/admin/users">← ' . h(at('a_users')) . '</a></p>'
-          . '<section class="acc-card acc-uhead"><div class="acc-avatar" aria-hidden="true">' . h(mb_strtoupper(mb_substr($u['username'], 0, 1))) . '</div><div><h2>'
-          . acc_at($u['username']) . (acc_online($u) ? ' <span class="acc-dot"></span>' : '') . '</h2><p>' . acc_status_pill($u) . '</p>'
-          . ($st === 'banned' ? '<p class="acc-small">' . h(acc_state_text($u)) . '</p>' : '')
-          . ($st === 'deleted' ? '<p class="acc-small">' . h(at('a_delete_note', ['n' => ACC_BIN_DAYS])) . ' ' . h(acc_when((int) $u['deleted_at'] + ACC_BIN_DAYS * 86400)) . '</p>' : '')
-          . '</div><div class="acc-uactions"><a class="acc-mini" href="/messages/@' . h($u['username']) . '">' . h(at('a_message_user')) . '</a></div></section>';
-    $info = [[at('email'), h($u['email']) . ($u['verified_at'] ? ' ✓' : ' <small>(' . h(at('a_u_unverified')) . ')</small>')],
-             [at('display_name'), h($u['display_name'])], [at('a_u_langs'), h($langs)], [at('country'), h(trim($u['city'] . ', ' . $u['country'], ', '))],
+    $html = '<a class="adm-back" href="/admin/users">← ' . h(at('a_users')) . '</a>'
+          . '<header class="adm-uh"><span class="adm-av big" aria-hidden="true">' . h(mb_strtoupper(mb_substr($u['username'], 0, 1))) . '</span><div class="adm-uh-t"><h1>' . acc_at($u['username'])
+          . (acc_online($u) ? ' <span class="acc-dot"></span>' : '') . '</h1><p>' . acc_status_pill($u) . ' <span class="acc-small">' . h($u['email']) . ' · ' . h(at('a_joined')) . ' ' . h(acc_when((int) $u['created_at'])) . '</span></p>'
+          . ($st === 'banned' ? '<p class="adm-warnline">' . h(acc_state_text($u)) . '</p>' : '')
+          . ($st === 'deleted' ? '<p class="adm-warnline">' . h(at('a_delete_note', ['n' => ACC_BIN_DAYS])) . ' ' . h(acc_when((int) $u['deleted_at'] + ACC_BIN_DAYS * 86400)) . '</p>' : '')
+          . '</div></header><div class="adm-acts">' . $acts . '</div>' . $dialogs;
+    if (!$limit && !$super) {
+        $html .= '<p class="acc-small">' . h(at('a_cannot')) . '</p>';
+    }
+    // the tabs
+    $langs = implode(', ', array_map(fn ($l) => ACC_LANGS[$l] ?? $l, json_decode($u['languages'], true) ?: []));
+    $info = [[at('display_name'), h($u['display_name'])], [at('a_u_langs'), h($langs)], [at('country'), h(trim($u['city'] . ', ' . $u['country'], ', '))],
              [at('website'), $u['website'] !== '' ? '<a href="' . h($u['website']) . '" rel="noopener nofollow" target="_blank">' . h($u['website']) . '</a>' : ''],
-             [at('a_u_about'), nl2br(h($u['about']))], [at('a_joined'), h(acc_when((int) $u['created_at']))], [at('a_last_seen'), h(acc_when((int) $u['last_seen']))],
-             [at('mfa_title'), (int) $u['totp_on'] ? '✓' : '—'], [at('a_actions'), h(at('a_counts', ['m' => $nm, 't' => $nt]))]];
+             [at('a_u_about'), nl2br(h($u['about']))], [at('email'), h($u['email']) . ($u['verified_at'] ? ' ✓' : ' <small>(' . h(at('a_u_unverified')) . ')</small>')],
+             [at('a_last_seen'), h(acc_when((int) $u['last_seen']))], [at('mfa_title'), (int) $u['totp_on'] ? '✓' : '—'], [at('a_role'), h(acc_role_name($u['role']))]];
     $dl = '';
     foreach ($info as [$k, $v]) {
         if ($v !== '') {
             $dl .= '<dt>' . h($k) . '</dt><dd>' . $v . '</dd>';
         }
     }
-    $html .= '<div class="acc-ugrid"><section class="acc-card"><h2>' . h(at('a_profile')) . '</h2><dl class="acc-dl">' . $dl . '</dl></section><div>';
-    if ($limit || $super) {
-        $html .= '<section class="acc-card acc-actions"><h2>' . h(at('a_actions')) . '</h2>';
-        if ($st === 'deleted') {
-            $html .= ($manage ? $btn('restore', at('a_restore')) : '')
-                   . ($super ? '<form method="post" class="acc-act">' . $hid('purge') . acc_input('confirm', at('a_confirm'), '', 'text', 'required autocomplete="off"') . '<button class="acc-go danger">' . h(at('a_purge')) . '</button></form>' : '');
-        } else {
-            $html .= '<div class="acc-act-row">' . ($manage ? $btn('reset', at('a_reset_link')) : '') . $btn('end_sessions', at('a_end_sessions'))
-                   . ((int) $u['blocked'] ? $btn('activate', at('a_activate')) : $btn('deactivate', at('a_deactivate'), 'danger'))
-                   . ($manage && (int) $u['totp_on'] && ($u['role'] === 'user' || $me['role'] === 'super') ? $btn('mfa_reset', at('a_mfa_reset')) : '') . '</div>';
-            // ban
-            if ($st === 'banned') {
-                $html .= '<div class="acc-act">' . $btn('unban', at('a_unban')) . '</div>';
-            } else {
-                $opts = '';
-                foreach ([1, 7, 30, 90, 365, 0] as $d) {
-                    $opts .= '<option value="' . $d . '"' . ($d === 7 ? ' selected' : '') . '>' . h($d ? at('a_days', ['n' => $d]) : at('a_forever')) . '</option>';
-                }
-                $html .= '<form method="post" class="acc-act"><h3>' . h(at('a_ban')) . '</h3>' . $hid('ban') . '<div class="acc-act-grid"><label class="acc-f"><span>' . h(at('a_ban_for')) . '</span><select name="days">' . $opts . '</select></label>'
-                       . acc_input('reason', at('a_reason'), '', 'text', 'maxlength="300"') . '</div><button class="acc-go danger">' . h(at('a_ban')) . '</button></form>';
-            }
-            if ($manage) {
-                $html .= '<form method="post" class="acc-act"><h3>' . h(at('a_rename')) . '</h3>' . $hid('rename') . acc_input('username', at('username'), $u['username'], 'text', 'required pattern="[a-z0-9._\-]{3,24}" autocapitalize="none"')
-                       . '<p class="acc-hint">' . h(at('a_rename_note')) . '</p><button class="acc-go">' . h(at('save')) . '</button></form>'
-                       . '<form method="post" class="acc-act"><h3>' . h(at('a_email')) . '</h3>' . $hid('email') . acc_input('email', at('email'), $u['email'], 'email', 'required')
-                       . '<p class="acc-hint">' . h(at('a_email_note')) . '</p><button class="acc-go">' . h(at('save')) . '</button></form>';
-            }
-            if ($super) {
-                $opts = '';
-                foreach (['user', 'moderator', 'editor', 'admin'] as $r) {
-                    $opts .= '<option value="' . $r . '"' . ($u['role'] === $r ? ' selected' : '') . '>' . h(acc_role_name($r)) . '</option>';
-                }
-                $html .= '<form method="post" class="acc-act"><h3>' . h(at('a_set_role')) . '</h3>' . $hid('role') . '<label class="acc-f"><span>' . h(at('a_role')) . '</span><select name="role">' . $opts . '</select></label>'
-                       . '<p class="acc-hint">' . h(at('a_role_note')) . '</p><button class="acc-go">' . h(at('save')) . '</button></form>';
-            }
-            if ($manage) {
-                $html .= '<details class="acc-act acc-danger"><summary>' . h(at('a_delete')) . '</summary><form method="post">' . $hid('delete')
-                       . '<p class="acc-hint">' . h(at('a_delete_note', ['n' => ACC_BIN_DAYS])) . '</p>' . acc_input('confirm', at('a_confirm'), '', 'text', 'required autocomplete="off"')
-                       . '<button class="acc-go danger">' . h(at('a_delete')) . '</button></form></details>';
-            }
-        }
-        $html .= '</section>';
-    } else {
-        $html .= '<p class="acc-note warn">' . h(at('a_cannot')) . '</p>';
-    }
-    $html .= '</div></div>';
-    // sessions, sign-ins, the log about the user
     $se = aq('SELECT * FROM sessions WHERE user_id = ? ORDER BY last_seen DESC', [$u['id']]);
-    $html .= '<div class="acc-two"><section class="acc-card"><h2>' . h(at('sessions')) . '</h2><ul class="acc-sess">';
-    foreach ($se as $s) {
-        $html .= '<li><span class="acc-who">' . h(acc_agent($s['agent'])) . '</span><span class="acc-when">' . h(acc_when((int) $s['last_seen'])) . '</span></li>';
-    }
-    $html .= ($se ? '' : '<li class="acc-small">—</li>') . '</ul></section><section class="acc-card"><h2>' . h(at('a_logins')) . '</h2><ul class="acc-sess">';
-    $lg = aq('SELECT * FROM logins WHERE user_id = ? ORDER BY id DESC LIMIT 20', [$u['id']]);
-    foreach ($lg as $l) {
-        $html .= '<li><span class="acc-who"><span class="acc-pill ' . ($l['ok'] ? 'ok' : 'banned') . '">' . h($l['ok'] ? at('a_ok') : at('a_failed')) . '</span> ' . h($l['method']) . ' · ' . h(acc_agent($l['agent']))
-               . '</span><span class="acc-when">' . h(acc_when((int) $l['at'])) . '</span></li>';
-    }
-    $html .= ($lg ? '' : '<li class="acc-small">—</li>') . '</ul></section></div>';
+    $lg = aq('SELECT * FROM logins WHERE user_id = ? ORDER BY id DESC LIMIT 30', [$u['id']]);
+    $ms = aq('SELECT m.*, f.username AS f_name, t.username AS t_name FROM messages m JOIN users f ON f.id = m.from_id JOIN users t ON t.id = m.to_id WHERE m.from_id = ? OR m.to_id = ? ORDER BY m.id DESC LIMIT 30', [$u['id'], $u['id']]);
+    $tr = aq('SELECT * FROM translations WHERE user_id = ? ORDER BY id DESC', [$u['id']]);
+    $tabs = ['t-profile' => at('a_profile'), 't-sessions' => at('sessions') . ' · ' . count($se), 't-logins' => at('a_logins'), 't-messages' => at('messages') . ' · ' . $nm,
+             't-translations' => at('a_translations') . ' · ' . $nt];
     if (acc_can('log', $me)) {
-        $html .= '<section class="acc-card"><h2>' . h(at('a_about_user')) . '</h2>' . acc_log_table(aq('SELECT * FROM audit WHERE target_id = ? OR actor_id = ? ORDER BY id DESC LIMIT 30', [$u['id'], $u['id']])) . '</section>';
+        $tabs['t-log'] = at('a_log');
+    }
+    $html .= '<nav class="adm-tabs">';
+    $first = true;
+    foreach ($tabs as $k => $label) {
+        $html .= '<a href="#' . $k . '"' . ($first ? ' aria-current="page"' : '') . '>' . h($label) . '</a>';
+        $first = false;
+    }
+    $html .= '</nav>';
+    $html .= '<section class="adm-pane" id="t-profile"><div class="adm-cols"><div class="adm-box"><dl class="acc-dl">' . $dl . '</dl></div><form class="adm-box" method="post">' . $hid('note')
+           . '<label class="acc-f"><span>' . h(at('a_note_staff')) . '</span><textarea name="note" rows="6" maxlength="4000" placeholder="' . h(at('a_note_hint')) . '">' . h((string) ($u['staff_note'] ?? '')) . '</textarea></label>'
+           . '<button class="acc-mini">' . h(at('save')) . '</button></form></div></section>';
+    $list = fn (array $items) => $items ? '<ul class="acc-sess">' . implode('', $items) . '</ul>' : '<p class="adm-empty">—</p>';
+    $html .= '<section class="adm-pane adm-box" id="t-sessions" hidden>' . $list(array_map(fn ($s) => '<li><span class="acc-who">' . h(acc_agent($s['agent'])) . '</span><span class="acc-when">'
+           . h(at('a_since')) . ' ' . h(acc_when((int) $s['created_at'])) . ' · ' . h(acc_when((int) $s['last_seen'])) . '</span></li>', $se)) . '</section>';
+    $html .= '<section class="adm-pane adm-box" id="t-logins" hidden>' . $list(array_map(fn ($l) => '<li><span class="acc-who"><span class="acc-pill ' . ($l['ok'] ? 'ok' : 'banned') . '">' . h($l['ok'] ? at('a_ok') : at('a_failed')) . '</span> '
+           . h($l['method']) . ' · ' . h(acc_agent($l['agent'])) . '</span><span class="acc-when">' . h(acc_when((int) $l['at'])) . '</span></li>', $lg)) . '</section>';
+    $html .= '<section class="adm-pane adm-box" id="t-messages" hidden>' . $list(array_map(fn ($m) => '<li><span class="acc-who">' . acc_at($m['f_name']) . ' → ' . acc_at($m['t_name']) . '</span><span class="acc-subj">'
+           . h($m['subject']) . '</span><span class="acc-when">' . h(acc_when((int) $m['created_at'])) . '</span></li>', $ms)) . '</section>';
+    $html .= '<section class="adm-pane adm-box" id="t-translations" hidden>' . $list(array_map(fn ($t) => '<li><span class="acc-who">' . h($t['book_title']) . '</span><span class="acc-st ' . h($t['status']) . '">'
+           . h(acc_status($t['status'])) . '</span><span class="acc-when">' . h(acc_when((int) $t['created_at'])) . '</span></li>', $tr)) . '</section>';
+    if (acc_can('log', $me)) {
+        $html .= '<section class="adm-pane adm-box" id="t-log" hidden>' . acc_log_table(aq('SELECT * FROM audit WHERE target_id = ? OR actor_id = ? ORDER BY id DESC LIMIT 50', [$u['id'], $u['id']])) . '</section>';
+    }
+    return $html;
+}
+
+function acc_admin_search(array $me): string
+{
+    $q = trim((string) ($_GET['q'] ?? ''));
+    if ($q === '') {
+        return '<p class="adm-empty">' . h(at('a_find')) . '</p>';
+    }
+    $like = "%$q%";
+    $html = '';
+    if (acc_can('users', $me)) {
+        $us = aq('SELECT * FROM users WHERE username LIKE ? OR email LIKE ? OR display_name LIKE ? ORDER BY deleted_at, created_at DESC LIMIT 20', [$like, $like, $like]);
+        $html .= '<section class="adm-box"><h2>' . h(at('a_users')) . ' · ' . count($us) . '</h2>' . ($us ? '<ul class="adm-mini">' . implode('', array_map(fn ($u) => '<li><a href="/admin/user/' . (int) $u['id'] . '">' . acc_at($u['username'])
+               . '</a> ' . acc_status_pill($u) . '<span>' . h($u['email']) . '</span></li>', $us)) . '</ul>' : '<p class="acc-small">—</p>') . '</section>';
+    }
+    if (acc_can('messages', $me)) {
+        $ms = aq("SELECT m.*, f.username AS f_name FROM messages m JOIN users f ON f.id = m.from_id WHERE (m.subject LIKE ? OR m.body LIKE ?) AND m.to_id IN (SELECT id FROM users WHERE role != 'user') ORDER BY m.id DESC LIMIT 20", [$like, $like]);
+        $html .= '<section class="adm-box"><h2>' . h(at('a_messages')) . ' · ' . count($ms) . '</h2>' . ($ms ? '<ul class="adm-mini">' . implode('', array_map(fn ($m) => '<li><a href="/messages/@' . h($m['f_name']) . '">' . h($m['subject'])
+               . '</a><span>' . acc_at($m['f_name']) . ' · ' . h(acc_when((int) $m['created_at'])) . '</span></li>', $ms)) . '</ul>' : '<p class="acc-small">—</p>') . '</section>';
+    }
+    if (acc_can('translations', $me)) {
+        $ts = aq('SELECT t.*, u.username FROM translations t JOIN users u ON u.id = t.user_id WHERE t.book_title LIKE ? OR t.translator LIKE ? OR t.notes LIKE ? ORDER BY t.id DESC LIMIT 20', [$like, $like, $like]);
+        $html .= '<section class="adm-box"><h2>' . h(at('a_translations')) . ' · ' . count($ts) . '</h2>' . ($ts ? '<ul class="adm-mini">' . implode('', array_map(fn ($t) => '<li><a href="/admin/translations#tr' . (int) $t['id'] . '">' . h($t['book_title'])
+               . '</a><span>' . acc_at($t['username']) . ' · ' . h(acc_status($t['status'])) . '</span></li>', $ts)) . '</ul>' : '<p class="acc-small">—</p>') . '</section>';
+    }
+    if (acc_can('log', $me)) {
+        $html .= '<section class="adm-box"><h2>' . h(at('a_log')) . '</h2>' . acc_log_table(aq('SELECT * FROM audit WHERE actor LIKE ? OR action LIKE ? OR target LIKE ? OR detail LIKE ? ORDER BY id DESC LIMIT 20', [$like, $like, $like, $like])) . '</section>';
     }
     return $html;
 }
@@ -1036,58 +1360,80 @@ function acc_admin_user(array $me, int $id): string
 function acc_admin_messages(): string
 {
     $rows = aq("SELECT m.*, f.username AS f_name, t.username AS t_name FROM messages m JOIN users f ON f.id = m.from_id
-                JOIN users t ON t.id = m.to_id WHERE m.to_id IN (SELECT id FROM users WHERE role != 'user') ORDER BY m.created_at DESC LIMIT 300");
+                JOIN users t ON t.id = m.to_id WHERE m.to_id IN (SELECT id FROM users WHERE role != 'user') ORDER BY m.read_at IS NOT NULL, m.created_at DESC LIMIT 300");
     if (!$rows) {
-        return '<p class="acc-card acc-empty">' . h(at('no_messages')) . '</p>';
+        return '<p class="adm-empty">' . h(at('no_messages')) . '</p>';
     }
-    $html = '<ul class="acc-list">';
+    $html = '<div class="adm-bar"><span></span><form method="post">' . acc_hidden(['do' => 'read']) . '<button class="acc-mini">' . h(at('a_mark_read')) . '</button></form></div><div class="adm-box adm-flush"><ul class="adm-inbox">';
     foreach ($rows as $m) {
-        $html .= '<li><a href="/messages/@' . h($m['f_name']) . '"><span class="acc-who">' . acc_at($m['f_name']) . ' → ' . acc_at($m['t_name'])
-               . '</span><span class="acc-subj">' . h($m['subject']) . ' — ' . h(mb_substr($m['body'], 0, 120)) . '</span><span class="acc-when">'
-               . h(acc_when((int) $m['created_at'])) . '</span>' . ($m['read_at'] ? '' : '<b class="acc-badge">•</b>') . '</a></li>';
+        $html .= '<li class="' . ($m['read_at'] ? '' : 'unread') . '"><a href="/messages/@' . h($m['f_name']) . '"><span class="adm-av" aria-hidden="true">' . h(mb_strtoupper(mb_substr($m['f_name'], 0, 1))) . '</span>'
+               . '<span class="adm-in-t"><b>' . acc_at($m['f_name']) . ' <small>→ ' . acc_at($m['t_name']) . '</small></b><span>' . h($m['subject']) . ' — ' . h(mb_substr($m['body'], 0, 140)) . '</span></span>'
+               . '<span class="acc-when">' . h(acc_when((int) $m['created_at'])) . '</span></a></li>';
     }
-    return $html . '</ul>';
+    return $html . '</ul></div>';
 }
 
 function acc_admin_translations(): string
 {
-    $rows = aq("SELECT t.*, u.username FROM translations t JOIN users u ON u.id = t.user_id ORDER BY
+    $f = (string) ($_GET['f'] ?? 'open');
+    $where = $f === 'all' ? '1 = 1' : ($f === 'done' ? "t.status IN ('accepted', 'rejected')" : "t.status IN ('received', 'reviewing')");
+    $rows = aq("SELECT t.*, u.username FROM translations t JOIN users u ON u.id = t.user_id WHERE $where ORDER BY
                 CASE t.status WHEN 'received' THEN 0 WHEN 'reviewing' THEN 1 ELSE 2 END, t.created_at DESC LIMIT 300");
-    if (!$rows) {
-        return '<p class="acc-card acc-empty">—</p>';
+    $chips = '';
+    foreach (['open' => 'a_tr_open', 'done' => 'a_tr_done', 'all' => 'a_all'] as $k => $label) {
+        $chips .= '<a class="acc-chip' . ($f === $k ? ' on' : '') . '" href="/admin/translations?f=' . $k . '">' . h(at($label)) . '</a>';
     }
-    $html = '';
+    $html = '<div class="adm-chips">' . $chips . '</div>';
+    if (!$rows) {
+        return $html . '<p class="adm-empty">' . h(at('a_nothing')) . '</p>';
+    }
+    $html .= '<div class="acc-scroll"><table class="adm-table"><thead><tr><th>' . h(at('book')) . '</th><th>' . h(at('tr_language')) . '</th><th>' . h(at('a_l_by')) . '</th><th>' . h(at('a_file'))
+           . '</th><th>' . h(at('status')) . '</th></tr></thead><tbody>';
     foreach ($rows as $t) {
         $sel = '';
         foreach (['received', 'reviewing', 'accepted', 'rejected'] as $s) {
             $sel .= '<option value="' . $s . '"' . ($t['status'] === $s ? ' selected' : '') . '>' . h(acc_status($s)) . '</option>';
         }
-        $html .= '<section class="acc-card acc-tr"><div class="acc-tr-h"><b>' . h($t['book_title']) . '</b> · ' . h(ACC_LANGS[$t['language']] ?? $t['language'])
-               . ' · <span class="acc-st ' . h($t['status']) . '">' . h(acc_status($t['status'])) . '</span></div><p class="acc-small">'
-               . acc_at($t['username']) . ' · ' . h(acc_when((int) $t['created_at'])) . ' · ' . h($t['scope'] === 'part' ? at('scope_part') . ': ' . $t['part'] : at('scope_all'))
-               . ($t['translator'] !== '' ? ' · ' . h(at('translator')) . ': ' . h($t['translator']) : '') . '</p>'
-               . ($t['rights'] !== '' ? '<p class="acc-small">' . h(at('rights')) . ': ' . h($t['rights']) . '</p>' : '')
-               . ($t['notes'] !== '' ? '<p>' . nl2br(h($t['notes'])) . '</p>' : '')
-               . '<p>' . ($t['file_path'] !== '' ? '<a class="acc-mini" href="/admin/file/' . (int) $t['id'] . '">' . h(at('a_download')) . ': ' . h($t['file_name'])
-                   . ' (' . n(round($t['file_size'] / 1024)) . ' KB)</a>' : '') . ($t['link'] !== '' ? ' <a href="' . h($t['link']) . '" rel="noopener nofollow" target="_blank">' . h($t['link']) . '</a>' : '')
-               . ' <a class="acc-mini" href="/messages/@' . h($t['username']) . '">' . h(at('a_message_user')) . '</a></p>'
-               . '<form method="post" class="acc-tr-f">' . acc_hidden(['do' => 'status', 'id' => $t['id']])
-               . '<select name="status">' . $sel . '</select><input name="note" value="' . h($t['admin_note']) . '" placeholder="' . h(at('a_note')) . '">'
-               . '<button class="acc-mini">' . h(at('save')) . '</button></form></section>';
+        $html .= '<tr id="tr' . (int) $t['id'] . '"><td><b>' . h($t['book_title']) . '</b><small>' . h($t['scope'] === 'part' ? at('scope_part') . ': ' . $t['part'] : at('scope_all'))
+               . ($t['translator'] !== '' ? ' · ' . h($t['translator']) : '') . ($t['rights'] !== '' ? ' · ' . h($t['rights']) : '') . '</small>' . ($t['notes'] !== '' ? '<small class="adm-note">' . h(mb_substr($t['notes'], 0, 300)) . '</small>' : '') . '</td>'
+               . '<td><small>' . h(ACC_LANGS[$t['language']] ?? $t['language']) . '</small></td><td><a href="/admin/search?q=' . rawurlencode($t['username']) . '">' . acc_at($t['username']) . '</a><small>' . h(acc_when((int) $t['created_at'])) . '</small></td>'
+               . '<td>' . ($t['file_path'] !== '' ? '<a class="acc-mini" href="/admin/file/' . (int) $t['id'] . '">⇩ ' . h(mb_substr($t['file_name'], 0, 24)) . '</a>' : '') . ($t['link'] !== '' ? '<a class="acc-mini" href="' . h($t['link']) . '" rel="noopener nofollow" target="_blank">↗</a>' : '') . '</td>'
+               . '<td><form method="post" class="adm-trf">' . acc_hidden(['do' => 'status', 'id' => $t['id'], 'back' => '/admin/translations?f=' . $f]) . '<select name="status" onchange="this.form.querySelector(\'button\').hidden=false">' . $sel . '</select>'
+               . '<input name="note" value="' . h($t['admin_note']) . '" placeholder="' . h(at('a_note')) . '" oninput="this.form.querySelector(\'button\').hidden=false"><button class="acc-mini" hidden>' . h(at('save')) . '</button></form></td></tr>';
     }
-    return $html;
+    return $html . '</tbody></table></div>';
+}
+
+function acc_admin_announce(): string
+{
+    $opts = '<option value="all">' . h(at('a_an_all')) . '</option><option value="staff">' . h(at('a_staff')) . '</option>';
+    foreach (ACC_LANGS as $code => $name) {
+        $opts .= '<option value="lang:' . $code . '">' . h(at('a_an_lang', ['l' => $name])) . '</option>';
+    }
+    $past = aq("SELECT * FROM audit WHERE action = 'announce' ORDER BY id DESC LIMIT 10");
+    return '<form class="adm-box" method="post">' . acc_hidden(['do' => 'announce']) . '<p class="acc-lead">' . h(at('a_an_lead')) . '</p>'
+         . '<div class="acc-grid"><label class="acc-f"><span>' . h(at('a_an_who')) . '</span><select name="who">' . $opts . '</select></label>' . acc_input('subject', at('subject'), '', 'text', 'required maxlength="150"') . '</div>'
+         . '<label class="acc-f"><span>' . h(at('message')) . '</span><textarea name="body" rows="7" required maxlength="10000"></textarea></label>'
+         . '<label class="acc-check"><input type="checkbox" name="mail" value="1"> ' . h(at('a_an_mail')) . '</label><button class="acc-go">' . h(at('send')) . '</button></form>'
+         . ($past ? '<section class="adm-box"><h2>' . h(at('a_an_past')) . '</h2>' . acc_log_table($past) . '</section>' : '');
 }
 
 function acc_admin_export(): string
 {
-    $html = '<section class="acc-card"><h2>' . h(at('a_x_users')) . '</h2><form method="post" class="acc-row">' . acc_hidden(['do' => 'export_accounts'])
-          . '<label class="acc-f"><span>' . h(at('a_x_format')) . '</span><select name="format"><option value="csv">CSV</option><option value="json">JSON</option></select></label>'
-          . '<button class="acc-go">' . h(at('a_x_go')) . '</button></form></section>';
+    $html = '<div class="adm-cols"><section class="adm-box"><h2>' . h(at('a_x_users')) . '</h2><form method="post" class="adm-inline">' . acc_hidden(['do' => 'export_accounts'])
+          . '<select name="format"><option value="csv">CSV</option><option value="json">JSON</option></select><button class="acc-go">' . h(at('a_x_go')) . '</button></form>'
+          . '<p class="acc-small">' . h(at('a_x_list_note')) . '</p></section>';
     if (!function_exists('db') || !db()) {
-        return $html . '<p class="acc-note warn">' . h(at('a_x_nodb')) . '</p>';
+        return $html . '</div><p class="acc-note warn">' . h(at('a_x_nodb')) . '</p>';
     }
+    $html .= '<section class="adm-box"><h2>' . h(at('a_x_hadith')) . '</h2><p class="acc-small">' . h(at('a_x_hadith_lead')) . '</p></section></div>';
     $books = '';
+    $grp = '';
     foreach (q('SELECT key, name, tradition FROM collections ORDER BY tradition = \'sunni\' DESC, tradition = \'shia\' DESC, name') as $b) {
+        if ($grp !== $b['tradition']) {
+            $grp = $b['tradition'];
+            $books .= '<b class="adm-grp">' . h(ucfirst($grp)) . '</b>';
+        }
         $books .= '<label class="acc-lang"><input type="checkbox" name="books[]" value="' . h($b['key']) . '"> ' . h($b['name']) . '</label>';
     }
     $langs = '';
@@ -1097,83 +1443,93 @@ function acc_admin_export(): string
         $code = acc_lang_code($l);
         $langs .= '<label class="acc-lang"><input type="checkbox" name="langs[]" value="' . h($l) . '"' . (in_array($code, ['ar', lang()], true) ? ' checked' : '') . '> <span lang="' . h($code) . '">' . h(ACC_LANGS[$code] ?? $l) . '</span></label>';
     }
-    $fmts = ['jsonl' => 'JSONL', 'json' => 'JSON', 'csv' => 'CSV', 'xlsx' => 'XLSX', 'sqlite' => 'SQLite', 'tei' => 'TEI XML'];
     $fo = '';
-    foreach ($fmts as $k => $v) {
+    foreach (['jsonl' => 'JSONL', 'json' => 'JSON', 'csv' => 'CSV', 'xlsx' => 'XLSX', 'sqlite' => 'SQLite', 'tei' => 'TEI XML'] as $k => $v) {
         $fo .= '<label class="acc-lang"><input type="radio" name="format" value="' . $k . '"' . ($k === 'jsonl' ? ' checked' : '') . '> ' . $v . '</label>';
     }
-    return $html . '<form class="acc-card" method="post">' . acc_hidden(['do' => 'export_hadith']) . '<h2>' . h(at('a_x_hadith')) . '</h2><p class="acc-lead">' . h(at('a_x_hadith_lead')) . '</p>'
-         . '<fieldset class="acc-langs acc-books"><legend>' . h(at('a_x_books')) . '</legend>' . $books . '</fieldset>'
-         . '<div class="acc-grid">' . acc_input('from', at('a_x_from'), '', 'number', 'min="0"') . acc_input('to', at('a_x_to'), '', 'number', 'min="0"') . '</div><p class="acc-hint">' . h(at('a_x_range_note')) . '</p>'
-         . '<fieldset class="acc-langs"><legend>' . h(at('a_x_langs')) . '</legend>' . $langs . '</fieldset>'
-         . '<fieldset class="acc-langs"><legend>' . h(at('a_x_include')) . '</legend><label class="acc-lang"><input type="checkbox" name="chains" value="1" checked> ' . h(at('a_x_chains')) . '</label><label class="acc-lang"><input type="checkbox" name="grades" value="1" checked> ' . h(at('a_x_grades')) . '</label></fieldset>'
-         . '<fieldset class="acc-langs"><legend>' . h(at('a_x_format')) . '</legend>' . $fo . '</fieldset>'
-         . '<button class="acc-go">' . h(at('a_x_go')) . '</button></form>';
+    return $html . '<form class="adm-box adm-xp" method="post">' . acc_hidden(['do' => 'export_hadith'])
+         . '<div class="adm-x-row"><h3>' . h(at('a_x_books')) . '</h3><div class="adm-x-books">' . $books . '</div></div>'
+         . '<div class="adm-x-row"><h3>' . h(at('a_x_range')) . '</h3><div class="adm-inline"><input type="number" name="from" min="0" placeholder="' . h(at('a_x_from')) . '"><span>–</span><input type="number" name="to" min="0" placeholder="' . h(at('a_x_to')) . '"><small>' . h(at('a_x_range_note')) . '</small></div></div>'
+         . '<div class="adm-x-row"><h3>' . h(at('a_x_langs')) . '</h3><div>' . $langs . '</div></div>'
+         . '<div class="adm-x-row"><h3>' . h(at('a_x_include')) . '</h3><div><label class="acc-lang"><input type="checkbox" name="chains" value="1" checked> ' . h(at('a_x_chains')) . '</label><label class="acc-lang"><input type="checkbox" name="grades" value="1" checked> ' . h(at('a_x_grades')) . '</label></div></div>'
+         . '<div class="adm-x-row"><h3>' . h(at('a_x_format')) . '</h3><div>' . $fo . '</div></div>'
+         . '<div class="adm-x-go"><button class="acc-go">⇩ ' . h(at('a_x_go')) . '</button></div></form>';
 }
 
 function acc_admin_backups(): string
 {
     $files = glob(acc_backup_dir() . '/accounts-*.zip') ?: [];
     usort($files, fn ($a, $b) => filemtime($b) <=> filemtime($a));
-    $html = '<section class="acc-card"><p class="acc-lead">' . h(at('a_backup_lead', ['n' => ACC_BACKUPS_KEPT])) . '</p><form method="post">' . acc_hidden(['do' => 'backup'])
-          . '<button class="acc-go">' . h(at('a_backup_now')) . '</button></form></section>';
-    $html .= '<div class="acc-scroll"><table class="acc-table"><tr><th>' . h(at('a_file')) . '</th><th>' . h(at('date')) . '</th><th>' . h(at('a_size')) . '</th><th></th></tr>';
+    $html = '<div class="adm-bar"><p class="acc-small">' . h(at('a_backup_lead', ['n' => ACC_BACKUPS_KEPT])) . '</p><form method="post">' . acc_hidden(['do' => 'backup'])
+          . '<button class="acc-go">⛁ ' . h(at('a_backup_now')) . '</button></form></div>';
+    $html .= '<div class="acc-scroll"><table class="adm-table"><thead><tr><th>' . h(at('a_file')) . '</th><th>' . h(at('date')) . '</th><th>' . h(at('a_size')) . '</th><th></th></tr></thead><tbody>';
     foreach ($files as $f) {
         $b = basename($f);
-        $html .= '<tr><td><code>' . h($b) . '</code></td><td>' . h(acc_when((int) filemtime($f))) . '</td><td>' . h(n(round(filesize($f) / 1024))) . ' KB</td><td class="acc-acts">'
-               . '<a class="acc-mini" href="/admin/backups/get?f=' . rawurlencode($b) . '">' . h(at('a_download')) . '</a>'
-               . '<form method="post" class="inline">' . acc_hidden(['do' => 'backup_del', 'f' => $b]) . '<button class="acc-mini danger">' . h(at('a_remove')) . '</button></form></td></tr>';
+        $html .= '<tr><td><code>' . h($b) . '</code></td><td><small>' . h(acc_when((int) filemtime($f))) . '</small></td><td><small>' . h(n(round(filesize($f) / 1024))) . ' KB</small></td><td class="adm-row-act">'
+               . '<a class="acc-mini" href="/admin/backups/get?f=' . rawurlencode($b) . '">⇩</a>'
+               . '<form method="post" class="inline" data-confirm="' . h(at('a_remove')) . ': ' . h($b) . '?">' . acc_hidden(['do' => 'backup_del', 'f' => $b]) . '<button class="acc-mini danger">×</button></form></td></tr>';
     }
-    $html .= '</table></div>' . (!$files ? '<p class="acc-card acc-empty">—</p>' : '');
-    return $html . '<section class="acc-card"><p class="acc-small">' . h(at('a_backup_auto')) . '</p><pre class="acc-pre">bash $HOME/isnady-web/deploy/accounts_backup.sh >/dev/null 2>&1</pre>'
-         . '<p class="acc-small">' . h(at('a_backup_restore')) . '</p><pre class="acc-pre">ssh -t -p 65002 u947586552@82.25.96.82 \'bash ~/isnady-web/deploy/accounts_restore.sh accounts-YYYYMMDD-HHMMSS.zip\'</pre></section>';
+    $html .= '</tbody></table></div>' . (!$files ? '<p class="adm-empty">—</p>' : '');
+    return $html . '<details class="adm-box adm-help"><summary>' . h(at('a_backup_how')) . '</summary><p class="acc-small">' . h(at('a_backup_auto')) . '</p><pre class="acc-pre">bash $HOME/isnady-web/deploy/accounts_backup.sh >/dev/null 2>&1</pre>'
+         . '<p class="acc-small">' . h(at('a_backup_restore')) . '</p><pre class="acc-pre">ssh -t -p 65002 u947586552@82.25.96.82 \'bash ~/isnady-web/deploy/accounts_restore.sh accounts-YYYYMMDD-HHMMSS.zip\'</pre></details>';
 }
 
 function acc_admin_reserved(): string
 {
-    $html = '<p class="acc-lead">' . h(at('a_reserved_note')) . '</p><form method="post" class="acc-search">' . acc_hidden(['do' => 'reserve'])
-          . '<input name="name" placeholder="' . h(at('username')) . '" required><button class="acc-mini">' . h(at('a_add')) . '</button></form><p>';
+    $html = '<div class="adm-bar"><p class="acc-small">' . h(at('a_reserved_note')) . '</p><form method="post" class="adm-inline">' . acc_hidden(['do' => 'reserve'])
+          . '<input name="name" placeholder="' . h(at('username')) . '" required><button class="acc-mini">' . h(at('a_add')) . '</button></form></div><div class="adm-box"><p>';
     foreach (aq('SELECT name FROM reserved ORDER BY name') as $r) {
-        $html .= '<form method="post" class="inline acc-chip">' . acc_hidden(['do' => 'unreserve', 'name' => $r['name']]) . h($r['name'])
-               . ' <button title="' . h(at('a_remove')) . '">×</button></form>';
+        $html .= '<form method="post" class="inline acc-chip">' . acc_hidden(['do' => 'unreserve', 'name' => $r['name']]) . h($r['name']) . ' <button title="' . h(at('a_remove')) . '">×</button></form>';
     }
-    return $html . '</p>';
+    return $html . '</p></div>';
 }
 
 function acc_admin_mail(): string
 {
     $c = acc_mail_config();
-    $html = '<p class="acc-note ' . ($c ? 'ok' : 'warn') . '">' . h($c ? at('a_mail_ok', ['from' => $c['from'] ?? $c['user'], 'host' => $c['host']]) : at('a_mail_none')) . '</p>'
-          . '<form method="post">' . acc_hidden(['do' => 'test']) . '<button class="acc-go">' . h(at('a_mail_test')) . '</button></form>'
-          . '<h2>' . h(at('a_mail_log')) . '</h2><div class="acc-scroll"><table class="acc-table"><tr><th>' . h(at('date')) . '</th><th>' . h(at('email'))
-          . '</th><th>' . h(at('subject')) . '</th><th></th></tr>';
+    $html = '<div class="adm-bar"><p class="acc-note ' . ($c ? 'ok' : 'warn') . '">' . h($c ? at('a_mail_ok', ['from' => $c['from'] ?? $c['user'], 'host' => $c['host']]) : at('a_mail_none')) . '</p>'
+          . '<form method="post">' . acc_hidden(['do' => 'test']) . '<button class="acc-mini">' . h(at('a_mail_test')) . '</button></form></div>'
+          . '<div class="acc-scroll"><table class="adm-table"><thead><tr><th>' . h(at('date')) . '</th><th>' . h(at('email')) . '</th><th>' . h(at('subject')) . '</th><th></th></tr></thead><tbody>';
     foreach (aq('SELECT * FROM mail_log ORDER BY id DESC LIMIT 100') as $m) {
-        $html .= '<tr><td>' . h(acc_when((int) $m['at'])) . '</td><td>' . h($m['to_addr']) . '</td><td>' . h($m['subject']) . '</td><td>'
-               . ($m['ok'] ? '✓' : '✗ <small>' . h($m['error']) . '</small>') . '</td></tr>';
+        $html .= '<tr><td><small>' . h(acc_when((int) $m['at'])) . '</small></td><td>' . h($m['to_addr']) . '</td><td>' . h($m['subject']) . '</td><td>'
+               . ($m['ok'] ? '<span class="acc-pill ok">✓</span>' : '<span class="acc-pill banned">✗</span> <small>' . h($m['error']) . '</small>') . '</td></tr>';
     }
-    return $html . '</table></div>';
+    return $html . '</tbody></table></div>';
 }
 
 function acc_log_table(array $rows): string
 {
     if (!$rows) {
-        return '<p class="acc-small">—</p>';
+        return '<p class="adm-empty">—</p>';
     }
-    $html = '<div class="acc-scroll"><table class="acc-table"><tr><th>' . h(at('date')) . '</th><th>' . h(at('a_l_by')) . '</th><th>' . h(at('a_l_action'))
-          . '</th><th>' . h(at('a_l_on')) . '</th><th>' . h(at('a_l_detail')) . '</th></tr>';
+    $html = '<div class="acc-scroll"><table class="adm-table"><thead><tr><th>' . h(at('date')) . '</th><th>' . h(at('a_l_by')) . '</th><th>' . h(at('a_l_action'))
+          . '</th><th>' . h(at('a_l_on')) . '</th><th>' . h(at('a_l_detail')) . '</th></tr></thead><tbody>';
     foreach ($rows as $r) {
-        $html .= '<tr><td>' . h(acc_when((int) $r['at'])) . '</td><td>' . acc_at($r['actor']) . '</td><td><code>' . h($r['action']) . '</code></td><td>'
+        $html .= '<tr><td><small>' . h(acc_when((int) $r['at'])) . '</small></td><td>' . acc_at($r['actor']) . '</td><td><code class="adm-act-' . h(strtok($r['action'], '.')) . '">' . h($r['action']) . '</code></td><td>'
                . ($r['target'] !== '' ? ($r['target_id'] ? '<a href="/admin/user/' . (int) $r['target_id'] . '">' . acc_at($r['target']) . '</a>' : acc_at($r['target'])) : '')
                . '</td><td><small>' . h($r['detail']) . '</small></td></tr>';
     }
-    return $html . '</table></div>';
+    return $html . '</tbody></table></div>';
 }
 
 function acc_admin_log(): string
 {
     $q = trim((string) ($_GET['q'] ?? ''));
-    $rows = $q === '' ? aq('SELECT * FROM audit ORDER BY id DESC LIMIT 300')
-        : aq('SELECT * FROM audit WHERE actor LIKE ? OR action LIKE ? OR target LIKE ? OR detail LIKE ? ORDER BY id DESC LIMIT 300', array_fill(0, 4, "%$q%"));
-    return '<form class="acc-search" method="get" action="/admin/log"><input name="q" value="' . h($q) . '" placeholder="' . h(at('a_search')) . '"><button class="acc-mini">⌕</button></form>'
-         . acc_log_table($rows);
+    $act = (string) ($_GET['a'] ?? '');
+    $where = ['1 = 1'];
+    $p = [];
+    if ($q !== '') {
+        $where[] = '(actor LIKE ? OR target LIKE ? OR detail LIKE ?)';
+        array_push($p, "%$q%", "%$q%", "%$q%");
+    }
+    if ($act !== '') {
+        $where[] = 'action LIKE ?';
+        $p[] = $act . '%';
+    }
+    $chips = '';
+    foreach (['' => 'a_all', 'user' => 'a_users', 'backup' => 'a_backups', 'export' => 'a_export', 'translation' => 'a_translations', 'mfa' => 'mfa_title', 'announce' => 'a_announce'] as $k => $label) {
+        $chips .= '<a class="acc-chip' . ($act === $k ? ' on' : '') . '" href="/admin/log?' . http_build_query(array_filter(['a' => $k, 'q' => $q])) . '">' . h(at($label)) . '</a>';
+    }
+    return '<div class="adm-bar"><form class="adm-filter" method="get" action="/admin/log"><input type="hidden" name="a" value="' . h($act) . '"><input name="q" value="' . h($q) . '" placeholder="' . h(at('a_search')) . '"><button class="acc-mini">⌕</button></form></div>'
+         . '<div class="adm-chips">' . $chips . '</div>' . acc_log_table(aq('SELECT * FROM audit WHERE ' . implode(' AND ', $where) . ' ORDER BY id DESC LIMIT 300', $p));
 }

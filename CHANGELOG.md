@@ -5,6 +5,18 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady.net 0.0.35: the admin panel compact and quick to use (2026-12-19: "daha kolay yönetilmesini istiyorum";
+  "compact değil. Daha fazla özellik olsun ama kolay ulaşılır olsun").** A side bar in four groups (General, People,
+  Content, System) with the counts of what waits; one search over users, messages, translations and the log ("/" to
+  reach it); the overview as a strip of figures that open their lists, what waits for the team, sign-ups, the newest
+  and who is online. Users: filters, the language they speak, sorting, fifty to a page, a CSV of the list as
+  filtered, a ⋯ menu on every row, and choosing many to ban, lift, deactivate, sign out, verify, bin, restore,
+  delete for good or change the role at once. A user's page: one row of actions with the rest under More, the forms
+  in small windows, tabs for profile, devices, sign-ins, messages, translations and the log, and a note only the
+  staff see. Announcements to everyone, the staff or the speakers of a language, by message and, if wanted, e-mail.
+  Messages unread first with Mark all read; translations as a table, waiting or decided, the status saved in place;
+  the log filtered by kind.
+
 - **isnady.net 0.0.34: the admin panel as the team wants it (2026-12-19: "admin atama, super admin…"; "kullanıcı
   şifresini yenile, deaktive et, banla, adını değiştir, emailini değiştir…"; "db'yi nasıl yedekleyeceğiz bu
   arayüzden?"; "kullanıcı silme, hadisleri bütün olarak, dil olarak, kitap olarak… export etme").** Roles: super admin

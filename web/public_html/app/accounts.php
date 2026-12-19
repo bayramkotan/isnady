@@ -280,7 +280,7 @@ function acc_db(): PDO
     foreach (['totp_secret' => "TEXT NOT NULL DEFAULT ''", 'totp_on' => 'INTEGER NOT NULL DEFAULT 0',
               'totp_last' => 'INTEGER NOT NULL DEFAULT 0', 'recovery' => "TEXT NOT NULL DEFAULT '[]'",
               'banned_until' => 'INTEGER NOT NULL DEFAULT 0', 'ban_reason' => "TEXT NOT NULL DEFAULT ''",
-              'deleted_at' => 'INTEGER NOT NULL DEFAULT 0'] as $col => $def) {
+              'deleted_at' => 'INTEGER NOT NULL DEFAULT 0', 'staff_note' => "TEXT NOT NULL DEFAULT ''"] as $col => $def) {
         if (!in_array($col, $cols, true)) {
             $pdo->exec("ALTER TABLE users ADD COLUMN $col $def");
         }

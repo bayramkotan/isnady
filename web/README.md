@@ -98,6 +98,8 @@ test e-mail and shows what was sent.
   first). To the computer: `scp -P 65002 u947586552@82.25.96.82:domains/isnady.net/isnady-db/accounts/backups/*.zip .`
 - **Export:** /admin/export — the accounts as CSV/JSON; the hadith (library, books or a range; languages; chains,
   narrators, grades) as JSON, JSONL, CSV, XLSX, SQLite or TEI XML.
+- **0.0.35:** a side bar in groups, one search ("/"), bulk actions on the users, a ⋯ menu on each row, user pages in tabs
+  with staff notes, announcements (/admin/announce).
 - **A lost phone:** `ssh -t … 'bash ~/isnady-web/deploy/mfa_reset.sh NAME'`.
 
 ## Updating
