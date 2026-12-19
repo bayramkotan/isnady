@@ -150,6 +150,35 @@ const AD_T = [
     'a_x_list_note' => ['tr' => 'Kullanıcılar sayfasındaki ⇩ CSV, o anki süzgeçle listeyi indirir.', 'en' => 'The ⇩ CSV on the Users page downloads the list as filtered.', 'ar' => 'زر ⇩ CSV في صفحة المستخدمين ينزّل القائمة بحسب التصفية.'],
     'a_x_range' => ['tr' => 'Numara aralığı', 'en' => 'Numbers', 'ar' => 'نطاق الأرقام'],
     'a_backup_how' => ['tr' => 'Günlük yedek ve geri yükleme nasıl yapılır', 'en' => 'Daily backups and restoring', 'ar' => 'النسخ اليومي والاسترجاع'],
+    // 0.0.36: roles page, filters, choosing books
+    'a_roles' => ['tr' => 'Roller', 'en' => 'Roles', 'ar' => 'الأدوار'],
+    'a_role_all' => ['tr' => 'Bütün roller', 'en' => 'All roles', 'ar' => 'كل الأدوار'],
+    'a_pick_all' => ['tr' => 'Hepsini seç', 'en' => 'Choose all', 'ar' => 'اختر الكل'],
+    'a_pick_sunni' => ['tr' => 'Sünnî kitaplar', 'en' => 'Sunni books', 'ar' => 'كتب أهل السنة'],
+    'a_pick_shia' => ['tr' => 'Şiî kitaplar', 'en' => 'Shia books', 'ar' => 'كتب الشيعة'],
+    'a_pick_none' => ['tr' => 'Temizle', 'en' => 'Clear', 'ar' => 'امسح'],
+    'a_roles_lead' => ['tr' => 'Her rolün neler yapabildiği. Sizin sütununuz vurgulu. Kimse kendi rolündeki ya da üstündeki birine işlem yapamaz.', 'en' => 'What each role may do; your column is marked. Nobody acts on someone of the same or a higher role.', 'ar' => 'ما يستطيعه كل دور؛ عمودك مميّز. لا يتصرف أحد في من هو في دوره أو أعلى.'],
+    'a_cap_panel' => ['tr' => 'Yönetim panelini açmak', 'en' => 'Open the admin panel', 'ar' => 'فتح لوحة الإدارة'],
+    'a_cap_users_see' => ['tr' => 'Kullanıcıları görmek, aramak', 'en' => 'See and search the users', 'ar' => 'رؤية المستخدمين والبحث فيهم'],
+    'a_cap_users_limit' => ['tr' => 'Yasaklamak, devre dışı bırakmak, oturum kapatmak', 'en' => 'Ban, deactivate, sign out', 'ar' => 'الحظر والتعطيل وإنهاء الجلسات'],
+    'a_cap_users_manage' => ['tr' => 'Ad, e-posta, şifre bağlantısı, silme, geri alma', 'en' => 'Rename, e-mail, reset link, delete, restore', 'ar' => 'الاسم والبريد ورابط كلمة المرور والحذف والاسترجاع'],
+    'a_cap_announce' => ['tr' => 'Duyuru göndermek', 'en' => 'Send announcements', 'ar' => 'إرسال الإعلانات'],
+    'a_cap_messages' => ['tr' => 'Ekibe gelen mesajlar', 'en' => 'Messages to the team', 'ar' => 'رسائل الفريق'],
+    'a_cap_translations' => ['tr' => 'Meal başvurularını incelemek', 'en' => 'Review the translations sent', 'ar' => 'مراجعة الترجمات'],
+    'a_cap_export' => ['tr' => 'Dışa aktarmak', 'en' => 'Export', 'ar' => 'التصدير'],
+    'a_cap_reserved' => ['tr' => 'Ayrılmış adlar', 'en' => 'Reserved names', 'ar' => 'الأسماء المحجوزة'],
+    'a_cap_mail' => ['tr' => 'E-posta ayarı ve kaydı', 'en' => 'E-mail setting and log', 'ar' => 'إعداد البريد وسجله'],
+    'a_cap_log' => ['tr' => 'İşlem günlüğü', 'en' => 'The activity log', 'ar' => 'سجل الأعمال'],
+    'a_cap_staff' => ['tr' => 'Ekip üyelerine işlem (yönetici, editör, moderatör)', 'en' => 'Act on staff (admins, editors, moderators)', 'ar' => 'التصرف في أعضاء الفريق'],
+    'a_cap_roles' => ['tr' => 'Rol vermek ve almak', 'en' => 'Give and take roles', 'ar' => 'منح الأدوار وسحبها'],
+    'a_cap_backups' => ['tr' => 'Yedek almak, indirmek, silmek', 'en' => 'Make, download and delete backups', 'ar' => 'النسخ الاحتياطي وتنزيله وحذفه'],
+    'a_cap_mfa' => ['tr' => 'İki adımlı doğrulama zorunlu', 'en' => 'Two-step sign-in required', 'ar' => 'التحقق بخطوتين إلزامي'],
+    'a_no_mfa' => ['tr' => 'İki adımlı doğrulamayı henüz kurmadı; panele giremez', 'en' => 'Has not set up the two-step sign-in yet; cannot open the panel', 'ar' => 'لم يُعدّ التحقق بخطوتين بعد؛ لا يدخل اللوحة'],
+    'a_role_take' => ['tr' => 'Rolü al (kullanıcı yap)', 'en' => 'Take the role (make a user)', 'ar' => 'اسحب الدور'],
+    'a_role_d_super' => ['tr' => 'Her şey; yalnız sunucudan atanır', 'en' => 'Everything; made only on the server', 'ar' => 'كل شيء؛ يُعيَّن من الخادم فقط'],
+    'a_role_d_admin' => ['tr' => 'Kullanıcılar, mesajlar, mealler, duyuru, dışa aktarma', 'en' => 'Users, messages, translations, announcements, export', 'ar' => 'المستخدمون والرسائل والترجمات والإعلانات والتصدير'],
+    'a_role_d_editor' => ['tr' => 'Yalnız meal başvuruları', 'en' => 'The translations only', 'ar' => 'الترجمات فقط'],
+    'a_role_d_moderator' => ['tr' => 'Mesajlar; kullanıcıları yasaklar, devre dışı bırakır', 'en' => 'Messages; bans and deactivates users', 'ar' => 'الرسائل؛ يحظر المستخدمين ويعطّلهم'],
     'a_signups' => ['tr' => 'Son 30 günde katılanlar', 'en' => 'Sign-ups in the last 30 days', 'ar' => 'المنضمّون في آخر 30 يومًا'],
 ];
 
@@ -645,13 +674,14 @@ function acc_page_admin(array $rest): array
     }
 
     $nav = acc_admin_nav($me, $sec === 'user' ? 'users' : $sec);
-    $sections = ['users' => 'users', 'user' => 'users', 'messages' => 'messages', 'translations' => 'translations', 'announce' => 'users.manage',
+    $sections = ['roles' => 'overview', 'users' => 'users', 'user' => 'users', 'messages' => 'messages', 'translations' => 'translations', 'announce' => 'users.manage',
                  'export' => 'export', 'backups' => '*', 'reserved' => 'reserved', 'mail' => 'mail', 'log' => 'log', 'search' => 'overview'];
     if ($sec !== '' && (!isset($sections[$sec]) || !acc_can($sections[$sec], $me))) {
         $sec = '';
     }
     [$title, $body] = match ($sec) {
         'users' => [at('a_users'), acc_admin_users($me)],
+        'roles' => [at('a_roles'), acc_admin_roles($me)],
         'user' => ['', acc_admin_user($me, (int) ($rest[1] ?? 0))],
         'messages' => [at('a_messages'), acc_admin_messages()],
         'translations' => [at('a_translations'), acc_admin_translations()],
@@ -665,9 +695,9 @@ function acc_page_admin(array $rest): array
         default => [at('a_overview'), acc_admin_overview($me)],
     };
     $q = h((string) ($_GET['q'] ?? ''));
-    $top = '<div class="adm-top"><form class="adm-find" method="get" action="/admin/search" role="search"><span aria-hidden="true">⌕</span>'
+    $top = '<div class="adm-top"><a class="adm-site" href="/" title="isnady.net">←<span> isnady.net</span></a><form class="adm-find" method="get" action="/admin/search" role="search"><span aria-hidden="true">⌕</span>'
          . '<input name="q" value="' . ($sec === 'search' ? $q : '') . '" placeholder="' . h(at('a_find')) . '" aria-label="' . h(at('a_find')) . '"><kbd>/</kbd></form>'
-         . '<span class="acc-pill role-' . h($me['role']) . '">' . h(acc_role_name($me['role'])) . '</span></div>';
+         . '<a class="adm-me" href="/account">' . acc_at($me['username']) . ' <span class="acc-pill role-' . h($me['role']) . '">' . h(acc_role_name($me['role'])) . '</span></a></div>';
     $html = '<div class="adm">' . $nav . '<div class="adm-main">' . $top . ($title !== '' ? '<h1 class="adm-h">' . h($title) . '</h1>' : '') . acc_flash() . $body . '</div></div>'
           . '<script>' . acc_admin_js() . '</script>';
     return [at('admin'), '<div class="acc acc-wide">' . $html . '</div>', 'account'];
@@ -684,7 +714,7 @@ function acc_admin_nav(array $me, string $active): string
     $users = acc_can('users') ? $c('SELECT COUNT(*) AS n FROM users WHERE deleted_at = 0') : 0;
     $groups = [
         'a_g_general' => [['', 'a_overview', 'overview', '◫', 0], ['log', 'a_log', 'log', '≡', 0]],
-        'a_g_people' => [['users', 'a_users', 'users', '◉', $users], ['users?s=staff', 'a_staff', 'users', '★', 0], ['users?s=banned', 'a_banned', 'users', '⊘', 0], ['users?s=bin', 'a_bin', 'users', '⌫', $bin]],
+        'a_g_people' => [['users', 'a_users', 'users', '◉', $users], ['roles', 'a_roles', 'overview', '★', 0], ['users?s=banned', 'a_banned', 'users', '⊘', 0], ['users?s=bin', 'a_bin', 'users', '⌫', $bin]],
         'a_g_content' => [['messages', 'a_messages', 'messages', '✉', $unread], ['translations', 'a_translations', 'translations', '❡', $open], ['announce', 'a_announce', 'users.manage', '✦', 0]],
         'a_g_system' => [['export', 'a_export', 'export', '⇩', 0], ['backups', 'a_backups', '*', '⛁', 0], ['reserved', 'a_reserved', 'reserved', '#', 0], ['mail', 'a_mail', 'mail', '@', 0]],
     ];
@@ -724,6 +754,9 @@ document.addEventListener('change',function(e){if(e.target.name==='ids[]')sync()
 document.querySelectorAll('.adm-tabs a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var id=a.getAttribute('href').slice(1);
  document.querySelectorAll('.adm-tabs a').forEach(function(x){x.toggleAttribute('aria-current',x===a);});document.querySelectorAll('.adm-pane').forEach(function(p){p.hidden=p.id!==id;});history.replaceState(null,'','#'+id);});});
 if(location.hash){var t=document.querySelector('.adm-tabs a[href="'+location.hash+'"]');if(t)t.click();}
+function picked(){var n=document.querySelectorAll('input[name="books[]"]:checked').length,t=document.querySelector('.adm-pick-n');if(t)t.textContent=n?n+' ✓':'';}
+document.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.pick;document.querySelectorAll('input[name="books[]"]').forEach(function(x){x.checked=k==='all'||x.dataset.trad===k;});picked();});});
+document.addEventListener('change',function(e){if(e.target.name==='books[]')picked();});
 document.querySelectorAll('form[data-confirm]').forEach(function(f){f.addEventListener('submit',function(e){if(!confirm(f.dataset.confirm))e.preventDefault();});});
 })();
 JS;
@@ -853,7 +886,7 @@ function acc_admin_post(array $me, string $sec, array $rest)
 {
     $do = (string) ($_POST['do'] ?? '');
     $act = (string) ($_POST['act'] ?? '');
-    $weighty = ['role', 'purge', 'mfa_reset', 'backup', 'backup_del', 'export_accounts', 'export_hadith', 'announce'];
+    $weighty = ['role', 'role_by_name', 'purge', 'mfa_reset', 'backup', 'backup_del', 'export_accounts', 'export_hadith', 'announce'];
     if ((in_array($do, $weighty, true) || ($do === 'bulk' && in_array($act, ['role', 'purge'], true))) && !acc_fresh()) {
         return 'again';
     }
@@ -872,6 +905,17 @@ function acc_admin_post(array $me, string $sec, array $rest)
         [$ok, $msg] = acc_user_action($me, $u, $do, $_POST);
         acc_flash($msg, $ok ? 'ok' : 'bad');
         return $do === 'purge' && $ok ? '/admin/users?s=bin' : ($back ?: '/admin/user/' . $u['id']);
+    }
+    // a role given by username, on the Roles page
+    if ($do === 'role_by_name') {
+        $u = aq1('SELECT * FROM users WHERE username = ? AND deleted_at = 0', [strtolower(ltrim(trim((string) ($_POST['username'] ?? '')), '@'))]);
+        if (!$u) {
+            acc_flash(at('no_user'), 'bad');
+        } else {
+            [$ok, $msg] = acc_user_action($me, $u, 'role', $_POST);
+            acc_flash($ok ? '@' . $u['username'] . ' → ' . acc_role_name((string) $_POST['role']) : $msg, $ok ? 'ok' : 'bad');
+        }
+        return '/admin/roles';
     }
     // many users at once
     if ($do === 'bulk') {
@@ -1091,6 +1135,11 @@ function acc_users_query(int $limit, int $offset): array
         case 'online': $where[] = 'deleted_at = 0 AND last_seen > ?'; $p[] = time() - ACC_ONLINE; break;
         default: $where[] = 'deleted_at = 0';
     }
+    $role = (string) ($_GET['role'] ?? '');
+    if (isset(ACC_RANK[$role])) {
+        $where[] = 'role = ?';
+        $p[] = $role;
+    }
     if ($q !== '') {
         $where[] = '(username LIKE ? OR email LIKE ? OR display_name LIKE ? OR country LIKE ? OR city LIKE ?)';
         array_push($p, "%$q%", "%$q%", "%$q%", "%$q%", "%$q%");
@@ -1116,7 +1165,7 @@ function acc_admin_users(array $me): string
     $page = max(1, (int) ($_GET['p'] ?? 1));
     [$rows, $total] = acc_users_query(ACC_PAGE, ($page - 1) * ACC_PAGE);
     $s = (string) ($_GET['s'] ?? '');
-    $keep = fn (array $over) => '/admin/users?' . http_build_query(array_filter(array_merge(['s' => $s, 'q' => $_GET['q'] ?? '', 'sort' => $_GET['sort'] ?? '', 'speaks' => $_GET['speaks'] ?? ''], $over), fn ($v) => $v !== '' && $v !== null));
+    $keep = fn (array $over) => '/admin/users?' . http_build_query(array_filter(array_merge(['s' => $s, 'q' => $_GET['q'] ?? '', 'sort' => $_GET['sort'] ?? '', 'speaks' => $_GET['speaks'] ?? '', 'role' => $_GET['role'] ?? ''], $over), fn ($v) => $v !== '' && $v !== null));
     $back = $keep(['p' => $page > 1 ? $page : '']);
     $filters = ['' => 'a_all', 'online' => 'a_online', 'staff' => 'a_staff', 'unverified' => 'a_unverified', 'banned' => 'a_banned', 'bin' => 'a_bin'];
     $chips = '';
@@ -1127,13 +1176,17 @@ function acc_admin_users(array $me): string
     foreach (ACC_LANGS as $code => $name) {
         $langOpts .= '<option value="' . $code . '"' . (($_GET['speaks'] ?? '') === $code ? ' selected' : '') . '>' . h($name) . '</option>';
     }
+    $roleOpts = '<option value="">' . h(at('a_role_all')) . '</option>';
+    foreach (['super', 'admin', 'editor', 'moderator', 'user'] as $r) {
+        $roleOpts .= '<option value="' . $r . '"' . (($_GET['role'] ?? '') === $r ? ' selected' : '') . '>' . h(acc_role_name($r)) . '</option>';
+    }
     $sorts = ['' => 'a_sort_new', 'old' => 'a_sort_old', 'seen' => 'a_sort_seen', 'name' => 'a_sort_name'];
     $sortOpts = '';
     foreach ($sorts as $k => $label) {
         $sortOpts .= '<option value="' . $k . '"' . (($_GET['sort'] ?? '') === $k ? ' selected' : '') . '>' . h(at($label)) . '</option>';
     }
     $html = '<div class="adm-bar"><form class="adm-filter" method="get" action="/admin/users"><input type="hidden" name="s" value="' . h($s) . '">'
-          . '<input name="q" value="' . h((string) ($_GET['q'] ?? '')) . '" placeholder="' . h(at('a_search')) . '"><select name="speaks" onchange="this.form.submit()">' . $langOpts . '</select>'
+          . '<input name="q" value="' . h((string) ($_GET['q'] ?? '')) . '" placeholder="' . h(at('a_search')) . '"><select name="role" onchange="this.form.submit()">' . $roleOpts . '</select><select name="speaks" onchange="this.form.submit()">' . $langOpts . '</select>'
           . '<select name="sort" onchange="this.form.submit()">' . $sortOpts . '</select><button class="acc-mini">⌕</button></form>'
           . (acc_can('export', $me) ? '<a class="acc-mini" href="' . h(str_replace('/admin/users?', '/admin/users/csv?', $keep([]))) . '">⇩ CSV</a>' : '') . '</div>'
           . '<div class="adm-chips">' . $chips . '<span class="adm-count">' . h(at('a_n_users', ['n' => n($total)])) . '</span></div>';
@@ -1328,6 +1381,67 @@ function acc_admin_user(array $me, int $id): string
     return $html;
 }
 
+/** The roles: what each may do (a table every staff member sees) and who holds each; the super admin gives and
+ *  takes them here (2026-12-19: "roller nerede? … diğer kullanıcılar da benzer bir tablo görse iyi olurdu"). */
+function acc_admin_roles(array $me): string
+{
+    $cols = ['super', 'admin', 'editor', 'moderator', 'user'];
+    $rows = [
+        ['a_cap_panel', fn ($r) => $r !== 'user'],
+        ['a_cap_users_see', fn ($r) => acc_can('users', ['role' => $r, 'id' => 0])],
+        ['a_cap_users_limit', fn ($r) => acc_can('users.limit', ['role' => $r, 'id' => 0]) || acc_can('users.manage', ['role' => $r, 'id' => 0])],
+        ['a_cap_users_manage', fn ($r) => acc_can('users.manage', ['role' => $r, 'id' => 0])],
+        ['a_cap_announce', fn ($r) => acc_can('users.manage', ['role' => $r, 'id' => 0])],
+        ['a_cap_messages', fn ($r) => acc_can('messages', ['role' => $r, 'id' => 0])],
+        ['a_cap_translations', fn ($r) => acc_can('translations', ['role' => $r, 'id' => 0])],
+        ['a_cap_export', fn ($r) => acc_can('export', ['role' => $r, 'id' => 0])],
+        ['a_cap_reserved', fn ($r) => acc_can('reserved', ['role' => $r, 'id' => 0])],
+        ['a_cap_mail', fn ($r) => acc_can('mail', ['role' => $r, 'id' => 0])],
+        ['a_cap_log', fn ($r) => acc_can('log', ['role' => $r, 'id' => 0])],
+        ['a_cap_staff', fn ($r) => $r === 'super'],
+        ['a_cap_roles', fn ($r) => $r === 'super'],
+        ['a_cap_backups', fn ($r) => $r === 'super'],
+        ['a_cap_mfa', fn ($r) => $r !== 'user'],
+    ];
+    $count = [];
+    foreach (aq('SELECT role, COUNT(*) AS n FROM users WHERE deleted_at = 0 GROUP BY role') as $c) {
+        $count[$c['role']] = (int) $c['n'];
+    }
+    $html = '<p class="acc-small">' . h(at('a_roles_lead')) . '</p><div class="acc-scroll"><table class="adm-table adm-matrix"><thead><tr><th></th>';
+    foreach ($cols as $r) {
+        $html .= '<th class="' . ($r === $me['role'] ? 'me' : '') . '"><span class="acc-pill role-' . $r . '">' . h(acc_role_name($r)) . '</span><small>' . h(at('a_n_users', ['n' => n($count[$r] ?? 0)])) . '</small></th>';
+    }
+    $html .= '</tr></thead><tbody>';
+    foreach ($rows as [$label, $has]) {
+        $html .= '<tr><td>' . h(at($label)) . '</td>';
+        foreach ($cols as $r) {
+            $html .= '<td class="' . ($r === $me['role'] ? 'me' : '') . '">' . ($has($r) ? '<span class="adm-yes" aria-label="✓">✓</span>' : '<span class="adm-no" aria-label="—">—</span>') . '</td>';
+        }
+        $html .= '</tr>';
+    }
+    $html .= '</tbody></table></div>';
+    // who holds each staff role
+    $super = $me['role'] === 'super';
+    $html .= '<div class="adm-roles">';
+    foreach (['super', 'admin', 'editor', 'moderator'] as $r) {
+        $people = aq('SELECT * FROM users WHERE role = ? AND deleted_at = 0 ORDER BY username', [$r]);
+        $chips = '';
+        foreach ($people as $u) {
+            $chips .= '<span class="acc-chip">' . (acc_can('users', $me) ? '<a href="/admin/user/' . (int) $u['id'] . '">' . acc_at($u['username']) . '</a>' : acc_at($u['username']))
+                    . ((int) $u['totp_on'] ? '' : ' <small class="adm-warn" title="' . h(at('a_no_mfa')) . '">!</small>')
+                    . ($super && $r !== 'super' ? '<form method="post" class="inline">' . acc_hidden(['do' => 'role_by_name', 'username' => $u['username'], 'role' => 'user']) . '<button title="' . h(at('a_role_take')) . '">×</button></form>' : '') . '</span>';
+        }
+        $add = $super && $r !== 'super' ? '<form method="post" class="adm-inline adm-add">' . acc_hidden(['do' => 'role_by_name', 'role' => $r]) . '<input name="username" placeholder="' . h(at('username')) . '" required list="adm-names"><button class="acc-mini">' . h(at('a_add')) . '</button></form>' : '';
+        $html .= '<section class="adm-box"><div class="adm-box-h"><h2><span class="acc-pill role-' . $r . '">' . h(acc_role_name($r)) . '</span></h2><small class="acc-small">' . h(at('a_role_d_' . $r)) . '</small></div>'
+               . '<div class="adm-chiprow">' . ($chips !== '' ? $chips : '<span class="acc-small">—</span>') . '</div>' . $add . ($r === 'super' ? '<p class="acc-small">' . h(at('a_role_note')) . '</p>' : '') . '</section>';
+    }
+    if ($super) {
+        $names = aq("SELECT username FROM users WHERE role = 'user' AND deleted_at = 0 AND verified_at IS NOT NULL ORDER BY last_seen DESC LIMIT 200");
+        $html .= '<datalist id="adm-names">' . implode('', array_map(fn ($n) => '<option value="' . h($n['username']) . '">', $names)) . '</datalist>';
+    }
+    return $html . '</div>';
+}
+
 function acc_admin_search(array $me): string
 {
     $q = trim((string) ($_GET['q'] ?? ''));
@@ -1434,7 +1548,7 @@ function acc_admin_export(): string
             $grp = $b['tradition'];
             $books .= '<b class="adm-grp">' . h(ucfirst($grp)) . '</b>';
         }
-        $books .= '<label class="acc-lang"><input type="checkbox" name="books[]" value="' . h($b['key']) . '"> ' . h($b['name']) . '</label>';
+        $books .= '<label class="acc-lang"><input type="checkbox" name="books[]" value="' . h($b['key']) . '" data-trad="' . h($b['tradition']) . '"> ' . h($b['name']) . '</label>';
     }
     $langs = '';
     $have = array_column(q("SELECT language, COUNT(*) AS c FROM editions WHERE language IS NOT NULL AND language != '' GROUP BY language
@@ -1448,7 +1562,10 @@ function acc_admin_export(): string
         $fo .= '<label class="acc-lang"><input type="radio" name="format" value="' . $k . '"' . ($k === 'jsonl' ? ' checked' : '') . '> ' . $v . '</label>';
     }
     return $html . '<form class="adm-box adm-xp" method="post">' . acc_hidden(['do' => 'export_hadith'])
-         . '<div class="adm-x-row"><h3>' . h(at('a_x_books')) . '</h3><div class="adm-x-books">' . $books . '</div></div>'
+         . '<div class="adm-x-row"><h3>' . h(at('a_x_books')) . '</h3><div><div class="adm-pick">'
+         . '<button type="button" class="acc-mini" data-pick="all">' . h(at('a_pick_all')) . '</button><button type="button" class="acc-mini" data-pick="sunni">' . h(at('a_pick_sunni')) . '</button>'
+         . '<button type="button" class="acc-mini" data-pick="shia">' . h(at('a_pick_shia')) . '</button><button type="button" class="acc-mini" data-pick="none">' . h(at('a_pick_none')) . '</button>'
+         . '<span class="adm-pick-n" aria-live="polite"></span></div><div class="adm-x-books">' . $books . '</div></div></div>'
          . '<div class="adm-x-row"><h3>' . h(at('a_x_range')) . '</h3><div class="adm-inline"><input type="number" name="from" min="0" placeholder="' . h(at('a_x_from')) . '"><span>–</span><input type="number" name="to" min="0" placeholder="' . h(at('a_x_to')) . '"><small>' . h(at('a_x_range_note')) . '</small></div></div>'
          . '<div class="adm-x-row"><h3>' . h(at('a_x_langs')) . '</h3><div>' . $langs . '</div></div>'
          . '<div class="adm-x-row"><h3>' . h(at('a_x_include')) . '</h3><div><label class="acc-lang"><input type="checkbox" name="chains" value="1" checked> ' . h(at('a_x_chains')) . '</label><label class="acc-lang"><input type="checkbox" name="grades" value="1" checked> ' . h(at('a_x_grades')) . '</label></div></div>'
@@ -1477,11 +1594,11 @@ function acc_admin_backups(): string
 function acc_admin_reserved(): string
 {
     $html = '<div class="adm-bar"><p class="acc-small">' . h(at('a_reserved_note')) . '</p><form method="post" class="adm-inline">' . acc_hidden(['do' => 'reserve'])
-          . '<input name="name" placeholder="' . h(at('username')) . '" required><button class="acc-mini">' . h(at('a_add')) . '</button></form></div><div class="adm-box"><p>';
+          . '<input name="name" placeholder="' . h(at('username')) . '" required><button class="acc-mini">' . h(at('a_add')) . '</button></form></div><div class="adm-box adm-roles-chips">';
     foreach (aq('SELECT name FROM reserved ORDER BY name') as $r) {
         $html .= '<form method="post" class="inline acc-chip">' . acc_hidden(['do' => 'unreserve', 'name' => $r['name']]) . h($r['name']) . ' <button title="' . h(at('a_remove')) . '">×</button></form>';
     }
-    return $html . '</p></div>';
+    return $html . '</div>';
 }
 
 function acc_admin_mail(): string

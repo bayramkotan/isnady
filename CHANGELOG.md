@@ -5,6 +5,15 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady.net 0.0.36: roles in sight, the way back, filters by role, books picked in groups (2026-12-19: "geri
+  gelemiyorsun, roller nerede? Rollere göre arama yok, kitapların hepsini seç, Sünnî kitapları seç, Şiî kitapları seç
+  yok… diğer kullanıcılar da benzer bir tablo görse iyi olurdu").** A Roles page every staff member sees: a table of
+  what each role may do with one's own column marked and how many hold it, then each staff role with its holders
+  (a mark on those without the two-step sign-in), where the super admin adds a user by name or takes the role back.
+  A way back to the site and to My account at the top of every panel page. Users filtered by role. In Export: choose
+  all, the Sunni books, the Shia books, or clear, with the count chosen. Forms are no longer put inside paragraphs, so
+  the remove buttons of names stay in their chips.
+
 - **isnady.net 0.0.35: the admin panel compact and quick to use (2026-12-19: "daha kolay yönetilmesini istiyorum";
   "compact değil. Daha fazla özellik olsun ama kolay ulaşılır olsun").** A side bar in four groups (General, People,
   Content, System) with the counts of what waits; one search over users, messages, translations and the log ("/" to

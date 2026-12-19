@@ -1291,3 +1291,31 @@ code.adm-act-announce, code.adm-act-mfa { background: var(--gold-soft); }
 .adm form.inline button.adm-btn:hover, .adm form.inline button.acc-mini:hover { border-color: var(--brand); }
 .adm form.inline button.danger { color: var(--weak); }
 .adm-top .acc-pill { white-space: nowrap; }
+/* 0.0.36: the way back, roles, picking books */
+.adm-site { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); font-weight: 600; font-size: .88rem; }
+.adm-site:hover, .adm-me:hover { text-decoration: none; border-color: var(--brand); }
+.adm-me { flex: none; display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 600; font-size: .88rem; padding: 6px 4px 6px 10px; border-radius: 10px; border: 1px solid transparent; }
+.adm-matrix th, .adm-matrix td { text-align: center; }
+.adm-matrix th:first-child, .adm-matrix td:first-child { text-align: start; }
+.adm-matrix th small { display: block; font-weight: 500; margin-top: 4px; }
+.adm-matrix .me { background: color-mix(in srgb, var(--gold-soft) 55%, transparent); }
+.adm-yes { color: var(--good); font-weight: 800; }
+.adm-no { color: var(--line); }
+.adm-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
+.adm-roles .adm-box { margin: 0; }
+.adm-roles .acc-chip { margin: 0 4px 6px 0; }
+.adm-roles .acc-chip form.inline button { border: 0; background: none; color: var(--muted); padding: 0 2px; cursor: pointer; }
+.adm-add input { min-width: 0; flex: 1; }
+.adm-pick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.adm-pick-n { color: var(--muted); font-size: .84rem; }
+@media (max-width: 900px) { .adm-site span { display: none; } .adm-me .acc-pill { display: none; } }
+.acc-pill { font-family: var(--ui); }
+.adm .adm-roles .acc-chip form.inline { display: inline; }
+.adm .adm-roles .acc-chip form.inline button { padding: 0 2px; margin-inline-start: 2px; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: 1rem; line-height: 1; min-height: 0; box-shadow: none; }
+.adm .adm-roles .acc-chip form.inline button:hover { color: var(--weak); }
+.adm-roles .adm-box-h { align-items: flex-start; }
+.acc-pill { white-space: nowrap; }
+.adm-roles .adm-box-h { flex-direction: column; align-items: flex-start; gap: 4px; }
+.adm-chiprow { margin: 6px 0 10px; }
+.adm-roles-chips .acc-chip { margin: 0 4px 6px 0; }
+.adm .adm-roles-chips form.inline button { padding: 0 2px; border: 0; background: none; color: var(--muted); font-size: 1rem; min-height: 0; box-shadow: none; }

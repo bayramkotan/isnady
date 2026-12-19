@@ -100,6 +100,8 @@ test e-mail and shows what was sent.
   narrators, grades) as JSON, JSONL, CSV, XLSX, SQLite or TEI XML.
 - **0.0.35:** a side bar in groups, one search ("/"), bulk actions on the users, a ⋯ menu on each row, user pages in tabs
   with staff notes, announcements (/admin/announce).
+- **0.0.36:** a Roles page (what each role may do, who holds it; the super admin gives and takes roles there), a way
+  back to the site, users filtered by role, and choose all / Sunni / Shia books in Export.
 - **A lost phone:** `ssh -t … 'bash ~/isnady-web/deploy/mfa_reset.sh NAME'`.
 
 ## Updating
