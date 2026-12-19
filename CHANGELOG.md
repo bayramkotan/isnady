@@ -5,6 +5,11 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady.net 0.0.39: no empty boxes on the desktop page (2026-12-19, two screenshots with arrows at the gaps).** In
+  the roads band the big Strength of the roads window spanned two rows and stood taller than its picture, leaving an
+  empty box under it; it now runs the full width with the two others side by side under it. The screens gallery had
+  five windows, so the last stood alone; three new desktop screens (Companions and the Household, Sira, Learn, in
+  Turkish and English) make it seven, the first wide and three even pairs, captions in all 19 languages.
 - **isnady.net 0.0.38: every screenshot shows, and more of them (2026-12-19: "isnady.net de bazi ekran goruntuleri
   gorunmuyor. Biraz daha artirilabilir").** The phones in the home page's side-scrolling strip were lazy images, which
   some browsers left blank until the strip was scrolled by hand, and the dark strip, hidden at first, waited the same;

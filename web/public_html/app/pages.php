@@ -310,7 +310,7 @@ function page_desktop(): array
              . '<li><a href="' . h($repo) . '/releases/latest">' . h(t('dl_all')) . '</a></li><li><a href="' . h($pkg) . '">' . h($pkgName) . '</a></li></ul></article>';
     };
     $gallery = '';
-    foreach (['stats' => 'ds_stats', 'books' => 'ds_books', 'gen' => 'ds_gen', 'home' => 'ds_home'] as $p => $k) {
+    foreach (['stats' => 'ds_stats', 'books' => 'ds_books', 'gen' => 'ds_gen', 'companions' => 'ds_companions', 'sira' => 'ds_sira', 'learn' => 'ds_learn', 'home' => 'ds_home'] as $p => $k) {
         $gallery .= window_shot($p, t($k));
     }
     $more = '';
