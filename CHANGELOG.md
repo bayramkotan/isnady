@@ -5,6 +5,13 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady.net 0.0.37: the panel's E-mail page simple (2026-12-19: "E-posta kısmında sadece e-postalar var. Adı soyadı,
+  kullanıcı adı yok, olsa da tıklasan o hesaba gitse. Daha çok basitleştirmen, kolaylaştırman lazım").** Each e-mail
+  shows who it went to by name and username, one click to the account (or that no account has the address now), what
+  it was in words (verification, sign-in link, password reset, message notice, translation status, test), when, and
+  Sent or Failed with the reason under it. At the top the sending address, how many went and failed in a day, and the
+  test button; filters for failed and for each kind. mail_log keeps the kind of each e-mail from now on.
+
 - **isnady.net 0.0.36: roles in sight, the way back, filters by role, books picked in groups (2026-12-19: "geri
   gelemiyorsun, roller nerede? Rollere göre arama yok, kitapların hepsini seç, Sünnî kitapları seç, Şiî kitapları seç
   yok… diğer kullanıcılar da benzer bir tablo görse iyi olurdu").** A Roles page every staff member sees: a table of

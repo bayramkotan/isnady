@@ -1319,3 +1319,17 @@ code.adm-act-announce, code.adm-act-mfa { background: var(--gold-soft); }
 .adm-chiprow { margin: 6px 0 10px; }
 .adm-roles-chips .acc-chip { margin: 0 4px 6px 0; }
 .adm .adm-roles-chips form.inline button { padding: 0 2px; border: 0; background: none; color: var(--muted); font-size: 1rem; min-height: 0; box-shadow: none; }
+/* 0.0.37: the E-mail page */
+.adm-mailhead { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 14px 16px; margin-bottom: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.adm-mailhead > div:first-child { display: flex; flex-direction: column; flex: 1 1 220px; }
+.adm-mailnums { display: flex; gap: 18px; }
+.adm-mailnums span { display: flex; flex-direction: column; font-size: .76rem; color: var(--muted); }
+.adm-mailnums b { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; color: var(--ink); line-height: 1.1; }
+.adm-mailnums .bad b { color: var(--weak); }
+.adm-maillist li.adm-mailrow { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto auto; gap: 4px 14px; align-items: center; padding: 9px 14px; }
+.adm-maillist .adm-u small { display: block; color: var(--muted); font-size: .78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34ch; }
+.adm-mk { font-size: .88rem; }
+.adm-mailerr { grid-column: 1 / -1; color: var(--weak); font-size: .78rem; }
+.adm-av.muted { background: var(--sunk); color: var(--muted); font-family: var(--ui); }
+@media (max-width: 700px) { .adm-maillist li.adm-mailrow { grid-template-columns: 1fr auto; } .adm-mk { grid-column: 1; } }
+@media (max-width: 600px) { .adm-me { display: none; } }

@@ -179,6 +179,20 @@ const AD_T = [
     'a_role_d_admin' => ['tr' => 'Kullanıcılar, mesajlar, mealler, duyuru, dışa aktarma', 'en' => 'Users, messages, translations, announcements, export', 'ar' => 'المستخدمون والرسائل والترجمات والإعلانات والتصدير'],
     'a_role_d_editor' => ['tr' => 'Yalnız meal başvuruları', 'en' => 'The translations only', 'ar' => 'الترجمات فقط'],
     'a_role_d_moderator' => ['tr' => 'Mesajlar; kullanıcıları yasaklar, devre dışı bırakır', 'en' => 'Messages; bans and deactivates users', 'ar' => 'الرسائل؛ يحظر المستخدمين ويعطّلهم'],
+    // 0.0.37: the E-mail page
+    'a_mail_via' => ['tr' => '{host} üzerinden gönderiliyor', 'en' => 'Sent through {host}', 'ar' => 'يُرسل عبر {host}'],
+    'a_mail_sent24' => ['tr' => 'son 24 saatte gitti', 'en' => 'sent in 24 h', 'ar' => 'أُرسلت في 24 ساعة'],
+    'a_mail_failed24' => ['tr' => 'gitmedi', 'en' => 'failed', 'ar' => 'لم تُرسل'],
+    'a_mail_f_failed' => ['tr' => 'Gitmeyenler', 'en' => 'Failed', 'ar' => 'غير المرسلة'],
+    'a_mk_mail_verify' => ['tr' => 'E-posta doğrulama', 'en' => 'E-mail verification', 'ar' => 'التحقق من البريد'],
+    'a_mk_mail_login' => ['tr' => 'Giriş bağlantısı', 'en' => 'Sign-in link', 'ar' => 'رابط الدخول'],
+    'a_mk_mail_reset' => ['tr' => 'Şifre yenileme', 'en' => 'Password reset', 'ar' => 'إعادة تعيين كلمة المرور'],
+    'a_mk_mail_msg' => ['tr' => 'Mesaj bildirimi', 'en' => 'Message notice', 'ar' => 'تنبيه رسالة'],
+    'a_mk_mail_tr' => ['tr' => 'Meal durumu', 'en' => 'Translation status', 'ar' => 'حالة الترجمة'],
+    'a_mk_test' => ['tr' => 'Deneme', 'en' => 'Test', 'ar' => 'تجربة'],
+    'a_mail_noacc' => ['tr' => 'hesabı yok (silinmiş ya da e-postası değişmiş)', 'en' => 'no account (deleted, or the e-mail changed)', 'ar' => 'لا حساب (محذوف أو تغيّر بريده)'],
+    'a_mail_ok_s' => ['tr' => 'Gitti', 'en' => 'Sent', 'ar' => 'أُرسلت'],
+    'a_mail_bad_s' => ['tr' => 'Gitmedi', 'en' => 'Failed', 'ar' => 'لم تُرسل'],
     'a_signups' => ['tr' => 'Son 30 günde katılanlar', 'en' => 'Sign-ups in the last 30 days', 'ar' => 'المنضمّون في آخر 30 يومًا'],
 ];
 
@@ -1007,7 +1021,7 @@ function acc_admin_post(array $me, string $sec, array $rest)
             break;
         case 'test':
             if (acc_can('mail', $me)) {
-                $ok = acc_mail($me['email'], 'isnady: test', "Salam,\n\nThe e-mail of isnady.net works.\n\n" . date('r'));
+                $ok = acc_mail($me['email'], 'isnady: test', "Salam,\n\nThe e-mail of isnady.net works.\n\n" . date('r'), 'test');
                 acc_flash($ok ? at('sent') : 'SMTP ✗', $ok ? 'ok' : 'bad');
             }
             break;
@@ -1601,17 +1615,66 @@ function acc_admin_reserved(): string
     return $html . '</div>';
 }
 
+/** What an e-mail was: from its kind, or (older lines) from its subject in any of the three languages. */
+function acc_mail_kind(array $m): string
+{
+    $kinds = ['mail_verify', 'mail_login', 'mail_reset', 'mail_msg', 'mail_tr'];
+    if (in_array($m['kind'] ?? '', $kinds, true)) {
+        return $m['kind'];
+    }
+    if (str_contains($m['subject'], ': test')) {
+        return 'test';
+    }
+    foreach ($kinds as $k) {
+        foreach (AC_T[$k . '_subject'] as $subj) {
+            $head = trim(explode('{', $subj)[0]);
+            if ($head !== '' && str_starts_with($m['subject'], $head)) {
+                return $k;
+            }
+        }
+    }
+    return '';
+}
+
+/** The E-mail page, simple (2026-12-19: "E-posta kısmında sadece e-postalar var. Adı soyadı, kullanıcı adı yok, olsa da
+ *  tıklasan o hesaba gitse. Daha çok basitleştirmen, kolaylaştırman lazım"): who it went to, by name, one click to
+ *  the account; what it was in words; sent or not, and why not. */
 function acc_admin_mail(): string
 {
     $c = acc_mail_config();
-    $html = '<div class="adm-bar"><p class="acc-note ' . ($c ? 'ok' : 'warn') . '">' . h($c ? at('a_mail_ok', ['from' => $c['from'] ?? $c['user'], 'host' => $c['host']]) : at('a_mail_none')) . '</p>'
-          . '<form method="post">' . acc_hidden(['do' => 'test']) . '<button class="acc-mini">' . h(at('a_mail_test')) . '</button></form></div>'
-          . '<div class="acc-scroll"><table class="adm-table"><thead><tr><th>' . h(at('date')) . '</th><th>' . h(at('email')) . '</th><th>' . h(at('subject')) . '</th><th></th></tr></thead><tbody>';
-    foreach (aq('SELECT * FROM mail_log ORDER BY id DESC LIMIT 100') as $m) {
-        $html .= '<tr><td><small>' . h(acc_when((int) $m['at'])) . '</small></td><td>' . h($m['to_addr']) . '</td><td>' . h($m['subject']) . '</td><td>'
-               . ($m['ok'] ? '<span class="acc-pill ok">✓</span>' : '<span class="acc-pill banned">✗</span> <small>' . h($m['error']) . '</small>') . '</td></tr>';
+    $f = (string) ($_GET['f'] ?? '');
+    $n = fn (string $sql, array $p = []) => (int) (aq1($sql, $p)['n'] ?? 0);
+    $day = time() - 86400;
+    $html = '<div class="adm-mailhead"><div><b>' . h($c ? ($c['from'] ?? $c['user']) : 'mail()') . '</b><span class="acc-small">' . h($c ? at('a_mail_via', ['host' => $c['host']]) : at('a_mail_none')) . '</span></div>'
+          . '<div class="adm-mailnums"><span><b>' . n($n('SELECT COUNT(*) AS n FROM mail_log WHERE at > ? AND ok = 1', [$day])) . '</b>' . h(at('a_mail_sent24')) . '</span>'
+          . '<span class="' . ($n('SELECT COUNT(*) AS n FROM mail_log WHERE at > ? AND ok = 0', [$day]) ? 'bad' : '') . '"><b>' . n($n('SELECT COUNT(*) AS n FROM mail_log WHERE at > ? AND ok = 0', [$day])) . '</b>' . h(at('a_mail_failed24')) . '</span></div>'
+          . '<form method="post">' . acc_hidden(['do' => 'test']) . '<button class="adm-btn">' . h(at('a_mail_test')) . '</button></form></div>';
+    $chips = '';
+    foreach (['' => 'a_all', 'failed' => 'a_mail_f_failed', 'mail_verify' => 'a_mk_mail_verify', 'mail_login' => 'a_mk_mail_login', 'mail_reset' => 'a_mk_mail_reset', 'mail_msg' => 'a_mk_mail_msg', 'mail_tr' => 'a_mk_mail_tr'] as $k => $label) {
+        $chips .= '<a class="acc-chip' . ($f === $k ? ' on' : '') . '" href="/admin/mail' . ($k !== '' ? '?f=' . $k : '') . '">' . h(at($label)) . '</a>';
     }
-    return $html . '</tbody></table></div>';
+    $html .= '<div class="adm-chips">' . $chips . '</div>';
+    $rows = aq('SELECT m.*, u.id AS uid, u.username, u.display_name FROM mail_log m LEFT JOIN users u ON u.email = m.to_addr COLLATE NOCASE'
+             . ($f === 'failed' ? ' WHERE m.ok = 0' : '') . ' ORDER BY m.id DESC LIMIT 300');
+    if ($f !== '' && $f !== 'failed') {
+        $rows = array_values(array_filter($rows, fn ($m) => acc_mail_kind($m) === $f));
+    }
+    if (!$rows) {
+        return $html . '<p class="adm-empty">' . h(at('a_nothing')) . '</p>';
+    }
+    $html .= '<div class="adm-box adm-flush"><ul class="adm-inbox adm-maillist">';
+    foreach (array_slice($rows, 0, 150) as $m) {
+        $kind = acc_mail_kind($m);
+        $who = $m['uid']
+            ? '<a class="adm-u" href="/admin/user/' . (int) $m['uid'] . '"><span class="adm-av" aria-hidden="true">' . h(mb_strtoupper(mb_substr($m['username'], 0, 1))) . '</span><span><b>'
+              . h($m['display_name'] !== '' ? $m['display_name'] : '@' . $m['username']) . '</b><small>' . ($m['display_name'] !== '' ? acc_at($m['username']) . ' · ' : '') . h($m['to_addr']) . '</small></span></a>'
+            : '<span class="adm-u"><span class="adm-av muted" aria-hidden="true">@</span><span><b>' . h($m['to_addr']) . '</b><small>' . h(at('a_mail_noacc')) . '</small></span></span>';
+        $html .= '<li class="adm-mailrow">' . $who . '<span class="adm-mk">' . h($kind !== '' ? at('a_mk_' . $kind) : $m['subject']) . '</span>'
+               . '<span class="acc-when">' . h(acc_when((int) $m['at'])) . '</span>'
+               . ($m['ok'] ? '<span class="acc-pill ok">' . h(at('a_mail_ok_s')) . '</span>' : '<span class="acc-pill banned" title="' . h($m['error']) . '">' . h(at('a_mail_bad_s')) . '</span>')
+               . (!$m['ok'] && $m['error'] !== '' ? '<small class="adm-mailerr">' . h(mb_substr($m['error'], 0, 200)) . '</small>' : '') . '</li>';
+    }
+    return $html . '</ul></div>';
 }
 
 function acc_log_table(array $rows): string

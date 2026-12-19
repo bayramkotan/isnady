@@ -276,6 +276,10 @@ function acc_db(): PDO
             subject TEXT NOT NULL, ok INTEGER NOT NULL, error TEXT NOT NULL DEFAULT '');
     ");
     // 0.0.34: two-step sign-in, bans, the bin, sessions, the sign-in history and the log of the staff's actions
+    // 0.0.37: what kind of e-mail each one was, for the panel's E-mail page
+    if (!in_array('kind', array_column($pdo->query('PRAGMA table_info(mail_log)')->fetchAll(), 'name'), true)) {
+        $pdo->exec("ALTER TABLE mail_log ADD COLUMN kind TEXT NOT NULL DEFAULT ''");
+    }
     $cols = array_column($pdo->query('PRAGMA table_info(users)')->fetchAll(), 'name');
     foreach (['totp_secret' => "TEXT NOT NULL DEFAULT ''", 'totp_on' => 'INTEGER NOT NULL DEFAULT 0',
               'totp_last' => 'INTEGER NOT NULL DEFAULT 0', 'recovery' => "TEXT NOT NULL DEFAULT '[]'",
@@ -685,7 +689,7 @@ function acc_mail_config(): ?array
 }
 
 /** An e-mail in plain text, in UTF-8: over SMTP with no-reply@isnady.net (mail.json), else PHP's mail(). */
-function acc_mail(string $to, string $subject, string $text): bool
+function acc_mail(string $to, string $subject, string $text, string $kind = ''): bool
 {
     $c = acc_mail_config();
     $from = $c['from'] ?? 'no-reply@isnady.net';
@@ -708,7 +712,7 @@ function acc_mail(string $to, string $subject, string $text): bool
         $ok = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, rtrim($hs), '-f' . $from);
         $error = $ok ? '' : 'mail() failed (no mail.json)';
     }
-    ax('INSERT INTO mail_log(at, to_addr, subject, ok, error) VALUES (?, ?, ?, ?, ?)', [time(), $to, $subject, $ok ? 1 : 0, $error]);
+    ax('INSERT INTO mail_log(at, to_addr, subject, ok, error, kind) VALUES (?, ?, ?, ?, ?, ?)', [time(), $to, $subject, $ok ? 1 : 0, $error, $kind]);
     ax('DELETE FROM mail_log WHERE id <= (SELECT MAX(id) - 500 FROM mail_log)');
     return $ok;
 }
@@ -770,7 +774,7 @@ function acc_mail_in(array $u, string $key, array $vars): bool
     $subject = acc_say($key . '_subject', $vars);
     $body = acc_say($key . '_body', $vars);
     unset($GLOBALS['ACC_FORCE_LANG']);
-    return acc_mail($u['email'], $subject, $body);
+    return acc_mail($u['email'], $subject, $body, $key);
 }
 
 /** The words of an e-mail in the language its reader used last on the site. */
