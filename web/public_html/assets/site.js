@@ -31,8 +31,19 @@ document.querySelectorAll('.seg-tabs [data-show]').forEach(function (b) {
     var want = b.dataset.show;
     b.parentNode.querySelectorAll('[data-show]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
     document.querySelectorAll('.strip[data-scheme]').forEach(function (s) { s.hidden = s.dataset.scheme !== want; });
+    eagerShots();
   });
 });
+
+// the phones in the side-scrolling strips: lazy images there were left blank in some browsers until the strip was
+// scrolled by hand, and the dark strip (hidden at first) waited for the same; once the page is in, load them all
+function eagerShots() {
+  document.querySelectorAll('.strip img[loading="lazy"], .langs-phones img[loading="lazy"], .roads-band img[loading="lazy"]').forEach(function (i, n) {
+    setTimeout(function () { i.loading = 'eager'; }, 40 * n);
+  });
+}
+if (document.readyState === 'complete') setTimeout(eagerShots, 300);
+else window.addEventListener('load', function () { setTimeout(eagerShots, 300); });
 
 // seyyid lineages (SEY1): one more father, one more document — copied from the page's templates
 (function () {

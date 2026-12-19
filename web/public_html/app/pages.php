@@ -180,8 +180,9 @@ function page_home(): array
         return $out;
     };
     $light = ['home', 'results', 'hadith', 'chain', 'sheet', 'narrator', 'share', 'sharechain', 'books', 'book', 'data', 'stats',
-              'explore', 'sira', 'learn', 'trees', 'settings'];
-    $dark = ['home', 'hadith', 'chain', 'narrator', 'share', 'books', 'data', 'stats'];
+              'explore', 'sira', 'companions', 'sources', 'learn', 'weighing', 'gharib', 'trees', 'settings'];
+    $dark = ['home', 'hadith', 'chain', 'walk', 'roads', 'narrator', 'share', 'books', 'book', 'data', 'stats',
+              'explore', 'sira', 'companions', 'sources', 'learn', 'weighing', 'gharib', 'trees', 'settings'];
 
     // sharing (isnady-mobile 0.4.1): the sheet on the phone, two cards fanned behind it, and a wall of cards under it
     $ticks = '';

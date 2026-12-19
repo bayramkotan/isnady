@@ -5,6 +5,13 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady.net 0.0.38: every screenshot shows, and more of them (2026-12-19: "isnady.net de bazi ekran goruntuleri
+  gorunmuyor. Biraz daha artirilabilir").** The phones in the home page's side-scrolling strip were lazy images, which
+  some browsers left blank until the strip was scrolled by hand, and the dark strip, hidden at first, waited the same;
+  once the page is in they now load one after another, and again on switching to dark. `.htaccess` names the webp
+  type and caches it 30 days. 42 new screens in Turkish, English and Arabic: Companions, Written sources, how the roads
+  of a hadith are weighed and the gharib/aziz figure in light and dark, and Explore, Sira, Learn, Genealogies, Settings
+  and a book in dark; the light strip has 21 screens, the dark one 20.
 - **isnady.net 0.0.37: the panel's E-mail page simple (2026-12-19: "E-posta kısmında sadece e-postalar var. Adı soyadı,
   kullanıcı adı yok, olsa da tıklasan o hesaba gitse. Daha çok basitleştirmen, kolaylaştırman lazım").** Each e-mail
   shows who it went to by name and username, one click to the account (or that no account has the address now), what
