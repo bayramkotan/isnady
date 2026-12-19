@@ -1585,14 +1585,9 @@ class MainWindow(QMainWindow):
     def _set_ui_language(self, code: str) -> None:
         from isnady.core import language
 
-        from isnady import config
-        from isnady.core import learn
-
         if code == language.ui_language():
             return
-        language.set_ui_language(code)
-        if code in learn.LANGUAGES:
-            config.state_set("learn.language", code)    # the glossary in the same language, where it has one
+        language.set_ui_language(code)                   # Learn follows it too: the glossary has no chooser of its own
         self.language_switched.emit()                    # main.py builds the window again in the new language
 
     def _set_content_languages(self, languages: list[str]) -> None:

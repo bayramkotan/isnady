@@ -5,15 +5,15 @@ renkli??" — each of the ten categories has its own colour and sign, used every
 category chips at the top of the list (a click shows that category alone), the dot before each term, the band at
 the top of the term's card, the box of its short definition, the chips of its related terms. The card reads from
 top to bottom: the term large with its Arabic, its names in the other languages, "In short", "In detail", the
-source, the related terms, the ☆ (BM1). The terms are in English, Türkçe and العربية (the interface language when
-the glossary has it)."""
+source, the related terms, the ☆ (BM1). The terms speak the interface language (English where the glossary has not
+got it): no chooser of their own on the page, the interface and the texts' languages are already set in the side
+bar (Bayram, 2026-12-19: "Neden bu dil dropdownı koydun ki, zaten meal ve interface var")."""
 
 import html
 
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QBrush, QColor
 from PySide6.QtWidgets import (
-    QButtonGroup,
     QFrame,
     QGridLayout,
     QHBoxLayout,
@@ -27,7 +27,6 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from isnady import config
 from isnady.core import i18n, learn
 from isnady.core import learn_history
 from isnady.core.i18n import tr
@@ -105,10 +104,8 @@ class LearnPage(QWidget):
         self._blocks: dict = {}                   # (block, language) → rows, counted once per page
         self._waiting: dict = {}                  # (block, language) → the frames waiting for them
         self.setObjectName("Page")
-        # the glossary speaks the interface language when it has it; another one chosen here is kept for the session
-        saved = config.state_get("learn.language")
-        self.lang = (i18n.language() if i18n.language() in learn.LANGUAGES
-                     else saved if saved in learn.LANGUAGES else "en")
+        # the glossary speaks the interface language (the window is built again when that changes)
+        self.lang = i18n.language() if i18n.language() in learn.LANGUAGES else "en"
         self._current = None
         self._category = None                   # a category chosen with its chip: that one alone
 
@@ -128,19 +125,6 @@ class LearnPage(QWidget):
         self.history_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.history_button.clicked.connect(lambda: self.show_term(ARTICLE + "tadwin"))
         lbox.addWidget(self.history_button)
-        langs = QHBoxLayout()
-        self._lang_group = QButtonGroup(self)
-        for code, label in learn.LANGUAGES.items():
-            b = QPushButton(label)
-            b.setCheckable(True)
-            b.setObjectName("Segment")
-            b.setChecked(code == self.lang)
-            b.setCursor(Qt.CursorShape.PointingHandCursor)
-            b.clicked.connect(lambda _c=False, c=code: self._set_lang(c))
-            self._lang_group.addButton(b)
-            langs.addWidget(b)
-        langs.addStretch(1)
-        lbox.addLayout(langs)
         self.query = QLineEdit()
         self.query.setPlaceholderText(tr("Search: sahih, mursal, tadlis, künye …"))
         self.query.setClearButtonEnabled(True)
@@ -184,17 +168,6 @@ class LearnPage(QWidget):
     def _name_history(self) -> None:
         colour, sign = _style("history")
         self.history_button.setText(f"{sign}  {learn_history.label('category', self.lang)}")
-
-    def _set_lang(self, code: str) -> None:
-        self.lang = code
-        for b, c in zip(self._lang_group.buttons(), learn.LANGUAGES):
-            b.setChecked(c == code)            # in step also when the language is set from code or a saved state
-        config.state_set("learn.language", code)
-        self._name_history()
-        self._chips()
-        self._populate()
-        if self._current:
-            self.show_term(self._current)
 
     # ------------------------------------------------------------------ the list
     def _chips(self) -> None:
@@ -273,7 +246,7 @@ class LearnPage(QWidget):
             self.tree.addTopLevelItem(head)
             for t in members:
                 shown = learn.name(t, self.lang)
-                second = t["ar"] if self.lang != "ar" else (t["en"] if t["ar"] else "")
+                second = t["ar"] if self.lang not in ("ar", "fa", "ur") else (t["en"] if t["ar"] else "")
                 item = QTreeWidgetItem([f"●  {shown}   {second}" if second and second != shown else f"●  {shown}"])
                 item.setData(0, Qt.ItemDataRole.UserRole, t["id"])
                 item.setToolTip(0, learn.text(t, "short", self.lang))
@@ -319,7 +292,7 @@ class LearnPage(QWidget):
         th = theme.current()
         colour, sign = _style(t["cat"])
         bright = colour if not th.dark else QColor(colour).lighter(150).name()
-        arabic = self.lang == "ar"
+        rtl = self.lang in ("ar", "fa", "ur")    # Persian and Urdu read from the right as Arabic does
 
         card = QFrame()
         card.setObjectName("Card")
@@ -335,11 +308,11 @@ class LearnPage(QWidget):
         inner.setSpacing(12)
         top = QHBoxLayout()
         head = QLabel(learn.name(t, self.lang))
-        head.setFont(theme.script_font("arabic", bold=True, factor=1.4) if arabic else theme.reading_font(30, bold=True))
+        head.setFont(theme.script_font("arabic", bold=True, factor=1.4) if rtl else theme.reading_font(30, bold=True))
         head.setStyleSheet(f"color: {bright};")
         head.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         top.addWidget(head, 1)
-        if t["ar"] and not arabic:
+        if t["ar"] and not rtl:                     # in Persian and Urdu the name is already in the Arabic script
             ar = QLabel(t["ar"])
             ar.setStyleSheet(f"color: {theme.script_color('arabic')}; "
                              f"{theme.font_css(theme.script_font('arabic', bold=True, factor=1.45))}")
@@ -352,8 +325,9 @@ class LearnPage(QWidget):
         except Exception:          # a bookmark is a convenience: never stop the card
             pass
         inner.addLayout(top)
-        others = [f"{learn.LANGUAGES[o]}: <b>{html.escape(learn.name(t, o))}</b>" for o in learn.LANGUAGES
-                  if o != self.lang and o != "ar"]
+        # the term's name in English and Turkish beside the one shown (its Arabic stands large at the right)
+        others = [f"{learn.LANGUAGES[o]}: <b>{html.escape(learn.name(t, o))}</b>" for o in ("en", "tr")
+                  if o != self.lang]
         inner.addWidget(_label(" &nbsp;·&nbsp; ".join(others), "Caption", rich=True))
 
         short_box = QFrame()
@@ -364,7 +338,7 @@ class LearnPage(QWidget):
         sb.setSpacing(4)
         sb.addWidget(self._heading(tr("In short"), bright))
         short = _label(learn.text(t, "short", self.lang), "Lead")
-        short.setFont(theme.script_font("arabic", bold=True, factor=0.9) if arabic else theme.reading_font(16, bold=True))
+        short.setFont(theme.script_font("arabic", bold=True, factor=0.9) if rtl else theme.reading_font(16, bold=True))
         short.setStyleSheet(f"color: {th.ink}; background: transparent; border: none;")
         sb.addWidget(short)
         inner.addWidget(short_box)
@@ -373,11 +347,11 @@ class LearnPage(QWidget):
         if long_text:
             inner.addWidget(self._heading(tr("In detail"), bright))
             long = _label(long_text, "Lead")
-            long.setFont(theme.script_font("arabic", factor=0.85) if arabic else theme.reading_font(15))
+            long.setFont(theme.script_font("arabic", factor=0.85) if rtl else theme.reading_font(15))
             long.setStyleSheet(f"color: {th.ink}; line-height: 150%;")
             inner.addWidget(long)
             labels.append(long)
-        if arabic:                                   # Arabic reads from the right, whatever the interface
+        if rtl:                                      # Arabic, Persian, Urdu read from the right, whatever the interface
             for lab in labels:
                 lab.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignAbsolute)
                 lab.setLayoutDirection(Qt.LayoutDirection.RightToLeft)

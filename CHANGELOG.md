@@ -5,6 +5,16 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **Learn: the 81 terms in all fifteen interface languages (2026-12-19: "Learn kısmında neden sadece 3 dil var?
+  Biz display dillerini yaptığımızda bunları neden güncellemedin?").** The interface had been translated, the
+  glossary not: its terms stood in English, Turkish and Arabic alone. Every term now has its name, its short
+  definition and its longer text, and every category its name, also in German, French, Spanish, Portuguese, Russian,
+  Indonesian, Malay, Urdu, Bengali, Persian, Azerbaijani Turkish and Uzbek. The glossary follows the interface language
+  (English where it has not got it): the three language buttons above the list are gone, since the interface and the
+  texts' languages are already set in the side bar ("zaten meal ve interface var"). Persian and Urdu read from the right as Arabic does. The names in the new languages sit under a
+  term's `name` (a term's `id` is its key, so Indonesian could not stand beside it — with the interface in
+  Indonesian the old code even showed the key). Search looks in every language's names. The articles follow in the
+  next step.
 - **isnady.net 0.0.39: no empty boxes on the desktop page (2026-12-19, two screenshots with arrows at the gaps).** In
   the roads band the big Strength of the roads window spanned two rows and stood taller than its picture, leaving an
   empty box under it; it now runs the full width with the two others side by side under it. The screens gallery had
