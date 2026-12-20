@@ -195,12 +195,15 @@ def build(db: Path, out: Path, stamp: str, base: str = "") -> dict:
         print(f"  {key}: {n_hadith:,} hadith, {len(langs)} translation(s), {size / 1e6:,.1f} MB")
     takhrij = _takhrij(src, db, tmp, out, stamp, schema)
     counts = _counts(src, tmp, out, stamp, schema)
+    named = _ids(src, db, tmp, out, stamp, schema)
     src.close()
     os.rmdir(tmp)
     info = {"format": FORMAT, "date": stamp, "schema": schema, "base": base, "core": core, "books": books}
     if takhrij:
         info["takhrij"] = takhrij
     info["counts"] = counts
+    if named:
+        info["ids"] = named
     (out / "packs.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return info
 
@@ -237,6 +240,38 @@ def _takhrij(src: sqlite3.Connection, db: Path, tmp: Path, out: Path, stamp: str
     entry = _finish(path, out / "pack-takhrij.zip", "takhrij", "takhrij", TAKHRIJ, stamp, schema,
                     {"pairs": pairs, "same": same, "same_report": pairs - same, "method": method}, {"method": method})
     print(f"  takhrij: {pairs:,} pairs ({same:,} the same hadith), {entry['size'] / 1e6:,.1f} MB")
+    return entry
+
+
+IDS = ["books", "ids"]
+
+
+def _ids(src: sqlite3.Connection, db: Path, tmp: Path, out: Path, stamp: str, schema: int) -> dict | None:
+    """pack-ids.zip: every hadith's isnady ID (hadith_refs, scheme 'isnady'; core.ids) as book and number, for the
+    apps whose books came before the IDs (a book pack brings them with it; this gives them to what is installed)."""
+    n = src.execute("SELECT COUNT(*) FROM hadith_refs WHERE scheme = 'isnady'").fetchone()[0]
+    if not n:
+        print("  no isnady IDs in the database: no pack-ids.zip")
+        return None
+    path = tmp / "ids.db"
+    if path.exists():
+        path.unlink()
+    conn = sqlite3.connect(path)
+    conn.execute("PRAGMA journal_mode = OFF")
+    conn.execute("PRAGMA synchronous = OFF")
+    conn.executescript("""
+        CREATE TABLE books (id INTEGER PRIMARY KEY, key TEXT NOT NULL UNIQUE);
+        CREATE TABLE ids (book INTEGER NOT NULL, number TEXT NOT NULL, id TEXT NOT NULL);""")
+    conn.execute("ATTACH DATABASE ? AS s", (str(db),))
+    conn.execute("INSERT INTO books SELECT id, key FROM s.collections")
+    conn.execute("""INSERT INTO ids SELECT h.collection_id, h.number, r.value FROM s.hadith_refs r
+                    JOIN s.hadiths h ON h.id = r.hadith_id WHERE r.scheme = 'isnady'
+                    ORDER BY h.collection_id, h.number_sort""")
+    conn.commit()
+    conn.execute("DETACH DATABASE s")
+    conn.close()
+    entry = _finish(path, out / "pack-ids.zip", "ids", "ids", IDS, stamp, schema, {"ids": n})
+    print(f"  ids: {n:,} isnady IDs, {entry['size'] / 1e6:,.1f} MB")
     return entry
 
 

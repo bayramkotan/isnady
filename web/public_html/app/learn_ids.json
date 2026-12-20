@@ -1,0 +1,1076 @@
+{
+ "article": {
+  "title": {
+   "en": "isnady ID: one name for every hadith",
+   "tr": "isnady ID: her hadise tek bir ad",
+   "ar": "مُعرِّف isnady: اسم واحد لكل حديث"
+  },
+  "lead": {
+   "en": "Every hadith in isnady has an isnady ID, a short name such as MUS.1196.2 that never changes. It is the book's code and the number the literature already cites the hadith by, so it reads like a scholar's reference, yet it is the same in every language, in the phone app, the desktop apps, on this site and in the data. Think of it as a DOI for a hadith.",
+   "tr": "isnady'deki her hadisin bir isnady ID'si vardır: MUS.1196.2 gibi, hiç değişmeyen kısa bir ad. Kitabın kodu ile hadisin literatürde zaten atıf yapılan numarasından oluşur; bu yüzden bir âlimin künyesi gibi okunur, ama her dilde, telefonda, masaüstünde, bu sitede ve veride aynıdır. Bir hadisin DOI'si gibi düşünün.",
+   "ar": "لكل حديث في isnady مُعرِّف isnady: اسم قصير مثل MUS.1196.2 لا يتغيّر أبدًا. يتكوّن من رمز الكتاب والرقم الذي يُعزى به الحديث في المصادر أصلًا، فيُقرأ كإحالة العلماء، لكنه واحد في كل لغة، وفي تطبيق الجوال وتطبيقات سطح المكتب وهذا الموقع والبيانات. هو للحديث كالمعرِّف الرقمي DOI للبحث."
+  },
+  "s": {
+   "glance": {
+    "h": {
+     "en": "At a glance",
+     "tr": "Bir bakışta",
+     "ar": "نظرة سريعة"
+    },
+    "p": [
+     {
+      "en": "Each ID points to one hadith and has its own address: isnady.net/h/ and the ID. A few examples:",
+      "tr": "Her ID tek bir hadise işaret eder ve kendi adresi vardır: isnady.net/h/ ve ID. Birkaç örnek:",
+      "ar": "كل مُعرِّف يدلّ على حديث واحد وله عنوانه: isnady.net/h/ ثم المُعرِّف. أمثلة:"
+     }
+    ],
+    "cols": {
+     "en": [
+      "isnady ID",
+      "The hadith",
+      "Address"
+     ],
+     "tr": [
+      "isnady ID",
+      "Hadis",
+      "Adresi"
+     ],
+     "ar": [
+      "المُعرِّف",
+      "الحديث",
+      "العنوان"
+     ]
+    },
+    "rows": [
+     [
+      "BUK.1",
+      {
+       "en": "Sahih al-Bukhari 1",
+       "tr": "Sahîh-i Buhârî 1",
+       "ar": "صحيح البخاري 1"
+      }
+     ],
+     [
+      "MUS.1196.2",
+      {
+       "en": "Sahih Muslim 1196, its second narration (Fu'ad 'Abd al-Baqi's 1196.02)",
+       "tr": "Sahîh-i Müslim 1196, ikinci rivayeti (Fuâd Abdülbâkî'nin 1196.02'si)",
+       "ar": "صحيح مسلم 1196، الرواية الثانية (1196.02 عند محمد فؤاد عبد الباقي)"
+      }
+     ],
+     [
+      "MUS.M.5",
+      {
+       "en": "Sahih Muslim, the fifth report of its introduction (al-Muqaddima)",
+       "tr": "Sahîh-i Müslim, Mukaddime'nin beşinci rivayeti",
+       "ar": "صحيح مسلم، الرواية الخامسة من المقدمة"
+      }
+     ],
+     [
+      "TBK.10.10000",
+      {
+       "en": "al-Tabarani, al-Mu'jam al-Kabir, volume 10, number 10000",
+       "tr": "Taberânî, el-Mu'cemü'l-Kebîr, 10. cilt, 10000 numara",
+       "ar": "الطبراني، المعجم الكبير، الجزء 10، رقم 10000"
+      }
+     ],
+     [
+      "KAF.1.1",
+      {
+       "en": "al-Kafi of al-Kulayni, volume 1, number 1",
+       "tr": "Küleynî, el-Kâfî, 1. cilt, 1 numara",
+       "ar": "الكافي للكليني، الجزء 1، رقم 1"
+      }
+     ]
+    ]
+   },
+   "read": {
+    "h": {
+     "en": "How to read an ID",
+     "tr": "Bir ID nasıl okunur",
+     "ar": "كيف يُقرأ المُعرِّف"
+    },
+    "p": [
+     {
+      "en": "An ID is made of parts joined by dots. Only Latin capitals, digits and dots are used, and case does not matter: mus 1196.2, MUS 1196.2 and MUS.1196.2 are the same ID.",
+      "tr": "ID noktayla birleşen parçalardan oluşur. Yalnız Latin büyük harf, rakam ve nokta kullanılır; büyük/küçük harf fark etmez: mus 1196.2, MUS 1196.2 ve MUS.1196.2 aynı ID'dir.",
+      "ar": "يتكوّن المُعرِّف من أجزاء تفصل بينها نقاط. لا تُستعمل إلا الحروف اللاتينية الكبيرة والأرقام والنقاط، ولا فرق بين الكبيرة والصغيرة: mus 1196.2 و MUS 1196.2 و MUS.1196.2 مُعرِّف واحد."
+     }
+    ],
+    "cols": {
+     "en": [
+      "Part",
+      "What it means",
+      "Example"
+     ],
+     "tr": [
+      "Parça",
+      "Anlamı",
+      "Örnek"
+     ],
+     "ar": [
+      "الجزء",
+      "معناه",
+      "مثال"
+     ]
+    },
+    "rows": [
+     [
+      {
+       "en": "The code",
+       "tr": "Kod",
+       "ar": "الرمز"
+      },
+      {
+       "en": "The book: 2 to 5 Latin letters and digits, given to one book once and never to another.",
+       "tr": "Kitap: 2–5 Latin harf ve rakam; bir kitaba bir kez verilir, başka kitaba asla.",
+       "ar": "الكتاب: من حرفين إلى خمسة أحرف وأرقام لاتينية، يُعطى لكتاب واحد مرة ولا يُعطى لغيره."
+      },
+      "MUS"
+     ],
+     [
+      {
+       "en": "The number",
+       "tr": "Numara",
+       "ar": "الرقم"
+      },
+      {
+       "en": "The hadith's number in the edition the literature cites that book by.",
+       "tr": "Hadisin, literatürün o kitaba atıf yaptığı baskıdaki numarası.",
+       "ar": "رقم الحديث في الطبعة التي تُعزى إليها أحاديث ذلك الكتاب."
+      },
+      "MUS.1196"
+     ],
+     [
+      {
+       "en": "A second number",
+       "tr": "İkinci numara",
+       "ar": "رقم ثانٍ"
+      },
+      {
+       "en": "A narration under the same number: the edition's 1196.02 is .2.",
+       "tr": "Aynı numaranın altındaki rivayet: baskıdaki 1196.02, .2 olur.",
+       "ar": "رواية تحت الرقم نفسه: 1196.02 في الطبعة يصير ‎.2‎."
+      },
+      "MUS.1196.2"
+     ],
+     [
+      {
+       "en": "Volume and number",
+       "tr": "Cilt ve numara",
+       "ar": "الجزء والرقم"
+      },
+      {
+       "en": "For books cited by volume and number.",
+       "tr": "Cilt ve numarayla atıf yapılan kitaplarda.",
+       "ar": "في الكتب التي يُعزى إليها بالجزء والرقم."
+      },
+      "TBK.10.10000"
+     ],
+     [
+      "M",
+      {
+       "en": "The introduction (al-Muqaddima) of Sahih Muslim, which the edition does not number with the book.",
+       "tr": "Sahîh-i Müslim'in Mukaddimesi; baskı onu kitapla birlikte numaralamaz.",
+       "ar": "مقدمة صحيح مسلم، التي لا ترقّمها الطبعة مع الكتاب."
+      },
+      "MUS.M.5"
+     ],
+     [
+      "D",
+      {
+       "en": "The number in the cited edition is not known yet: D and the number in isnady-data. It says so openly instead of guessing.",
+       "tr": "Atıf yapılan baskıdaki numara henüz bilinmiyor: D ve isnady-data'daki numara. Tahmin yürütmek yerine bunu açıkça söyler.",
+       "ar": "رقم الطبعة المعتمدة غير معروف بعد: الحرف D ثم الرقم في isnady-data. يقول ذلك صراحة بدل التخمين."
+      },
+      "MUS.D128"
+     ]
+    ]
+   },
+   "maps": {
+    "h": {
+     "en": "What it corresponds to",
+     "tr": "Neye karşılık gelir",
+     "ar": "ماذا يقابل"
+    },
+    "p": [
+     {
+      "en": "An ID is the reference scholars already write, in one fixed form. Where the literature writes the book's name and a number, the ID writes the book's code and the same number. The numbers of the other editions stay with the hadith (the apps show them beside it); the ID replaces none of them and invents no new numbering.",
+      "tr": "ID, âlimlerin zaten yazdığı künyenin tek ve sabit bir biçimidir. Literatür kitabın adını ve bir numarayı yazar; ID kitabın kodunu ve aynı numarayı yazar. Öteki baskıların numaraları hadisle birlikte durur (uygulamalar yanında gösterir); ID hiçbirinin yerine geçmez, yeni bir numaralama uydurmaz.",
+      "ar": "المُعرِّف هو الإحالة التي يكتبها العلماء أصلًا، في صورة واحدة ثابتة. حيث تكتب المصادر اسم الكتاب ورقمًا، يكتب المُعرِّف رمز الكتاب والرقم نفسه. وتبقى أرقام الطبعات الأخرى مع الحديث (تعرضها التطبيقات بجانبه)؛ فلا يحلّ المُعرِّف محلّ أيٍّ منها ولا يخترع ترقيمًا جديدًا."
+     }
+    ],
+    "cols": {
+     "en": [
+      "The reference as written",
+      "isnady ID"
+     ],
+     "tr": [
+      "Literatürdeki künye",
+      "isnady ID"
+     ],
+     "ar": [
+      "الإحالة كما تُكتب",
+      "مُعرِّف isnady"
+     ]
+    },
+    "rows": [
+     [
+      {
+       "en": "al-Bukhari, no. 1",
+       "tr": "Buhârî, nr. 1",
+       "ar": "البخاري، رقم 1"
+      },
+      "BUK.1"
+     ],
+     [
+      {
+       "en": "Muslim, no. 1196 (Fu'ad 'Abd al-Baqi), second narration",
+       "tr": "Müslim, nr. 1196 (Fuâd Abdülbâkî), ikinci rivayet",
+       "ar": "مسلم، رقم 1196 (محمد فؤاد عبد الباقي)، الرواية الثانية"
+      },
+      "MUS.1196.2"
+     ],
+     [
+      {
+       "en": "Abu Dawud, no. 1",
+       "tr": "Ebû Dâvûd, nr. 1",
+       "ar": "أبو داود، رقم 1"
+      },
+      "ABD.1"
+     ],
+     [
+      {
+       "en": "al-Tirmidhi, no. 1",
+       "tr": "Tirmizî, nr. 1",
+       "ar": "الترمذي، رقم 1"
+      },
+      "TIR.1"
+     ],
+     [
+      {
+       "en": "Ibn Majah, no. 1",
+       "tr": "İbn Mâce, nr. 1",
+       "ar": "ابن ماجه، رقم 1"
+      },
+      "IBM.1"
+     ],
+     [
+      {
+       "en": "al-Tabarani, al-Mu'jam al-Kabir, 10/10000",
+       "tr": "Taberânî, el-Mu'cemü'l-Kebîr, 10/10000",
+       "ar": "الطبراني، المعجم الكبير، 10/10000"
+      },
+      "TBK.10.10000"
+     ],
+     [
+      {
+       "en": "al-Kulayni, al-Kafi, 1/1",
+       "tr": "Küleynî, el-Kâfî, 1/1",
+       "ar": "الكليني، الكافي، 1/1"
+      },
+      "KAF.1.1"
+     ]
+    ],
+    "after": [
+     {
+      "en": "Which edition each book follows is in the table of codes below. For a few books (Musnad Ahmad and Sunan al-Darimi among them) the number is still the one of isnady-data's source, not the best-known printed edition; the table says so for each of them.",
+      "tr": "Her kitabın hangi baskıyı izlediği aşağıdaki kod tablosundadır. Birkaç kitapta (Müsned ve Dârimî bunlardan) numara henüz isnady-data'nın kaynağındakidir, en bilinen basılı baskınınki değildir; tablo bunu her biri için söyler.",
+      "ar": "الطبعة التي يتبعها كل كتاب مذكورة في جدول الرموز أدناه. وفي كتب قليلة (منها مسند أحمد وسنن الدارمي) ما زال الرقم رقم مصدر isnady-data لا الطبعة المطبوعة الأشهر؛ والجدول يذكر ذلك لكل منها."
+     }
+    ]
+   },
+   "why": {
+    "h": {
+     "en": "Why we use it",
+     "tr": "Neden kullanıyoruz",
+     "ar": "لماذا نستعمله"
+    },
+    "p": [
+     {
+      "en": "A hadith needs a name that a reader can cite, a link can carry and a program can look up, and that stays the same for years. We weighed the ways it could be done:",
+      "tr": "Bir hadisin, okuyucunun atıf yapabileceği, bir bağlantının taşıyabileceği, bir programın arayıp bulabileceği ve yıllarca aynı kalan bir ada ihtiyacı var. Bunun yollarını tarttık:",
+      "ar": "يحتاج الحديث إلى اسم يعزو إليه القارئ، ويحمله الرابط، ويبحث عنه البرنامج، ويبقى كما هو سنين. فوازنّا بين الطرق الممكنة:"
+     }
+    ],
+    "cols": {
+     "en": [
+      "The way",
+      "What would happen"
+     ],
+     "tr": [
+      "Yol",
+      "Ne olurdu"
+     ],
+     "ar": [
+      "الطريقة",
+      "ما الذي يحدث"
+     ]
+    },
+    "rows": [
+     [
+      {
+       "en": "One running number over all books (1, 2, 3 … 241,222)",
+       "tr": "Bütün kitaplara tek sıra numarası (1, 2, 3 … 241.222)",
+       "ar": "رقم متسلسل واحد عبر الكتب كلها (1، 2، 3 … 241,222)"
+      },
+      {
+       "en": "A book added in between shifts every number after it; every saved reference and link breaks.",
+       "tr": "Araya bir kitap girince sonraki bütün numaralar kayar; kaydedilmiş her künye ve bağlantı bozulur.",
+       "ar": "إضافة كتاب في الوسط تُزيح كل الأرقام بعده، فتنكسر كل إحالة ورابط محفوظ."
+      }
+     ],
+     [
+      {
+       "en": "A new numbering of our own",
+       "tr": "Kendimize ait yeni bir numaralama",
+       "ar": "ترقيم جديد خاص بنا"
+      },
+      {
+       "en": "It cuts the tie with the literature: no scholar cites a hadith as isnady 52311, and the reader could not find it in a printed book.",
+       "tr": "Literatürle bağı koparır: hiçbir âlim bir hadise isnady 52311 diye atıf yapmaz, okuyucu onu basılı kitapta bulamaz.",
+       "ar": "يقطع الصلة بالمصادر: لا يعزو عالم إلى حديث بقوله isnady 52311، ولا يجده القارئ في الكتاب المطبوع."
+      }
+     ],
+     [
+      {
+       "en": "The book's name and number, as text",
+       "tr": "Kitabın adı ve numarası, yazı olarak",
+       "ar": "اسم الكتاب ورقمه نصًّا"
+      },
+      {
+       "en": "The name is spelled differently in every language (Buhârî, al-Bukhari, البخاري), so one hadith would have many names; no single form for an address, a search or the data.",
+       "tr": "Ad her dilde başka yazılır (Buhârî, al-Bukhari, البخاري); bir hadisin birçok adı olur, adres, arama ve veri için tek bir biçim kalmaz.",
+       "ar": "يُكتب الاسم في كل لغة بصورة (Buhârî، al-Bukhari، البخاري)، فيصير للحديث الواحد أسماء كثيرة، ولا صورة واحدة للعنوان والبحث والبيانات."
+      }
+     ],
+     [
+      {
+       "en": "The database's own row number",
+       "tr": "Veritabanının kendi satır numarası",
+       "ar": "رقم الصف في قاعدة البيانات"
+      },
+      {
+       "en": "It can change with every publication of the data and differs between devices.",
+       "tr": "Verinin her yayınında değişebilir, cihazdan cihaza farklıdır.",
+       "ar": "قد يتغيّر مع كل نشر للبيانات ويختلف بين الأجهزة."
+      }
+     ],
+     [
+      {
+       "en": "isnady ID: the book's code and the literature's number",
+       "tr": "isnady ID: kitabın kodu ve literatürdeki numara",
+       "ar": "مُعرِّف isnady: رمز الكتاب ورقم المصادر"
+      },
+      {
+       "en": "Reads as the known reference, is short, is the same in every language, and never moves when books are added.",
+       "tr": "Bilinen künye gibi okunur, kısadır, her dilde aynıdır ve kitap eklendikçe hiç kaymaz.",
+       "ar": "يُقرأ كالإحالة المعروفة، وهو قصير، وواحد في كل لغة، ولا يتحرك أبدًا عند إضافة الكتب."
+      }
+     ]
+    ]
+   },
+   "rules": {
+    "h": {
+     "en": "The rules that keep it from breaking",
+     "tr": "Bozulmaması için kurallar",
+     "ar": "القواعد التي تحفظه من الانكسار"
+    },
+    "list": [
+     {
+      "en": "A code is given to one book once and never to another, even if that book is removed.",
+      "tr": "Bir kod bir kitaba bir kez verilir, o kitap kaldırılsa bile başka kitaba verilmez.",
+      "ar": "يُعطى الرمز لكتاب واحد مرة، ولا يُعطى لغيره ولو حُذف ذلك الكتاب."
+     },
+     {
+      "en": "A hadith keeps the ID it was first given.",
+      "tr": "Hadis ilk aldığı ID'yi korur.",
+      "ar": "يحتفظ الحديث بالمُعرِّف الذي أُعطيه أولًا."
+     },
+     {
+      "en": "An ID whose hadith is gone is retired: it is kept in the list and never given to another hadith. If the same hadith comes back, it gets the same ID again.",
+      "tr": "Hadisi kalmayan ID emekliye ayrılır: listede tutulur, başka hadise asla verilmez. Aynı hadis geri gelirse aynı ID'yi yeniden alır.",
+      "ar": "المُعرِّف الذي ذهب حديثه يُحال إلى التقاعد: يبقى في القائمة ولا يُعطى لحديث آخر، فإن عاد الحديث نفسه أخذ المُعرِّف نفسه."
+     },
+     {
+      "en": "A book added later starts in a code of its own; no other ID moves.",
+      "tr": "Sonradan eklenen kitap kendi koduyla başlar; başka hiçbir ID kaymaz.",
+      "ar": "الكتاب المضاف لاحقًا يبدأ برمز خاص به، ولا يتحرك أي مُعرِّف آخر."
+     },
+     {
+      "en": "When the cited edition's number of a D ID is found, it is added beside it, and the D ID stays valid.",
+      "tr": "Bir D ID'sinin atıf yapılan baskıdaki numarası bulununca yanına eklenir, D ID'si de geçerli kalır.",
+      "ar": "إذا وُجد رقم الطبعة المعتمدة لمُعرِّف D أُضيف بجانبه، وبقي مُعرِّف D صالحًا."
+     },
+     {
+      "en": "The IDs are given when the data is published (tools/isnady_ids.py and publish_database.py), checked, and kept in isnady-data's ids folder, which only grows.",
+      "tr": "ID'ler veri yayımlanırken verilir (tools/isnady_ids.py ve publish_database.py), denetlenir ve yalnız büyüyen isnady-data ids klasöründe saklanır.",
+      "ar": "تُعطى المُعرِّفات عند نشر البيانات (tools/isnady_ids.py و publish_database.py) وتُفحص وتُحفظ في مجلد ids في isnady-data الذي لا يزداد إلا نموًّا."
+     }
+    ]
+   },
+   "where": {
+    "h": {
+     "en": "Where you see it and how to use it",
+     "tr": "Nerede görürsünüz, nasıl kullanırsınız",
+     "ar": "أين تراه وكيف تستعمله"
+    },
+    "cols": {
+     "en": [
+      "Where",
+      "What you can do"
+     ],
+     "tr": [
+      "Nerede",
+      "Ne yapabilirsiniz"
+     ],
+     "ar": [
+      "أين",
+      "ماذا تفعل"
+     ]
+    },
+    "rows": [
+     [
+      {
+       "en": "isnady desktop (Python) and isnady-rs",
+       "tr": "isnady masaüstü (Python) ve isnady-rs",
+       "ar": "isnady لسطح المكتب (Python) و isnady-rs"
+      },
+      {
+       "en": "Each hadith card shows its ID beside the book's name; a click opens it on isnady.net. Type an ID into the search box to open that hadith. Copying a hadith's reference copies its ID, and Copy also offers the ID and its address alone.",
+       "tr": "Her hadis kartında ID kitap adının yanında; tıklayınca isnady.net'te açılır. Arama kutusuna ID yazınca o hadis açılır. Hadisin künyesini kopyalayınca ID de gelir; Kopyala menüsünde ID ve adresi ayrıca var.",
+       "ar": "تُظهر كل بطاقة حديث مُعرِّفه بجانب اسم الكتاب، وبالنقر يُفتح في isnady.net. اكتب المُعرِّف في البحث ليُفتح الحديث. ونسخ إحالة الحديث ينسخ مُعرِّفه، وفي قائمة النسخ المُعرِّف وعنوانه وحدهما."
+      }
+     ],
+     [
+      {
+       "en": "isnady on the phone",
+       "tr": "Telefonda isnady",
+       "ar": "isnady على الجوال"
+      },
+      {
+       "en": "The ID is under the book's name on a hadith's page. Tap it to copy the ID or its address, open it on isnady.net, or read this page. Search finds an ID too.",
+       "tr": "ID hadis sayfasında kitap adının altındadır. Dokunun: ID'yi ya da adresini kopyalayın, isnady.net'te açın ya da bu sayfayı okuyun. Arama ID'yi de bulur.",
+       "ar": "المُعرِّف تحت اسم الكتاب في صفحة الحديث. المسه لنسخ المُعرِّف أو عنوانه، أو فتحه في isnady.net، أو قراءة هذه الصفحة. والبحث يجد المُعرِّف أيضًا."
+      }
+     ],
+     [
+      "isnady.net",
+      {
+       "en": "isnady.net/h/MUS.1196.2 opens the hadith's page; every hadith page shows its ID under the title.",
+       "tr": "isnady.net/h/MUS.1196.2 hadisin sayfasını açar; her hadis sayfası başlığın altında ID'sini gösterir.",
+       "ar": "isnady.net/h/MUS.1196.2 يفتح صفحة الحديث، وكل صفحة حديث تُظهر مُعرِّفه تحت العنوان."
+      }
+     ],
+     [
+      {
+       "en": "Command line",
+       "tr": "Komut satırı",
+       "ar": "سطر الأوامر"
+      },
+      {
+       "en": "iy search MUS.1196.2 prints that hadith.",
+       "tr": "iy search MUS.1196.2 o hadisi yazar.",
+       "ar": "iy search MUS.1196.2 يطبع ذلك الحديث."
+      }
+     ],
+     [
+      {
+       "en": "Data (isnady-data)",
+       "tr": "Veri (isnady-data)",
+       "ar": "البيانات (isnady-data)"
+      },
+      {
+       "en": "The ids folder: books.json (each code, its book and the edition it follows) and one file per code (each ID and the hadith's number). In the ready database and every book pack an ID is a reference of the scheme isnady (hadith_refs); pack-ids.zip brings the IDs to apps whose books came before them.",
+       "tr": "ids klasörü: books.json (her kod, kitabı ve izlediği baskı) ve her kod için bir dosya (her ID ve hadisin numarası). Hazır veritabanında ve her kitap paketinde ID, isnady şemalı bir atıftır (hadith_refs); pack-ids.zip, kitapları ID'lerden önce gelmiş uygulamalara ID'leri getirir.",
+       "ar": "مجلد ids: ملف books.json (كل رمز وكتابه والطبعة التي يتبعها) وملف لكل رمز (كل مُعرِّف ورقم حديثه). وفي قاعدة البيانات الجاهزة وكل حزمة كتاب يكون المُعرِّف إحالة من نوع isnady ‏(hadith_refs)، و pack-ids.zip يوصل المُعرِّفات إلى التطبيقات التي سبقتها كتبها."
+      }
+     ]
+    ]
+   },
+   "count": {
+    "h": {
+     "en": "How many",
+     "tr": "Kaç tane",
+     "ar": "كم عددها"
+    },
+    "p": [
+     {
+      "en": "Every number in the library has an ID. The apps count a hadith by its Arabic text, so their count is the first row.",
+      "tr": "Kütüphanedeki her numaranın bir ID'si var. Uygulamalar hadisi Arapça metninden sayar; gösterdikleri sayı ilk satırdır.",
+      "ar": "لكل رقم في المكتبة مُعرِّف. والتطبيقات تعدّ الحديث بنصّه العربي، فعددها هو السطر الأول."
+     }
+    ],
+    "cols": {
+     "en": [
+      "",
+      "Hadith"
+     ],
+     "tr": [
+      "",
+      "Hadis"
+     ],
+     "ar": [
+      "",
+      "الأحاديث"
+     ]
+    },
+    "arabic": {
+     "en": "With their Arabic text",
+     "tr": "Arapça metni olan",
+     "ar": "بنصّها العربي"
+    },
+    "trans": {
+     "en": "A translation only, the Arabic not in the source yet",
+     "tr": "Yalnız meali olan, Arapça metni kaynakta henüz yok",
+     "ar": "ترجمة فقط، والنص العربي ليس في المصدر بعد"
+    },
+    "none": {
+     "en": "A number in the book without a text yet",
+     "tr": "Kitapta numarası olup henüz metni olmayan",
+     "ar": "رقم في الكتاب بلا نصّ بعد"
+    },
+    "total": {
+     "en": "Numbered, each with an ID",
+     "tr": "Numaralı, her birinin ID'si var",
+     "ar": "مرقّمة، لكلٍّ منها مُعرِّف"
+    },
+    "bybook": {
+     "en": "A translation only, by book:",
+     "tr": "Yalnız meali olanlar, kitap kitap:",
+     "ar": "الترجمة فقط، بحسب الكتاب:"
+    }
+   },
+   "codes": {
+    "h": {
+     "en": "The codes of the books and the numbering each follows",
+     "tr": "Kitapların kodları ve izledikleri numaralama",
+     "ar": "رموز الكتب والترقيم الذي يتبعه كلٌّ منها"
+    },
+    "cols": {
+     "en": [
+      "Code",
+      "Book",
+      "Numbering it follows",
+      "Example",
+      "IDs"
+     ],
+     "tr": [
+      "Kod",
+      "Kitap",
+      "İzlediği numaralama",
+      "Örnek",
+      "ID sayısı"
+     ],
+     "ar": [
+      "الرمز",
+      "الكتاب",
+      "الترقيم المتبع",
+      "مثال",
+      "عدد المُعرِّفات"
+     ]
+    },
+    "sunni": {
+     "en": "Sunni",
+     "tr": "Sünnî",
+     "ar": "السنة"
+    },
+    "shia": {
+     "en": "Shia",
+     "tr": "Şiî",
+     "ar": "الشيعة"
+    }
+   }
+  },
+  "sources": {
+   "en": "isnady-data, the ids folder (github.com/bayramkotan/isnady-data/tree/main/ids) and its README; the editions named in the table.",
+   "tr": "isnady-data, ids klasörü (github.com/bayramkotan/isnady-data/tree/main/ids) ve README'si; tabloda adı geçen baskılar.",
+   "ar": "isnady-data، مجلد ids ‏(github.com/bayramkotan/isnady-data/tree/main/ids) وملف README فيه؛ والطبعات المذكورة في الجدول."
+  },
+  "label_sources": {
+   "en": "Sources",
+   "tr": "Kaynaklar",
+   "ar": "المصادر"
+  },
+  "topics": {
+   "en": "Topics",
+   "tr": "Konular",
+   "ar": "الموضوعات"
+  }
+ },
+ "codes": {
+  "BUK": {
+   "key": "bukhari",
+   "title": "Sahih al-Bukhari",
+   "title_ar": "صحيح البخاري",
+   "tradition": "sunni",
+   "edition": {
+    "en": "Fath al–Bari numbering (Fu'ad 'Abd al–Baqi), 1–7563",
+    "tr": "Fethu'l-Bârî numaralaması (Fuâd Abdülbâkî), 1–7563",
+    "ar": "ترقيم فتح الباري (محمد فؤاد عبد الباقي)، 1–7563"
+   }
+  },
+  "MUS": {
+   "key": "muslim",
+   "title": "Sahih Muslim",
+   "title_ar": "صحيح مسلم",
+   "tradition": "sunni",
+   "edition": {
+    "en": "Fu'ad 'Abd al–Baqi, 1–3033 with its narrations; al–Muqaddima as M",
+    "tr": "Fuâd Abdülbâkî, 1–3033 ve rivayetleri; Mukaddime M ile",
+    "ar": "محمد فؤاد عبد الباقي، 1–3033 مع رواياته؛ والمقدمة بالحرف M"
+   }
+  },
+  "ABD": {
+   "key": "abudawud",
+   "title": "Sunan Abi Dawud",
+   "title_ar": "سنن أبي داود",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the common numbering, 1–5274 (as sunnah.com)",
+    "tr": "yaygın numaralama, 1–5274 (sunnah.com'daki gibi)",
+    "ar": "الترقيم الشائع، 1–5274 (كما في sunnah.com)"
+   }
+  },
+  "TIR": {
+   "key": "tirmidhi",
+   "title": "Jami' al-Tirmidhi",
+   "title_ar": "جامع الترمذي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "Ahmad Shakir's numbering, 1–3956 (as sunnah.com)",
+    "tr": "Ahmed Şâkir numaralaması, 1–3956 (sunnah.com'daki gibi)",
+    "ar": "ترقيم أحمد شاكر، 1–3956 (كما في sunnah.com)"
+   }
+  },
+  "NAS": {
+   "key": "nasai",
+   "title": "Sunan al-Nasa'i",
+   "title_ar": "سنن النسائي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "al–Mujtaba, 1–5758 (as sunnah.com; some printings differ by a few)",
+    "tr": "el-Müctebâ, 1–5758 (sunnah.com'daki gibi; bazı baskılarda birkaç numara fark eder)",
+    "ar": "المجتبى، 1–5758 (كما في sunnah.com؛ وتختلف بعض الطبعات بأرقام قليلة)"
+   }
+  },
+  "IBM": {
+   "key": "ibnmajah",
+   "title": "Sunan Ibn Majah",
+   "title_ar": "سنن ابن ماجه",
+   "tradition": "sunni",
+   "edition": {
+    "en": "Fu'ad 'Abd al–Baqi, 1–4341",
+    "tr": "Fuâd Abdülbâkî, 1–4341",
+    "ar": "محمد فؤاد عبد الباقي، 1–4341"
+   }
+  },
+  "MAL": {
+   "key": "malik",
+   "title": "Muwatta Malik",
+   "title_ar": "موطأ مالك",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (Yahya's recension)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (Yahyâ b. Yahyâ rivayeti)",
+    "ar": "ترقيم مصدر isnady-data (رواية يحيى بن يحيى)"
+   }
+  },
+  "NW40": {
+   "key": "nawawi",
+   "title": "Forty Hadith of al-Nawawi",
+   "title_ar": "الأربعون النووية",
+   "tradition": "sunni",
+   "edition": {
+    "en": "al–Nawawi's own, 1–42",
+    "tr": "Nevevî'nin kendi numaraları, 1–42",
+    "ar": "ترقيم النووي نفسه، 1–42"
+   }
+  },
+  "QD40": {
+   "key": "qudsi",
+   "title": "Forty Hadith Qudsi",
+   "title_ar": "الأربعون القدسية",
+   "tradition": "sunni",
+   "edition": {
+    "en": "1–40",
+    "tr": "1–40",
+    "ar": "1–40"
+   }
+  },
+  "DH40": {
+   "key": "dehlawi",
+   "title": "Forty Hadith of Shah Waliullah Dehlawi",
+   "title_ar": "أربعون الدهلوي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "1–40",
+    "tr": "1–40",
+    "ar": "1–40"
+   }
+  },
+  "AHM": {
+   "key": "ahmad",
+   "title": "Musnad Ahmad ibn Hanbal",
+   "title_ar": "مسند أحمد بن حنبل",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady–data's source (1–26363), not al–Risala's",
+    "tr": "isnady-data'nın kaynağındaki numaralama (1–26363); Risâle baskısınınki değil",
+    "ar": "ترقيم مصدر isnady-data (1–26363)، لا ترقيم طبعة الرسالة"
+   }
+  },
+  "DAR": {
+   "key": "darimi",
+   "title": "Sunan al-Darimi",
+   "title_ar": "سنن الدارمي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady–data's source (1–3367), not Dar al–Mughni's",
+    "tr": "isnady-data'nın kaynağındaki numaralama (1–3367); Dâru'l-Muğnî baskısınınki değil",
+    "ar": "ترقيم مصدر isnady-data (1–3367)، لا ترقيم طبعة دار المغني"
+   }
+  },
+  "RIY": {
+   "key": "riyad",
+   "title": "Riyad al-Salihin",
+   "title_ar": "رياض الصالحين",
+   "tradition": "sunni",
+   "edition": {
+    "en": "1–1896",
+    "tr": "1–1896",
+    "ar": "1–1896"
+   }
+  },
+  "SHM": {
+   "key": "shamail",
+   "title": "al-Shama'il al-Muhammadiyya",
+   "title_ar": "الشمائل المحمدية",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "BUL": {
+   "key": "bulugh",
+   "title": "Bulugh al-Maram",
+   "title_ar": "بلوغ المرام",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "ADB": {
+   "key": "adab",
+   "title": "al-Adab al-Mufrad",
+   "title_ar": "الأدب المفرد",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "MSK": {
+   "key": "mishkat",
+   "title": "Mishkat al-Masabih",
+   "title_ar": "مشكاة المصابيح",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "HAK": {
+   "key": "mustadrak",
+   "title": "al-Mustadrak 'ala al-Sahihayn",
+   "title_ar": "المستدرك على الصحيحين",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "BAY": {
+   "key": "sunan-kubra",
+   "title": "al-Sunan al-Kubra — al-Bayhaqi",
+   "title_ar": "السنن الكبرى",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "IAS": {
+   "key": "musannaf-ibn-abi-shayba",
+   "title": "al-Musannaf — Ibn Abi Shayba",
+   "title_ar": "المصنف",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "ARZ": {
+   "key": "musannaf-abd-al-razzaq",
+   "title": "al-Musannaf — 'Abd al-Razzaq",
+   "title_ar": "المصنف",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady–data's source (1–21033)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (1–21033)",
+    "ar": "ترقيم مصدر isnady-data (1–21033)"
+   }
+  },
+  "KHZ": {
+   "key": "ibn-khuzayma",
+   "title": "Sahih Ibn Khuzayma",
+   "title_ar": "صحيح ابن خزيمة",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady–data's source (1–3079)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (1–3079)",
+    "ar": "ترقيم مصدر isnady-data (1–3079)"
+   }
+  },
+  "TBK": {
+   "key": "tabarani-kabir",
+   "title": "al-Mu'jam al-Kabir — al-Tabarani",
+   "title_ar": "المعجم الكبير",
+   "tradition": "sunni",
+   "edition": {
+    "en": "volume and number",
+    "tr": "cilt ve numara",
+    "ar": "الجزء والرقم"
+   }
+  },
+  "KAF": {
+   "key": "kafi",
+   "title": "al-Kafi — al-Kulayni",
+   "title_ar": "الكافي",
+   "tradition": "shia",
+   "edition": {
+    "en": "volume and number",
+    "tr": "cilt ve numara",
+    "ar": "الجزء والرقم"
+   }
+  },
+  "FQH": {
+   "key": "faqih",
+   "title": "Man La Yahduruhu al-Faqih — al-Saduq",
+   "title_ar": "من لا يحضره الفقيه",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "THZ": {
+   "key": "tahdhib",
+   "title": "Tahdhib al-Ahkam — al-Tusi",
+   "title_ar": "تهذيب الأحكام",
+   "tradition": "shia",
+   "edition": {
+    "en": "volume and number",
+    "tr": "cilt ve numara",
+    "ar": "الجزء والرقم"
+   }
+  },
+  "IST": {
+   "key": "istibsar",
+   "title": "al-Istibsar — al-Tusi",
+   "title_ar": "الاستبصار",
+   "tradition": "shia",
+   "edition": {
+    "en": "volume and number",
+    "tr": "cilt ve numara",
+    "ar": "الجزء والرقم"
+   }
+  },
+  "KSH": {
+   "key": "kashshi",
+   "title": "Ikhtiyar Ma'rifat al-Rijal (its reports) — al-Kashshi",
+   "title_ar": "اختيار معرفة الرجال (أخباره)",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "UYN": {
+   "key": "uyun",
+   "title": "ʿUyun Akhbar al-Rida — al-Saduq",
+   "title_ar": "عيون أخبار الرضا",
+   "tradition": "shia",
+   "edition": {
+    "en": "volume and number",
+    "tr": "cilt ve numara",
+    "ar": "الجزء والرقم"
+   }
+  },
+  "AMS": {
+   "key": "amali-saduq",
+   "title": "al-Amali — al-Saduq",
+   "title_ar": "الأمالي (الصدوق)",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "KHS": {
+   "key": "khisal",
+   "title": "al-Khisal — al-Saduq",
+   "title_ar": "الخصال",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "TWH": {
+   "key": "tawhid",
+   "title": "al-Tawhid — al-Saduq",
+   "title_ar": "التوحيد",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "MAN": {
+   "key": "maani",
+   "title": "Ma'ani al-Akhbar — al-Saduq",
+   "title_ar": "معاني الأخبار",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "THW": {
+   "key": "thawab",
+   "title": "Thawab al-A'mal wa 'Iqab al-A'mal — al-Saduq",
+   "title_ar": "ثواب الأعمال وعقاب الأعمال",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "SFS": {
+   "key": "sifat-shia",
+   "title": "Sifat al-Shi'a — al-Saduq",
+   "title_ar": "صفات الشيعة",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "FDS": {
+   "key": "fadail-shia",
+   "title": "Fada'il al-Shi'a — al-Saduq",
+   "title_ar": "فضائل الشيعة",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "AMF": {
+   "key": "amali-mufid",
+   "title": "al-Amali — al-Mufid",
+   "title_ar": "الأمالي (المفيد)",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "KZY": {
+   "key": "kamil-ziyarat",
+   "title": "Kamil al-Ziyarat — Ibn Qulawayh",
+   "title_ar": "كامل الزيارات",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "GHN": {
+   "key": "ghayba-numani",
+   "title": "Kitab al-Ghayba — al-Nu'mani",
+   "title_ar": "كتاب الغيبة (النعماني)",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "GHT": {
+   "key": "ghayba-tusi",
+   "title": "Kitab al-Ghayba — al-Tusi",
+   "title_ar": "كتاب الغيبة (الطوسي)",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "MUM": {
+   "key": "mumin",
+   "title": "Kitab al-Mu'min — al-Ahwazi",
+   "title_ar": "كتاب المؤمن",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "ZHD": {
+   "key": "zuhd",
+   "title": "Kitab al-Zuhd — al-Ahwazi",
+   "title_ar": "كتاب الزهد",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  },
+  "MJM": {
+   "key": "mujam-mutabara",
+   "title": "Mu'jam al-Ahadith al-Mu'tabara — al-Muhsini",
+   "title_ar": "معجم الأحاديث المعتبرة",
+   "tradition": "shia",
+   "edition": {
+    "en": "the numbering of isnady-data's source",
+    "tr": "isnady-data'nın kaynağındaki numaralama",
+    "ar": "ترقيم مصدر isnady-data"
+   }
+  }
+ }
+}

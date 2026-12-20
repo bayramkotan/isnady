@@ -5,6 +5,32 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady.net 0.0.44: isnady IDs on the site (2026-12-20: "websitesinde bunu açıklamamız lazım … Bunu bu şekilde
+  yaptık çünkü şu bu… detay vereceğiz").** isnady.net/h/<ID> opens the hadith (any case, `MUS 1196.2` too); a hadith's
+  page shows its ID under the title with "What is this?", which leads to Learn's new topic, isnady.net/learn/isnady-id
+  (2026-12-20: "Isnady.net de detaylıca açıkla … bence en iyi öğrende onun için detaylı bir konu başlığı ve tablo ile
+  açıklamak"; isnady.net/ids leads there): at a glance, how to read an ID (code, number, narration, volume, `M`, `D`),
+  what it corresponds to (the reference as the literature writes it beside its ID), why we use it (a table of the
+  ways it could be done: one running number, a numbering of our own, the book's name as text, the database's row
+  number, the isnady ID), the rules that keep it from breaking, where it is seen and used (the apps, isnady.net, the
+  command line, isnady-data), how many there are (with their Arabic text, a translation only by book, a number
+  without a text yet, numbered) and every book's code with the numbering it follows — in English, Turkish and Arabic
+  (`app/learn_ids.json`). A Topics strip joins the two Learn articles. `pack-ids.zip` (`tools/build_packs.py`: every hadith's ID by book and number, for the apps whose books came
+  before the IDs) is copied by `tools/mirror_isnady_net.sh`. DESKTOP_VERSION 0.8.41.
+- **isnady IDs: one name for every hadith that never changes (2026-12-20: "kitaplara isnady ID vermemiz lazım. Yani
+  DOI gibi bir şey" — "lütfen literatürü bozmayalım. Yani sakın yeni bir yol getirme" — "Bu isnady ID çok evrensel bir
+  şey olmalı. Sonradan bir kitap eklediğimizde diğerlerini bozmayacak").** `isnady.core.ids`: an ID is the book's code
+  and the hadith's number in the edition the literature cites it by — `MUS.1196.2` (Muslim, Fu'ad 'Abd al-Baqi 1196,
+  second narration), `BUK.1`, `TBK.10.10000`, `MUS.M.5` (Muslim's introduction) — so nothing new is numbered and the
+  other editions' numbers stay beside it. No running number over the books: a book added later starts in a code of
+  its own and no ID moves; a code is given once and never to another book; a hadith keeps its first ID, one whose
+  hadith is gone is retired and never given again; an unknown edition number gives `D` and isnady-data's number
+  (`MUS.D128`). `tools/isnady_ids.py <isnady-data>` keeps them in isnady-data's `ids/` (books.json, one file per code,
+  README.md) without touching the books' own files, so their fingerprints and the apps' update offers stay as they
+  are; `tools/publish_database.py` gives the new ones, stops when one would be lost, and puts every hadith's ID into
+  the ready database and so into every pack (`hadith_refs`, scheme `isnady`). 241,222 hadith of 43 books: 92 of
+  Muslim's introduction `M`, 254 `D` (253 entries of Muslim its source numbers neither by 'Abd al-Baqi nor in the
+  introduction, one of al-Tabarani with a stray mark).
 - **pack-counts.zip: Explore's counts ready for the phones (2026-12-20: "işlenmiş/hazır data yapacağız bu geciken
   her şeyi. Kullanıcı hiçbir şekilde takılmayacak").** tools/build_packs.py counts once, where isnady-data is
   published, what the phone counted over every Arabic text the first time a page opened (and again each time the app
@@ -86,6 +112,29 @@ is taken from its section here.
   team's messages, the translations and their status, the reserved names and the e-mail. The accounts live in
   isnady-db/accounts beside the site, never replaced by an update; deploy/mail_setup.sh and deploy/admin_account.sh
   set the e-mail (no-reply@isnady.net) and the admins once.
+
+## [0.8.41] — 2026-12-20
+
+- **isnady ID on every hadith (2026-12-20: "kitaplara isnady ID vermemiz lazım. Yani DOI gibi bir şey" — "Ama bütün
+  uygulamalarda olacak. Bunun dışında data klasörümüz ve isnady.net data ile uyumlu olacak").** Each hadith card shows
+  its isnady ID beside the book's name (`MUS.1196.2`: Muslim 1196 of Fu'ad 'Abd al-Baqi, its second narration); a
+  click opens it at isnady.net/h/<ID>, its tooltip says what it is. An ID typed into the search box (`mus 1196.2`, `MUS
+  1196.2` too) opens that hadith, in the window and with `iy search` (`core.search`, `core.ids.find`). Copying a
+  hadith's reference carries its ID; Copy has the ID and its address of their own. The IDs come with the books: a
+  book pack has them, a book read the raw way takes them from isnady-data's `ids/` (`isnady_book` importer), and the
+  books installed before them get them from `pack-ids.zip` once per date of isnady-data, at the start and after an
+  import (`core.packs.ids`). The four new words in all fourteen languages.
+- **The library's numbers of 2026-12-20: 240,739 hadith with their Arabic text (Sunni 190,554, Shia 50,185),** 241,222
+  numbered — 240,726 had stayed in `assets/library.json` since 2026-12-10 (al-Tusi's Tahdhib +5, Istibsar +8).
+  `tools/publish_database.py` now writes them beside the database (isnady-data's `library.json`, and `library` and
+  `numbered` in `database.json`), so the apps, the READMEs and isnady.net take them from one place.
+- **README (GitHub, PyPI, npm): "isnady ID — one name for every hadith"**, with its tables: what it is, how to read
+  one, what it corresponds to, why we use it (the ways it could be done, side by side), the rules that keep it from
+  breaking, where it is seen and used, and how many there are; a new screenshot (`isnady-id.png`: `mus 1196.2` typed
+  into the search box). Every README screenshot the tool makes made again from the database of 2026-12-20 with its IDs
+  (`tools/make_screenshots.py`), and the screenshots of isnady.net with them.
+- **Released together with isnady-rs 0.8.41**, the same in its window. isnady.net 0.0.44: isnady.net/h/<ID>, the ID
+  under a hadith's title, isnady.net/learn/isnady-id; DESKTOP_VERSION 0.8.41.
 
 ## [0.8.40] — 2026-12-20
 

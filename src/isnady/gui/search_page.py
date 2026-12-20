@@ -194,6 +194,21 @@ class ResultCard(QFrame):
         head.addWidget(Medallion(result.number), 0, Qt.AlignmentFlag.AlignVCenter)
         head.addSpacing(12)
         head.addWidget(title, 0, Qt.AlignmentFlag.AlignVCenter)
+        if result.isnady_id:
+            # its isnady ID (core.ids, 0.8.41, Bayram 2026-12-20: "kitaplara isnady ID vermemiz lazım. Yani DOI gibi
+            # bir şey"): the book's code and the number the literature cites it by; opens it at isnady.net/h/<ID>
+            from isnady.core import ids as core_ids
+
+            pin = _label(f"<a href='{core_ids.url(result.isnady_id)}' style='color:{t.lapis};text-decoration:none'>"
+                         f"{html.escape(result.isnady_id)}</a>", "CardNumber")
+            pin.setTextFormat(Qt.TextFormat.RichText)
+            pin.setOpenExternalLinks(True)
+            pin.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
+            pin.setToolTip(tr("isnady ID: this hadith's name that never changes — the book's code and the number the "
+                              "literature cites it by. Type it in the search box, or open it at isnady.net/h/…")
+                           + "\n" + tr("Click: open it at isnady.net"))
+            head.addSpacing(10)
+            head.addWidget(pin, 0, Qt.AlignmentFlag.AlignVCenter)
         if score is not None:
             meaning = _label(f"meaning {score:.2f}", "CardNumber")
             meaning.setToolTip(tr("How close this hadith is in meaning to the search, from 0 to 1: shared words and shared concepts "
@@ -444,6 +459,8 @@ class ResultCard(QFrame):
         r = self._result
         book = titles.book(r.collection_key, r.collection_name)
         reference = f"{book}, " + tr("hadith {number}", number=r.number)
+        if r.isnady_id:                   # the isnady ID with it (0.8.41): "Sahih Muslim, hadith 2852 (MUS.1196.2)"
+            reference += f" ({r.isnady_id})"
         texts = list(r.texts) + list(self._folded)
         arabic = [x for x in texts if x.direction == "rtl"]
         others = [x for x in texts if x.direction != "rtl"]
@@ -458,6 +475,11 @@ class ResultCard(QFrame):
         copies = [(tr("Reference ({reference})", reference=reference), lambda: cm.copy(reference))]
         copies += [(tr("Arabic text"), lambda x=x: cm.copy(x.text)) for x in arabic[:1]]
         copies += [(tr("Translation: {language}", language=tr(x.language)), lambda x=x: cm.copy(x.text)) for x in others]
+        if r.isnady_id:
+            from isnady.core import ids as core_ids
+
+            copies += [(tr("isnady ID ({id})", id=r.isnady_id), lambda: cm.copy(r.isnady_id)),
+                       (tr("Its address ({url})", url=core_ids.url(r.isnady_id)), lambda: cm.copy(core_ids.url(r.isnady_id)))]
         copies += [None, (tr("Everything: reference, texts and grades"), lambda: cm.copy(whole()))]
         related = [(f"{x['book_name']} {x['number']}" + ("" if x["kind"] == "same" else "  ~"),
                     (lambda hid=x["hadith_id"]: self._open_chain(int(hid))) if self._open_chain else None)

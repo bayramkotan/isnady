@@ -267,6 +267,7 @@ class SearchResult:
     number: str
     texts: list[TextHit]
     grades: list[tuple[str, str]]         # (grader, grade) exactly as in the source
+    isnady_id: str = ""                   # its isnady ID (core.ids: MUS.1196.2), when the database has one
 
 
 @dataclass
@@ -457,8 +458,15 @@ def _search_counted(conn: sqlite3.Connection, query: SearchQuery) -> SearchPage:
     started = time.perf_counter()
     if query.mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
-    terms = _terms(query)
     use_index = has_fts(conn)
+    # an isnady ID typed (MUS.1196.2, bk.1): that hadith itself (core.ids, 0.8.41)
+    from isnady.core import ids
+
+    hid = ids.find(conn, query.text)
+    if hid is not None:
+        found = [_load_result(conn, hid, [], query)] if query.offset == 0 else []
+        return SearchPage(query, [], 1, found, use_index, int((time.perf_counter() - started) * 1000))
+    terms = _terms(query)
     if not terms:
         return SearchPage(query, terms, 0, [], use_index, 0)
     typed = list(terms)
@@ -603,7 +611,9 @@ def _load_result_counted(conn: sqlite3.Connection, hadith_id: int, terms: list[s
 
     chosen = language.order()                      # Arabic first, then the languages in the order chosen
     texts.sort(key=lambda t: language.rank(t.language, chosen))
-    return SearchResult(hadith_id, head[1], head[2], head[0], texts, grades)
+    from isnady.core import ids
+
+    return SearchResult(hadith_id, head[1], head[2], head[0], texts, grades, ids.of(conn, hadith_id))
 
 
 # ----------------------------------------------------------------- filters

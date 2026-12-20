@@ -41,6 +41,14 @@ try {
         [$title, $body, $active] = page_legal(str_starts_with($parts[0], 'privacy') ? 'privacy' : 'terms');   // no database
     } elseif ($parts === ['learn']) {
         [$title, $body, $active] = page_learn();          // the figures need no database (app/learn.php)
+    } elseif ($parts === ['learn', 'weighing']) {
+        [$title, $body, $active] = page_learn();
+    } elseif ($parts === ['learn', 'isnady-id']) {
+        [$title, $body, $active] = page_learn_ids();      // the isnady ID, at length, with its tables (0.0.44)
+    } elseif ($parts === ['ids']) {
+        $q = $_SERVER['QUERY_STRING'] ?? '';             // 0.0.44's page: the Learn article says it all now (0.0.44)
+        header('Location: ' . url('learn/isnady-id') . ($q !== '' ? '?' . $q : ''), true, 301);
+        exit;
     } elseif ($parts === ['desktop']) {
         [$title, $body, $active] = page_desktop();        // the desktop editions need no database
     } elseif (!db() && ($parts[0] ?? '') !== 'download') {
@@ -52,6 +60,7 @@ try {
             count($parts) === 2 && $parts[0] === 'book' => page_book($parts[1]),
             count($parts) === 3 && $parts[0] === 'book' => page_section($parts[1], $parts[2]),
             count($parts) === 3 && $parts[0] === 'hadith' => page_hadith($parts[1], $parts[2]),
+            count($parts) === 2 && $parts[0] === 'h' => page_isnady_id($parts[1]),
             count($parts) === 2 && $parts[0] === 'narrator' => page_narrator($parts[1]),
             $parts === ['search'] => page_search(),
             $parts === ['download'] => page_download(),

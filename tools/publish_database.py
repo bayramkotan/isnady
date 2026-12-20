@@ -111,6 +111,13 @@ def _takhrij(conn: sqlite3.Connection) -> None:
           f"({meta['seconds']} s)")
 
 
+def conn_numbered(repo: Path):
+    """Every isnady ID given in isnady-data's ids/ (core.ids): what is numbered, with or without a text."""
+    for f in sorted((repo / "ids").glob("*.json")):
+        if f.name != "books.json":
+            yield from json.loads(f.read_text(encoding="utf-8")).get("ids", {})
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("repo", help="the isnady-data folder (a git clone)")
@@ -181,6 +188,28 @@ def main() -> int:
         conn.commit()
         db.cleanup(conn)
         conn.execute("VACUUM")
+    # the isnady IDs (isnady.core.ids, 2026-12-20): the new hadith given theirs in isnady-data's ids/, none lost,
+    # then every hadith's into the ready database (hadith_refs, 'isnady') and so into every pack cut from it
+    from isnady.core import ids
+
+    try:
+        given = ids.update(repo)
+    except ValueError as e:
+        print(f"isnady IDs: {e}", file=sys.stderr)
+        return 4
+    wrong = ids.check(repo)
+    if wrong:
+        print("isnady IDs:\n  " + "\n  ".join(wrong), file=sys.stderr)
+        return 4
+    named = ids.apply(conn, repo)
+    conn.commit()
+    unnamed = conn.execute("SELECT COUNT(*) FROM hadiths h WHERE NOT EXISTS (SELECT 1 FROM hadith_refs r "
+                           "WHERE r.hadith_id = h.id AND r.scheme = 'isnady')").fetchone()[0]
+    print(f"isnady IDs: {named:,} hadith ({sum(v[1] for v in given.values()):,} new)")
+    if unnamed:
+        print(f"isnady IDs: {unnamed:,} hadith of the database are not in isnady-data's books as they are now; "
+              "import the books again (iy catalog import …) and publish", file=sys.stderr)
+        return 4
     if not a.no_takhrij:
         _takhrij(conn)
     one = lambda sql: conn.execute(sql).fetchone()[0]  # noqa: E731
@@ -213,6 +242,18 @@ def main() -> int:
                                            for b in packs["books"].values())
         print(f"packs: {1 + sum(1 + len(b['languages']) for b in packs['books'].values())} files, "
               f"{size / 1e6:,.0f} MB in all (release/packs/, packs.json)")
+
+    # the library's own numbers (tools/library_counts.py: a hadith is the book's own Arabic text) beside the
+    # database, the one place the apps, the READMEs and isnady.net take them from (0.8.41: 240,726 had stayed in
+    # every copy since 2026-12-10)
+    sys.path.insert(0, str(ROOT / "tools"))
+    import library_counts
+
+    library = library_counts.counts(copy)
+    (repo / "library.json").write_text(json.dumps(library, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    info["library"] = {k: library[k] for k in ("books", "hadith", "narrators", "traditions")}
+    info["numbered"] = sum(1 for _ in conn_numbered(repo))
+    print(f"library: {library['hadith']:,} hadith with their Arabic text, {info['numbered']:,} numbered (isnady IDs)")
 
     target = release / f"isnady-db-{stamp}.zip"
     print(f"Zipping {copy.stat().st_size / 1e6:,.0f} MB …")

@@ -104,6 +104,9 @@ w.grab().save(D + "search-folded.png")
 language.set_content_languages([])
 p.book_combo._chosen = None
 p.book_combo._label()
+p.search_for("mus 1196.2")                          # an isnady ID typed into the search box opens that hadith (0.8.41)
+settle(1500)
+w.grab().save(D + "isnady-id.png")
 
 w.nav.setCurrentRow(ROW["chains"])
 w.isnad_page._current = None
@@ -205,7 +208,6 @@ settle(800)
 w.grab().save(D + "statistics-model.png")
 
 w.nav.setCurrentRow(ROW["learn"])
-w.learn_page._set_lang("en")
 w.learn_page.show_term("mursal")
 settle()
 w.grab().save(D + "learn.png")

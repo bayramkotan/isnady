@@ -542,6 +542,68 @@ def takhrij(conn: sqlite3.Connection, progress=None, again: bool = True) -> int 
     return n
 
 
+IDS_MARK = "ids_pack"
+
+
+def ids(conn: sqlite3.Connection, progress=None, again: bool = True) -> int | None:
+    """Every hadith's isnady ID (core.ids, 0.8.41) from pack-ids.zip, by book and number: for books installed before
+    the IDs (a book pack or isnady-data's ids/ brings them with a book). The number given, or None when there was
+    nothing to do or the pack could not be had (never an error). again=False (the start): not when the pack of this
+    date is in already."""
+    try:
+        with conn:
+            conn.execute("CREATE TABLE IF NOT EXISTS core_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+        mark = conn.execute("SELECT value FROM core_meta WHERE key = ?", (IDS_MARK,)).fetchone()
+        books = conn.execute("SELECT 1 FROM hadiths LIMIT 1").fetchone()
+    except sqlite3.OperationalError:
+        return None
+    if not books:
+        return None
+    data = info()
+    entry = (data or {}).get("ids")
+    if not isinstance(entry, dict):
+        return None
+    if not again and mark and mark[0] == str(data.get("date")):
+        return None
+    say = progress or (lambda _m: None)
+    try:
+        pack_db = _fetch(data, entry, say)
+        n = apply_ids(conn, pack_db)
+        with conn:
+            conn.execute("INSERT OR REPLACE INTO core_meta (key, value) VALUES (?, ?)", (IDS_MARK, str(data.get("date"))))
+    except Exception as exc:  # noqa: BLE001 — no IDs from the pack: the cards show none, as before
+        from isnady.core import log
+
+        log.get("import").warning("⚠ pack-ids: %s", exc)
+        return None
+    return n
+
+
+def apply_ids(conn: sqlite3.Connection, pack_db: Path) -> int:
+    """pack-ids' IDs of the hadith that are here, by book and number, in place of those there were."""
+    conn.commit()
+    conn.execute("ATTACH DATABASE ? AS ip", (str(pack_db),))
+    try:
+        meta = dict(conn.execute("SELECT key, value FROM ip._pack").fetchall())
+        if meta.get("kind") != "ids":
+            raise ValueError(f"{pack_db.name}: not an ids pack")
+        conn.execute("BEGIN")
+        conn.execute("DELETE FROM hadith_refs WHERE scheme = 'isnady'")
+        cur = conn.execute(
+            """INSERT OR IGNORE INTO hadith_refs (hadith_id, scheme, value)
+               SELECT h.id, 'isnady', x.id FROM ip.ids x JOIN ip.books b ON b.id = x.book
+               JOIN main.collections c ON c.key = b.key JOIN main.hadiths h ON h.collection_id = c.id AND h.number = x.number""")
+        n = cur.rowcount
+        conn.execute("COMMIT")
+        return n
+    except Exception:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK")
+        raise
+    finally:
+        conn.execute("DETACH DATABASE ip")
+
+
 def apply_takhrij(conn: sqlite3.Connection, pack_db: Path) -> int:
     """pack-takhrij's pairs whose two hadith are here, by book and number (tools/build_packs.apply_takhrij)."""
     conn.commit()

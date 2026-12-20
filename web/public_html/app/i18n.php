@@ -344,6 +344,9 @@ const T = [
                     'en' => 'This site reads isnady-data\'s ready database; the books are not changed. More (statistics, takhrij, the common link, lives) is in the desktop app.',
                     'ar' => 'يقرأ هذا الموقع قاعدة بيانات isnady-data الجاهزة؛ ولا تُغيَّر الكتب. والمزيد (الإحصاءات والتخريج والمدار والتراجم) في تطبيق سطح المكتب.'],
     'not_ready' => ['tr' => 'Veritabanı henüz kurulmadı.', 'en' => 'The database is not installed yet.', 'ar' => 'لم تُثبَّت قاعدة البيانات بعد.'],
+    // 0.0.44: isnady ID — the page /ids, the line under a hadith's title, isnady.net/h/<ID>
+    'iid_what' => ['tr' => 'Bu nedir?', 'en' => 'What is this?', 'ar' => 'ما هذا؟'],
+    'iid_tip' => ['tr' => 'isnady ID: bu hadisin hiç değişmeyen adı. Kendi adresi.', 'en' => 'isnady ID: this hadith\'s name that never changes. Its own address.', 'ar' => 'مُعرِّف isnady: اسم هذا الحديث الذي لا يتغيّر. عنوانه الخاص.'],
     'not_found' => ['tr' => 'Bulunamadı.', 'en' => 'Not found.', 'ar' => 'غير موجود.'],
     'theme' => ['tr' => 'Tema', 'en' => 'Theme', 'ar' => 'السمة'],
     'number' => ['tr' => 'No.', 'en' => 'No.', 'ar' => 'رقم'],

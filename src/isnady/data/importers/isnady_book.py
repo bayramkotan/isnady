@@ -54,6 +54,19 @@ def prefetch(location: str, options: dict) -> None:
     fetch.prefetch(location, then)
 
 
+def _isnady_ids(source: SourceInfo, key: str) -> dict[str, str]:
+    """The isnady IDs of a book of isnady-data (ids/<CODE>.json beside hadith/: ID → the book's number), {} for a copy
+    of isnady-data made before them or a book that is not in it (core.ids, 0.8.41)."""
+    try:
+        reg = _json(resolve(source.location, "../../../ids/books.json"), source.auth)
+        code = next((c for c, v in reg.get("books", {}).items() if v.get("key") == key), None)
+        if not code:
+            return {}
+        return _json(resolve(source.location, f"../../../ids/{code}.json"), source.auth).get("ids", {})
+    except (ResourceError, OSError, ValueError, AttributeError):
+        return {}
+
+
 class IsnadyBookImporter(Importer):
     format_id = "isnady"
     title = "isnady book (isnady-data)"
@@ -86,6 +99,8 @@ class IsnadyBookImporter(Importer):
             where = resolve(source.location, offered[code]["file"])
             say(f"Downloading {book['title']} ({offered[code].get('name', code)})")
             texts_by_lang[code] = _json(where, source.auth)
+
+        named = _isnady_ids(source, key)
 
         with conn:
             conn.execute("""INSERT INTO collections (key, name, tradition) VALUES (?, ?, ?)
@@ -120,6 +135,9 @@ class IsnadyBookImporter(Importer):
                     cur = conn.execute("""INSERT OR IGNORE INTO grades (hadith_id, grader_name, grade, source_id)
                                           VALUES (?, ?, ?, ?)""", (hid, grader, grade, source_id))
                     new_grades += cur.rowcount
+            # each hadith's isnady ID (core.ids, 0.8.41) from the repository's ids/, as in the ready database
+            conn.executemany("INSERT OR IGNORE INTO hadith_refs VALUES (?, 'isnady', ?)",
+                             [(ids[n], i) for i, n in named.items() if n in ids])
             sections = sorted({h.get("s") for h in book.get("hadiths", []) if h.get("s") is not None})
             for s in sections:
                 conn.execute("INSERT INTO sections (collection_id, number) VALUES (?, ?) "

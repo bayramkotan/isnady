@@ -126,6 +126,8 @@ def finish(conn: sqlite3.Connection, progress: Callable[[str], None] | None = No
     from isnady.core import packs
 
     packs.takhrij(conn, say)
+    # and every hadith's isnady ID (0.8.41) for the books that came before them
+    packs.ids(conn, say)
     return stats
 
 

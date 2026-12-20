@@ -1287,6 +1287,8 @@ class MainWindow(QMainWindow):
                     said: list[str] = []
                     if packs.takhrij(conn, said.append, again=False):
                         self.done.emit(said[-1])
+                    # the isnady IDs (0.8.41) of books installed before them, once per date of isnady-data
+                    packs.ids(conn, again=False)
                 except Exception:  # noqa: BLE001 — a check that fails must never disturb the window
                     pass
                 finally:

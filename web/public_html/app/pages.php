@@ -616,7 +616,11 @@ function page_hadith(string $key, string $number): array
     $sec = $hd['section_number'] === null ? null : (int) $hd['section_number'];
     $crumb = '<p class="crumbs"><a href="/books">' . h(t('books')) . '</a> › <a href="' . h(url("book/$key")) . '">' . h($b['name']) . '</a>'
            . ($sec !== null && isset($titles[$sec]) ? ' › <a href="' . h(url("book/$key/$sec")) . '">' . h($titles[$sec][0]) . '</a>' : '') . '</p>';
-    $head = '<header class="hd-head">' . $crumb . '<h1><span class="no">' . h($hd['number']) . '</span><span class="bk">' . h($b['name']) . '</span></h1></header>';
+    // its isnady ID (0.0.44): the name that never changes, its own address, what it is one click away
+    $iid = isnady_id_of((int) $hd['id']);
+    $idline = $iid === '' ? '' : '<p class="hd-id"><a class="iid" href="' . h(url("h/$iid")) . '" title="' . h(t('iid_tip')) . '">'
+            . h($iid) . '</a> <a class="iid-what" href="' . h(url('learn/isnady-id')) . '">' . h(t('iid_what')) . '</a></p>';
+    $head = '<header class="hd-head">' . $crumb . '<h1><span class="no">' . h($hd['number']) . '</span><span class="bk">' . h($b['name']) . '</span></h1>' . $idline . '</header>';
     $main = '';
     $shown = 0;
     $rest = '';
@@ -929,4 +933,40 @@ function page_download(): array
            . '<li><a href="https://github.com/kotan-tech/isnady-rs">github.com/kotan-tech/isnady-rs</a> — Rust</li>'
            . '<li><a href="https://github.com/kotan-tech/isnady-data">github.com/kotan-tech/isnady-data</a> — data</li></ul></section>';
     return [t('download'), $html, 'download'];
+}
+
+
+// ------------------------------------------------------------------ isnady ID (0.0.44)
+// Bayram, 2026-12-20: "kitaplara isnady ID vermemiz lazım. Yani DOI gibi bir şey" — "Bu isnady ID çok evrensel bir şey
+// olmalı. Sonradan bir kitap eklediğimizde diğerlerini bozmayacak" — "websitesinde bunu açıklamamız lazım … Bunu bu
+// şekilde yaptık çünkü şu bu… detay vereceğiz". The IDs are in the ready database (hadith_refs, scheme 'isnady').
+
+function isnady_id_of(int $hadith_id): string
+{
+    try {
+        $r = q1("SELECT value FROM hadith_refs WHERE hadith_id = ? AND scheme = 'isnady'", [$hadith_id]);
+    } catch (Throwable $e) {
+        return '';
+    }
+    return $r ? (string) $r['value'] : '';
+}
+
+/** isnady.net/h/MUS.1196.2 → the hadith's page (any case; "MUS 1196.2" too). */
+function page_isnady_id(string $raw): array
+{
+    $id = strtoupper(preg_replace('/\s+/', '', preg_replace('/^([A-Za-z][A-Za-z0-9]{1,4})\s+(?=[0-9DMdm])/', '$1.', trim($raw))));
+    if (!preg_match('/^(?:[A-Z][A-Z0-9]{1,4}(?:\.[A-Z]?[0-9]+)+|[A-Z][A-Z0-9]{1,4}\.M(?:\.[0-9]+)+)$/', $id)) {
+        return page_404();
+    }
+    try {
+        $r = q1("SELECT c.key, h.number FROM hadith_refs r JOIN hadiths h ON h.id = r.hadith_id
+                 JOIN collections c ON c.id = h.collection_id WHERE r.scheme = 'isnady' AND r.value = ?", [$id]);
+    } catch (Throwable $e) {
+        $r = null;
+    }
+    if (!$r) {
+        return page_404();
+    }
+    header('Location: ' . url("hadith/{$r['key']}/{$r['number']}"), true, 301);
+    exit;
 }
