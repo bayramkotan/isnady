@@ -56,7 +56,7 @@ if curl -fsSL "$PACKS_URL" -o packs.json.src; then
     [ -f packs/index.html ] || : > packs/index.html
     base=$(field packs.json.src base)
     "$PHP" -r '$d=json_decode(file_get_contents($argv[1]),true); $f=[$d["core"]];
-      foreach($d["books"] as $b){ $f[]=$b; foreach($b["languages"] as $l){ $f[]=$l; } } if(!empty($d["takhrij"])){ $f[]=$d["takhrij"]; }
+      foreach($d["books"] as $b){ $f[]=$b; foreach($b["languages"] as $l){ $f[]=$l; } } if(!empty($d["takhrij"])){ $f[]=$d["takhrij"]; } if(!empty($d["counts"])){ $f[]=$d["counts"]; }
       foreach($f as $x){ echo $x["file"]," ",$x["sha256"],"\n"; }' packs.json.src > packs.list
     got=0
     while read -r name sum; do

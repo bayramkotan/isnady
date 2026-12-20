@@ -5,6 +5,14 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **pack-counts.zip: Explore's counts ready for the phones (2026-12-20: "işlenmiş/hazır data yapacağız bu geciken
+  her şeyi. Kullanıcı hiçbir şekilde takılmayacak").** tools/build_packs.py counts once, where isnady-data is
+  published, what the phone counted over every Arabic text the first time a page opened (and again each time the app
+  opened): the hadith of the written sources and Hammam's parallels (core.sahifa), the texts that name each event of the
+  Sira (core.sira), each book's figures (core.compare) and how its hadith divide by their roads (core.turuq, over every
+  book). By book and number, so a phone takes the rows of the books it has (isnady-mobile 0.4.25); packs.json names it
+  as "counts". `python tools/build_packs.py --counts ~/Github/isnady-data` adds it to the database already published,
+  without publishing the database or the other packs again; tools/mirror_isnady_net.sh copies it to isnady.net too.
 - **isnady.net 0.0.43: the desktop version 0.8.40 (2026-12-20).** DESKTOP_VERSION 0.8.40: the download page links
   to the new files.
 - **isnady.net 0.0.42: the desktop version 0.8.39 (2026-12-20).** DESKTOP_VERSION 0.8.39: the download page links

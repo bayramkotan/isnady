@@ -17,6 +17,12 @@ adds the rows.
     once here over every book (Bayram, 2026-12-19, the phone matching 229,443 texts for minutes on the Roads tab:
     "Neden bu işlenmiş bilgiyi de çekmiyoruz?"). Its pairs go by book and number, not by id: a phone adds those of
     the books it has, whatever date its database is of, and again after a book is added or removed.
+  * pack-counts.zip — what the apps counted over every Arabic text the first time a page was opened, counted here
+    once (Bayram, 2026-12-20, Explore → Written sources waiting on the phone: "işlenmiş/hazır data yapacağız bu
+    geciken her şeyi. Kullanıcı hiçbir şekilde takılmayacak"): the hadith of the written sources and Hammam's
+    parallels (isnady.core.sahifa), the hadith that name each event of the Sira (isnady.core.sira), each book's
+    figures (isnady.core.compare) and how its hadith divide by their roads (isnady.core.turuq, over every book). By
+    book and number too: a phone counts those of its books. Not rows of isnady.db: kept beside it, never added.
 
 Each zip holds pack.db: the same tables as isnady.db, with the rows of that pack and their ids as they are in the
 ready database of the same date — the packs of one date fit each other and that ready database, and only them
@@ -188,11 +194,13 @@ def build(db: Path, out: Path, stamp: str, base: str = "") -> dict:
         size = entry["size"] + sum(x["size"] for x in langs.values())
         print(f"  {key}: {n_hadith:,} hadith, {len(langs)} translation(s), {size / 1e6:,.1f} MB")
     takhrij = _takhrij(src, db, tmp, out, stamp, schema)
+    counts = _counts(src, tmp, out, stamp, schema)
     src.close()
     os.rmdir(tmp)
     info = {"format": FORMAT, "date": stamp, "schema": schema, "base": base, "core": core, "books": books}
     if takhrij:
         info["takhrij"] = takhrij
+    info["counts"] = counts
     (out / "packs.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return info
 
@@ -229,6 +237,107 @@ def _takhrij(src: sqlite3.Connection, db: Path, tmp: Path, out: Path, stamp: str
     entry = _finish(path, out / "pack-takhrij.zip", "takhrij", "takhrij", TAKHRIJ, stamp, schema,
                     {"pairs": pairs, "same": same, "same_report": pairs - same, "method": method}, {"method": method})
     print(f"  takhrij: {pairs:,} pairs ({same:,} the same hadith), {entry['size'] / 1e6:,.1f} MB")
+    return entry
+
+
+COUNTS = ["books", "sahifa", "parallels", "sira", "figures", "roads"]
+
+
+def _counts(src: sqlite3.Connection, tmp: Path, out: Path, stamp: str, schema: int) -> dict:
+    """pack-counts.zip: the counts the apps made over every Arabic text, made here once, by book and number."""
+    from isnady.core import compare, sahifa, sira, turuq
+    from isnady.core.normalize import normalize
+
+    print("  counts: the written sources, the Sira's events, each book's figures and roads …")
+    path = tmp / "counts.db"
+    if path.exists():
+        path.unlink()
+    conn = sqlite3.connect(path)
+    conn.execute("PRAGMA journal_mode = OFF")
+    conn.execute("PRAGMA synchronous = OFF")
+    conn.executescript("""
+        CREATE TABLE books (id INTEGER PRIMARY KEY, key TEXT NOT NULL UNIQUE);
+        CREATE TABLE sahifa (source TEXT NOT NULL, ord INTEGER NOT NULL, book INTEGER NOT NULL, number TEXT NOT NULL);
+        CREATE TABLE parallels (book INTEGER NOT NULL, number TEXT NOT NULL, pbook INTEGER NOT NULL,
+                                pnumber TEXT NOT NULL);
+        CREATE TABLE sira (event TEXT NOT NULL, book INTEGER NOT NULL, number TEXT NOT NULL);
+        CREATE TABLE figures (book INTEGER PRIMARY KEY, value TEXT NOT NULL);
+        CREATE TABLE roads (book INTEGER PRIMARY KEY, value TEXT NOT NULL);""")
+    books = src.execute("SELECT id, key FROM collections ORDER BY id").fetchall()
+    conn.executemany("INSERT INTO books VALUES (?, ?)", books)
+    ref = {hid: (cid, num) for hid, cid, num in src.execute("SELECT id, collection_id, number FROM hadiths")}
+
+    # the written sources: each one's hadith in the order of the books, and Hammam's parallels
+    data = sahifa._counted(src)
+    lists = {"hammam": data["hammam"]["items"], **data["found"]}
+    rows = [(sid, i, *ref[h]) for sid, ids in lists.items() for i, h in enumerate(ids) if h in ref]
+    conn.executemany("INSERT INTO sahifa VALUES (?, ?, ?, ?)", rows)
+    pairs = [(*ref[int(item)], *ref[p]) for item, ps in data["hammam"]["parallels"].items() for p in ps
+             if int(item) in ref and p in ref]
+    conn.executemany("INSERT INTO parallels VALUES (?, ?, ?, ?)", pairs)
+
+    # the Sira: every Arabic text of a Sunni book that holds an event's phrase (sira._counted, with its book and number)
+    phrases = {e["id"]: normalize(e["phrase"]) for e in sira.EVENTS if e.get("phrase")}
+    named = []
+    for cid, num, t in src.execute(
+            """SELECT h.collection_id, h.number, t.text FROM texts t JOIN editions e ON e.id = t.edition_id
+               JOIN hadiths h ON h.id = t.hadith_id JOIN collections c ON c.id = h.collection_id
+               WHERE e.language = 'Arabic' AND COALESCE(c.tradition, 'sunni') = 'sunni'"""):
+        n = normalize(t)
+        named.extend((k, cid, num) for k, p in phrases.items() if p in n)
+    conn.executemany("INSERT INTO sira VALUES (?, ?, ?)", named)
+
+    # each book's figures, and its roads over every book (the takhrij of this database)
+    for cid, key in books:
+        f = compare.book_figures(src, key)
+        if not f or not f["hadith"]:
+            continue
+        conn.execute("INSERT INTO figures VALUES (?, ?)",
+                     (cid, json.dumps({k: v for k, v in f.items() if k not in ("key", "title")})))
+        conn.execute("INSERT INTO roads VALUES (?, ?)", (cid, json.dumps(turuq.book_summary(src, key))))
+    n_roads = conn.execute("SELECT COUNT(*) FROM roads").fetchone()[0]
+    conn.commit()
+    conn.close()
+    entry = _finish(path, out / "pack-counts.zip", "counts", "counts", COUNTS, stamp, schema,
+                    {"sahifa": len(rows), "parallels": len(pairs), "sira": len(named), "books": n_roads})
+    print(f"  counts: {len(rows):,} hadith of the written sources, {len(pairs):,} parallels, {len(named):,} texts "
+          f"naming an event of the Sira, {n_roads} books' figures and roads, {entry['size'] / 1e6:,.1f} MB")
+    return entry
+
+
+def add_counts(data: Path) -> dict:
+    """pack-counts.zip for the ready database isnady-data already published (database.json's date), added to its
+    packs.json: the packs and the database stay as they are. isnady-data/release/isnady-db-<date>.zip is read."""
+    repo = data
+    info_path = repo / "packs.json"
+    info = json.loads(info_path.read_text(encoding="utf-8"))
+    stamp = json.loads((repo / "database.json").read_text(encoding="utf-8"))["date"]
+    if info.get("date") != stamp:
+        raise SystemExit(f"packs.json is of {info.get('date')}, database.json of {stamp}: publish again")
+    z = repo / "release" / f"isnady-db-{stamp}.zip"
+    if not z.exists():
+        raise SystemExit(f"{z} is not there (gh release download db-{stamp} -R bayramkotan/isnady-data "
+                         f"-p isnady-db-{stamp}.zip -D {repo / 'release'})")
+    out = repo / "release" / "packs"
+    out.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix="isnady-counts-"))
+    try:
+        print(f"Reading {z.name} …")
+        with zipfile.ZipFile(z) as zf:
+            zf.extract("isnady.db", tmp)
+        src = sqlite3.connect(tmp / "isnady.db")
+        try:
+            if (src.execute("SELECT value FROM core_meta WHERE key = 'pack_build'").fetchone() or [""])[0] != stamp:
+                raise SystemExit(f"{z.name} is not the database the packs of {stamp} were cut from")
+            entry = _counts(src, tmp, out, stamp, info.get("schema", 0))
+        finally:
+            src.close()
+    finally:
+        for f in tmp.iterdir():
+            f.unlink()
+        os.rmdir(tmp)
+    info["counts"] = entry
+    info_path.write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return entry
 
 
@@ -374,11 +483,20 @@ def check(db: Path, out: Path, only: list[str] | None = None) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("db", help="the ready database (isnady.db, as publish_database.py leaves it before zipping)")
-    ap.add_argument("out", help="the folder of the packs")
-    ap.add_argument("--date", required=True, help="the date of the ready database (its release is db-<date>)")
+    ap.add_argument("db", help="the ready database (isnady.db, as publish_database.py leaves it before zipping); "
+                               "with --counts: the isnady-data folder")
+    ap.add_argument("out", nargs="?", help="the folder of the packs")
+    ap.add_argument("--date", help="the date of the ready database (its release is db-<date>)")
     ap.add_argument("--base", default="", help="where the packs are downloaded from (the release's address)")
+    ap.add_argument("--counts", action="store_true",
+                    help="only pack-counts.zip, for the ready database isnady-data already published")
     a = ap.parse_args()
+    if a.counts:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))  # this checkout's isnady.core
+        add_counts(Path(a.db))
+        return 0
+    if not a.out or not a.date:
+        ap.error("the folder of the packs and --date are needed")
     db, out = Path(a.db), Path(a.out)
     build(db, out, a.date, a.base)
     print("Checking: every pack together, then a book on its own …")
