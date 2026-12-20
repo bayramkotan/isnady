@@ -1071,6 +1071,1348 @@
     "tr": "isnady-data'nın kaynağındaki numaralama",
     "ar": "ترقيم مصدر isnady-data"
    }
+  },
+  "HIB": {
+   "key": "ibn-hibban",
+   "title": "Sahih Ibn Hibban",
+   "title_ar": "صحيح ابن حبان",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "AWN": {
+   "key": "abu-awana",
+   "title": "Mustakhraj Abi 'Awana",
+   "title_ar": "مستخرج أبي عوانة",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "NUM": {
+   "key": "mustakhraj-abu-nuaym",
+   "title": "al-Musnad al-Mustakhraj 'ala Sahih Muslim — Abu Nu'aym",
+   "title_ar": "المسند المستخرج على صحيح مسلم لأبي نعيم",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MKH": {
+   "key": "mukhtara",
+   "title": "al-Ahadith al-Mukhtara — al-Diya' al-Maqdisi",
+   "title_ar": "الأحاديث المختارة",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MAT": {
+   "key": "mukhtasar-ahkam",
+   "title": "Mukhtasar al-Ahkam (Mustakhraj 'ala Jami' al-Tirmidhi) — al-Tusi",
+   "title_ar": "مختصر الأحكام المستخرج على جامع الترمذي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "NSK": {
+   "key": "nasai-kubra",
+   "title": "al-Sunan al-Kubra — al-Nasa'i",
+   "title_ar": "السنن الكبرى للنسائي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "SMN": {
+   "key": "said-ibn-mansur",
+   "title": "Sunan Sa'id ibn Mansur",
+   "title_ar": "سنن سعيد بن منصور",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "JRD": {
+   "key": "ibn-al-jarud",
+   "title": "al-Muntaqa — Ibn al-Jarud",
+   "title_ar": "المنتقى من السنن المسندة",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "DRQ": {
+   "key": "daraqutni",
+   "title": "Sunan al-Daraqutni",
+   "title_ar": "سنن الدارقطني",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "BYS": {
+   "key": "bayhaqi-saghir",
+   "title": "al-Sunan al-Saghir — al-Bayhaqi",
+   "title_ar": "السنن الصغير للبيهقي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "BYM": {
+   "key": "bayhaqi-madkhal",
+   "title": "al-Madkhal ila al-Sunan al-Kubra — al-Bayhaqi",
+   "title_ar": "المدخل إلى السنن الكبرى للبيهقي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "BYR": {
+   "key": "bayhaqi-marifa",
+   "title": "Ma'rifat al-Sunan wa-l-Athar — al-Bayhaqi",
+   "title_ar": "معرفة السنن والآثار للبيهقي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MWS": {
+   "key": "muwatta-shaybani",
+   "title": "al-Muwatta' — riwayat Muhammad ibn al-Hasan al-Shaybani",
+   "title_ar": "موطأ مالك برواية محمد بن الحسن الشيباني",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MWZ": {
+   "key": "muwatta-abu-musab",
+   "title": "al-Muwatta' — riwayat Abi Mus'ab al-Zuhri",
+   "title_ar": "موطأ مالك برواية أبي مصعب الزهري",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MWW": {
+   "key": "muwatta-ibn-wahb",
+   "title": "al-Muwatta' — 'Abd Allah ibn Wahb",
+   "title_ar": "موطأ عبد الله بن وهب",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "SNM": {
+   "key": "sunan-mathura",
+   "title": "al-Sunan al-Ma'thura — al-Shafi'i (riwayat al-Muzani)",
+   "title_ar": "السنن المأثورة رواية المزني",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "TYL": {
+   "key": "tayalisi",
+   "title": "Musnad Abi Dawud al-Tayalisi",
+   "title_ar": "مسند أبي داود الطيالسي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "RHW": {
+   "key": "ibn-rahawayh",
+   "title": "Musnad Ishaq ibn Rahawayh",
+   "title_ar": "مسند إسحاق بن راهويه",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "HMD": {
+   "key": "humaydi",
+   "title": "Musnad al-Humaydi",
+   "title_ar": "مسند الحميدي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "JAD": {
+   "key": "ibn-al-jad",
+   "title": "Musnad Ibn al-Ja'd",
+   "title_ar": "مسند ابن الجعد",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MSF": {
+   "key": "musnad-shafii",
+   "title": "Musnad al-Shafi'i",
+   "title_ar": "مسند الشافعي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MIS": {
+   "key": "musnad-ibn-abi-shayba",
+   "title": "Musnad Ibn Abi Shayba",
+   "title_ar": "مسند ابن أبي شيبة",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "BZR": {
+   "key": "bazzar",
+   "title": "al-Bahr al-Zakhkhar (Musnad al-Bazzar)",
+   "title_ar": "البحر الزخار بمسند البزار",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "BZX": {
+   "key": "bazzar-10-13",
+   "title": "al-Bahr al-Zakhkhar (Musnad al-Bazzar), volumes 10-13",
+   "title_ar": "البحر الزخار بمسند البزار 10-13",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "YLA": {
+   "key": "abu-yala",
+   "title": "Musnad Abi Ya'la al-Mawsili",
+   "title_ar": "مسند أبي يعلى الموصلي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "RYN": {
+   "key": "ruyani",
+   "title": "Musnad al-Ruyani",
+   "title_ar": "مسند الروياني",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "SHS": {
+   "key": "shashi",
+   "title": "al-Musnad — al-Haytham ibn Kulayb al-Shashi",
+   "title_ar": "المسند للشاشي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MTL": {
+   "key": "matalib-aliya",
+   "title": "al-Matalib al-'Aliya — Ibn Hajar",
+   "title_ar": "المطالب العالية بزوائد المسانيد الثمانية لابن حجر",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "ITH": {
+   "key": "ithaf-khiyara",
+   "title": "Ithaf al-Khiyara al-Mahara — al-Busiri",
+   "title_ar": "إتحاف الخيرة المهرة بزوائد المسانيد العشرة",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "BGH": {
+   "key": "bughyat-al-bahith",
+   "title": "Bughyat al-Bahith 'an Zawa'id Musnad al-Harith — al-Haythami",
+   "title_ar": "بغية الباحث عن زوائد مسند الحارث",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "SRJ": {
+   "key": "musnad-sarraj",
+   "title": "Musnad al-Sarraj",
+   "title_ar": "مسند السراج",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "AIS": {
+   "key": "musnad-aisha",
+   "title": "Musnad 'A'isha — Ibn Abi Dawud",
+   "title_ar": "مسند عائشة لابن أبي داود",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "TSH": {
+   "key": "musnad-shamiyyin",
+   "title": "Musnad al-Shamiyyin — al-Tabarani",
+   "title_ar": "مسند الشاميين للطبراني",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "JWM": {
+   "key": "musnad-muwatta-jawhari",
+   "title": "Musnad al-Muwatta' — al-Jawhari",
+   "title_ar": "مسند الموطأ للجوهري",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "AHN": {
+   "key": "abu-hanifa-haskafi",
+   "title": "Musnad Abi Hanifa (riwayat al-Haskafi)",
+   "title_ar": "مسند أبي حنيفة رواية الحصكفي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "QDI": {
+   "key": "musnad-shihab",
+   "title": "Musnad al-Shihab — al-Quda'i",
+   "title_ar": "مسند الشهاب",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MBR": {
+   "key": "musnad-ibn-mubarak",
+   "title": "Musnad 'Abd Allah ibn al-Mubarak",
+   "title_ar": "مسند عبد الله بن المبارك",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "AHU": {
+   "key": "abu-hanifa-abu-nuaym",
+   "title": "Musnad Abi Hanifa (riwayat Abi Nu'aym)",
+   "title_ar": "مسند أبي حنيفة رواية أبي نعيم",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "DWQ": {
+   "key": "musnad-saad",
+   "title": "Musnad Sa'd ibn Abi Waqqas — al-Dawraqi",
+   "title_ar": "مسند سعد بن أبي وقاص للدورقي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "ABH": {
+   "key": "abd-ibn-humayd",
+   "title": "Musnad 'Abd ibn Humayd",
+   "title_ar": "مسند عبد بن حميد",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "TRS": {
+   "key": "musnad-ibn-umar",
+   "title": "Musnad 'Abd Allah ibn 'Umar — Abu Umayya al-Tarsusi",
+   "title_ar": "مسند عبد الله بن عمر للطرسوسي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MRZ": {
+   "key": "musnad-abu-bakr",
+   "title": "Musnad Abi Bakr al-Siddiq — al-Marwazi",
+   "title_ar": "مسند أبي بكر الصديق للمروزي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "SNJ": {
+   "key": "musnad-shafii-sanjar",
+   "title": "Musnad al-Shafi'i (tartib Sanjar)",
+   "title_ar": "مسند الإمام الشافعي ( ترتيب سنجر)",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MQS": {
+   "key": "maqsad-ali",
+   "title": "al-Maqsad al-'Ali fi Zawa'id Abi Ya'la — al-Haythami",
+   "title_ar": "المقصد العلي في زوائد أبي يعلى الموصلي جزء",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "KSF": {
+   "key": "kashf-al-astar",
+   "title": "Kashf al-Astar 'an Zawa'id al-Bazzar — al-Haythami",
+   "title_ar": "كشف الأستار",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "UQB": {
+   "key": "musnad-uqba",
+   "title": "Musnad 'Uqba ibn 'Amir — Ibn Qutlubugha",
+   "title_ar": "مسند عقبة بن عامر",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MAM": {
+   "key": "jami-mamar",
+   "title": "al-Jami' — Ma'mar ibn Rashid",
+   "title_ar": "الجامع لمعمر بن راشد",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "JWH": {
+   "key": "jami-ibn-wahb",
+   "title": "al-Jami' fi al-Hadith — Ibn Wahb",
+   "title_ar": "الجامع في الحديث لابن وهب",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "TBS": {
+   "key": "tabarani-saghir",
+   "title": "al-Mu'jam al-Saghir — al-Tabarani",
+   "title_ar": "المعجم الصغير للطبراني",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "TBA": {
+   "key": "tabarani-awsat",
+   "title": "al-Mu'jam al-Awsat — al-Tabarani",
+   "title_ar": "المعجم الأوسط للطبراني",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "THM": {
+   "key": "mashyakha-ibn-tahman",
+   "title": "Mashyakhat Ibn Tahman",
+   "title_ar": "مشيخة ابن طهمان",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "YLM": {
+   "key": "mujam-abu-yala",
+   "title": "Mu'jam Abi Ya'la",
+   "title_ar": "معجم أبي يعلى الموصلي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "ARB": {
+   "key": "mujam-ibn-al-arabi",
+   "title": "Mu'jam Ibn al-A'rabi",
+   "title_ar": "معجم ابن الأعرابي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "QNI": {
+   "key": "mujam-ibn-qani",
+   "title": "Mu'jam al-Sahaba — Ibn Qani'",
+   "title_ar": "معجم الصحابة لابن قانع",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "ISM": {
+   "key": "mujam-ismaili",
+   "title": "Mu'jam Asami Shuyukh Abi Bakr al-Isma'ili",
+   "title_ar": "معجم أسامي شيوخ أبي بكر الإسماعيلي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MQR": {
+   "key": "mujam-ibn-al-muqri",
+   "title": "Mu'jam Ibn al-Muqri'",
+   "title_ar": "معجم ابن المقرئ",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "JMY": {
+   "key": "mujam-ibn-jumay",
+   "title": "Mu'jam al-Shuyukh — Ibn Jumay' al-Saydawi",
+   "title_ar": "معجم الشيوخ لابن جميع الصيداوي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "SHD": {
+   "key": "mashyakha-shuhda",
+   "title": "al-'Umda min al-Fawa'id (Mashyakhat Shuhda)",
+   "title_ar": "العمدة من الفوائد والآثار الصحاح في مشيخة شهدة",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "RZI": {
+   "key": "mashyakha-razi",
+   "title": "Mashyakhat Muhammad al-Razi Ibn al-Hattab — al-Silafi",
+   "title_ar": "مشيخة محمد الرازي ابن الحطاب",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "SFR": {
+   "key": "mujam-al-safar",
+   "title": "Mu'jam al-Safar — al-Silafi",
+   "title_ar": "معجم السفر للسلفي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "DMK": {
+   "key": "mujam-mukhtass",
+   "title": "al-Mu'jam al-Mukhtass bi-l-Muhaddithin — al-Dhahabi",
+   "title_ar": "المعجم المختص بالمحدثين الذهبي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "SMA": {
+   "key": "mujam-ibn-al-samani",
+   "title": "al-Muntakhab min Mu'jam Shuyukh Ibn al-Sam'ani",
+   "title_ar": "المنتخب من معجم شيوخ ابن السمعاني",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "SDF": {
+   "key": "mujam-sadafi",
+   "title": "Mu'jam Ashab al-Qadi Abi 'Ali al-Sadafi — Ibn al-Abbar",
+   "title_ar": "معجم أصحاب القاضي أبي علي الصدفي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "JMA": {
+   "key": "mashyakha-ibn-jamaa",
+   "title": "Mashyakhat Ibn Jama'a",
+   "title_ar": "مشيخة ابن جماعة",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "IBB": {
+   "key": "mashyakha-ibn-al-bukhari",
+   "title": "Mashyakhat Ibn al-Bukhari",
+   "title_ar": "مشيخة ابن البخاري",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "DMQ": {
+   "key": "mujam-dhahabi",
+   "title": "Mu'jam al-Shuyukh al-Kabir — al-Dhahabi",
+   "title_ar": "معجم الشيوخ الكبير للذهبي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "SBK": {
+   "key": "mujam-subki",
+   "title": "Mu'jam al-Shuyukh — Taj al-Din al-Subki",
+   "title_ar": "معجم الشيوخ لتاج الدين السبكي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "IJF": {
+   "key": "hadith-ismail-ibn-jafar",
+   "title": "Hadith Isma'il ibn Ja'far",
+   "title_ar": "حديث إسماعيل بن جعفر",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "AJH": {
+   "key": "juz-abi-al-jahm",
+   "title": "Juz' Abi al-Jahm",
+   "title_ar": "جزء أبي جهم البغدادي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "IMN": {
+   "key": "hadith-ibn-main",
+   "title": "Hadith Yahya ibn Ma'in (riwayat al-Marwazi)",
+   "title_ar": "حديث يحيى بن معين رواية أبي بكر المروزي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "LWN": {
+   "key": "juz-luwayn",
+   "title": "Juz' Luwayn al-Missisi",
+   "title_ar": "جزء من حديث لوين المصيصي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "HAM": {
+   "key": "hadith-hisham-ibn-ammar",
+   "title": "Hadith Hisham ibn 'Ammar",
+   "title_ar": "حديث هشام بن عمار",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "HNB": {
+   "key": "juz-hanbal",
+   "title": "Juz' Hanbal ibn Ishaq",
+   "title_ar": "جزء حنبل بن إسحاق",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "AWA": {
+   "key": "awail-ibn-abi-asim",
+   "title": "al-Awa'il — Ibn Abi 'Asim",
+   "title_ar": "الأوائل لابن أبي عاصم",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MFR": {
+   "key": "mafarid-abu-yala",
+   "title": "al-Mafarid 'an Rasul Allah — Abu Ya'la",
+   "title_ar": "المفاريد عن رسول الله صلى الله عليه وسلم لأبي يعلى الموصلي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "BKA": {
+   "key": "fawaid-ibn-al-bakhtari-11",
+   "title": "Fawa'id Ibn al-Bakhtari (juz' 11)",
+   "title_ar": "الجزء الحادي عشر من فوائد ابن البختري",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "BKB": {
+   "key": "hadith-ibn-al-bakhtari-4",
+   "title": "Hadith Ibn al-Bakhtari (juz' 4)",
+   "title_ar": "الجزء الرابع من حديث ابن البختري",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "BKC": {
+   "key": "amali-ibn-al-bakhtari",
+   "title": "Six Majalis of the Amali of Ibn al-Bakhtari",
+   "title_ar": "جزء فيه ستة مجالس من أمالي ابن البختري",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "FKH": {
+   "key": "fawaid-fakihi",
+   "title": "Fawa'id Abi Muhammad al-Fakihi",
+   "title_ar": "فوائد أبي محمد الفاكهي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "GHY": {
+   "key": "ghaylaniyyat",
+   "title": "al-Ghaylaniyyat — Abu Bakr al-Shafi'i",
+   "title_ar": "الفوائد الشهير بالغيلانيات لأبي بكر الشافعي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MKD": {
+   "key": "turuq-man-kadhaba",
+   "title": "Turuq Hadith Man Kadhaba 'Alayya — al-Tabarani",
+   "title_ar": "طرق حديث من كذب علي متعمدا للطبراني",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "ALF": {
+   "key": "juz-alf-dinar",
+   "title": "Juz' al-Alf Dinar — al-Qati'i",
+   "title_ar": "جزء الألف دينار للقطيعي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "AZB": {
+   "key": "abu-al-zubayr",
+   "title": "Juz' ma rawahu Abu al-Zubayr 'an ghayr Jabir — Abu al-Shaykh",
+   "title_ar": "جزء ما رواه أبي الزبير عن غير جابر",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "FHY": {
+   "key": "fawaid-ibn-hayyan",
+   "title": "Fawa'id Ibn Hayyan — Abu al-Shaykh",
+   "title_ar": "فوائد ابن حيان",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "GML": {
+   "key": "gharaib-malik",
+   "title": "Ghara'ib Malik ibn Anas — Ibn al-Muzaffar",
+   "title_ar": "غرائب مالك بن أنس",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "ZHR": {
+   "key": "hadith-abi-al-fadl-zuhri",
+   "title": "Hadith Abi al-Fadl al-Zuhri",
+   "title_ar": "حديث أبي الفضل الزهري",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "HRB": {
+   "key": "fawaid-harbi",
+   "title": "al-Fawa'id al-Muntaqat 'an al-Shuyukh al-'Awali — al-Harbi",
+   "title_ar": "الفوائد المنتقاة عن الشيوخ العوالي للحربي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "ATH": {
+   "key": "juz-abi-al-tahir",
+   "title": "Juz' Abi al-Tahir al-Dhuhli",
+   "title_ar": "جزء أبي الطاهر",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MRD": {
+   "key": "ibn-marduyah-tabarani",
+   "title": "Juz' Ibn Marduyah min Hadith al-Tabarani",
+   "title_ar": "جزء فيه ما انتقى ابن مردويه على أبي القاسم الطبراني لابن مردويه",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MLN": {
+   "key": "arbain-malini",
+   "title": "al-Arba'un fi Shuyukh al-Sufiyya — al-Malini",
+   "title_ar": "الأربعون في شيوخ الصوفية للماليني",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "TMM": {
+   "key": "fawaid-tammam",
+   "title": "Fawa'id Tammam al-Razi",
+   "title_ar": "فوائد تمام الرازي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "NQS": {
+   "key": "fawaid-al-iraqiyyin",
+   "title": "Fawa'id al-'Iraqiyyin — al-Naqqash",
+   "title_ar": "فوائد العراقيين للنقاش",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "BYA": {
+   "key": "arbain-bayhaqi",
+   "title": "al-Arba'un al-Sughra — al-Bayhaqi",
+   "title_ar": "الأربعون الصغرى للبيهقي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MHR": {
+   "key": "mihrawaniyyat",
+   "title": "al-Mihrawaniyyat",
+   "title_ar": "المهروانيات والفوائد المنتخبة الصحاح والغرائب ليوسف بن محمد",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MFD": {
+   "key": "arbain-ibn-al-mufaddal",
+   "title": "al-Arba'un al-Murattaba 'ala Tabaqat al-Arba'in — Ibn al-Mufaddal",
+   "title_ar": "الأربعين المرتبة على طبقات الأربعين لابن المفضل المقدسي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MQJ": {
+   "key": "juz-ibn-al-muqri",
+   "title": "Juz' min Hadith Abi Bakr ibn al-Muqri'",
+   "title_ar": "جزء من حديث أبي بكر بن المقرئ",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "AMH": {
+   "key": "awali-malik-ibn-al-hajib",
+   "title": "'Awali Malik — riwayat Ibn al-Hajib",
+   "title_ar": "عوالي مالك بن أنس رواية ابن الحاجب",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "AMK": {
+   "key": "awali-malik-abu-ahmad",
+   "title": "'Awali Malik — Abu Ahmad al-Hakim",
+   "title_ar": "عوالي مالك بن أنس لأبي أحمد الحاكم",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "AAR": {
+   "key": "awail-abu-aruba",
+   "title": "al-Awa'il — Abu 'Aruba al-Harrani",
+   "title_ar": "الأوائل",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "IBS": {
+   "key": "nuskhat-ibrahim-ibn-sad",
+   "title": "Juz' min Nuskhat Ibrahim ibn Sa'd",
+   "title_ar": "جزء من نسخة إبراهيم بن سعد",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "BSF": {
+   "key": "fawaid-ibn-bishran",
+   "title": "Fawa'id Ibn Bishran (juz' 1-2)",
+   "title_ar": "الجزء الأول والثاني من فوائد ابن بشران",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "ATM": {
+   "key": "athar-atima",
+   "title": "al-Athar al-Marwiyya fi al-At'ima al-Sariyya — Ibn Bashkuwal",
+   "title_ar": "الآثار المروية في الأطعمة العطرية",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MSW": {
+   "key": "arbain-musawat",
+   "title": "al-Arba'un min al-Musawat — Ibn 'Asakir",
+   "title_ar": "الأربعون حديثا من المساواة",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "TYR": {
+   "key": "tuyuriyyat",
+   "title": "al-Tuyuriyyat",
+   "title_ar": "الطيوريات",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "ISA": {
+   "key": "juz-ibn-ism",
+   "title": "Juz' Abi al-'Abbas ibn 'Ism",
+   "title_ar": "جزء أبي العباس بن عصم",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "RSQ": {
+   "key": "juz-ibn-rashiq",
+   "title": "Juz' al-Hasan ibn Rashiq",
+   "title_ar": "جزء الحسن بن رشيق",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MIM": {
+   "key": "fawaid-ibn-akhi-mimi",
+   "title": "Fawa'id Ibn Akhi Mimi al-Daqqaq",
+   "title_ar": "فوائد ابن أخي ميمي الدقاق",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "AFN": {
+   "key": "ahadith-affan",
+   "title": "Ahadith 'Affan ibn Muslim",
+   "title_ar": "أحاديث عفان بن مسلم",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "SDN": {
+   "key": "juz-sadan",
+   "title": "Juz' Sa'dan ibn Nasr",
+   "title_ar": "جزء أبي عثمان سعدان بن نصر بن منصور المخرمي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "AHR": {
+   "key": "musnad-abu-hurayra-2",
+   "title": "Musnad Abi Hurayra (juz' 2) — Ibrahim ibn Harb",
+   "title_ar": "الجزء الثاني من مسند أبي هريرة",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "TLN": {
+   "key": "ahadith-miia-ibn-tulun",
+   "title": "al-Ahadith al-Mi'a — Ibn Tulun",
+   "title_ar": "الأحاديث المائة للحافظ العلامة محمد بن علي بن طولون",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "ALA": {
+   "key": "bughyat-al-multamis",
+   "title": "Bughyat al-Multamis — al-'Ala'i",
+   "title_ar": "بغية الملتمس",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "NZM": {
+   "key": "nazm-al-laali",
+   "title": "Nazm al-La'ali bi-l-Mi'a al-'Awali — Ibn Hajar",
+   "title_ar": "نظم الآلي بالمائة العوالي",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "ARA": {
+   "key": "amali-abd-al-razzaq",
+   "title": "al-Amali fi Athar al-Sahaba — 'Abd al-Razzaq",
+   "title_ar": "الأمالي في آثار الصحابة لعبد الرزاق الصنعاني",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "AIH": {
+   "key": "amali-abi-ishaq",
+   "title": "Amali Abi Ishaq al-Hashimi",
+   "title_ar": "أمالي أبي إسحاق",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MHM": {
+   "key": "amali-mahamili",
+   "title": "Amali al-Mahamili (riwayat Ibn Yahya al-Bayyi')",
+   "title_ar": "أمالي المحاملي رواية ابن يحيى البيع",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "ZJJ": {
+   "key": "amali-zajjaji",
+   "title": "Amali al-Zajjaji",
+   "title_ar": "أمالي الزجاج",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "SMU": {
+   "key": "amali-ibn-samun",
+   "title": "Amali Ibn Sam'un al-Wa'iz",
+   "title_ar": "أمالي ابن سمعون الواعظ",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "BSA": {
+   "key": "amali-ibn-bishran",
+   "title": "Amali Ibn Bishran",
+   "title_ar": "أمالي ابن بشران",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "SHJ": {
+   "key": "amali-shajari",
+   "title": "al-Amali al-Khamisiyya — al-Shajari",
+   "title_ar": "الأمالي الخميسية للشجري",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "BSB": {
+   "key": "amali-ibn-bishran-2",
+   "title": "Amali Ibn Bishran (other majalis)",
+   "title_ar": "أمالي ابن بشران ( مجالس أخرى )",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "MND": {
+   "key": "amali-ibn-manda",
+   "title": "Majalis min Amali Ibn Manda",
+   "title_ar": "مجالس من أمالي أبي عبد الله بن منده",
+   "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
   }
  }
 }

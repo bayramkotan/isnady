@@ -286,6 +286,145 @@ OI_HADITH_DESCRIPTION = {
                       "numbers them (its volumes 13-16 and 21 are lost).",
 }
 
+# ------------------------------------------------------------------ hadith-kg (CC BY 4.0: tier A)
+# 2026-12-20 ("diğerlerinde olup bizde olmayan tüm özellikleri … hadith-kg'nin lisansı ne ise oradan gidelim"): the
+# hadith books of hadith-kg (huggingface.co/datasets/emadjumaah/hadith-kg, CC BY 4.0 — 425 collections; its categories
+# 1-7, the sahih and mustakhraj books, sunan and muwatta's, musnads, musannafs, mu'jams and mashyakhas, ajza' and
+# fawa'id, amali) that isnady-data did not have. The text as hadith-kg gives it, each hadith under its number in the
+# source and the page of the printed edition named for its book; marfu' hadith and the words of the Companions and
+# the Followers alike, each marked (type). Left out: the books isnady-data already has from its own sources, Musnad
+# Zayd (Zaydi) and Musnad al-Rabi' (Ibadi), which neither road of isnady holds yet, and Sahifat Hammam (a written
+# source, sahifa/). hadith-kg's grades, meaning groups and subject tree are not taken here (their own step).
+HKG_URL = "https://huggingface.co/datasets/emadjumaah/hadith-kg"
+HKG_ORIGIN = {"name": "hadith-kg (emadjumaah)", "url": HKG_URL}
+HKG_LICENSE = "CC-BY-4.0"
+HKG_TYPE = {0: "qudsi", 1: "marfu", 2: "mawquf", 3: "maqtu"}
+HKG = {   # hadith-kg book id: (key, code, title, Arabic title, compiler, death year, publisher, printing)
+    11: ('ibn-hibban', 'HIB', 'Sahih Ibn Hibban', 'صحيح ابن حبان', 'Ibn Hibban', 354, 'مؤسسة الرسالة', 'الثانية'),
+    13: ('abu-awana', 'AWN', "Mustakhraj Abi 'Awana", 'مستخرج أبي عوانة', "Abu 'Awana al-Isfarayini", 316, 'دار المعرفة', 'الأولى'),
+    14: ('mustakhraj-abu-nuaym', 'NUM', "al-Musnad al-Mustakhraj 'ala Sahih Muslim — Abu Nu'aym", 'المسند المستخرج على صحيح مسلم لأبي نعيم', "Abu Nu'aym al-Isbahani", 430, 'الكتب العلمية', 'الأولى'),
+    15: ('mukhtara', 'MKH', "al-Ahadith al-Mukhtara — al-Diya' al-Maqdisi", 'الأحاديث المختارة', "al-Diya' al-Maqdisi", 643, 'على نفقة المحقق', 'الأولى'),
+    16: ('mukhtasar-ahkam', 'MAT', "Mukhtasar al-Ahkam (Mustakhraj 'ala Jami' al-Tirmidhi) — al-Tusi", 'مختصر الأحكام المستخرج على جامع الترمذي', "Abu 'Ali al-Tusi", 312, '', ''),
+    17: ('nasai-kubra', 'NSK', "al-Sunan al-Kubra — al-Nasa'i", 'السنن الكبرى للنسائي', "al-Nasa'i", 303, 'دار الكتب العلمية', 'الأولى'),
+    18: ('said-ibn-mansur', 'SMN', "Sunan Sa'id ibn Mansur", 'سنن سعيد بن منصور', "Sa'id ibn Mansur", 220, 'دار العصيمي', 'الأولى'),
+    19: ('ibn-al-jarud', 'JRD', 'al-Muntaqa — Ibn al-Jarud', 'المنتقى من السنن المسندة', 'Ibn al-Jarud al-Naysaburi', 307, 'مؤسسة الكتاب الثقافية', 'الأولى'),
+    20: ('daraqutni', 'DRQ', 'Sunan al-Daraqutni', 'سنن الدارقطني', 'al-Daraqutni', 385, 'الفكر', 'الأولى'),
+    21: ('bayhaqi-saghir', 'BYS', 'al-Sunan al-Saghir — al-Bayhaqi', 'السنن الصغير للبيهقي', 'al-Bayhaqi', 458, 'الكتب العلمية', 'الأولى'),
+    23: ('bayhaqi-madkhal', 'BYM', 'al-Madkhal ila al-Sunan al-Kubra — al-Bayhaqi', 'المدخل إلى السنن الكبرى للبيهقي', 'al-Bayhaqi', 458, 'أضواء السلف', 'الثانية'),
+    24: ('bayhaqi-marifa', 'BYR', "Ma'rifat al-Sunan wa-l-Athar — al-Bayhaqi", 'معرفة السنن والآثار للبيهقي', 'al-Bayhaqi', 458, 'الكتب العلمية', 'الأولى'),
+    25: ('muwatta-shaybani', 'MWS', "al-Muwatta' — riwayat Muhammad ibn al-Hasan al-Shaybani", 'موطأ مالك برواية محمد بن الحسن الشيباني', 'Malik ibn Anas', 179, 'دار إحياء التراث العربي', 'الأولى'),
+    26: ('muwatta-abu-musab', 'MWZ', "al-Muwatta' — riwayat Abi Mus'ab al-Zuhri", 'موطأ مالك برواية أبي مصعب الزهري', 'Malik ibn Anas', 179, 'دار الغرب الإسلامي', 'الأولى'),
+    27: ('muwatta-ibn-wahb', 'MWW', "al-Muwatta' — 'Abd Allah ibn Wahb", 'موطأ عبد الله بن وهب', "'Abd Allah ibn Wahb", 197, 'دار ابن الجوزي', 'الأولى'),
+    28: ('sunan-mathura', 'SNM', "al-Sunan al-Ma'thura — al-Shafi'i (riwayat al-Muzani)", 'السنن المأثورة رواية المزني', "al-Shafi'i", 204, 'دار المعرفة', 'الأولى'),
+    29: ('tayalisi', 'TYL', 'Musnad Abi Dawud al-Tayalisi', 'مسند أبي داود الطيالسي', 'Abu Dawud al-Tayalisi', 204, 'دار هجر للنشر والتوزيع', 'الأولى'),
+    30: ('ibn-rahawayh', 'RHW', 'Musnad Ishaq ibn Rahawayh', 'مسند إسحاق بن راهويه', 'Ishaq ibn Rahawayh', 238, 'مكتبة الإيمان', 'الأولى'),
+    31: ('humaydi', 'HMD', 'Musnad al-Humaydi', 'مسند الحميدي', "'Abd Allah ibn al-Zubayr al-Humaydi", 219, 'دار عالم الكتب / ابن تيمية', 'الأولى'),
+    32: ('ibn-al-jad', 'JAD', "Musnad Ibn al-Ja'd", 'مسند ابن الجعد', "'Ali ibn al-Ja'd al-Jawhari", 230, 'مؤسسة نادر', 'الأولى'),
+    33: ('musnad-shafii', 'MSF', "Musnad al-Shafi'i", 'مسند الشافعي', "al-Shafi'i", 204, 'دار الكتب العلمية', 'الأولى'),
+    34: ('musnad-ibn-abi-shayba', 'MIS', 'Musnad Ibn Abi Shayba', 'مسند ابن أبي شيبة', 'Ibn Abi Shayba', 235, 'دار الوطن', 'الأولى'),
+    35: ('bazzar', 'BZR', 'al-Bahr al-Zakhkhar (Musnad al-Bazzar)', 'البحر الزخار بمسند البزار', 'Abu Bakr al-Bazzar', 292, 'مكتبة العلوم والحكم', 'الأولى'),
+    36: ('bazzar-10-13', 'BZX', 'al-Bahr al-Zakhkhar (Musnad al-Bazzar), volumes 10-13', 'البحر الزخار بمسند البزار 10-13', 'Abu Bakr al-Bazzar', 292, 'مكتبة العلوم والحكم', 'الأولى'),
+    37: ('abu-yala', 'YLA', "Musnad Abi Ya'la al-Mawsili", 'مسند أبي يعلى الموصلي', "Abu Ya'la al-Mawsili", 307, 'الثقافة العربية', 'الثانية'),
+    38: ('ruyani', 'RYN', 'Musnad al-Ruyani', 'مسند الروياني', 'Muhammad ibn Harun al-Ruyani', 307, 'مؤسسة قرطبة', 'الأولى'),
+    39: ('shashi', 'SHS', 'al-Musnad — al-Haytham ibn Kulayb al-Shashi', 'المسند للشاشي', 'al-Haytham ibn Kulayb al-Shashi', 335, 'مكتبة العلوم والحكم', 'الأولى'),
+    40: ('matalib-aliya', 'MTL', "al-Matalib al-'Aliya — Ibn Hajar", 'المطالب العالية بزوائد المسانيد الثمانية لابن حجر', "Ibn Hajar al-'Asqalani", 852, 'العاصمة-الغيث', 'الأولى'),
+    41: ('ithaf-khiyara', 'ITH', 'Ithaf al-Khiyara al-Mahara — al-Busiri', 'إتحاف الخيرة المهرة بزوائد المسانيد العشرة', 'al-Busiri', 840, 'الرشد', 'الأولى'),
+    42: ('bughyat-al-bahith', 'BGH', "Bughyat al-Bahith 'an Zawa'id Musnad al-Harith — al-Haythami", 'بغية الباحث عن زوائد مسند الحارث', 'Nur al-Din al-Haythami', 807, 'الطلائع', 'الأولى'),
+    43: ('musnad-sarraj', 'SRJ', 'Musnad al-Sarraj', 'مسند السراج', 'Muhammad ibn Ishaq al-Sarraj', 313, 'إدارة العلوم الأثرية', 'الأولى'),
+    44: ('musnad-aisha', 'AIS', "Musnad 'A'isha — Ibn Abi Dawud", 'مسند عائشة لابن أبي داود', 'Ibn Abi Dawud al-Sijistani', 316, 'دار الأقصى', 'الأولى'),
+    45: ('musnad-shamiyyin', 'TSH', 'Musnad al-Shamiyyin — al-Tabarani', 'مسند الشاميين للطبراني', 'al-Tabarani', 360, 'مؤسسة الرسالة', 'الأولى'),
+    46: ('musnad-muwatta-jawhari', 'JWM', "Musnad al-Muwatta' — al-Jawhari", 'مسند الموطأ للجوهري', "al-Hasan ibn 'Ali al-Jawhari", 381, 'دار الغرب الإسلامي', 'الأولى'),
+    47: ('abu-hanifa-haskafi', 'AHN', 'Musnad Abi Hanifa (riwayat al-Haskafi)', 'مسند أبي حنيفة رواية الحصكفي', 'Abu Hanifa', 150, 'الآداب', 'الأولى'),
+    48: ('musnad-shihab', 'QDI', "Musnad al-Shihab — al-Quda'i", 'مسند الشهاب', "al-Shihab al-Quda'i", 454, 'الرسالة', 'الثانية'),
+    49: ('musnad-ibn-mubarak', 'MBR', "Musnad 'Abd Allah ibn al-Mubarak", 'مسند عبد الله بن المبارك', "'Abd Allah ibn al-Mubarak", 180, 'مكتبة المعارف', 'الأولى'),
+    50: ('abu-hanifa-abu-nuaym', 'AHU', "Musnad Abi Hanifa (riwayat Abi Nu'aym)", 'مسند أبي حنيفة رواية أبي نعيم', 'Abu Hanifa', 150, 'مكتبة الكوثر', 'الأولى'),
+    51: ('musnad-saad', 'DWQ', "Musnad Sa'd ibn Abi Waqqas — al-Dawraqi", 'مسند سعد بن أبي وقاص للدورقي', 'Ahmad ibn Ibrahim al-Dawraqi', 246, 'دار البشائر الإسلامية', 'الأولى'),
+    52: ('abd-ibn-humayd', 'ABH', "Musnad 'Abd ibn Humayd", 'مسند عبد بن حميد', "'Abd ibn Humayd", 249, 'مكتبة السنة', 'الأولى'),
+    53: ('musnad-ibn-umar', 'TRS', "Musnad 'Abd Allah ibn 'Umar — Abu Umayya al-Tarsusi", 'مسند عبد الله بن عمر للطرسوسي', 'Abu Umayya al-Tarsusi', 273, 'دار النفائس', 'الأولى'),
+    54: ('musnad-abu-bakr', 'MRZ', 'Musnad Abi Bakr al-Siddiq — al-Marwazi', 'مسند أبي بكر الصديق للمروزي', "Ahmad ibn 'Ali al-Marwazi", 292, 'المكتب الإسلامي', 'الأولى'),
+    57: ('musnad-shafii-sanjar', 'SNJ', "Musnad al-Shafi'i (tartib Sanjar)", 'مسند الإمام الشافعي ( ترتيب سنجر)', 'al-Amir Sanjar', 745, 'دار غراس', 'الأولى'),
+    58: ('maqsad-ali', 'MQS', "al-Maqsad al-'Ali fi Zawa'id Abi Ya'la — al-Haythami", 'المقصد العلي في زوائد أبي يعلى الموصلي جزء', 'Nur al-Din al-Haythami', 807, '', ''),
+    59: ('kashf-al-astar', 'KSF', "Kashf al-Astar 'an Zawa'id al-Bazzar — al-Haythami", 'كشف الأستار', 'Nur al-Din al-Haythami', 807, '', ''),
+    60: ('musnad-uqba', 'UQB', "Musnad 'Uqba ibn 'Amir — Ibn Qutlubugha", 'مسند عقبة بن عامر', 'Qasim ibn Qutlubugha', 879, '', ''),
+    63: ('jami-mamar', 'MAM', "al-Jami' — Ma'mar ibn Rashid", 'الجامع لمعمر بن راشد', "Ma'mar ibn Rashid", 154, 'المكتب الإسلامي', 'الثانية'),
+    64: ('jami-ibn-wahb', 'JWH', "al-Jami' fi al-Hadith — Ibn Wahb", 'الجامع في الحديث لابن وهب', "'Abd Allah ibn Wahb", 197, 'دار ابن الجوزي', 'الأولى'),
+    65: ('tabarani-saghir', 'TBS', "al-Mu'jam al-Saghir — al-Tabarani", 'المعجم الصغير للطبراني', 'al-Tabarani', 360, 'دار الكتب العلمية / مكتبة المعارف بالرياض', 'الأولى'),
+    66: ('tabarani-awsat', 'TBA', "al-Mu'jam al-Awsat — al-Tabarani", 'المعجم الأوسط للطبراني', 'al-Tabarani', 360, 'دار الحرمين', 'الأولى'),
+    68: ('mashyakha-ibn-tahman', 'THM', 'Mashyakhat Ibn Tahman', 'مشيخة ابن طهمان', 'Ibrahim ibn Tahman', 163, 'عالم الكتب للنشر والتوزيع / مجمع اللغة العربية', 'الأولى'),
+    69: ('mujam-abu-yala', 'YLM', "Mu'jam Abi Ya'la", 'معجم أبي يعلى الموصلي', "Abu Ya'la al-Mawsili", 307, 'ادارة العلوم الأثرية', 'الأولى'),
+    70: ('mujam-ibn-al-arabi', 'ARB', "Mu'jam Ibn al-A'rabi", 'معجم ابن الأعرابي', "Ibn al-A'rabi", 340, 'مكتبة الكوثر / دار الكتب العلمية', 'الأولى'),
+    71: ('mujam-ibn-qani', 'QNI', "Mu'jam al-Sahaba — Ibn Qani'", 'معجم الصحابة لابن قانع', "Ibn Qani' al-Baghdadi", 351, 'نزار مصطفى الباز', 'الأولى'),
+    72: ('mujam-ismaili', 'ISM', "Mu'jam Asami Shuyukh Abi Bakr al-Isma'ili", 'معجم أسامي شيوخ أبي بكر الإسماعيلي', "Abu Bakr al-Isma'ili", 371, 'العلوم والحكم', 'الأولى'),
+    73: ('mujam-ibn-al-muqri', 'MQR', "Mu'jam Ibn al-Muqri'", 'معجم ابن المقرئ', "Abu Bakr ibn al-Muqri'", 381, 'الجامعة الإسلامية (دكتوراة) / مكتبة الرشد', 'الأولى'),
+    74: ('mujam-ibn-jumay', 'JMY', "Mu'jam al-Shuyukh — Ibn Jumay' al-Saydawi", 'معجم الشيوخ لابن جميع الصيداوي', "Ibn Jumay' al-Saydawi", 402, 'مؤسسة الرسالة ,\u200fدار الإيمان', 'الأولى'),
+    75: ('mashyakha-shuhda', 'SHD', "al-'Umda min al-Fawa'id (Mashyakhat Shuhda)", 'العمدة من الفوائد والآثار الصحاح في مشيخة شهدة', 'Shuhda bint Ahmad al-Dinawari', 574, 'مكتبة الخانجي', 'الأولى'),
+    76: ('mashyakha-razi', 'RZI', 'Mashyakhat Muhammad al-Razi Ibn al-Hattab — al-Silafi', 'مشيخة محمد الرازي ابن الحطاب', 'Abu Tahir al-Silafi', 576, 'دار الهجرة', 'الأولى'),
+    77: ('mujam-al-safar', 'SFR', "Mu'jam al-Safar — al-Silafi", 'معجم السفر للسلفي', 'Abu Tahir al-Silafi', 576, 'الفكر', 'الأولى'),
+    78: ('mujam-mukhtass', 'DMK', "al-Mu'jam al-Mukhtass bi-l-Muhaddithin — al-Dhahabi", 'المعجم المختص بالمحدثين الذهبي', 'al-Dhahabi', 748, 'مكتبة الصديق', 'الأولى'),
+    79: ('mujam-ibn-al-samani', 'SMA', "al-Muntakhab min Mu'jam Shuyukh Ibn al-Sam'ani", 'المنتخب من معجم شيوخ ابن السمعاني', "Ibn al-Sam'ani", 562, 'دار عالم الكتب', 'الأولى'),
+    80: ('mujam-sadafi', 'SDF', "Mu'jam Ashab al-Qadi Abi 'Ali al-Sadafi — Ibn al-Abbar", 'معجم أصحاب القاضي أبي علي الصدفي', "Ibn al-Abbar al-Quda'i", 658, 'دار الكتاب المصري واللبناني', 'الأولى'),
+    81: ('mashyakha-ibn-jamaa', 'JMA', "Mashyakhat Ibn Jama'a", 'مشيخة ابن جماعة', "Ibn Jama'a", 739, 'دار العرب الإسلامي', 'الأولى'),
+    82: ('mashyakha-ibn-al-bukhari', 'IBB', 'Mashyakhat Ibn al-Bukhari', 'مشيخة ابن البخاري', 'Ahmad ibn Muhammad al-Zahiri', 696, '', ''),
+    83: ('mujam-dhahabi', 'DMQ', "Mu'jam al-Shuyukh al-Kabir — al-Dhahabi", 'معجم الشيوخ الكبير للذهبي', 'al-Dhahabi', 748, '', ''),
+    84: ('mujam-subki', 'SBK', "Mu'jam al-Shuyukh — Taj al-Din al-Subki", 'معجم الشيوخ لتاج الدين السبكي', 'Taj al-Din al-Subki', 771, '', ''),
+    86: ('hadith-ismail-ibn-jafar', 'IJF', "Hadith Isma'il ibn Ja'far", 'حديث إسماعيل بن جعفر', "Isma'il ibn Ja'far", 180, 'مكتبة الرشد', 'الأولى'),
+    87: ('juz-abi-al-jahm', 'AJH', "Juz' Abi al-Jahm", 'جزء أبي جهم البغدادي', 'Abu al-Jahm al-Baghdadi', 228, 'مكتبة الرشد', 'الأولى'),
+    88: ('hadith-ibn-main', 'IMN', "Hadith Yahya ibn Ma'in (riwayat al-Marwazi)", 'حديث يحيى بن معين رواية أبي بكر المروزي', "Yahya ibn Ma'in", 233, 'مكتبة الرشد', 'الأولى'),
+    89: ('juz-luwayn', 'LWN', "Juz' Luwayn al-Missisi", 'جزء من حديث لوين المصيصي', 'Muhammad ibn Sulayman Luwayn', 246, 'مكتبة الرشد', 'الأولى'),
+    90: ('hadith-hisham-ibn-ammar', 'HAM', "Hadith Hisham ibn 'Ammar", 'حديث هشام بن عمار', "Hisham ibn 'Ammar", 245, 'دار إشبيلية للنشر والتوزيع', 'الأولى'),
+    91: ('juz-hanbal', 'HNB', "Juz' Hanbal ibn Ishaq", 'جزء حنبل بن إسحاق', 'Hanbal ibn Ishaq', 273, 'الرشد', 'الأولى'),
+    92: ('awail-ibn-abi-asim', 'AWA', "al-Awa'il — Ibn Abi 'Asim", 'الأوائل لابن أبي عاصم', "Ibn Abi 'Asim", 287, 'المكتب الإسلامي', 'الأولى'),
+    93: ('mafarid-abu-yala', 'MFR', "al-Mafarid 'an Rasul Allah — Abu Ya'la", 'المفاريد عن رسول الله صلى الله عليه وسلم لأبي يعلى الموصلي', "Abu Ya'la al-Mawsili", 307, 'مكتبة دار الأقصى', 'الأولى'),
+    94: ('fawaid-ibn-al-bakhtari-11', 'BKA', "Fawa'id Ibn al-Bakhtari (juz' 11)", 'الجزء الحادي عشر من فوائد ابن البختري', "Abu Ja'far ibn al-Bakhtari", 339, 'البشائر الإسلامية', 'الأولى'),
+    95: ('hadith-ibn-al-bakhtari-4', 'BKB', "Hadith Ibn al-Bakhtari (juz' 4)", 'الجزء الرابع من حديث ابن البختري', "Abu Ja'far ibn al-Bakhtari", 339, 'البشائر الإسلامية', 'الأولى'),
+    96: ('amali-ibn-al-bakhtari', 'BKC', 'Six Majalis of the Amali of Ibn al-Bakhtari', 'جزء فيه ستة مجالس من أمالي ابن البختري', "Abu Ja'far ibn al-Bakhtari", 339, 'البشائر الإسلامية', 'الأولى'),
+    97: ('fawaid-fakihi', 'FKH', "Fawa'id Abi Muhammad al-Fakihi", 'فوائد أبي محمد الفاكهي', 'al-Fakihi', 353, 'مكتبة الرشد', 'الأولى'),
+    98: ('ghaylaniyyat', 'GHY', "al-Ghaylaniyyat — Abu Bakr al-Shafi'i", 'الفوائد الشهير بالغيلانيات لأبي بكر الشافعي', "Abu Bakr al-Shafi'i", 354, 'أضواء السلف / دار ابن الجوزي', 'الأولى'),
+    99: ('turuq-man-kadhaba', 'MKD', "Turuq Hadith Man Kadhaba 'Alayya — al-Tabarani", 'طرق حديث من كذب علي متعمدا للطبراني', 'al-Tabarani', 360, 'المكتب الإسلامي / دار عمار', 'الأولى'),
+    100: ('juz-alf-dinar', 'ALF', "Juz' al-Alf Dinar — al-Qati'i", 'جزء الألف دينار للقطيعي', "Abu Bakr al-Qati'i", 368, 'دار النفائس', 'الأولى'),
+    101: ('abu-al-zubayr', 'AZB', "Juz' ma rawahu Abu al-Zubayr 'an ghayr Jabir — Abu al-Shaykh", 'جزء ما رواه أبي الزبير عن غير جابر', 'Abu al-Shaykh al-Isbahani', 369, 'مكتبة الرشد-شركة الرياض', 'الأولى'),
+    102: ('fawaid-ibn-hayyan', 'FHY', "Fawa'id Ibn Hayyan — Abu al-Shaykh", 'فوائد ابن حيان', 'Abu al-Shaykh al-Isbahani', 369, 'الرشد', 'الأولى'),
+    103: ('gharaib-malik', 'GML', "Ghara'ib Malik ibn Anas — Ibn al-Muzaffar", 'غرائب مالك بن أنس', 'Muhammad ibn al-Muzaffar', 379, 'الغرب الإسلامي', 'الأولى'),
+    104: ('hadith-abi-al-fadl-zuhri', 'ZHR', 'Hadith Abi al-Fadl al-Zuhri', 'حديث أبي الفضل الزهري', "al-Hasan ibn 'Ali al-Jawhari", 381, 'أضواء السلف', 'الأولى'),
+    105: ('fawaid-harbi', 'HRB', "al-Fawa'id al-Muntaqat 'an al-Shuyukh al-'Awali — al-Harbi", 'الفوائد المنتقاة عن الشيوخ العوالي للحربي', "'Ali ibn 'Umar al-Harbi", 386, 'الوطن', 'الأولى'),
+    106: ('juz-abi-al-tahir', 'ATH', "Juz' Abi al-Tahir al-Dhuhli", 'جزء أبي الطاهر', 'Abu al-Tahir al-Dhuhli', 393, 'دار الخلفاء للكتاب الإسلامي', 'الأولى'),
+    107: ('ibn-marduyah-tabarani', 'MRD', "Juz' Ibn Marduyah min Hadith al-Tabarani", 'جزء فيه ما انتقى ابن مردويه على أبي القاسم الطبراني لابن مردويه', 'Ibn Marduyah', 410, 'مكتبة أضواء السلف', 'الأولى'),
+    108: ('arbain-malini', 'MLN', "al-Arba'un fi Shuyukh al-Sufiyya — al-Malini", 'الأربعون في شيوخ الصوفية للماليني', 'Ahmad ibn Muhammad al-Malini', 412, 'دار البشائر الإسلامية', 'الأولى'),
+    109: ('fawaid-tammam', 'TMM', "Fawa'id Tammam al-Razi", 'فوائد تمام الرازي', 'Tammam ibn Muhammad al-Razi', 414, 'مكتبة الرشد', 'الأولى'),
+    110: ('fawaid-al-iraqiyyin', 'NQS', "Fawa'id al-'Iraqiyyin — al-Naqqash", 'فوائد العراقيين للنقاش', "'Ali ibn 'Amr al-Naqqash", 414, 'مكتبة القرآن', 'الأولى'),
+    111: ('arbain-bayhaqi', 'BYA', "al-Arba'un al-Sughra — al-Bayhaqi", 'الأربعون الصغرى للبيهقي', 'al-Bayhaqi', 458, 'دار الكتب العلمية', 'الأولى'),
+    112: ('mihrawaniyyat', 'MHR', 'al-Mihrawaniyyat', 'المهروانيات والفوائد المنتخبة الصحاح والغرائب ليوسف بن محمد', 'Yusuf ibn Muhammad al-Mihrawani', 468, 'مكتبة التوعية الإسلامية', 'الأولى'),
+    113: ('arbain-ibn-al-mufaddal', 'MFD', "al-Arba'un al-Murattaba 'ala Tabaqat al-Arba'in — Ibn al-Mufaddal", 'الأربعين المرتبة على طبقات الأربعين لابن المفضل المقدسي', "'Ali ibn al-Mufaddal al-Maqdisi", 611, 'أضواء السلف', 'الأولى'),
+    114: ('juz-ibn-al-muqri', 'MQJ', "Juz' min Hadith Abi Bakr ibn al-Muqri'", 'جزء من حديث أبي بكر بن المقرئ', "Muhammad ibn 'Abd al-Rahman al-Muqri'", 618, 'مكتبة العبيكان', 'الأولى'),
+    115: ('awali-malik-ibn-al-hajib', 'AMH', "'Awali Malik — riwayat Ibn al-Hajib", 'عوالي مالك بن أنس رواية ابن الحاجب', "'Umar ibn al-Hajib al-Amini", 630, 'الغرب الإسلامي', 'الأولى'),
+    116: ('awali-malik-abu-ahmad', 'AMK', "'Awali Malik — Abu Ahmad al-Hakim", 'عوالي مالك بن أنس لأبي أحمد الحاكم', 'Abu Ahmad al-Hakim', 378, 'الغرب الإسلامي', 'الأولى'),
+    117: ('awail-abu-aruba', 'AAR', "al-Awa'il — Abu 'Aruba al-Harrani", 'الأوائل', "Abu 'Aruba al-Harrani", 318, 'ابن حزم', 'الأولى'),
+    118: ('nuskhat-ibrahim-ibn-sad', 'IBS', "Juz' min Nuskhat Ibrahim ibn Sa'd", 'جزء من نسخة إبراهيم بن سعد', "'Abd al-Wahhab ibn Manda", 475, 'دار الكتب العلمية', 'الأولى'),
+    119: ('fawaid-ibn-bishran', 'BSF', "Fawa'id Ibn Bishran (juz' 1-2)", 'الجزء الأول والثاني من فوائد ابن بشران', 'Abu al-Husayn ibn Bishran', 415, 'دار الكتب العلمية', 'الأولى'),
+    120: ('athar-atima', 'ATM', "al-Athar al-Marwiyya fi al-At'ima al-Sariyya — Ibn Bashkuwal", 'الآثار المروية في الأطعمة العطرية', 'Ibn Bashkuwal', 578, 'أضواء السلف', 'الأولى'),
+    121: ('arbain-musawat', 'MSW', "al-Arba'un min al-Musawat — Ibn 'Asakir", 'الأربعون حديثا من المساواة', "Ibn 'Asakir al-Dimashqi", 571, 'مطابع الحميضي', 'الأولى'),
+    122: ('tuyuriyyat', 'TYR', 'al-Tuyuriyyat', 'الطيوريات', 'Abu al-Hasan al-Tuyuri', 500, 'أضواء السلف', 'الأولى'),
+    123: ('juz-ibn-ism', 'ISA', "Juz' Abi al-'Abbas ibn 'Ism", 'جزء أبي العباس بن عصم', "Abu al-'Abbas ibn 'Ism", 405, 'مكتبة أهل الأثر - دار غراس', 'الثانية'),
+    124: ('juz-ibn-rashiq', 'RSQ', "Juz' al-Hasan ibn Rashiq", 'جزء الحسن بن رشيق', 'al-Hasan ibn Rashiq', 370, 'مكتبة أهل الأثر - دار غراس', 'الثانية'),
+    125: ('fawaid-ibn-akhi-mimi', 'MIM', "Fawa'id Ibn Akhi Mimi al-Daqqaq", 'فوائد ابن أخي ميمي الدقاق', 'Ibn Akhi Mimi al-Daqqaq', 390, 'دار أضواء السلف', 'الأولى'),
+    126: ('ahadith-affan', 'AFN', "Ahadith 'Affan ibn Muslim", 'أحاديث عفان بن مسلم', "'Affan ibn Muslim al-Saffar", 219, 'دار الحديث', 'الأولى'),
+    127: ('juz-sadan', 'SDN', "Juz' Sa'dan ibn Nasr", 'جزء أبي عثمان سعدان بن نصر بن منصور المخرمي', "Sa'dan ibn Nasr al-Mukharrimi", 265, '', ''),
+    128: ('musnad-abu-hurayra-2', 'AHR', "Musnad Abi Hurayra (juz' 2) — Ibrahim ibn Harb", 'الجزء الثاني من مسند أبي هريرة', "Ibrahim ibn Harb al-'Askari", 282, '', ''),
+    129: ('ahadith-miia-ibn-tulun', 'TLN', "al-Ahadith al-Mi'a — Ibn Tulun", 'الأحاديث المائة للحافظ العلامة محمد بن علي بن طولون', "Muhammad ibn 'Ali ibn Tulun", 953, '', ''),
+    130: ('bughyat-al-multamis', 'ALA', "Bughyat al-Multamis — al-'Ala'i", 'بغية الملتمس', "al-'Ala'i", 761, 'عالم الكتب', 'الأولى'),
+    131: ('nazm-al-laali', 'NZM', "Nazm al-La'ali bi-l-Mi'a al-'Awali — Ibn Hajar", 'نظم الآلي بالمائة العوالي', "Ibn Hajar al-'Asqalani", 852, '', ''),
+    132: ('amali-abd-al-razzaq', 'ARA', "al-Amali fi Athar al-Sahaba — 'Abd al-Razzaq", 'الأمالي في آثار الصحابة لعبد الرزاق الصنعاني', "'Abd al-Razzaq al-San'ani", 211, 'مكتبة القرآن', 'الأولى'),
+    133: ('amali-abi-ishaq', 'AIH', 'Amali Abi Ishaq al-Hashimi', 'أمالي أبي إسحاق', "Ibrahim ibn 'Abd al-Samad al-Hashimi", 325, 'مكتبة الرشد', 'الأولى'),
+    134: ('amali-mahamili', 'MHM', "Amali al-Mahamili (riwayat Ibn Yahya al-Bayyi')", 'أمالي المحاملي رواية ابن يحيى البيع', "al-Husayn ibn Isma'il al-Mahamili", 330, 'المكتبة الإسلامية , دار ابن القيم', 'الأولى'),
+    135: ('amali-zajjaji', 'ZJJ', 'Amali al-Zajjaji', 'أمالي الزجاج', "'Abd al-Rahman ibn Ishaq al-Zajjaji", 340, 'دار الجيل / المؤسسة العربية الحديثة', 'الأولى'),
+    136: ('amali-ibn-samun', 'SMU', "Amali Ibn Sam'un al-Wa'iz", 'أمالي ابن سمعون الواعظ', "Ibn Sam'un al-Wa'iz", 387, 'دار البشائر الإسلامية', 'الأولى'),
+    137: ('amali-ibn-bishran', 'BSA', 'Amali Ibn Bishran', 'أمالي ابن بشران', 'Abu al-Qasim ibn Bishran', 430, 'دار الوطن', 'الأولى'),
+    138: ('amali-shajari', 'SHJ', 'al-Amali al-Khamisiyya — al-Shajari', 'الأمالي الخميسية للشجري', 'Yahya ibn al-Husayn al-Shajari', 499, 'الكتب العلمية', 'الأولى'),
+    139: ('amali-ibn-bishran-2', 'BSB', 'Amali Ibn Bishran (other majalis)', 'أمالي ابن بشران ( مجالس أخرى )', "'Abd al-Malik ibn Bishran", 431, 'دار الوطن', 'الأولى'),
+    140: ('amali-ibn-manda', 'MND', 'Majalis min Amali Ibn Manda', 'مجالس من أمالي أبي عبد الله بن منده', "Abu 'Abd Allah ibn Manda", 395, '', ''),
+}
+
+
 # ------------------------------------------------------------------ OpenITI rijal (licence not stated there: C)
 TAQRIB_URL = (f"{RAW}/OpenITI/0875AH/master/data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.TaqribTahdhib/"
               "0852IbnHajarCasqalani.TaqribTahdhib.JK000121-ara1.completed")
@@ -427,6 +566,7 @@ CREDIT = {
     "hj": "Text and English: sunnah.com, as collected by AhmedBaset/hadith-json.",
     "tq": "Text, English and grades: thaqalayn.net, as collected by MohammedArab1/ThaqalaynAPI.",
     "openiti": "Text: the OpenITI corpus.",
+    "hkg": "Text, numbers and pages: hadith-kg by Emad Jumaah (huggingface.co/datasets/emadjumaah/hadith-kg, CC BY 4.0).",
 }
 OWN_SUNNI = list(FAWAZ) + ["ahmad", "darimi", "riyad", "shamail", "bulugh", "adab", "mishkat"]
 GRADERS_FAWAZ = "graded by al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others where they graded it"
@@ -458,6 +598,25 @@ FOLDER = {
     "ibn-khuzayma": "sahih_ibn_khuzayma", "tabarani-kabir": "al_mujam_al_kabir_al_tabarani",
     "taqrib": "taqrib_al_tahdhib_ibn_hajar_al_asqalani", "najashi": "rijal_al_najashi_ahmad_ibn_ali_al_najashi",
 }
+
+
+def _hkg_folder(title: str) -> str:
+    """A hadith-kg book's folder: its title in plain Latin letters ("Musnad al-Shamiyyin — al-Tabarani" →
+    musnad_al_shamiyyin_al_tabarani)."""
+    return re.sub(r"_+", "_", re.sub(r"[^a-z0-9]+", "_", title.lower().replace("'", ""))).strip("_")
+
+
+FOLDER.update({v[0]: _hkg_folder(v[2]) for v in HKG.values()})
+HKG_BY_KEY = {v[0]: (i, *v) for i, v in HKG.items()}
+
+
+def hkg_description(key: str, n: int | None = None) -> str:
+    _i, _k, _code, _title, _ar, compiler, year, dar, tabaa = HKG_BY_KEY[key]
+    printed = ", ".join(x for x in (dar, f"{tabaa} printing" if tabaa else "") if x)
+    return (f"Compiled by {compiler} (d. {year}). Arabic, as hadith-kg gives it (CC BY 4.0); numbered as its source "
+            "numbers them, each hadith with its page in the printed edition"
+            + (f" ({printed})" if printed else "")
+            + "; the Prophet's hadith and the words of the Companions and the Followers alike, each marked in the data (type).")
 
 
 def _book_entry(tradition: str, key: str, title: str, ar: str, languages: list[str], license: str | None,
@@ -498,6 +657,9 @@ def own_entries(counts: dict | None = None, langs: dict | None = None) -> list[d
     for key, (title, ar, *_rest) in OI_HADITH.items():
         out.append(_book_entry(OI_TRADITION.get(key, "shia"), key, title, ar, langs.get(key) or ["ara"], None, CREDIT["openiti"],
                                counts.get(key), OI_HADITH_DESCRIPTION[key]))
+    for key, (_i, _k, _code, title, ar, *_rest) in HKG_BY_KEY.items():
+        out.append(_book_entry("sunni", key, title, ar, langs.get(key) or ["ara"], HKG_LICENSE, CREDIT["hkg"],
+                               counts.get(key), hkg_description(key)))
     for e in rijal():
         e = dict(e)
         for k in ("origin", "source_name", "source_key"):      # the database keys of the rijal works: in isnady's code
@@ -1535,7 +1697,9 @@ def readme(cat: dict) -> str:
              "The six books, the Muwatta and the Forties in Arabic and up to eight translations, with the grades of "
              "al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others where they graded them; Musnad Ahmad and "
              "Sunan al-Darimi in fully voweled Arabic; five more books in Arabic and English, by chapter; al-Hakim's "
-             "al-Mustadrak in Arabic, with his own word on each hadith as its grade."),
+             "al-Mustadrak in Arabic, with his own word on each hadith as its grade; and the books after them in "
+             "Arabic, from hadith-kg (Ibn Hibban, al-Nasa'i's Kubra, al-Daraqutni, the musnads, al-Tabarani's Awsat and "
+             "Saghir, the mu'jams, ajza' and amali), each hadith with its page in the printed edition."),
             ("shia", "📘 Shia hadith collections",
              "The Four Books: al-Kafi in its eight volumes with al-Majlisi's grade on nearly every hadith (*Mir'at "
              "al-'Uqul*, 13,931) and al-Behbudi's selection (*Sahih al-Kafi*), al-Saduq's *Man La Yahduruhu al-Faqih* "
@@ -1685,6 +1849,10 @@ def readme(cat: dict) -> str:
          "Fihrist, al-Kashshi's Ikhtiyar; Ibn Hisham's Sira; al-Dhahabi's Siyar and Tadhkira; Ibn Hajar's Isaba and Ibn "
          "al-Athir's Usd al-Ghaba | the OpenITI corpus | "
          "not stated |",
+         f"| {len(HKG)} hadith books after the Six — Ibn Hibban, al-Nasa'i's Kubra, al-Daraqutni, the musnads of "
+         "al-Tayalisi, Ibn Rahawayh, al-Humaydi, al-Bazzar and Abu Ya'la, al-Tabarani's Awsat and Saghir, the "
+         "mu'jams, mashyakhas, ajza' and amali — text, numbers and pages | "
+         f"[hadith-kg]({HKG_URL}) by Emad Jumaah | CC BY 4.0 |",
          "| al-Tusi's Mashyakha of al-Tahdhib and al-Istibsar | the printed edition (Dar al-Kutub al-Islamiyya; "
          "al-Tahdhib with the Sharh al-Mashyakha of Hasan al-Musawi al-Kharsan), as "
          "[lib.eshia.ir](https://lib.eshia.ir) gives it | not stated |",
@@ -1824,6 +1992,90 @@ def oi_into_catalog(target: Path, key: str, n: int, codes: list[str]) -> None:
     print(f"  catalog.json: {entry['id']} ({n:,} hadith), its shipped copy and the README")
 
 
+def convert_hkg(target: Path, db: Path, key: str) -> tuple[int, list[str]]:
+    """One book of hadith-kg (HKG) into hadith/sunni/<book>/: each hadith under its number in the source, with the page
+    of the printed edition (refs.page) and what it is (type: marfu, mawquf, maqtu, qudsi); the Arabic as hadith-kg
+    gives it, the whole report with its chain."""
+    import sqlite3
+
+    hid, _k, _code, title, ar, compiler, year, _dar, _tabaa = HKG_BY_KEY[key]
+    conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    hadiths, texts = [], {}
+    for no, page, type_no, nass in conn.execute(
+            "SELECT no_inbook, page_no, type_no, nass FROM hadiths WHERE book_id = ? ORDER BY no_inbook", (hid,)):
+        text = re.sub(r"[ \t]+", " ", (nass or "").replace("\r", "")).strip()
+        if not text:
+            continue
+        n = str(no)
+        h = {"n": n, "sort": float(no), "s": 1, "type": HKG_TYPE.get(type_no, "marfu")}
+        if page:
+            h["refs"] = {"page": str(page)}
+        hadiths.append(h)
+        texts[n] = text
+    conn.close()
+    langs = {"ara": {"texts": texts, "sections": {"1": ar}}}
+    return write_book(target, "sunni", key, title, ar, f"{compiler} (d. {year})", HKG_LICENSE, CREDIT["hkg"],
+                      hadiths, langs)
+
+
+def hkg_into_catalog(target: Path, done: dict[str, tuple[int, list[str]]]) -> None:
+    """The books of hadith-kg converted into the folder's catalog, after its last Sunni hadith book, in HKG's order;
+    their counts and fingerprints with them; the shipped copy and the README follow."""
+    path = target / "catalog.json"
+    cat = json.loads(path.read_text(encoding="utf-8"))
+    new = [_book_entry("sunni", key, HKG_BY_KEY[key][3], HKG_BY_KEY[key][4], codes, HKG_LICENSE, CREDIT["hkg"], n,
+                       hkg_description(key)) for key, (n, codes) in done.items()]
+    ids = {e["id"] for e in new}
+    entries = [e for e in cat["entries"] if e["id"] not in ids]
+    last = max((i for i, e in enumerate(entries) if e.get("kind") == "hadith" and e.get("tradition") == "sunni"),
+               default=len(entries) - 1)
+    keys = list(HKG_BY_KEY)
+    new.sort(key=lambda e: keys.index(e["book"]))
+    entries[last + 1:last + 1] = new
+    cat["entries"] = entries
+    write_json(path, cat)
+    add_hashes(target)
+    write_json(BUNDLED / "isnady.json", json.loads(path.read_text(encoding="utf-8")))
+    print(f"  catalog.json: {len(new)} books of hadith-kg ({sum(n for n, _ in done.values()):,} hadith), "
+          "its shipped copy and the README")
+
+
+def hkg_import(tries: int = 20, wait: int = 30) -> int:
+    """The books of hadith-kg into this computer's isnady, from the repository chosen in Settings → Data sources, once
+    isnady-data with them is pushed: its catalog read again (GitHub's raw files are cached for a few minutes after a
+    push, so it is asked again until every book is listed), then only the books not here yet, like iy catalog update,
+    the narrators identified once at the end. publish_database.py needs them in the database."""
+    import time
+
+    sys.path.insert(0, str(ROOT / "src"))          # this repository's isnady, not an installed one
+    from isnady.core import catalog, repositories
+    from isnady.data import db
+
+    want = {FOLDER[key] for key in HKG_BY_KEY}
+    repo = repositories.selected()
+    for attempt in range(1, tries + 1):
+        have = {e.id for e in repositories.entries(repo, refresh=True)}
+        if want <= have:
+            break
+        print(f"  {repo.id}: {len(want - have)} of the {len(want)} books not listed yet; asked again in {wait} s "
+              f"({attempt}/{tries})", flush=True)
+        time.sleep(wait)
+    else:
+        print(f"{repo.id}: the catalog does not list the books of hadith-kg; push isnady-data first", file=sys.stderr)
+        return 1
+    conn = db.connect()
+    try:
+        items = [i for i in catalog.updates(conn) if i["entry"].id in want and i["why"] == "new"]
+        print(f"Importing {len(items)} books of hadith-kg", flush=True)
+        imported, failed, _narrators = catalog.update(conn, items, progress=lambda m: print(f"  {m}", flush=True))
+    finally:
+        conn.close()
+    print(f"Imported: {len(imported)} of {len(items)}")
+    for label, why in failed:
+        print(f"  failed: {label}: {why}", file=sys.stderr)
+    return 1 if failed else 0
+
+
 def write_catalogs() -> None:
     """The catalogs shipped with isnady: the optional repositories (and isnady-data's, unless a mirror wrote it)."""
     if not (BUNDLED / "isnady.json").exists():
@@ -1855,13 +2107,29 @@ def main() -> int:
     ap.add_argument("--openiti-hadith", metavar="DIR", help="convert the Shia collections read from the OpenITI corpus "
                                                              "(al-Faqih, al-Tahdhib, al-Istibsar, al-Kashshi's reports) into the isnady-data "
                                                              "folder DIR: hadith/shia/<book>/ (the catalog is not touched)")
-    ap.add_argument("--only", metavar="KEYS", help="with --openiti-hadith: only these books (e.g. mustadrak)")
+    ap.add_argument("--only", metavar="KEYS", help="with --openiti-hadith or --hkg: only these books (e.g. mustadrak)")
+    ap.add_argument("--hkg", metavar="DIR", help="convert the hadith books of hadith-kg (CC BY 4.0) that isnady-data "
+                                                 "does not have into the isnady-data folder DIR: hadith/sunni/<book>/, "
+                                                 "and add them to its catalog (needs --hkg-db)")
+    ap.add_argument("--hkg-db", metavar="FILE", help="with --hkg: hadith-kg.db, downloaded from " + HKG_URL)
+    ap.add_argument("--hkg-import", action="store_true",
+                    help="after isnady-data with them is pushed: import the books of hadith-kg into this computer's "
+                         "isnady (publish_database.py needs them)")
     ap.add_argument("--local", metavar="DIR", help="with --openiti-hadith: read the OpenITI files from DIR, where they "
                                                    "were downloaded under their own names")
     a = ap.parse_args()
     sys.path.insert(0, str(ROOT / "src"))          # this repository's isnady, not an installed one
     if a.readme:
         write_readme(Path(a.readme).expanduser())
+        return 0
+    if a.hkg_import:
+        return hkg_import()
+    if a.hkg:
+        if not a.hkg_db:
+            ap.error("--hkg needs --hkg-db (hadith-kg.db from " + HKG_URL + ")")
+        target, db = Path(a.hkg).expanduser(), Path(a.hkg_db).expanduser()
+        done = {key: convert_hkg(target, db, key) for key in (a.only.split(",") if a.only else HKG_BY_KEY)}
+        hkg_into_catalog(target, done)
         return 0
     if a.openiti_hadith:
         target = Path(a.openiti_hadith).expanduser()

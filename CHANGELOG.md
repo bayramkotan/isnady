@@ -5,6 +5,24 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady-data: 122 hadith books more, from hadith-kg (2026-12-20: "diğerlerinde olup bizde olmayan tüm
+  özellikleri eklemek istiyorum … hadith-kg'nin lisansı ne ise oradan gidelim").** The hadith books of
+  [hadith-kg](https://huggingface.co/datasets/emadjumaah/hadith-kg) (Emad Jumaah, CC BY 4.0) that isnady-data did not
+  have: Sahih Ibn Hibban, the mustakhrajs of Abu 'Awana and Abu Nu'aym, al-Diya''s Mukhtara, al-Nasa'i's Kubra,
+  the Sunan of Sa'id ibn Mansur and al-Daraqutni, al-Bayhaqi's Saghir, Madkhal and Ma'rifa, three more Muwatta's, the
+  musnads (al-Tayalisi, Ibn Rahawayh, al-Humaydi, Ibn al-Ja'd, al-Shafi'i, al-Bazzar, Abu Ya'la, al-Ruyani, al-Shashi,
+  'Abd ibn Humayd …), the zawa'id of Ibn Hajar, al-Busiri and al-Haythami, al-Tabarani's Awsat, Saghir and Musnad
+  al-Shamiyyin, the mu'jams and mashyakhas, the ajza', fawa'id, arba'un and amali: 153,832 hadith and athar,
+  each under its number in the source and with its page in the printed edition (`refs.page`), and marked as marfu',
+  mawquf, maqtu' or qudsi in the data (`type`). `tools/build_data_repo.py --hkg DIR --hkg-db FILE` converts them
+  into `hadith/sunni/<book>/` and the catalog; `--hkg-import` brings them into this computer's isnady once isnady-data
+  is pushed (GitHub's raw files are asked again until the catalog lists them), for `publish_database.py`. Left out:
+  the books isnady-data already has from its own sources, Musnad Zayd and Musnad al-Rabi' (neither road of isnady
+  holds them yet) and Sahifat Hammam (in `sahifa/`). hadith-kg's grades, meaning groups and subjects are a step of
+  their own. Every book has its isnady ID code (core.ids, 165 codes now: HIB for Ibn Hibban, NSK for al-Nasa'i's
+  Kubra, TBA for al-Tabarani's Awsat …), numbered as its source numbers it; isnady.net/learn/isnady-id lists them,
+  and the credits of the README and of isnady-data name hadith-kg.
+
 - **isnady.net 0.0.44: isnady IDs on the site (2026-12-20: "websitesinde bunu açıklamamız lazım … Bunu bu şekilde
   yaptık çünkü şu bu… detay vereceğiz").** isnady.net/h/<ID> opens the hadith (any case, `MUS 1196.2` too); a hadith's
   page shows its ID under the title with "What is this?", which leads to Learn's new topic, isnady.net/learn/isnady-id

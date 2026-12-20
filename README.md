@@ -423,6 +423,7 @@ repository with an isnady catalog, a Hugging Face dataset, a URL or a folder (`i
 | [Hadith-Data-Sets](https://github.com/abdelrahmaan/Hadith-Data-Sets) | the nine books, Arabic | not stated |
 | [OpenITI](https://github.com/OpenITI) | al-Saduq's Faqih, al-Tusi's Tahdhib and Istibsar; the Taqrib, al-Najashi's Rijal, al-Tusi's Fihrist and Rijal, al-Kashshi's Ikhtiyar; Ibn Hajar's Isaba, Ibn al-Athir's Usd al-Ghaba | not stated |
 | [lib.eshia.ir](https://lib.eshia.ir) | al-Tusi's Mashyakha of al-Tahdhib and al-Istibsar, from the printed edition (in isnady-data beside each book) | not stated |
+| [hadith-kg](https://huggingface.co/datasets/emadjumaah/hadith-kg) (Hugging Face, Emad Jumaah) | 122 hadith books after the Six — Ibn Hibban, al-Nasa'i's Kubra, al-Daraqutni, the musnads of al-Tayalisi, al-Humaydi, al-Bazzar and Abu Ya'la, al-Tabarani's Awsat and Saghir, the mu'jams, ajza' and amali (in isnady-data, each hadith with its page in the printed edition) | CC BY 4.0 |
 
 Every source records a licence **tier** — **A** may be redistributed, **B** under its conditions,
 **C** may not — and **Help → Licences** lists them all. Any CSV or JSON table of hadith can be read
