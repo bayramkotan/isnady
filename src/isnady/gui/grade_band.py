@@ -41,14 +41,10 @@ def color(code: str) -> str:
 
 
 def _pill(text: str, tint: str, big: bool) -> QLabel:
-    c = QColor(tint)
-    label = QLabel("●  " + text)
-    label.setStyleSheet(
-        f"QLabel {{ color: {tint}; background: rgba({c.red()},{c.green()},{c.blue()},0.13); "
-        f"border: 1px solid rgba({c.red()},{c.green()},{c.blue()},0.35); border-radius: {13 if big else 11}px; "
-        f"padding: {5 if big else 3}px {14 if big else 11}px; font-weight: 700; "
-        f"font-size: {14 if big else 12.5}px; }}")
-    return label
+    # a seal (0.8.40, as isnady-mobile 0.4.23): a ring inside its edge, a small star for its dot
+    from isnady.gui.ornaments import SealPill
+
+    return SealPill(text, tint, big)
 
 
 class VerdictBand(QWidget):

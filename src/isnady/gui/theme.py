@@ -314,6 +314,13 @@ def stylesheet(t: Tokens) -> str:
     return re.sub(r"padding:\s*((?:\d+px\s*)+);", padding, sheet)
 
 
+def _mix(a: str, b: str, share: float) -> str:
+    """Colour b laid over a at this share (0 … 1): the paper of the Arabic leaf, its edge (0.8.40)."""
+    x, y = QColor(a), QColor(b)
+    return QColor(round(x.red() + (y.red() - x.red()) * share), round(x.green() + (y.green() - x.green()) * share),
+                  round(x.blue() + (y.blue() - x.blue()) * share)).name()
+
+
 def _sheet(t: Tokens) -> str:
     chevron, check, up, down = _icon("chevron", t), _icon("check", t), _icon("up", t), _icon("down", t)
     return f"""
@@ -410,8 +417,10 @@ def _sheet(t: Tokens) -> str:
 
     /* results */
     QScrollArea#Results, QWidget#ResultsBody {{ background: {t.window}; border: none; }}
-    QFrame#Card {{ background: {t.surface}; border: 1px solid {t.border}; border-radius: 14px; }}
-    QFrame#PersonCard {{ background: {t.surface}; border: 1px solid {t.border}; border-radius: 14px; }}
+    QFrame#Card {{ background: {t.surface}; border: 1px solid {t.border}; border-radius: 18px; }}
+    QFrame#PersonCard {{ background: {t.surface}; border: 1px solid {t.border}; border-radius: 18px; }}
+    QFrame#ArabicLeaf {{ background: {_mix(t.surface, t.gold, 0.07)}; border: 1px solid {_mix(t.surface, t.gold, 0.28)};
+                        border-radius: 12px; }}
     QFrame#PersonCard:hover {{ border: 1px solid {t.lapis}; background: {t.lapis_soft}; }}
     QFrame#PersonCard QLabel {{ background: transparent; }}
     QFrame#PersonCard QLabel#Tag {{ background: {t.lapis_soft}; color: {t.lapis}; border: 1px solid {t.lapis};

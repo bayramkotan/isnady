@@ -5,6 +5,8 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady.net 0.0.43: the desktop version 0.8.40 (2026-12-20).** DESKTOP_VERSION 0.8.40: the download page links
+  to the new files.
 - **isnady.net 0.0.42: the desktop version 0.8.39 (2026-12-20).** DESKTOP_VERSION 0.8.39: the download page links
   to the new files.
 - **isnady.net 0.0.41: the desktop version 0.8.38 (2026-12-19).** DESKTOP_VERSION 0.8.38: the download page links
@@ -76,6 +78,17 @@ is taken from its section here.
   team's messages, the translations and their status, the reserved names and the e-mail. The accounts live in
   isnady-db/accounts beside the site, never replaced by an update; deploy/mail_setup.sh and deploy/admin_account.sh
   set the e-mail (no-reply@isnady.net) and the admins once.
+
+## [0.8.40] — 2026-12-20
+
+- **The ornaments of an old hadith book, kept quiet (2026-12-20: "Şimdi biz mobile için pofidik bir arayüz istiyoruz
+  ama desktop çok keskin hatları var mesela, desktopda da güzellikler yapmamız mümkün değil mi?").** As isnady-mobile
+  0.4.23 has them: a hadith's number sits in a gilt eight-pointed star medallion before its book; the Arabic text lies
+  on a leaf of paper (a touch of the theme's gold in its surface) under a gilt rosette; the graders' verdict at the head
+  of a hadith is a seal, a dashed ring inside its edge and a small star for its dot. The hadith cards have rounder
+  corners (18 px). Every colour is the theme's, in each of the eleven themes (`gui/ornaments.py`: Medallion, Rosette,
+  SealPill; theme `QFrame#ArabicLeaf`).
+- **Released together with isnady-rs 0.8.40**, the same in its window. isnady.net 0.0.43: DESKTOP_VERSION 0.8.40.
 
 ## [0.8.39] — 2026-12-20
 

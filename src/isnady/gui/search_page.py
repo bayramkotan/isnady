@@ -187,10 +187,13 @@ class ResultCard(QFrame):
         head = QHBoxLayout()
         title = _label(titles.book(result.collection_key, result.collection_name), "CardTitle")
         title.setFont(theme.reading_font(15, bold=True, scaled=True))
-        number = _label(tr("hadith {number}", number=result.number), "CardNumber")
-        head.addWidget(title)
-        head.addSpacing(8)
-        head.addWidget(number, 0, Qt.AlignmentFlag.AlignBaseline)
+        # the number in a gilt eight-pointed star (0.8.40, Bayram 2026-12-20: "desktopda da güzellikler yapmamız
+        # mümkün değil mi?"), then the book
+        from isnady.gui.ornaments import Medallion
+
+        head.addWidget(Medallion(result.number), 0, Qt.AlignmentFlag.AlignVCenter)
+        head.addSpacing(12)
+        head.addWidget(title, 0, Qt.AlignmentFlag.AlignVCenter)
         if score is not None:
             meaning = _label(f"meaning {score:.2f}", "CardNumber")
             meaning.setToolTip(tr("How close this hadith is in meaning to the search, from 0 to 1: shared words and shared concepts "
@@ -501,8 +504,18 @@ class ResultCard(QFrame):
         style = (f"line-height:{theme.script_line_height(script)}%;"
                  f"color:{theme.script_color(script)}")
         if text.direction == "rtl":
-            box.addWidget(TextBlock(f"<div dir='rtl' align='right' style='{style}'>{body}</div>",
-                                    theme.script_font(script), rtl=True))
+            # the Arabic on a leaf of paper, a gilt rosette at its head (0.8.40, as isnady-mobile 0.4.23)
+            from isnady.gui.ornaments import Rosette
+
+            leaf = QFrame()
+            leaf.setObjectName("ArabicLeaf")
+            inner = QVBoxLayout(leaf)
+            inner.setContentsMargins(18, 8, 18, 12)
+            inner.setSpacing(4)
+            inner.addWidget(Rosette(), 0, Qt.AlignmentFlag.AlignHCenter)
+            inner.addWidget(TextBlock(f"<div dir='rtl' align='right' style='{style}'>{body}</div>",
+                                      theme.script_font(script), rtl=True))
+            box.addWidget(leaf)
         else:
             frame = QFrame()
             frame.setObjectName("Translation")
