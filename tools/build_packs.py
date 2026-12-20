@@ -153,7 +153,10 @@ def build(db: Path, out: Path, stamp: str, base: str = "") -> dict:
         _fill(conn, "isnads", "hadith_id IN (SELECT id FROM s.hadiths WHERE collection_id = ?)", (cid,))
         _fill(conn, "isnad_links", "isnad_id IN (SELECT i.id FROM s.isnads i JOIN s.hadiths h ON h.id = i.hadith_id "
               "WHERE h.collection_id = ?)", (cid,))
-        _fill(conn, "isnad_meetings", "hadith_id IN (SELECT id FROM s.hadiths WHERE collection_id = ?)", (cid,))
+        # only the meetings of chains still there (a table without foreign keys: a chain read again leaves its old row
+        # behind; 2026-12-20, 74 of them made the check fail)
+        _fill(conn, "isnad_meetings", "hadith_id IN (SELECT id FROM s.hadiths WHERE collection_id = ?) "
+              "AND isnad_id IN (SELECT id FROM s.isnads)", (cid,))
         _fill(conn, "grades", "hadith_id IN (SELECT id FROM s.hadiths WHERE collection_id = ?)", (cid,))
         _fill(conn, "works", "collection_id = ?", (cid,))
         _fill(conn, "work_nodes", "work_id IN (SELECT id FROM s.works WHERE collection_id = ?)", (cid,))
