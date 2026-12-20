@@ -121,7 +121,12 @@ def finish(conn: sqlite3.Connection, progress: Callable[[str], None] | None = No
     db.cleanup(conn)
     core_search.ensure_index(conn, progress=say)
     core_isnad.ensure_isnads(conn, progress=say)
-    return core_narrators.link_narrators(conn, progress=say)
+    stats = core_narrators.link_narrators(conn, progress=say)
+    # the same hadith across the books, from isnady-data's pack (0.8.39): the roads ready with the books
+    from isnady.core import packs
+
+    packs.takhrij(conn, say)
+    return stats
 
 
 def remove_source(conn: sqlite3.Connection, key: str) -> bool:

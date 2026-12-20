@@ -5,6 +5,8 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady.net 0.0.42: the desktop version 0.8.39 (2026-12-20).** DESKTOP_VERSION 0.8.39: the download page links
+  to the new files.
 - **isnady.net 0.0.41: the desktop version 0.8.38 (2026-12-19).** DESKTOP_VERSION 0.8.38: the download page links
   to the new files.
 - **isnady.net 0.0.40: the desktop version 0.8.37 (2026-12-19).** DESKTOP_VERSION 0.8.37: the download page links
@@ -74,6 +76,25 @@ is taken from its section here.
   team's messages, the translations and their status, the reserved names and the e-mail. The accounts live in
   isnady-db/accounts beside the site, never replaced by an update; deploy/mail_setup.sh and deploy/admin_account.sh
   set the e-mail (no-reply@isnady.net) and the admins once.
+
+## [0.8.39] — 2026-12-20
+
+- **The roads' takhrij comes ready from isnady-data (2026-12-20, of the phone's Roads tab comparing 229,443 texts:
+  "Hazır/işlenmiş datanın içinde olması gerekiyordu … tabii desktop için de yap").** The narrations of the same hadith
+  across the books, which the roads, the common link and the isnad tree are counted from, were found only by
+  `iy ai build` (numpy and scipy, half an hour for every book). They are now matched once where isnady-data is
+  published and come as pack-takhrij.zip beside the other packs (8.3 MB, 724,254 pairs for the 43 books): after every
+  import or removal (`imports.finish`) and once at the window's start, the pairs whose two hadith are here go in, by
+  book and number, in a few seconds and without numpy. A takhrij built here with `iy ai build` is kept; the pack's is
+  marked (core_meta takhrij_pack) and put in again as books come and go. With Data sources → the raw files, nothing
+  changes.
+- **`iy catalog languages add` takes any number of languages** (`iy catalog languages add ben fra ind rus tam urd`, as
+  the publishing tool suggests); it stopped at two.
+- **Publishing (tools, since 0.8.38):** `tools/publish_database.py` matches the takhrij on the copy it publishes and
+  `tools/build_packs.py` cuts pack-takhrij.zip by book and number; a book pack carries only the meetings of chains
+  still there (74 left-over rows stopped the check); `tools/mirror_isnady_net.sh` no longer prints FAILED for a pack it
+  replaces. The ready database of 2026-12-20 carries every translation the catalog offers and the takhrij.
+- **Released together with isnady-rs 0.8.39**, the same takhrij from the pack and the same `languages add`.
 
 ## [0.8.38] — 2026-12-19
 

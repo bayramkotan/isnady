@@ -27,7 +27,7 @@ file=$(field database.json.src file)
 date=$(field database.json.src date)
 [ -n "$file" ] || file=$(basename "$url")
 
-if [ -f "$file" ] && echo "$sha  $file" | sha256sum -c --quiet - 2>/dev/null; then
+if [ -f "$file" ] && echo "$sha  $file" | sha256sum -c --quiet - >/dev/null 2>&1; then
     echo "isnady.net already has $file"
 else
     echo "downloading $file from isnady-data"
@@ -60,7 +60,7 @@ if curl -fsSL "$PACKS_URL" -o packs.json.src; then
       foreach($f as $x){ echo $x["file"]," ",$x["sha256"],"\n"; }' packs.json.src > packs.list
     got=0
     while read -r name sum; do
-        if [ -f "packs/$name" ] && echo "$sum  packs/$name" | sha256sum -c --quiet - 2>/dev/null; then continue; fi
+        if [ -f "packs/$name" ] && echo "$sum  packs/$name" | sha256sum -c --quiet - >/dev/null 2>&1; then continue; fi
         curl -fsSL --retry 3 "$base$name" -o "packs/$name.part"
         echo "$sum  packs/$name.part" | sha256sum -c --quiet -
         mv -f "packs/$name.part" "packs/$name"

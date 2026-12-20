@@ -424,6 +424,7 @@ class MainWindow(QMainWindow):
         self.nav.setCurrentRow(0)
         QApplication.instance().installEventFilter(self)       # the mouse's back and forward buttons
         QTimer.singleShot(1500, self.update_add_books)        # "+ Add books" under Books, when some are missing
+        QTimer.singleShot(5000, self.takhrij_from_pack)       # the roads' takhrij from isnady-data, once (0.8.39)
 
         central = QWidget()
         row = QHBoxLayout(central)
@@ -1261,6 +1262,46 @@ class MainWindow(QMainWindow):
         worker.finished.connect(lambda: setattr(self, "_install_check", None))
         worker.done.connect(self._install_checked)
         worker.start()
+
+    def takhrij_from_pack(self) -> None:
+        """At start, quietly: the same hadith across the books from isnady-data's pack when this database has books
+        but no takhrij yet (or the pack's, kept up to date), so the roads need no iy ai build (0.8.39)."""
+        from PySide6.QtCore import QThread, Signal
+
+        from isnady.core import packs
+
+        if packs.mode() != "packs" or getattr(self, "_takhrij_worker", None) is not None:
+            return
+
+        class _Takhrij(QThread):
+            done = Signal(object)
+
+            def run(self) -> None:
+                from isnady.data import db as _db
+
+                try:
+                    conn = _db.connect()
+                except Exception:  # noqa: BLE001 — no database yet: nothing to do
+                    return
+                try:
+                    said: list[str] = []
+                    if packs.takhrij(conn, said.append, again=False):
+                        self.done.emit(said[-1])
+                except Exception:  # noqa: BLE001 — a check that fails must never disturb the window
+                    pass
+                finally:
+                    conn.close()
+
+        worker = _Takhrij()
+        self._takhrij_worker = worker           # kept until Qt reports it finished
+        worker.finished.connect(lambda: setattr(self, "_takhrij_worker", None))
+        worker.done.connect(self._takhrij_done)
+        worker.start()
+
+    def _takhrij_done(self, message: str) -> None:
+        self.statusBar().show()
+        self.statusBar().showMessage(message, 10000)
+        QTimer.singleShot(10000, self.statusBar().hide)
 
     def _install_checked(self, report) -> None:
         if report.problems:

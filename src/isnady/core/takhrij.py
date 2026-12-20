@@ -109,6 +109,9 @@ def build(conn: sqlite3.Connection, progress: Callable[[str], None] | None = Non
         say(tr("Compared {value:,} of {n:,} texts", value=min(start + 1000, n), n=n))
     with conn:
         conn.execute("DELETE FROM hadith_relations WHERE method LIKE 'isnady-takhrij%'")
+        # matched here: no longer the pack's (packs.takhrij keeps it from then on)
+        conn.execute("CREATE TABLE IF NOT EXISTS core_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+        conn.execute("DELETE FROM core_meta WHERE key = 'takhrij_pack'")
         conn.executemany("INSERT OR REPLACE INTO hadith_relations (hadith_a, hadith_b, kind, score, method) "
                          "VALUES (?, ?, ?, ?, ?)", [(a, b, k, round(s, 3), METHOD_ID) for a, b, k, s in found])
     kinds = Counter(k for _a, _b, k, _s in found)

@@ -491,3 +491,80 @@ def _add_each(conn, plans, ahead, data, core, build, same, imported, failed, cor
     progress.tick(len(plans), len(plans))
     return imported, failed, core_added
 
+
+
+# ------------------------------------------------------------------ the same hadith across the books (0.8.39)
+TAKHRIJ_MARK = "takhrij_pack"
+
+
+def takhrij(conn: sqlite3.Connection, progress=None, again: bool = True) -> int | None:
+    """The narrations of the same hadith across the books (takhrij) from pack-takhrij.zip, matched once where
+    isnady-data is published, in place of comparing every text here (Bayram, 2026-12-20, of the phone: "Hazır/işlenmiş
+    datanın içinde olması gerekiyordu … tabii desktop için de yap"). Its pairs go by book and number: those whose two
+    hadith are here go in, in place of the takhrij there was. A takhrij matched here (iy ai build, or one the ready
+    database brought) is kept: only one that came from the pack is put in again, after an import or a removal. The
+    number of pairs, or None when there was nothing to do or the pack could not be had (never an error). again=False
+    (the desktop's start): not when the pack of this date is in already."""
+    if mode() != "packs":
+        return None
+    try:
+        with conn:
+            conn.execute("CREATE TABLE IF NOT EXISTS core_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+        have = conn.execute("SELECT COUNT(*) FROM hadith_relations WHERE method LIKE 'isnady-takhrij%'").fetchone()[0]
+        mark = conn.execute("SELECT value FROM core_meta WHERE key = ?", (TAKHRIJ_MARK,)).fetchone()
+        books = conn.execute("SELECT 1 FROM hadiths LIMIT 1").fetchone()
+    except sqlite3.OperationalError:
+        return None
+    if not books or (have and mark is None):
+        return None
+    data = info()
+    entry = (data or {}).get("takhrij")
+    if not isinstance(entry, dict):
+        return None
+    if not again and have and mark and mark[0] == str(data.get("date")):
+        return None
+    say = progress or (lambda _m: None)
+    try:
+        pack_db = _fetch(data, entry, say)
+        n = apply_takhrij(conn, pack_db)
+        with conn:
+            conn.execute("INSERT OR REPLACE INTO core_meta (key, value) VALUES (?, ?)",
+                         (TAKHRIJ_MARK, str(data.get("date"))))
+    except Exception as exc:  # noqa: BLE001 — no takhrij from the pack: the roads wait for iy ai build, as before
+        from isnady.core import log
+
+        log.get("import").warning("⚠ pack-takhrij: %s", exc)
+        return None
+    kinds = dict(conn.execute("SELECT kind, COUNT(*) FROM hadith_relations WHERE method LIKE 'isnady-takhrij%' "
+                              "GROUP BY kind").fetchall())
+    say(tr("Takhrij ready: {same:,} pairs of the same hadith, {same_report:,} probably the same report",
+           same=kinds.get("same", 0), same_report=kinds.get("same_report", 0)))
+    return n
+
+
+def apply_takhrij(conn: sqlite3.Connection, pack_db: Path) -> int:
+    """pack-takhrij's pairs whose two hadith are here, by book and number (tools/build_packs.apply_takhrij)."""
+    conn.commit()
+    conn.execute("ATTACH DATABASE ? AS tk", (str(pack_db),))
+    try:
+        meta = dict(conn.execute("SELECT key, value FROM tk._pack").fetchall())
+        if meta.get("kind") != "takhrij":
+            raise ValueError(f"{pack_db.name}: not a takhrij pack")
+        conn.execute("BEGIN")
+        conn.execute("DELETE FROM hadith_relations WHERE method LIKE 'isnady-takhrij%'")
+        cur = conn.execute(
+            """INSERT OR IGNORE INTO hadith_relations (hadith_a, hadith_b, kind, score, method)
+               SELECT MIN(ha.id, hb.id), MAX(ha.id, hb.id), r.kind, r.score, ?
+               FROM tk.pairs r
+               JOIN tk.books ba ON ba.id = r.book_a JOIN main.collections ca ON ca.key = ba.key
+               JOIN main.hadiths ha ON ha.collection_id = ca.id AND ha.number = r.number_a
+               JOIN tk.books bb ON bb.id = r.book_b JOIN main.collections cb ON cb.key = bb.key
+               JOIN main.hadiths hb ON hb.collection_id = cb.id AND hb.number = r.number_b""", (meta["method"],))
+        conn.execute("COMMIT")
+        return cur.rowcount
+    except Exception:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK")
+        raise
+    finally:
+        conn.execute("DETACH DATABASE tk")

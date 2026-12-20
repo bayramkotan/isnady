@@ -490,8 +490,8 @@ def cmd_catalog(args) -> int:
         conn = _connect()
         try:
             what = (args.id or "").lower()
-            codes = [catalog.code_for(x) for x in ([args.format, args.location] if args.format else []) + (args.language or [])
-                     if x]
+            codes = [catalog.code_for(x) for x in ([args.format, args.location] if args.format else []) + (args.more or [])
+                     + (args.language or []) if x]
             if what in ("", "list"):
                 for row in catalog.language_overview(conn):
                     print(f"  {row['code']}  {row['label']:12} imported in {row['imported']:>2} of the {row['offered']} "
@@ -2862,6 +2862,7 @@ def build_parser() -> argparse.ArgumentParser:
     cat.add_argument("id", nargs="?", help="source id (see list); for add: a title")
     cat.add_argument("format", nargs="?", help="add: data format, see 'iy formats'")
     cat.add_argument("location", nargs="?", help="add: file path or URL")
+    cat.add_argument("more", nargs="*", help="languages: more language codes (iy catalog languages add ben fra ind)")
     cat.add_argument("--language", action="append", help="import: language code or name (repeatable; default ara, tur, eng)")
     cat.add_argument("--all", action="store_true", help="import: every source of the repository (hadith books first, "
                                                         "then the rijal works)")
