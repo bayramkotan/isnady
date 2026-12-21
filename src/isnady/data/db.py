@@ -125,6 +125,19 @@ CREATE TABLE IF NOT EXISTS collections (
     tradition   TEXT NOT NULL DEFAULT 'sunni' CHECK (tradition IN ('sunni', 'shia', 'other'))
 );
 
+-- How a collection is grouped (2026-12-21, isnady-data's kind, genre and tags): its shelf (kind: hadith, fiqh,
+-- tafsir, zuhd …), its genre (sahih, sunan, musnad … for hadith books; hadith-kg's class for the other works), its
+-- tags (a JSON list: the Six Books, adab, athar …) and its road (sunni, shia, zaydi, ibadi). A table of its own, so
+-- that a database of schema 8 is read by every isnady as before; a collection without a row is a Sunni or Shia
+-- hadith book as it always was.
+CREATE TABLE IF NOT EXISTS collection_groups (
+    collection_id INTEGER PRIMARY KEY REFERENCES collections(id) ON DELETE CASCADE,
+    kind          TEXT NOT NULL DEFAULT 'hadith',
+    genre         TEXT,
+    tags          TEXT NOT NULL DEFAULT '[]',
+    road          TEXT
+);
+
 CREATE TABLE IF NOT EXISTS sections (
     id            INTEGER PRIMARY KEY,
     collection_id INTEGER NOT NULL REFERENCES collections(id) ON DELETE CASCADE,

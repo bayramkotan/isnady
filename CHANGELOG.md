@@ -5,6 +5,24 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady reads the shelves: the works beyond the hadith collections, their genres, tags and roads, and whose
+  word each report is (2026-12-21: "ok başla").** The core of the version that groups the books, the interfaces
+  follow it. `repositories.entries()` takes the `works` of `catalog.json` too, each with its kind (`WORK_KINDS`:
+  usul, aqida, fiqh, tafsir, ulum-al-quran, tarikh, zuhd, adab), and every entry carries its genre, tags and the
+  counts of `types`. The new table `collection_groups` (made on every start, the schema stays 8) keeps for each
+  imported book its shelf, genre, tags and road; `catalog.sync_groups` fills it for the books imported before,
+  after every update. The Zaydi and Ibadi books keep their road there, `collections.tradition` stays sunni / shia /
+  other. The importer of isnady-book reads a language cut into parts (`files` in `book.json`: al-Tabari's Tafsir,
+  Tarikh Dimashq) as one. `SearchQuery` has `kinds` (only the books of these shelves) and `words`: `hadith` the
+  words of the Prophet wherever they stand (marfu, qudsi, and every report of a book that does not say whose word it
+  is), `athar` those of the Companions and the Followers (mawquf, maqtu); on the command line `iy search --shelf
+  fiqh --words-of hadith`. `books.shelves()` gives the books shelf by shelf for the interfaces; `iy catalog list`
+  heads every shelf and road as isnady-data's folders, `hadith/zaydi/` and `hadith/ibadi/` among them. The shelf
+  names are in all fifteen languages of the interface. Tested on a database of the release with five works added:
+  al-Tabari's Tafsir from its two parts (35,751 reports), the Tafsir of Mujahid, Musnad Zayd (road zaydi, stored as
+  other), al-Zuhd of Waki' and Tarikh Darayya; searching الله on the zuhd shelf finds 332, 196 of them hadith and
+  136 athar.
+
 - **isnady-data: the 285 works beyond the hadith collections, each on its shelf (2026-12-21: "önce tüm
   kitapları/hadisleri/diğer eserleri ---> github, isnady-data'da gerekli yapılandırmayı yapalım").**
   `tools/build_data_repo.py --hkg-works DIR --hkg-db FILE` converts the other collections of hadith-kg (CC BY 4.0)

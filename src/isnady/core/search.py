@@ -245,6 +245,11 @@ class SearchQuery:
                                           # graders agree, GR-HEAD 0.8.11); False also takes those they differ on
     sahihayn: bool = True                 # with grades: al-Bukhari's and Muslim's own hadith count as sahih
     chapters: list[int] = field(default_factory=list)      # chapter ids (work_nodes): only the hadith in them
+    kinds: list[str] = field(default_factory=list)         # shelves (catalog.KIND_ORDER: hadith, fiqh, tafsir …);
+                                                           # empty = every shelf
+    words: str = ""                       # whose word (2026-12-21): "hadith" = the Prophet's ﷺ (marfu', qudsi, and
+                                          # every report of a book that does not say), "athar" = a Companion's or a
+                                          # Follower's (mawquf, maqtu'); "" = both
     limit: int = 25
     offset: int = 0
 
@@ -449,8 +454,8 @@ def search(conn: sqlite3.Connection, query: SearchQuery) -> SearchPage:
     from isnady.core import cache, i18n
 
     key = (query.text, query.mode, query.whole_words, tuple(query.collections), tuple(query.languages),
-           tuple(query.grades), query.every_grader, query.sahihayn, tuple(query.chapters), query.limit, query.offset,
-           i18n.language())
+           tuple(query.grades), query.every_grader, query.sahihayn, tuple(query.chapters), tuple(query.kinds),
+           query.words, query.limit, query.offset, i18n.language())
     return cache.memo(conn, "search", key, lambda: _search_counted(conn, query))
 
 
@@ -513,6 +518,9 @@ def _search_terms(conn: sqlite3.Connection, query: SearchQuery, terms: list[str]
     if query.languages:
         where.append(f"e.language IN ({','.join('?' * len(query.languages))})")
         params.extend(query.languages)
+    shelf = shelf_sql(query, params)
+    if shelf:
+        where.append(shelf)
 
     rows = conn.execute(
         f"""SELECT t.hadith_id, n.norm
@@ -521,6 +529,7 @@ def _search_terms(conn: sqlite3.Connection, query: SearchQuery, terms: list[str]
             JOIN editions e ON e.id = t.edition_id
             JOIN hadiths h ON h.id = t.hadith_id
             JOIN collections c ON c.id = h.collection_id
+            LEFT JOIN collection_groups g ON g.collection_id = c.id
             WHERE {' AND '.join(where)}
             ORDER BY {core_books.order_sql(conn)}, h.number_sort, h.number""",
         params,
@@ -551,6 +560,25 @@ def _search_terms(conn: sqlite3.Connection, query: SearchQuery, terms: list[str]
     elapsed = int((time.perf_counter() - started) * 1000)
     return SearchPage(query, terms, total, results, use_index, elapsed, spellings if total else {},
                       before if allowed is not None else total)
+
+
+def shelf_sql(query: SearchQuery, params: list) -> str:
+    """The condition for the shelves and whose word chosen (2026-12-21), over h (hadiths) and g (collection_groups,
+    LEFT JOINed: a book without a row is a hadith book); its values appended to params. "" when neither is chosen.
+    A word of the Prophet ﷺ is a hadith wherever it stands: the hadith of a book of fiqh or of zuhd are found under
+    "hadith" with those of the hadith books."""
+    from isnady.core.catalog import ATHAR_TYPES
+
+    parts = []
+    if query.kinds:
+        parts.append(f"COALESCE(g.kind, 'hadith') IN ({','.join('?' * len(query.kinds))})")
+        params.extend(query.kinds)
+    if query.words in ("hadith", "athar"):
+        marks = ",".join("?" * len(ATHAR_TYPES))
+        athar = f"EXISTS (SELECT 1 FROM hadith_refs r WHERE r.hadith_id = h.id AND r.scheme = 'type' AND r.value IN ({marks}))"
+        parts.append(athar if query.words == "athar" else f"NOT {athar}")
+        params.extend(ATHAR_TYPES)
+    return " AND ".join(parts)
 
 
 def grade_filter(conn: sqlite3.Connection, query: SearchQuery) -> set[int] | None:

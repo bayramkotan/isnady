@@ -49,9 +49,21 @@ def prefetch(location: str, options: dict) -> None:
         book = json.loads(data.decode("utf-8-sig"))
         offered = book.get("languages", {})
         for code in wanted_languages(book, options):
-            fetch.prefetch(resolve(location, offered[code]["file"]))
+            for f in _files(offered[code]):
+                fetch.prefetch(resolve(location, f))
 
     fetch.prefetch(location, then)
+
+
+def _files(meta: dict) -> list[str]:
+    """A language's files: one ("file"), or a large one in parts ("files": ara-1.json, ara-2.json …, 2026-12-21)."""
+    return list(meta.get("files") or []) or [meta["file"]]
+
+
+def _road(tradition: str | None) -> str:
+    """collections.tradition: sunni or shia; the other roads (the Zaydi, the Ibadi) are "other" there, and their own
+    name stands in collection_groups.road."""
+    return tradition if tradition in ("sunni", "shia") else "other"
 
 
 def _isnady_ids(source: SourceInfo, key: str) -> dict[str, str]:
@@ -96,16 +108,19 @@ class IsnadyBookImporter(Importer):
 
         texts_by_lang = {}
         for code in wanted:
-            where = resolve(source.location, offered[code]["file"])
             say(f"Downloading {book['title']} ({offered[code].get('name', code)})")
-            texts_by_lang[code] = _json(where, source.auth)
+            parts = [_json(resolve(source.location, f), source.auth) for f in _files(offered[code])]
+            data = parts[0]
+            for more in parts[1:]:                # a language in parts: their texts are one book's
+                data = {**data, "texts": {**data.get("texts", {}), **more.get("texts", {})}}
+            texts_by_lang[code] = data
 
         named = _isnady_ids(source, key)
 
         with conn:
             conn.execute("""INSERT INTO collections (key, name, tradition) VALUES (?, ?, ?)
                             ON CONFLICT(key) DO UPDATE SET name = excluded.name, tradition = excluded.tradition""",
-                         (key, book["title"], book.get("tradition", "sunni")))
+                         (key, book["title"], _road(book.get("tradition", "sunni"))))
             cid = conn.execute("SELECT id FROM collections WHERE key = ?", (key,)).fetchone()[0]
             for legacy in LEGACY_SOURCES:
                 old = conn.execute("SELECT id FROM sources WHERE key = ?", (legacy,)).fetchone()
@@ -150,7 +165,7 @@ class IsnadyBookImporter(Importer):
                     """INSERT INTO editions (source_id, collection_id, key, language, direction, author, comments,
                                              location, imported_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                     (source_id, cid, ekey, meta.get("name", code), meta.get("direction", "ltr"), meta.get("author"),
-                     book.get("credit"), resolve(source.location, meta["file"]), now_iso())).lastrowid
+                     book.get("credit"), resolve(source.location, _files(meta)[0]), now_iso())).lastrowid
                 for number, title in (data.get("sections") or {}).items():
                     try:
                         number = int(number)

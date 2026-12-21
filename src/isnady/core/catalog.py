@@ -33,7 +33,18 @@ LANGUAGE_NAMES = {"ara": N_("Arabic"), "tur": N_("Turkish"), "eng": N_("English"
                   "ben": N_("Bengali"), "fra": N_("French"), "rus": N_("Russian"), "tam": N_("Tamil")}
 DEFAULT_LANGUAGES = ["ara", "tur", "eng"]
 LIBRARY_KINDS = ("quran", "sahifa", "sira", "tabaqat")      # what is neither hadith nor rijal (LIB1, SHF1b)
-KIND_ORDER = ("quran", "hadith", "sahifa", "sira", "tabaqat", "rijal")
+# the shelves of the works beyond the hadith collections (isnady-data "works", 2026-12-21): books in isnady's own
+# format like the hadith books, every report with its chain, on the shelf of their kind
+WORK_KINDS = ("usul", "aqida", "fiqh", "tafsir", "ulum-al-quran", "tarikh", "zuhd", "adab")
+KIND_ORDER = ("quran", "hadith", "sahifa", "sira", "tabaqat", "rijal", *WORK_KINDS)
+KIND_LABELS = {"quran": N_("The Qur'an"), "hadith": N_("Hadith collections"), "sahifa": N_("Written sources"),
+               "sira": N_("Sira"), "tabaqat": N_("Tabaqat"), "rijal": N_("Rijal"),
+               "usul": N_("Sciences of hadith"), "aqida": N_("Belief ('aqida)"), "fiqh": N_("Fiqh"),
+               "tafsir": N_("Tafsir"), "ulum-al-quran": N_("Sciences of the Qur'an"),
+               "tarikh": N_("History and lives"), "zuhd": N_("Zuhd and akhlaq"), "adab": N_("Language and letters")}
+# whose word a report is (refs.type): the Prophet's ﷺ (a hadith, wherever it stands) or a Companion's or a Follower's
+HADITH_TYPES = ("marfu", "qudsi")
+ATHAR_TYPES = ("mawquf", "maqtu")
 
 
 @dataclass
@@ -69,10 +80,14 @@ class Entry:
     size: int | None = None         # bytes to download, as the catalog says
     translations: int | None = None  # the Qur'an: how many translations the repository keeps
     sha256: str | None = None       # the book's fingerprint in the repository: changed when its files change (UPD5)
+    genre: str = ""                 # how the book is grouped (isnady-data, 2026-12-21): its genre …
+    tags: list[str] = field(default_factory=list)            # … its tags …
+    types: dict | None = None       # … how many of its reports are marfu, qudsi, mawquf, maqtu (when the source says)
+    work: bool = False              # listed under "works": a book in isnady's format on a shelf beyond hadith
 
     @property
     def library(self) -> bool:
-        return self.kind in LIBRARY_KINDS
+        return self.kind in LIBRARY_KINDS and not self.work
 
 
 def entry_from_catalog(raw: dict, repo, base: str) -> Entry:
@@ -103,7 +118,8 @@ def entry_from_catalog(raw: dict, repo, base: str) -> Entry:
         mapping=raw.get("mapping"), parts=parts, fallback=raw.get("fallback"), origin_name=origin.get("name", ""),
         origin_url=origin.get("url", ""), aliases=raw.get("aliases", []), hadith=raw.get("hadith"),
         compiler=raw.get("compiler", ""), entries_work=raw.get("entries"), size=raw.get("size"),
-        translations=raw.get("translations"), sha256=raw.get("sha256"))
+        translations=raw.get("translations"), sha256=raw.get("sha256"), genre=raw.get("genre") or "",
+        tags=list(raw.get("tags") or []), types=raw.get("types"), work=bool(raw.get("_work")))
 
 
 def builtin_entries(repo_id: str | None = None) -> list[Entry]:
@@ -261,10 +277,39 @@ def request_for(entry: Entry, languages: list[str] | None = None, auth: Auth | N
 
 
 def _set_tradition(conn: sqlite3.Connection, entry: Entry) -> None:
-    """The collection's tradition and name as the catalog gives them (Shia books apart from Sunni ones)."""
-    if entry.kind == "hadith" and entry.book and entry.builtin:
+    """The collection's tradition and name as the catalog gives them (Shia books apart from Sunni ones), and how it
+    is grouped: its shelf, genre, tags and road (collection_groups)."""
+    if entry.book and entry.builtin and (entry.kind == "hadith" or entry.work):
+        road = entry.tradition if entry.tradition in ("sunni", "shia") else "other"
         with conn:
-            conn.execute("UPDATE collections SET tradition = ? WHERE key = ?", (entry.tradition, entry.book))
+            conn.execute("UPDATE collections SET tradition = ? WHERE key = ?", (road, entry.book))
+        set_groups(conn, [entry])
+
+
+def set_groups(conn: sqlite3.Connection, entries: list[Entry]) -> int:
+    """collection_groups of the collections these catalog entries stand for, those imported: their shelf, genre,
+    tags and road as the catalog says them. Returns how many were written."""
+    import json
+
+    rows = [(e.kind, e.genre or None, json.dumps(e.tags, ensure_ascii=False), e.tradition, e.book)
+            for e in entries if e.book and (e.kind == "hadith" or e.work)]
+    with conn:
+        before = conn.total_changes
+        conn.executemany(
+            """INSERT INTO collection_groups (collection_id, kind, genre, tags, road)
+               SELECT c.id, ?, ?, ?, ? FROM collections c WHERE c.key = ?
+               ON CONFLICT(collection_id) DO UPDATE SET kind = excluded.kind, genre = excluded.genre,
+                   tags = excluded.tags, road = excluded.road""", rows)
+        return conn.total_changes - before
+
+
+def sync_groups(conn: sqlite3.Connection) -> int:
+    """collection_groups of every built-in book imported, from the repository's catalog: the books imported before
+    isnady grouped them get their shelf, genre and tags too."""
+    try:
+        return set_groups(conn, builtin_entries())
+    except Exception:                         # no catalog at hand: the groups wait for the next time
+        return 0
 
 
 def import_all(conn: sqlite3.Connection, languages: dict[str, list[str]] | list[str] | None = None, progress=None):
@@ -512,6 +557,7 @@ def update(conn: sqlite3.Connection, items: list[dict] | None = None, progress=N
     for e in entries:
         _set_tradition(conn, e)
     remember(conn, [e for e in entries if e.title in done])
+    sync_groups(conn)                         # the books imported before isnady grouped them (2026-12-21)
     return imported, failed, narrators
 
 

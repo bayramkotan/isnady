@@ -102,16 +102,34 @@ def all_books(conn: sqlite3.Connection, include_inactive: bool = False) -> list[
 
     # the hadith of the book's own text, as the library counts them (core.library, 0.8.25): a translation's numbers
     # of its own are not the book's hadith
-    counted = cache.kept(conn, "books-2", lambda c: [list(r) for r in c.execute(
-        f"""SELECT c.key, c.name, c.tradition, COUNT(DISTINCT h.id) FROM collections c
+    # each book's shelf, genre, tags and road (collection_groups, 2026-12-21): a book without a row is a hadith book
+    counted = cache.kept(conn, "books-3", lambda c: [list(r) for r in c.execute(
+        f"""SELECT c.key, c.name, c.tradition, COUNT(DISTINCT h.id), COALESCE(g.kind, 'hadith'), g.genre,
+                  COALESCE(g.tags, '[]'), g.road FROM collections c
            JOIN hadiths h ON h.collection_id = c.id
+           LEFT JOIN collection_groups g ON g.collection_id = c.id
            WHERE {ORIGINAL_TEXT}
            GROUP BY c.id""")])
+    import json
+
     rows = [{"key": k, "name": titles.book(k, n), "source_name": n, "tradition": t or "sunni", "count": c,
-             "active": not is_off(k, off, on)}
-            for k, n, t, c in counted]
+             "active": not is_off(k, off, on), "kind": kind, "genre": genre or "", "tags": json.loads(tags or "[]"),
+             "road": road or t or "sunni"}
+            for k, n, t, c, kind, genre, tags, road in counted]
     rows.sort(key=_key)
     return rows if include_inactive else [r for r in rows if r["active"]]
+
+
+def shelves(conn: sqlite3.Connection, include_inactive: bool = False) -> list[tuple[str, str, list[dict]]]:
+    """[(kind, label, books)]: the books on their shelves (catalog.KIND_ORDER — the hadith collections first, then
+    the sciences of hadith, 'aqida, fiqh, tafsir …), empty shelves left out."""
+    from isnady.core.catalog import KIND_LABELS, KIND_ORDER
+    from isnady.core.i18n import tr
+
+    books = all_books(conn, include_inactive)
+    kinds = [k for k in KIND_ORDER if any(b["kind"] == k for b in books)]
+    kinds += sorted({b["kind"] for b in books} - set(kinds))
+    return [(k, tr(KIND_LABELS[k]) if k in KIND_LABELS else k, [b for b in books if b["kind"] == k]) for k in kinds]
 
 
 def order_sql(conn: sqlite3.Connection, column: str = "c.key") -> str:

@@ -526,13 +526,16 @@ def cmd_catalog(args) -> int:
             entries = catalog.builtin_entries(repo.id) if kind == "builtin" else catalog.user_entries()
             heads = {}
             if kind == "builtin":                 # as isnady-data's folders: each kind, each road under it (0.7.3, SH1)
-                def road(e):
-                    return "" if e.kind == "quran" else ("shia" if e.tradition == "shia" else "sunni")
-                kinds = ("quran", "hadith", "sahifa", "sira", "tabaqat", "rijal")
-                entries = sorted(entries, key=lambda e: (kinds.index(e.kind) if e.kind in kinds else 9,
-                                                         ("", "sunni", "shia").index(road(e))))
-                names = {"quran": "The Qur'an", "hadith": "Hadith collections", "sahifa": "Written sources",
-                         "sira": "Sira", "tabaqat": "Tabaqat", "rijal": "Rijal"}
+                from isnady.core.catalog import KIND_ORDER as kinds, KIND_LABELS as names
+
+                def road(e):                      # zaydi and ibadi books have their own road (2026-12-21)
+                    if e.kind == "quran":
+                        return ""
+                    return e.tradition if e.tradition in ("shia", "zaydi", "ibadi") else "sunni"
+
+                roads = ("", "sunni", "shia", "zaydi", "ibadi")
+                entries = sorted(entries, key=lambda e: (kinds.index(e.kind) if e.kind in kinds else 99,
+                                                         roads.index(road(e)) if road(e) in roads else 9))
                 for e in entries:
                     folder = f"{e.kind}/{road(e)}/" if road(e) else f"{e.kind}/"
                     label = names.get(e.kind, e.kind) + (f" · {road(e).capitalize()}" if road(e) else "")
@@ -1053,6 +1056,7 @@ def cmd_search(args) -> int:
         text=" ".join(args.words), mode=args.mode, whole_words=args.whole_words,
         collections=args.book or [], languages=args.language or [], limit=args.limit, offset=args.offset,
         grades=args.grade or [], every_grader=not args.differ, sahihayn=not args.no_sahihayn,
+        kinds=args.shelf or [], words=args.words_of or "",
     )
     chapters = _chapters(conn, args.chapter)
     if chapters is None:
@@ -2928,6 +2932,15 @@ def build_parser() -> argparse.ArgumentParser:
     se.add_argument("--whole-words", action="store_true", help="match whole words only")
     se.add_argument("--book", action="append", help="collection key, e.g. bukhari (repeatable)")
     se.add_argument("--language", action="append", help="language name, e.g. Turkish (repeatable)")
+    from isnady.core.catalog import KIND_ORDER
+
+    se.add_argument("--shelf", action="append", choices=[k for k in KIND_ORDER if k not in ("quran", "sahifa")],
+                    metavar="SHELF", help="only the books of this shelf (repeatable): hadith, rijal, usul, aqida, "
+                                          "fiqh, tafsir, ulum-al-quran, sira, tarikh, zuhd, adab, tabaqat")
+    se.add_argument("--words-of", choices=("hadith", "athar"),
+                    help="hadith: the words of the Prophet, in whatever book they stand (marfu, qudsi, and every "
+                         "report of a book that does not say); athar: the words of the Companions and the Followers "
+                         "(mawquf, maqtu)")
     from isnady.core.grades import FILTER_CODES
 
     se.add_argument("--grade", action="append", choices=FILTER_CODES, metavar="GRADE",

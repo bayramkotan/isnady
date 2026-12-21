@@ -335,6 +335,13 @@ def entries(repo: Repository, refresh: bool = False) -> list:
             out.append(entry_from_catalog(raw, repo, base))
         except (KeyError, TypeError, ValueError):
             continue
+    # "works" (2026-12-21): the books beyond the hadith collections, each on the shelf of its kind — apart from
+    # "entries" too, so that an isnady before 0.8.42 neither lists nor imports them
+    for raw in cat.get("works", []):
+        try:
+            out.append(entry_from_catalog({**raw, "_work": True}, repo, base))
+        except (KeyError, TypeError, ValueError):
+            continue
     return out
 
 
