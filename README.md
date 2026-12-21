@@ -400,6 +400,15 @@ tag with its books and counts, and what is kept where — the raw books in the r
 the packs in its Releases and on isnady.net — with their sizes. The shelves and the search filters by these layers
 come with the next version of the apps.
 
+**Beyond the hadith collections (2026-12-21).** isnady-data also holds **285 works** with their chains — the other
+collections of [hadith-kg](https://huggingface.co/datasets/emadjumaah/hadith-kg) (CC BY 4.0), each on the shelf of its
+kind: the sciences of hadith (28), 'aqida (34), fiqh (42), tafsir (13, al-Tabari's and Ibn Abi Hatim's among them),
+the sciences of the Qur'an (7), the sira (7), history and lives (49: Ibn Sa'd, al-Khatib's Tarikh Baghdad, Ibn
+'Asakir's Tarikh Dimashq, al-Mizzi's Tahdhib al-Kamal …), zuhd and akhlaq (101), and the hadith books of the Zaydi
+and the Ibadi roads (3) — 386,222 reports, 159,561 of them going back to the Prophet ﷺ. They are listed under
+`works` in its `catalog.json`, which isnady 0.8.41 does not read yet: the version that groups the shelves brings
+them in, their marfu' reports into the hadith search.
+
 ### Without the network
 
 isnady-data works the same from a folder on your computer — a `git clone`, a USB stick, a shared

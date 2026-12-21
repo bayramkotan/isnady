@@ -840,6 +840,346 @@ GENRE = {    # book: (genre, tags)
 }
 HKG_TYPES = ("marfu", "qudsi", "mawquf", "maqtu")
 
+# ------------------------------------------------------------------ the works beyond the hadith collections (2026-12-21)
+# "önce tüm kitapları/hadisleri/diğer eserleri ---> github, isnady-data'da gerekli yapılandırmayı yapalım": every
+# other collection of hadith-kg (CC BY 4.0), each on the shelf of its kind — the sciences of hadith (usul), belief
+# ('aqida), fiqh, tafsir, the sciences of the Qur'an, the sira, history and lives (tarikh), zuhd and akhlaq — and
+# the three hadith books of other roads (the Zaydi Musnad Zayd and al-Shajari's Amali, the Ibadi Musnad al-Rabi').
+# Their genre is hadith-kg's own class of the book; their tags what the title says besides. Every report keeps
+# its number, its page and whose word it is (refs.type), as in the hadith books: a word of the Prophet ﷺ in a book of
+# fiqh or of zuhd is a hadith all the same. They stand in catalog.json under "works": the isnady of today reads
+# "entries" and "library" only, so it neither lists them nor puts them in its database; the version that groups
+# the shelves reads them. Left out, being already in isnady-data from fuller sources: al-Tirmidhi's al-Shama'il,
+# al-Bukhari's al-Adab al-Mufrad, Ibn al-Athir's Usd al-Ghaba and al-Dhahabi's Siyar.
+WORK_KINDS = {   # kind: (English, Turkish, Arabic) — the shelves beside hadith, quran, sahifa, sira, tabaqat, rijal
+    "usul": ("Sciences of hadith", "Hadis usûlü", "علوم الحديث"),
+    "aqida": ("Belief ('aqida)", "Akîde", "العقيدة"),
+    "fiqh": ("Fiqh", "Fıkıh", "الفقه"),
+    "tafsir": ("Tafsir", "Tefsir", "التفسير"),
+    "ulum-al-quran": ("Sciences of the Qur'an", "Kur'ân ilimleri", "علوم القرآن"),
+    "sira": ("Sira and Shama'il", "Siyer ve şemâil", "السيرة والشمائل"),
+    "tarikh": ("History and lives", "Târih ve terâcim", "التراجم والتواريخ"),
+    "zuhd": ("Zuhd and akhlaq", "Zühd ve ahlâk", "الزهد والأخلاق"),
+    "adab": ("Language and letters", "Dil ve edebiyat", "الأدب واللغة"),
+    "hadith": ("Hadith of the other roads", "Diğer yolların hadisleri", "أحاديث المذاهب الأخرى"),
+}
+WORK_GENRES = {  # genre (hadith-kg's class of the book): (English, Turkish, Arabic)
+    "ulum-al-hadith": ("Sciences of hadith", "Hadis ilimleri", "علوم الحديث"),
+    "aqida": ("'Aqida", "Akîde", "عقيدة"), "fiqh": ("Fiqh", "Fıkıh", "فقه"), "tafsir": ("Tafsir", "Tefsir", "تفسير"),
+    "ulum-al-quran": ("Sciences of the Qur'an", "Kur'ân ilimleri", "علوم القرآن"),
+    "sira": ("Sira and Shama'il", "Siyer ve şemâil", "سيرة وشمائل"),
+    "tarajim": ("Lives and histories", "Terâcim ve târihler", "تراجم وتواريخ"),
+    "manaqib": ("Virtues of the Companions", "Sahâbe menâkıbı", "مناقب الصحابة"),
+    "zuhd": ("Zuhd and raqa'iq", "Zühd ve rekâik", "زهد ورقائق"), "akhlaq": ("Akhlaq", "Ahlâk", "أخلاق"),
+    "mawduat": ("Fabricated reports", "Mevzûât", "موضوعات"),
+    "musnad": GENRES["musnad"], "amali": GENRES["amali"],
+}
+WORK_TAGS = {    # tag: (English, Turkish, Arabic), besides TAGS
+    "gharib": ("Rare words (gharib)", "Garîbü'l-hadîs", "غريب الحديث"), "marasil": ("Mursal reports", "Merâsîl", "المراسيل"),
+    "nasikh-mansukh": ("Abrogating and abrogated", "Nâsih-mensûh", "الناسخ والمنسوخ"),
+    "mukhtalif": ("Reports that seem to differ", "Muhtelifü'l-hadîs", "مختلف الحديث"),
+    "mubhamat": ("Unnamed people (mubhamat)", "Mübhemât", "المبهمات"), "dua": ("Supplication", "Dua", "الدعاء"),
+    "fitan": ("Trials (fitan)", "Fiten", "الفتن"), "fadail-quran": ("Virtues of the Qur'an", "Fezâilü'l-Kur'ân", "فضائل القرآن"),
+    "jihad": ("Jihad and siyar", "Cihâd ve siyer", "الجهاد والسير"), "amwal": ("Wealth and taxes", "Emvâl ve haraç", "الأموال والخراج"),
+    "city": ("History of a city", "Şehir târihi", "تاريخ مدينة"), "dalail": ("Proofs of prophethood", "Delâilü'n-nübüvve", "دلائل النبوة"),
+    "akhira": ("The hereafter", "Âhiret", "الآخرة"), "iman": ("Faith (iman)", "Îmân", "الإيمان"), "sunna": ("The Sunna", "Sünnet", "السنة"),
+    "tawhid": ("Tawhid", "Tevhid", "التوحيد"), "qadar": ("Decree (qadar)", "Kader", "القدر"), "salat": ("Prayer", "Namaz", "الصلاة"),
+    "siyam": ("Fasting", "Oruç", "الصيام"), "hajj": ("Pilgrimage", "Hac", "الحج"), "tabaqat": ("Tabaqat", "Tabakat", "الطبقات"),
+    "tarikh": ("History", "Târih", "التاريخ"), "ilal": ("Hidden defects ('ilal)", "İlel", "العلل"),
+    "asbab-al-nuzul": ("Occasions of revelation", "Esbâbü'n-nüzûl", "أسباب النزول"), "ilm": ("Knowledge", "İlim", "العلم"),
+    "zaydi": ("Zaydi", "Zeydî", "زيدي"), "ibadi": ("Ibadi", "İbâzî", "إباضي"),
+}
+WORKS = {   # hadith-kg book id: (key, kind, tradition, genre, tags, title, title_ar, compiler, death year)
+    55: ('musnad-zayd', 'hadith', 'zaydi', 'musnad', ['zaydi'], "Musnad Zayd ibn 'Ali", 'مسند زيد', "Zayd ibn 'Ali", 122),
+    56: ('musnad-al-rabi', 'hadith', 'ibadi', 'musnad', ['ibadi'], "Musnad al-Rabi' ibn Habib", 'مسند الربيع بن حبيب', "al-Rabi' ibn Habib", 103),
+    135: ('amali-zajjaji', 'adab', 'sunni', 'amali', [], 'Amali al-Zajjaji', 'أمالي الزجاج', "'Abd al-Rahman ibn Ishaq al-Zajjaji", 340),
+    138: ('amali-shajari', 'hadith', 'zaydi', 'amali', ['zaydi'], 'al-Amali al-Khamisiyya — al-Shajari', 'الأمالي الخميسية للشجري', 'Yahya ibn al-Husayn al-Shajari al-Jurjani', 499),
+    141: ('ikhtilaf-al-hadith-shafii', 'usul', 'sunni', 'ulum-al-hadith', ['mukhtalif'], "Ikhtilaf al-Hadith — al-Shafi'i", 'اختلاف الحديث للشافعي', "al-Shafi'i", 204),
+    142: ('gharib-al-hadith-abu-ubayd', 'usul', 'sunni', 'ulum-al-hadith', ['gharib'], "Gharib al-Hadith — Abu 'Ubayd al-Qasim ibn Sallam", 'غريب الحديث للهروي', "Abu 'Ubayd al-Qasim ibn Sallam", 224),
+    143: ('marasil-abu-dawud', 'usul', 'sunni', 'ulum-al-hadith', ['marasil'], 'al-Marasil — Abu Dawud', 'المراسيل مع الأسانيد لأبي داود', 'Abu Dawud al-Sijistani', 275),
+    144: ('tawil-mukhtalif-al-hadith', 'usul', 'sunni', 'ulum-al-hadith', ['mukhtalif'], "Ta'wil Mukhtalif al-Hadith — Ibn Qutayba", 'تأويل مختلف الحديث لابن قتيبة', 'Ibn Qutayba', 276),
+    145: ('gharib-al-hadith-harbi', 'usul', 'sunni', 'ulum-al-hadith', ['gharib'], 'Gharib al-Hadith — Ibrahim al-Harbi', 'غريب الحديث للحربي', 'Ibrahim ibn Ishaq al-Harbi', 285),
+    146: ('dalail-fi-gharib-al-hadith', 'usul', 'sunni', 'ulum-al-hadith', ['gharib'], "al-Dala'il fi Gharib al-Hadith — al-Saraqusti", 'الدلائل في غريب الحديث', 'Qasim ibn Thabit al-Saraqusti', 302),
+    147: ('marasil-ibn-abi-hatim', 'usul', 'sunni', 'ulum-al-hadith', ['marasil'], 'al-Marasil — Ibn Abi Hatim', 'المراسيل لابن أبي حاتم', 'Ibn Abi Hatim al-Razi', 327),
+    148: ('al-muhaddith-al-fasil', 'usul', 'sunni', 'ulum-al-hadith', [], 'al-Muhaddith al-Fasil — al-Ramahurmuzi', 'المحدث الفاصل بين الرواي والواعي', 'al-Ramahurmuzi', 360),
+    149: ('amthal-al-hadith-ramahurmuzi', 'usul', 'sunni', 'ulum-al-hadith', [], 'Amthal al-Hadith — al-Ramahurmuzi', 'أمثال الحديث للرامهرمزي', 'al-Ramahurmuzi', 360),
+    150: ('amthal-al-hadith-abu-al-shaykh', 'usul', 'sunni', 'ulum-al-hadith', ['city'], 'Amthal al-Hadith — Abu al-Shaykh', 'أمثال الحديث لأبي الشيخ الأصبهاني', 'Abu al-Shaykh al-Isbahani', 369),
+    151: ('nasikh-al-hadith-ibn-shahin', 'usul', 'sunni', 'ulum-al-hadith', ['nasikh-mansukh'], 'Nasikh al-Hadith wa-Mansukhuh — Ibn Shahin', 'ناسخ الحديث ومنسوخه لابن شاهين', 'Ibn Shahin', 385),
+    152: ('gharib-al-hadith-khattabi', 'usul', 'sunni', 'ulum-al-hadith', ['gharib'], 'Gharib al-Hadith — al-Khattabi', 'غريب الحديث للخطابي', 'al-Khattabi', 388),
+    153: ('tashifat-al-muhaddithin', 'usul', 'sunni', 'ulum-al-hadith', [], "Tashifat al-Muhaddithin — al-'Askari", 'تصحيفات المحدثين', "al-Hasan ibn 'Abd Allah al-'Askari", 382),
+    154: ('marifat-ulum-al-hadith', 'usul', 'sunni', 'ulum-al-hadith', [], "Ma'rifat 'Ulum al-Hadith — al-Hakim", 'معرفة علوم الحديث للحاكم', 'al-Hakim al-Naysaburi', 405),
+    155: ('al-jami-li-akhlaq-al-rawi', 'usul', 'sunni', 'ulum-al-hadith', [], "al-Jami' li-Akhlaq al-Rawi wa-Adab al-Sami' — al-Khatib", 'الجامع لأخلاق الراوي وآداب السامع للخطيب', 'al-Khatib al-Baghdadi', 463),
+    156: ('al-kifaya-fi-ilm-al-riwaya', 'usul', 'sunni', 'ulum-al-hadith', [], "al-Kifaya fi 'Ilm al-Riwaya — al-Khatib", 'الكفاية في علم الرواية للخطيب', 'al-Khatib al-Baghdadi', 463),
+    157: ('taqyid-al-ilm', 'usul', 'sunni', 'ulum-al-hadith', ['ilm'], "Taqyid al-'Ilm — al-Khatib", 'تقييد العلم للخطيب', 'al-Khatib al-Baghdadi', 463),
+    158: ('talkhis-al-mutashabih', 'usul', 'sunni', 'ulum-al-hadith', [], 'Talkhis al-Mutashabih fi al-Rasm — al-Khatib', 'تلخيص المتشابه في الرسم', 'al-Khatib al-Baghdadi', 463),
+    159: ('sharaf-ashab-al-hadith', 'usul', 'sunni', 'ulum-al-hadith', [], 'Sharaf Ashab al-Hadith — al-Khatib', 'شرف أصحاب الحديث للخطيب', 'al-Khatib al-Baghdadi', 463),
+    160: ('mudih-awham-al-jam', 'usul', 'sunni', 'ulum-al-hadith', [], "Mudih Awham al-Jam' wa-l-Tafriq — al-Khatib", 'موضح أوهام الجمع والتفريق للخطيب', 'al-Khatib al-Baghdadi', 463),
+    161: ('al-ilma', 'usul', 'sunni', 'ulum-al-hadith', [], "al-Ilma' ila Ma'rifat Usul al-Riwaya — al-Qadi 'Iyad", 'الإلماع إلى علم أصول الرواية لقاضي عياض', "al-Qadi 'Iyad", 544),
+    162: ('adab-al-imla', 'usul', 'sunni', 'ulum-al-hadith', [], "Adab al-Imla' wa-l-Istimla' — Ibn al-Sam'ani", 'أدب الإملاء والاستملاء لابن السمعاني', "Ibn al-Sam'ani", 562),
+    163: ('ghawamid-al-asma-al-mubhama', 'usul', 'sunni', 'ulum-al-hadith', ['mubhamat'], "Ghawamid al-Asma' al-Mubhama — Ibn Bashkuwal", 'غوامض الأسماء المبهمة لابن بشكوال', 'Ibn Bashkuwal', 578),
+    164: ('al-itibar-hazimi', 'usul', 'sunni', 'ulum-al-hadith', ['nasikh-mansukh'], "al-I'tibar fi al-Nasikh wa-l-Mansukh min al-Athar — al-Hazimi", 'الاعتبار في الناسخ والمنسوخ من الآثار للحازمي', 'al-Hazimi', 584),
+    165: ('ilam-al-alim-ibn-al-jawzi', 'usul', 'sunni', 'ulum-al-hadith', ['nasikh-mansukh'], "I'lam al-'Alim ba'd Rusukhih bi-Nasikh al-Hadith wa-Mansukhih — Ibn al-Jawzi", 'إعلام العالم بعد رسوخه بناسخ الحديث ومنسوخه', 'Ibn al-Jawzi', 597),
+    166: ('taghliq-al-taliq', 'usul', 'sunni', 'ulum-al-hadith', [], "Taghliq al-Ta'liq — Ibn Hajar", 'تغليق التعليق لابن حجر', "Ibn Hajar al-'Asqalani", 852),
+    167: ('itharat-al-fawaid', 'usul', 'sunni', 'ulum-al-hadith', [], "Itharat al-Fawa'id — Ibn 'Abd al-Barr", 'إثارة الفوائد', "Ibn 'Abd al-Barr", 463),
+    168: ('al-iman-ibn-abi-shayba', 'aqida', 'sunni', 'aqida', ['iman'], 'al-Iman — Ibn Abi Shayba', 'الإيمان لابن أبي شيبة', 'Ibn Abi Shayba', 235),
+    169: ('al-radd-ala-al-jahmiyya-darimi', 'aqida', 'sunni', 'aqida', [], "al-Radd 'ala al-Jahmiyya — 'Uthman al-Darimi", 'الرد على الجهمية للدارمي', "'Uthman ibn Sa'id al-Darimi", 255),
+    170: ('khalq-afal-al-ibad', 'aqida', 'sunni', 'aqida', [], "Khalq Af'al al-'Ibad — al-Bukhari", 'خلق أفعال العباد للبخاري', 'al-Bukhari', 256),
+    171: ('naqd-ala-al-marisi', 'aqida', 'sunni', 'aqida', [], "Naqd al-Imam Abi Sa'id 'ala al-Marisi — 'Uthman al-Darimi", 'نقض الإمام أبي سعيد على المريسي العنيد', "'Uthman ibn Sa'id al-Darimi", 280),
+    172: ('al-sunna-ibn-abi-asim', 'aqida', 'sunni', 'aqida', ['sunna'], "al-Sunna — Ibn Abi 'Asim", 'السنة لابن أبي عاصم', "Ibn Abi 'Asim", 287),
+    173: ('al-bida-ibn-waddah', 'aqida', 'sunni', 'aqida', [], "al-Bida' — Ibn Waddah", 'البدع لابن وضاح', 'Ibn Waddah al-Qurtubi', 287),
+    174: ('al-sunna-abd-allah-ibn-ahmad', 'aqida', 'sunni', 'aqida', ['sunna'], "al-Sunna — 'Abd Allah ibn Ahmad", 'السنة لعبد الله بن أحمد', "'Abd Allah ibn Ahmad ibn Hanbal", 290),
+    175: ('al-sunna-marwazi', 'aqida', 'sunni', 'aqida', ['sunna'], 'al-Sunna — Muhammad ibn Nasr al-Marwazi', 'السنة للمروزي', 'Muhammad ibn Nasr al-Marwazi', 294),
+    176: ('al-qadar-firyabi', 'aqida', 'sunni', 'aqida', ['qadar'], 'al-Qadar — al-Firyabi', 'القدر للفريابي', "Ja'far ibn Muhammad al-Firyabi", 301),
+    177: ('sifat-al-nifaq-firyabi', 'aqida', 'sunni', 'aqida', [], 'Sifat al-Nifaq wa-Dhamm al-Munafiqin — al-Firyabi', 'صفة النفاق وذم المنافقين للفريابي', "Ja'far ibn Muhammad al-Firyabi", 301),
+    178: ('al-tawhid-ibn-khuzayma', 'aqida', 'sunni', 'aqida', ['tawhid'], 'al-Tawhid — Ibn Khuzayma', 'التوحيد لابن خزيمة', 'Ibn Khuzayma', 311),
+    179: ('al-sunna-khallal', 'aqida', 'sunni', 'aqida', ['sunna'], 'al-Sunna — Abu Bakr al-Khallal', 'السنة لأبي بكر بن الخلال', 'Abu Bakr al-Khallal', 311),
+    180: ('al-sharia-ajurri', 'aqida', 'sunni', 'aqida', [], "al-Shari'a — al-Ajurri", 'الشريعة للآجري', 'al-Ajurri', 360),
+    181: ('al-azama', 'aqida', 'sunni', 'aqida', [], "al-'Azama — Abu al-Shaykh", 'العظمة', 'Abu al-Shaykh al-Isbahani', 369),
+    182: ('al-ruya-daraqutni', 'aqida', 'sunni', 'aqida', [], "al-Ru'ya — al-Daraqutni", 'الرؤيا للدارقطني', 'al-Daraqutni', 385),
+    183: ('sharh-madhahib-ahl-al-sunna', 'aqida', 'sunni', 'aqida', ['sunna'], 'Sharh Madhahib Ahl al-Sunna — Ibn Shahin', 'شرح مذاهب أهل السنة لابن شاهين', 'Ibn Shahin', 385),
+    184: ('al-ibana-al-kubra', 'aqida', 'sunni', 'aqida', [], 'al-Ibana al-Kubra — Ibn Batta', 'الإبانة الكبرى لابن بطة', "Ibn Batta al-'Ukbari", 387),
+    185: ('al-iman-ibn-manda', 'aqida', 'sunni', 'aqida', ['iman'], 'al-Iman — Ibn Manda', 'الإيمان لابن منده', 'Ibn Manda', 395),
+    186: ('al-tawhid-ibn-manda', 'aqida', 'sunni', 'aqida', ['tawhid'], 'al-Tawhid — Ibn Manda', 'التوحيد لابن منده', 'Ibn Manda', 395),
+    187: ('sharh-usul-itiqad-lalakai', 'aqida', 'sunni', 'aqida', ['sunna'], "Sharh Usul I'tiqad Ahl al-Sunna wa-l-Jama'a — al-Lalaka'i", 'شرح أصول اعتقاد أهل السنة والجماعة للالكائي', "al-Lalaka'i", 418),
+    188: ('karamat-al-awliya-lalakai', 'aqida', 'sunni', 'aqida', [], "Karamat Awliya' Allah — al-Lalaka'i", 'كرامات أولياء الله عز وجل للالكائي', "al-Lalaka'i", 418),
+    189: ('al-sunan-al-warida-fi-al-fitan', 'aqida', 'sunni', 'aqida', ['fitan'], 'al-Sunan al-Warida fi al-Fitan — al-Dani', 'السنن الواردة في الفتن للداني', "Abu 'Amr al-Dani", 444),
+    190: ('al-itiqad-bayhaqi', 'aqida', 'sunni', 'aqida', [], "al-I'tiqad ila Sabil al-Rashad — al-Bayhaqi", 'الاعتقاد إلى سبيل الرشاد للبيهقي', 'al-Bayhaqi', 458),
+    191: ('al-asma-wa-l-sifat', 'aqida', 'sunni', 'aqida', [], "al-Asma' wa-l-Sifat — al-Bayhaqi", 'الأسماء والصفات للبيهقي', 'al-Bayhaqi', 458),
+    192: ('al-bath-wa-l-nushur', 'aqida', 'sunni', 'aqida', ['akhira'], "al-Ba'th wa-l-Nushur — al-Bayhaqi", 'البعث والنشور للبيهقي', 'al-Bayhaqi', 458),
+    193: ('al-qada-wa-l-qadar-bayhaqi', 'aqida', 'sunni', 'aqida', ['qadar'], "al-Qada' wa-l-Qadar — al-Bayhaqi", 'القضاء والقدر للبيهقي', 'al-Bayhaqi', 458),
+    194: ('ithbat-adhab-al-qabr', 'aqida', 'sunni', 'aqida', ['akhira'], "Ithbat 'Adhab al-Qabr — al-Bayhaqi", 'إثبات عذاب القبر وسؤال الملكين', 'al-Bayhaqi', 458),
+    195: ('shuab-al-iman', 'aqida', 'sunni', 'aqida', ['iman'], "Shu'ab al-Iman — al-Bayhaqi", 'شعب الإيمان للبيهقي', 'al-Bayhaqi', 458),
+    196: ('dhamm-al-kalam', 'aqida', 'sunni', 'aqida', [], 'Dhamm al-Kalam wa-Ahlih — al-Harawi al-Ansari', 'ذم الكلام وأهله لعبد الله الأنصاري', "'Abd Allah al-Ansari al-Harawi", 481),
+    197: ('tabyin-kadhib-al-muftari', 'aqida', 'sunni', 'aqida', [], "Tabyin Kadhib al-Muftari — Ibn 'Asakir", 'تبيين كذب المفتري فيما نسب إلى الأشعري', "Ibn 'Asakir", 571),
+    198: ('talbis-iblis', 'aqida', 'sunni', 'aqida', [], 'Talbis Iblis — Ibn al-Jawzi', 'تلبيس إبليس لابن الجوزي', 'Ibn al-Jawzi', 597),
+    199: ('al-uluw-dhahabi', 'aqida', 'sunni', 'aqida', [], "al-'Uluw li-l-'Aliyy al-Ghaffar — al-Dhahabi", 'العلو للعلي الغفار الذهبي', 'al-Dhahabi', 748),
+    200: ('ahl-al-milal-khallal', 'aqida', 'sunni', 'aqida', [], "Ahl al-Milal wa-l-Ridda (from al-Jami') — al-Khallal", 'أهل الملل والردة من الجامع للخلال', 'Abu Bakr al-Khallal', 311),
+    201: ('al-hujja-fi-bayan-al-mahajja', 'aqida', 'sunni', 'aqida', ['sunna'], 'al-Hujja fi Bayan al-Mahajja — Qiwam al-Sunna, part 2', 'الحجة في بيان المحجة وشرح عقيدة أهل السنة 2', "Qiwam al-Sunna Isma'il al-Isbahani", 535),
+    202: ('al-manasik-ibn-abi-aruba', 'fiqh', 'sunni', 'fiqh', ['hajj'], "al-Manasik — Sa'id ibn Abi 'Aruba", 'المناسك لسعيد بن أبي عروبة', "Sa'id ibn Abi 'Aruba", 156),
+    203: ('al-mudawwana', 'fiqh', 'sunni', 'fiqh', [], 'al-Mudawwana al-Kubra — Malik ibn Anas', 'المدونة الكبرى لمالك بن أنس', 'Malik ibn Anas', 179),
+    204: ('al-jihad-ibn-al-mubarak', 'fiqh', 'sunni', 'fiqh', ['jihad'], 'al-Jihad — Ibn al-Mubarak', 'الجهاد لابن المبارك', "'Abd Allah ibn al-Mubarak", 180),
+    205: ('al-athar-abu-yusuf', 'fiqh', 'sunni', 'fiqh', [], 'al-Athar — Abu Yusuf', 'الآثار لأبي يوسف', "Abu Yusuf Ya'qub ibn Ibrahim", 182),
+    206: ('al-athar-shaybani', 'fiqh', 'sunni', 'fiqh', [], 'al-Athar — Muhammad ibn al-Hasan al-Shaybani', 'الآثار لمحمد بن الحسن الشيباني', 'Muhammad ibn al-Hasan al-Shaybani', 182),
+    207: ('al-kharaj-abu-yusuf', 'fiqh', 'sunni', 'fiqh', ['amwal'], 'al-Kharaj — Abu Yusuf', 'الخراج لأبي يوسف', "Abu Yusuf Ya'qub ibn Ibrahim", 182),
+    208: ('al-siyar-fazari', 'fiqh', 'sunni', 'fiqh', ['jihad'], 'al-Siyar — Abu Ishaq al-Fazari', 'السير لأبي إسحاق الفزاري', 'Abu Ishaq al-Fazari', 196),
+    209: ('al-kharaj-yahya-ibn-adam', 'fiqh', 'sunni', 'fiqh', ['amwal'], 'al-Kharaj — Yahya ibn Adam', 'الخراج ليحيى بن آدم', 'Yahya ibn Adam', 203),
+    210: ('al-umm', 'fiqh', 'sunni', 'fiqh', [], "al-Umm — al-Shafi'i", 'الأم للشافعي', "al-Shafi'i", 204),
+    211: ('al-amwal-abu-ubayd', 'fiqh', 'sunni', 'fiqh', ['amwal'], "al-Amwal — Abu 'Ubayd al-Qasim ibn Sallam", 'الأموال للقاسم بن سلام', "Abu 'Ubayd al-Qasim ibn Sallam", 224),
+    212: ('al-tuhur-abu-ubayd', 'fiqh', 'sunni', 'fiqh', [], "al-Tuhur — Abu 'Ubayd al-Qasim ibn Sallam", 'الطهور للقاسم بن سلام', "Abu 'Ubayd al-Qasim ibn Sallam", 224),
+    213: ('al-qada-surayj', 'fiqh', 'sunni', 'fiqh', ['city'], "al-Qada' — Surayj ibn Yunus", 'القضاء لسربج بن يونس البغدادي', 'Surayj ibn Yunus al-Baghdadi', 235),
+    214: ('al-ashriba-ahmad', 'fiqh', 'sunni', 'fiqh', [], 'al-Ashriba — Ahmad ibn Hanbal', 'الأشربة لأحمد بن حنبل', 'Ahmad ibn Hanbal', 241),
+    215: ('al-amwal-ibn-zanjawayh', 'fiqh', 'sunni', 'fiqh', ['amwal'], 'al-Amwal — Ibn Zanjawayh', 'الأموال لابن زنجويه', 'Ibn Zanjawayh', 251),
+    216: ('al-qiraa-khalf-al-imam-bukhari', 'fiqh', 'sunni', 'fiqh', [], "al-Qira'a Khalf al-Imam — al-Bukhari", 'القراءة خلف الإمام للبخاري', 'al-Bukhari', 256),
+    217: ('islah-al-mal', 'fiqh', 'sunni', 'fiqh', [], 'Islah al-Mal — Ibn Abi al-Dunya', 'إصلاح المال لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    218: ('al-jihad-ibn-abi-asim', 'fiqh', 'sunni', 'fiqh', ['jihad'], "al-Jihad — Ibn Abi 'Asim", 'الجهاد لابن أبي عاصم', "Ibn Abi 'Asim", 287),
+    219: ('al-diyat-ibn-abi-asim', 'fiqh', 'sunni', 'fiqh', [], "al-Diyat — Ibn Abi 'Asim", 'الديات لابن أبي عاصم', "Ibn Abi 'Asim", 287),
+    220: ('mukhtasar-qiyam-al-layl', 'fiqh', 'sunni', 'fiqh', [], 'Mukhtasar Qiyam al-Layl — Muhammad ibn Nasr al-Marwazi', 'مختصر قيام الليل للمروزي', 'Muhammad ibn Nasr al-Marwazi', 294),
+    221: ('al-siyam-firyabi', 'fiqh', 'sunni', 'fiqh', ['siyam'], 'al-Siyam — al-Firyabi', 'الصيام للفريابي', "Ja'far ibn Muhammad al-Firyabi", 301),
+    222: ('ahkam-al-idayn-firyabi', 'fiqh', 'sunni', 'fiqh', [], "Ahkam al-'Idayn — al-Firyabi", 'أحكام العيدين للفريابي', "Ja'far ibn Muhammad al-Firyabi", 301),
+    223: ('tahdhib-al-athar', 'fiqh', 'sunni', 'fiqh', [], 'Tahdhib al-Athar — al-Tabari', 'تهذيب الآثار للطبري', 'Ibn Jarir al-Tabari', 310),
+    224: ('al-tarajjul-khallal', 'fiqh', 'sunni', 'fiqh', [], "al-Tarajjul, from the Masa'il of Ahmad — al-Khallal", 'الترجل من مسائل الإمام أحمد', 'Abu Bakr al-Khallal', 311),
+    225: ('al-wuquf-khallal', 'fiqh', 'sunni', 'fiqh', [], "al-Wuquf, from the Masa'il of Ahmad — al-Khallal", 'الوقوف من مسائل الإمام أحمد', 'Abu Bakr al-Khallal', 311),
+    226: ('sharh-al-sunna-baghawi', 'fiqh', 'sunni', 'fiqh', ['sunna'], 'Sharh al-Sunna — al-Baghawi', 'شرح السنة', "al-Husayn ibn Mas'ud al-Baghawi", 516),
+    227: ('al-awsat-ibn-al-mundhir', 'fiqh', 'sunni', 'fiqh', [], "al-Awsat fi al-Sunan wa-l-Ijma' wa-l-Ikhtilaf — Ibn al-Mundhir", 'الأوسط في السنن والإجماع والاختلاف لابن المنذر', 'Ibn al-Mundhir', 318),
+    228: ('al-iqna-ibn-al-mundhir', 'fiqh', 'sunni', 'fiqh', [], "al-Iqna' — Ibn al-Mundhir", 'الإقناع لابن المنذر', 'Ibn al-Mundhir', 318),
+    229: ('sharh-maani-al-athar', 'fiqh', 'sunni', 'fiqh', [], "Sharh Ma'ani al-Athar — al-Tahawi", 'شرح معاني الآثار للطحاوي', 'al-Tahawi', 321),
+    230: ('sharh-mushkil-al-athar', 'fiqh', 'sunni', 'fiqh', [], 'Sharh Mushkil al-Athar — al-Tahawi', 'مشكل الآثار للطحاوي', 'al-Tahawi', 321),
+    231: ('tathbit-al-imama', 'fiqh', 'sunni', 'fiqh', [], "Tathbit al-Imama wa-Tartib al-Khilafa — Abu Nu'aym", 'تثبيت الإمامة وترتيب الخلافة لأبي نعيم', "Abu Nu'aym al-Isbahani", 430),
+    232: ('al-muhalla', 'fiqh', 'sunni', 'fiqh', [], 'al-Muhalla bi-l-Athar — Ibn Hazm', 'المحلى بالآثار لابن حزم', 'Ibn Hazm', 456),
+    233: ('hajjat-al-wada-ibn-hazm', 'fiqh', 'sunni', 'fiqh', ['hajj'], "Hajjat al-Wada' — Ibn Hazm", 'حجة الوداع لابن حزم', 'Ibn Hazm', 456),
+    234: ('al-qiraa-khalf-al-imam-bayhaqi', 'fiqh', 'sunni', 'fiqh', [], "al-Qira'a Khalf al-Imam — al-Bayhaqi", 'القراءة خلف الإمام للبيهقي', 'al-Bayhaqi', 458),
+    235: ('bayan-khata-man-akhta', 'fiqh', 'sunni', 'fiqh', [], "Bayan Khata' man Akhta'a 'ala al-Shafi'i — al-Bayhaqi", 'بيان خطأ من أخطأ على الشافعي', 'al-Bayhaqi', 458),
+    236: ('al-tamhid', 'fiqh', 'sunni', 'fiqh', [], "al-Tamhid — Ibn 'Abd al-Barr", 'التمهيد لابن عبد البر', "Ibn 'Abd al-Barr", 463),
+    237: ('al-tahqiq-ibn-al-jawzi', 'fiqh', 'sunni', 'fiqh', [], "al-Tahqiq fi Masa'il al-Khilaf — Ibn al-Jawzi", 'التحقيق في مسائل الخلاف لابن الجوزي', 'Ibn al-Jawzi', 597),
+    238: ('akhbar-al-salat', 'fiqh', 'sunni', 'fiqh', ['salat'], "Akhbar al-Salat — 'Abd al-Ghani al-Maqdisi", 'أخبار الصلاة لعبد الغني المقدسي', "'Abd al-Ghani al-Maqdisi", 600),
+    239: ('al-ziyadat-ala-al-muzani', 'fiqh', 'sunni', 'fiqh', [], "al-Ziyadat 'ala Kitab al-Muzani — Ibn Ziyad al-Naysaburi", 'الزيادات على كتاب المزني', 'Abu Bakr ibn Ziyad al-Naysaburi', 324),
+    240: ('al-awsat-fi-al-sunan', 'fiqh', 'sunni', 'fiqh', [], 'al-Awsat fi al-Sunan (another part) — Ibn al-Mundhir', 'الأوسط في السنن', 'Ibn al-Mundhir', 318),
+    241: ('al-istidhkar', 'fiqh', 'sunni', 'fiqh', [], "al-Istidhkar — Ibn 'Abd al-Barr", 'الاستذكار', "Ibn 'Abd al-Barr", 463),
+    242: ('ahkam-al-quran-jassas', 'fiqh', 'sunni', 'fiqh', ['ahkam'], "Ahkam al-Qur'an — al-Jassas", 'أحكام القرآن للجصاص', 'al-Jassas', 370),
+    243: ('al-nasiha-li-l-rai', 'fiqh', 'sunni', 'fiqh', [], "al-Nasiha li-l-Ra'i wa-l-Ra'iyya — al-Tabrizi", 'النصيحة للراعي والرعية للتبريزي', 'Abu al-Khayr al-Tabrizi', 636),
+    244: ('tafsir-mujahid', 'tafsir', 'sunni', 'tafsir', [], 'Tafsir Mujahid', 'تفسير مجاهد', 'Mujahid ibn Jabr', 103),
+    245: ('tafsir-al-thawri', 'tafsir', 'sunni', 'tafsir', [], 'Tafsir Sufyan al-Thawri', 'تفسير سفيان الثوري', 'Sufyan al-Thawri', 161),
+    246: ('maani-al-quran-farra', 'tafsir', 'sunni', 'tafsir', [], "Ma'ani al-Qur'an — al-Farra'", 'معاني القرآن للفراء', "al-Farra'", 207),
+    247: ('tafsir-abd-al-razzaq', 'tafsir', 'sunni', 'tafsir', [], "Tafsir 'Abd al-Razzaq", 'تفسير القرآن لعبد الرزاق الصنعاني', "'Abd al-Razzaq al-San'ani", 211),
+    248: ('tafsir-said-ibn-mansur', 'tafsir', 'sunni', 'tafsir', [], "al-Tafsir from the Sunan of Sa'id ibn Mansur", 'التفسير من سنن سعيد بن منصور', "Sa'id ibn Mansur", 220),
+    249: ('tafsir-al-tabari', 'tafsir', 'sunni', 'tafsir', [], "Jami' al-Bayan 'an Ta'wil Ay al-Qur'an — al-Tabari", 'جامع البيان عن تأويل آي القرآن', 'Ibn Jarir al-Tabari', 310),
+    250: ('tafsir-ibn-abi-hatim', 'tafsir', 'sunni', 'tafsir', [], 'Tafsir Ibn Abi Hatim', 'تفسير ابن أبي حاتم', 'Ibn Abi Hatim al-Razi', 327),
+    251: ('tafsir-ibn-abi-zamanin', 'tafsir', 'sunni', 'tafsir', [], "Tafsir al-Qur'an al-'Aziz — Ibn Abi Zamanin", 'تفسير القرآن العزيز', 'Ibn Abi Zamanin', 399),
+    252: ('tafsir-al-baghawi', 'tafsir', 'sunni', 'tafsir', [], "Ma'alim al-Tanzil — al-Baghawi", 'معالم التنزيل تفسير البغوي', "al-Husayn ibn Mas'ud al-Baghawi", 516),
+    253: ('tafsir-ibn-al-mundhir', 'tafsir', 'sunni', 'tafsir', [], 'Tafsir Ibn al-Mundhir', 'تفسير القرآن لابن المنذر', 'Ibn al-Mundhir', 318),
+    254: ('al-jami-fi-tafsir-ibn-wahb', 'tafsir', 'sunni', 'tafsir', [], "al-Jami' fi Tafsir al-Qur'an — Ibn Wahb", 'الجامع في تفسير القرآن', "'Abd Allah ibn Wahb", 197),
+    255: ('al-wasit-wahidi', 'tafsir', 'sunni', 'tafsir', [], "al-Wasit fi Tafsir al-Qur'an al-Majid — al-Wahidi", 'الوسيط في تفسير القرآن المجيد', 'al-Wahidi', 468),
+    256: ('tafsir-yahya-ibn-sallam', 'tafsir', 'sunni', 'tafsir', [], 'Tafsir Yahya ibn Sallam', 'تفسير يحيى بن سلام', 'Yahya ibn Sallam', 240),
+    257: ('al-nasikh-abu-ubayd', 'ulum-al-quran', 'sunni', 'ulum-al-quran', ['nasikh-mansukh'], "al-Nasikh wa-l-Mansukh — Abu 'Ubayd al-Qasim ibn Sallam", 'الناسخ والمنسوخ للقاسم بن سلام', "Abu 'Ubayd al-Qasim ibn Sallam", 224),
+    258: ('qiraat-al-nabi-duri', 'ulum-al-quran', 'sunni', 'ulum-al-quran', [], "Qira'at al-Nabi — al-Duri", 'قراءة النبي للدوري', "Hafs ibn 'Umar al-Duri", 246),
+    259: ('al-masahif', 'ulum-al-quran', 'sunni', 'ulum-al-quran', [], 'al-Masahif — Ibn Abi Dawud', 'المصاحف لابن أبي داود', 'Ibn Abi Dawud al-Sijistani', 316),
+    260: ('ahkam-al-quran-tahawi', 'ulum-al-quran', 'sunni', 'ulum-al-quran', ['ahkam'], "Ahkam al-Qur'an — al-Tahawi", 'أحكام القرآن الكريم للطحاوي', 'al-Tahawi', 321),
+    261: ('al-nasikh-nahhas', 'ulum-al-quran', 'sunni', 'ulum-al-quran', ['nasikh-mansukh'], 'al-Nasikh wa-l-Mansukh — al-Nahhas', 'الناسخ والمنسوخ للنحاس', "Abu Ja'far al-Nahhas", 338),
+    262: ('asbab-al-nuzul-wahidi', 'ulum-al-quran', 'sunni', 'ulum-al-quran', ['asbab-al-nuzul'], 'Asbab al-Nuzul — al-Wahidi', 'أسباب النزول الواحدي', 'al-Wahidi', 468),
+    263: ('nawasikh-al-quran', 'ulum-al-quran', 'sunni', 'ulum-al-quran', ['nasikh-mansukh'], "Nawasikh al-Qur'an — Ibn al-Jawzi", 'نواسخ القرآن لابن الجوزي', 'Ibn al-Jawzi', 598),
+    265: ('al-dhurriyya-al-tahira', 'sira', 'sunni', 'sira', [], 'al-Dhurriyya al-Tahira — al-Dulabi', 'الذرية الطاهرة النبوية', 'Abu Bishr al-Dulabi', 310),
+    266: ('akhlaq-al-nabi', 'sira', 'sunni', 'sira', ['city', 'shamail'], 'Akhlaq al-Nabi — Abu al-Shaykh', 'أخلاق النبي لأبي الشيخ الأصبهاني', 'Abu al-Shaykh al-Isbahani', 369),
+    267: ('hilyat-al-awliya', 'tarikh', 'sunni', 'tarajim', ['zuhd'], "Hilyat al-Awliya' — Abu Nu'aym", 'حلية الأولياء لأبي نعيم', "Abu Nu'aym al-Isbahani", 430),
+    268: ('dalail-al-nubuwwa-abu-nuaym', 'sira', 'sunni', 'sira', ['dalail'], "Dala'il al-Nubuwwa — Abu Nu'aym", 'دلائل النبوة لأبي نعيم', "Abu Nu'aym al-Isbahani", 430),
+    269: ('dalail-al-nubuwwa-bayhaqi', 'sira', 'sunni', 'sira', ['dalail'], "Dala'il al-Nubuwwa — al-Bayhaqi", 'دلائل النبوة للبيهقي', 'al-Bayhaqi', 458),
+    270: ('dalail-al-nubuwwa-qiwam-al-sunna', 'sira', 'sunni', 'sira', ['dalail', 'sunna'], "Dala'il al-Nubuwwa — Qiwam al-Sunna", 'دلائل النبوة لقوام السنة', "Qiwam al-Sunna Isma'il al-Isbahani", 535),
+    271: ('uyun-al-athar', 'sira', 'sunni', 'sira', [], "'Uyun al-Athar — Ibn Sayyid al-Nas", 'عيون الأثر', 'Ibn Sayyid al-Nas', 734),
+    272: ('al-anwar-fi-shamail', 'sira', 'sunni', 'sira', ['shamail'], "al-Anwar fi Shama'il al-Nabi al-Mukhtar — al-Baghawi", 'الأنوار في شمائل النبي المختار', "al-Husayn ibn Mas'ud al-Baghawi", 516),
+    273: ('akhbar-makka-azraqi', 'tarikh', 'sunni', 'tarajim', ['city'], 'Akhbar Makka — al-Azraqi', 'أخبار مكة للأزرقي', 'Abu al-Walid al-Azraqi', 223),
+    274: ('tabaqat-ibn-sad', 'tarikh', 'sunni', 'tarajim', ['tabaqat'], "al-Tabaqat al-Kubra — Ibn Sa'd", 'الطبقات الكبرى لابن سعد', "Ibn Sa'd", 230),
+    275: ('tarikh-khalifa', 'tarikh', 'sunni', 'tarajim', [], 'Tarikh Khalifa ibn Khayyat', 'تاريخ خليفة بن خياط', 'Khalifa ibn Khayyat', 240),
+    276: ('al-ilal-ahmad', 'tarikh', 'sunni', 'tarajim', ['ilal'], "al-'Ilal wa-Ma'rifat al-Rijal — Ahmad ibn Hanbal", 'الجامع في العلل ومعرفة الرجال لأحمد بن حنبل', 'Ahmad ibn Hanbal', 241),
+    277: ('al-tarikh-al-kabir', 'tarikh', 'sunni', 'tarajim', [], 'al-Tarikh al-Kabir — al-Bukhari', 'التاريخ الكبير للبخاري', 'al-Bukhari', 256),
+    278: ('tarikh-al-madina-ibn-shabba', 'tarikh', 'sunni', 'tarajim', ['city'], 'Tarikh al-Madina — Ibn Shabba', 'تاريخ المدينة لابن شبة', 'Ibn Shabba al-Numayri', 262),
+    279: ('akhbar-makka-fakihi', 'tarikh', 'sunni', 'tarajim', ['city'], 'Akhbar Makka — al-Fakihi', 'أخبار مكة للفاكهي', 'al-Fakihi', 275),
+    280: ('masail-ahmad-abu-dawud', 'tarikh', 'sunni', 'tarajim', [], "Masa'il Ahmad, related by Abu Dawud", 'مسائل أحمد لأبي داود السجستاني', 'Abu Dawud al-Sijistani', 275),
+    281: ('al-marifa-wa-l-tarikh', 'tarikh', 'sunni', 'tarajim', [], "al-Ma'rifa wa-l-Tarikh — Ya'qub ibn Sufyan", 'المعرفة والتاريخ ليعقوب بن سفيان', "Ya'qub ibn Sufyan al-Fasawi", 277),
+    282: ('ansab-al-ashraf', 'tarikh', 'sunni', 'tarajim', [], 'Ansab al-Ashraf — al-Baladhuri', 'أنساب الأشراف للبلاذري', 'al-Baladhuri', 279),
+    283: ('futuh-al-buldan', 'tarikh', 'sunni', 'tarajim', [], 'Futuh al-Buldan — al-Baladhuri', 'البلدان وفتوحها وأحكامها للبلاذري', 'al-Baladhuri', 279),
+    284: ('tarikh-abu-zura', 'tarikh', 'sunni', 'tarajim', ['city'], "Tarikh Abi Zur'a al-Dimashqi", 'تاريخ أبي زرعة الدمشقي', "Abu Zur'a al-Dimashqi", 281),
+    285: ('al-ahad-wa-l-mathani', 'tarikh', 'sunni', 'tarajim', ['sahaba'], "al-Ahad wa-l-Mathani — Ibn Abi 'Asim", 'الآحاد والمثاني لابن أبي عاصم', "Ibn Abi 'Asim", 287),
+    286: ('tarikh-wasit', 'tarikh', 'sunni', 'tarajim', ['city'], 'Tarikh Wasit — Aslam ibn Sahl', 'تاريخ واسط لأسلم بن سهل الرزاز', 'Aslam ibn Sahl al-Razzaz', 292),
+    287: ('tarikh-al-tabari', 'tarikh', 'sunni', 'tarajim', [], 'Tarikh al-Tabari', 'تاريخ الطبري', 'Ibn Jarir al-Tabari', 310),
+    288: ('al-kuna-wa-l-asma-dulabi', 'tarikh', 'sunni', 'tarajim', [], "al-Kuna wa-l-Asma' — al-Dulabi", 'الكني والأسماء للدولابي', 'Abu Bishr al-Dulabi', 310),
+    289: ('adab-al-shafii', 'tarikh', 'sunni', 'tarajim', [], "Adab al-Shafi'i wa-Manaqibuh — Ibn Abi Hatim", 'آداب الشافعي ومناقبه', 'Ibn Abi Hatim al-Razi', 327),
+    290: ('al-wulat-wa-l-qudat', 'tarikh', 'sunni', 'tarajim', [], 'al-Wulat wa-l-Qudat — al-Kindi', 'كتاب الولاة وكتاب القضاة للكندي', 'Muhammad ibn Yusuf al-Kindi', 350),
+    291: ('al-thiqat-ibn-hibban', 'tarikh', 'sunni', 'tarajim', ['rijal'], 'al-Thiqat — Ibn Hibban', 'الثقات لابن حبان', 'Ibn Hibban', 354),
+    292: ('al-aghani', 'tarikh', 'sunni', 'tarajim', [], 'al-Aghani — Abu al-Faraj al-Isfahani', 'الأغاني لأبي الفرج الأصفهاني', 'Abu al-Faraj al-Isfahani', 360),
+    293: ('tarikh-darayya', 'tarikh', 'sunni', 'tarajim', ['sahaba', 'city'], 'Tarikh Darayya — al-Khawlani', 'تاريخ داريا ومن نزل بها من الصحابة والتابعين للخولاني', "'Abd al-Jabbar al-Khawlani", 365),
+    294: ('tabaqat-al-muhaddithin-bi-isbahan', 'tarikh', 'sunni', 'tarajim', ['city', 'tabaqat'], 'Tabaqat al-Muhaddithin bi-Isbahan — Abu al-Shaykh', 'طبقات المحدثين بأصبهان والواردين عليها', 'Abu al-Shaykh al-Isbahani', 369),
+    295: ('tarikh-jurjan', 'tarikh', 'sunni', 'tarajim', ['city'], 'Tarikh Jurjan — al-Sahmi', 'تاريخ جرجان للسهمي', 'Hamza ibn Yusuf al-Sahmi', 345),
+    296: ('akhbar-isbahan', 'tarikh', 'sunni', 'tarajim', ['city'], "Akhbar Isbahan — Abu Nu'aym", 'أخبار أصبهان لأبي نعيم', "Abu Nu'aym al-Isbahani", 430),
+    297: ('marifat-al-sahaba-abu-nuaym', 'tarikh', 'sunni', 'tarajim', ['sahaba'], "Ma'rifat al-Sahaba — Abu Nu'aym", 'معرفة الصحابة لأبي نعيم', "Abu Nu'aym al-Isbahani", 430),
+    298: ('al-irshad-khalili', 'tarikh', 'sunni', 'tarajim', [], "al-Irshad fi Ma'rifat 'Ulama' al-Hadith — al-Khalili", 'الإرشاد في معرفة علماء الحديث لأبي يعلى الخليلي', "Abu Ya'la al-Khalili", 446),
+    299: ('al-istiab', 'tarikh', 'sunni', 'tarajim', ['sahaba'], "al-Isti'ab fi Ma'rifat al-Ashab — Ibn 'Abd al-Barr", 'الاستيعاب في معرفة الأصحاب لابن عبد البر', "Ibn 'Abd al-Barr", 463),
+    300: ('al-asma-al-mubhama', 'tarikh', 'sunni', 'tarajim', ['mubhamat'], "al-Asma' al-Mubhama — al-Khatib", 'الأسماء المبهمة والأنباء المحكمة', 'al-Khatib al-Baghdadi', 463),
+    301: ('tarikh-baghdad', 'tarikh', 'sunni', 'tarajim', ['city'], 'Tarikh Baghdad — al-Khatib', 'تاريخ بغداد للخطيب البغدادي', 'al-Khatib al-Baghdadi', 463),
+    302: ('siyar-al-salaf', 'tarikh', 'sunni', 'tarajim', ['city'], 'Siyar al-Salaf al-Salihin — Qiwam al-Sunna', 'سير السلف الصالحين لإسماعيل بن محمد الأصبهاني', "Qiwam al-Sunna Isma'il al-Isbahani", 535),
+    303: ('tarikh-dimashq', 'tarikh', 'sunni', 'tarajim', ['city'], "Tarikh Dimashq — Ibn 'Asakir", 'تاريخ دمشق لابن عساكر', "Ibn 'Asakir", 571),
+    304: ('al-muntazam', 'tarikh', 'sunni', 'tarajim', [], 'al-Muntazam — Ibn al-Jawzi', 'المنتظم في تاريخ الأمم لابن الجوزي', 'Ibn al-Jawzi', 597),
+    305: ('al-tadwin-fi-akhbar-qazwin', 'tarikh', 'sunni', 'tarajim', ['city'], "al-Tadwin fi Akhbar Qazwin — al-Rafi'i", 'التدوين في أخبار قزوين للرافعي', "'Abd al-Karim al-Rafi'i", 623),
+    306: ('tarikh-al-islam', 'tarikh', 'sunni', 'tarajim', [], 'Tarikh al-Islam — al-Dhahabi', 'تاريخ الإسلام الذهبي', 'al-Dhahabi', 748),
+    307: ('manaqib-abi-hanifa-dhahabi', 'tarikh', 'sunni', 'tarajim', [], 'Manaqib al-Imam Abi Hanifa wa-Sahibayh — al-Dhahabi', 'مناقب الإمام أبي حنيفة وصاحبيه', 'al-Dhahabi', 748),
+    308: ('tarikh-ibn-abi-khaythama', 'tarikh', 'sunni', 'tarajim', [], 'Tarikh Ibn Abi Khaythama', 'تاريخ ابن أبي خيثمة', 'Ibn Abi Khaythama', 279),
+    309: ('tabaqat-al-hanabila', 'tarikh', 'sunni', 'tarajim', ['tabaqat'], "Tabaqat al-Hanabila — Ibn Abi Ya'la", 'طبقات الحنابلة', "Ibn Abi Ya'la al-Hanbali", 526),
+    310: ('dhayl-tarikh-baghdad', 'tarikh', 'sunni', 'tarajim', ['city'], 'Dhayl Tarikh Baghdad — Ibn al-Najjar', 'ذيل تاريخ بغداد لابن النجار', 'Ibn al-Najjar', 643),
+    312: ('al-jarh-wa-l-tadil', 'tarikh', 'sunni', 'tarajim', ['rijal'], "al-Jarh wa-l-Ta'dil — Ibn Abi Hatim", 'الجرح والتعديل', 'Ibn Abi Hatim al-Razi', 327),
+    313: ('al-fasl-li-l-wasl', 'tarikh', 'sunni', 'tarajim', [], 'al-Fasl li-l-Wasl al-Mudraj fi al-Naql — al-Khatib', 'الفصل للوصل المدرج في النقل', 'al-Khatib al-Baghdadi', 463),
+    315: ('tabaqat-al-shafiiyya-al-kubra', 'tarikh', 'sunni', 'tarajim', ['tabaqat'], "Tabaqat al-Shafi'iyya al-Kubra — al-Subki", 'طبقات الشافعية الكبرى', 'Taj al-Din al-Subki', 771),
+    316: ('tahdhib-al-kamal', 'tarikh', 'sunni', 'tarajim', ['rijal'], 'Tahdhib al-Kamal — al-Mizzi', 'تهذيب الكمال للمزي', 'al-Mizzi', 742),
+    317: ('al-tarikh-al-awsat', 'tarikh', 'sunni', 'tarajim', [], 'al-Tarikh al-Awsat — al-Bukhari', 'التاريخ الأوسط', 'al-Bukhari', 256),
+    318: ('al-mihan', 'tarikh', 'sunni', 'tarajim', [], "al-Mihan — Abu al-'Arab", 'كتاب المحن', "Abu al-'Arab al-Qayrawani", 333),
+    319: ('fadail-al-sahaba-ahmad', 'tarikh', 'sunni', 'manaqib', ['sahaba'], "Fada'il al-Sahaba — Ahmad ibn Hanbal", 'فضائل الصحابة لأحمد بن حنبل', 'Ahmad ibn Hanbal', 241),
+    320: ('fadail-uthman', 'tarikh', 'sunni', 'manaqib', ['sahaba'], "Fada'il 'Uthman ibn 'Affan — 'Abd Allah ibn Ahmad", 'فضائل عثمان بن عفان لعبد الله بن أحمد', "'Abd Allah ibn Ahmad ibn Hanbal", 290),
+    321: ('fadail-al-khulafa', 'tarikh', 'sunni', 'manaqib', ['sahaba'], "Fada'il al-Khulafa' al-Rashidin — Abu Nu'aym", 'فضائل الخلفاء الراشدين لأبي نعيم', "Abu Nu'aym al-Isbahani", 430),
+    322: ('marifat-al-sahaba-ibn-manda', 'tarikh', 'sunni', 'manaqib', ['sahaba'], "Ma'rifat al-Sahaba — Ibn Manda", 'معرفة الصحابة', 'Ibn Manda', 395),
+    323: ('al-zuhd-ibn-al-mubarak', 'zuhd', 'sunni', 'zuhd', [], "al-Zuhd wa-l-Raqa'iq — Ibn al-Mubarak", 'الزهد والرقائق لابن المبارك', "'Abd Allah ibn al-Mubarak", 180),
+    324: ('al-zuhd-muafa', 'zuhd', 'sunni', 'zuhd', [], "al-Zuhd — al-Mu'afa ibn 'Imran", 'الزهد للمعافى بن عمران الموصلي', "al-Mu'afa ibn 'Imran al-Mawsili", 185),
+    325: ('al-dua-ibn-fudayl', 'zuhd', 'sunni', 'zuhd', ['dua'], "al-Du'a' — Muhammad ibn Fudayl", 'الدعاء لمحمد بن فضيل الضبي', 'Muhammad ibn Fudayl al-Dabbi', 195),
+    326: ('al-zuhd-waki', 'zuhd', 'sunni', 'zuhd', [], "al-Zuhd — Waki' ibn al-Jarrah", 'الزهد لوكيع بن الجراح', "Waki' ibn al-Jarrah", 197),
+    327: ('al-zuhd-asad-ibn-musa', 'zuhd', 'sunni', 'zuhd', [], 'al-Zuhd — Asad ibn Musa', 'الزهد لأسد بن موسى', 'Asad ibn Musa', 212),
+    328: ('fadail-al-salat-abu-nuaym-fadl', 'zuhd', 'sunni', 'zuhd', ['salat'], "Fada'il al-Salat — al-Fadl ibn Dukayn", 'فضائل الصلاة للفضل بن دكين', 'al-Fadl ibn Dukayn', 218),
+    329: ('fadail-al-quran-abu-ubayd', 'zuhd', 'sunni', 'zuhd', ['fadail-quran'], "Fada'il al-Qur'an — Abu 'Ubayd al-Qasim ibn Sallam", 'فضائل القرآن للقاسم بن سلام', "Abu 'Ubayd al-Qasim ibn Sallam", 224),
+    330: ('al-zuhd-nuaym-ibn-hammad', 'zuhd', 'sunni', 'zuhd', [], "al-Zuhd — Nu'aym ibn Hammad", 'الزهد لنعيم بن حماد', "Nu'aym ibn Hammad", 228),
+    331: ('al-ilm-abu-khaythama', 'zuhd', 'sunni', 'zuhd', ['ilm'], "al-'Ilm — Abu Khaythama", 'العلم لزهير بن حرب', 'Abu Khaythama Zuhayr ibn Harb', 234),
+    332: ('al-zuhd-ahmad', 'zuhd', 'sunni', 'zuhd', [], 'al-Zuhd — Ahmad ibn Hanbal', 'الزهد لأحمد بن حنبل', 'Ahmad ibn Hanbal', 241),
+    333: ('al-zuhd-hannad', 'zuhd', 'sunni', 'zuhd', [], 'al-Zuhd — Hannad ibn al-Sari', 'الزهد لهناد بن السري', 'Hannad ibn al-Sari', 243),
+    334: ('al-birr-wa-l-sila-marwazi', 'zuhd', 'sunni', 'zuhd', ['adab'], 'al-Birr wa-l-Sila — al-Husayn al-Marwazi', 'البر والصلة للمروزي', 'al-Husayn ibn Harb al-Marwazi', 246),
+    336: ('al-zuhd-abu-hatim', 'zuhd', 'sunni', 'zuhd', [], 'al-Zuhd — Abu Hatim al-Razi', 'الزهد لأبي حاتم الرازي', 'Abu Hatim al-Razi', 275),
+    337: ('al-zuhd-abu-dawud', 'zuhd', 'sunni', 'zuhd', [], 'al-Zuhd — Abu Dawud', 'الزهد لأبي داود', 'Abu Dawud al-Sijistani', 275),
+    338: ('al-amr-bi-l-maruf-ibn-abi-al-dunya', 'zuhd', 'sunni', 'zuhd', [], "al-Amr bi-l-Ma'ruf wa-l-Nahy 'an al-Munkar — Ibn Abi al-Dunya", 'الأمر بالمعروف والنهي عن المنكر لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    339: ('al-ahwal', 'zuhd', 'sunni', 'zuhd', ['akhira'], 'al-Ahwal — Ibn Abi al-Dunya', 'الأهوال لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    340: ('al-awliya', 'zuhd', 'sunni', 'zuhd', [], "al-Awliya' — Ibn Abi al-Dunya", 'الأولياء لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    341: ('al-ikhwan', 'zuhd', 'sunni', 'zuhd', [], 'al-Ikhwan — Ibn Abi al-Dunya', 'الإخوان لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    342: ('al-ju', 'zuhd', 'sunni', 'zuhd', [], "al-Ju' — Ibn Abi al-Dunya", 'الجوع لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    343: ('al-zuhd-ibn-abi-al-dunya', 'zuhd', 'sunni', 'zuhd', [], 'al-Zuhd — Ibn Abi al-Dunya', 'الزهد لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    344: ('al-shukr', 'zuhd', 'sunni', 'zuhd', [], 'al-Shukr li-llah — Ibn Abi al-Dunya', 'الشكر لله لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    345: ('al-faraj-bad-al-shidda', 'zuhd', 'sunni', 'zuhd', [], "al-Faraj ba'd al-Shidda — Ibn Abi al-Dunya", 'الفرج بعد الشدة لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    346: ('al-marad-wa-l-kaffarat', 'zuhd', 'sunni', 'zuhd', [], 'al-Marad wa-l-Kaffarat — Ibn Abi al-Dunya', 'المرض والكفارات لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    347: ('al-manamat', 'zuhd', 'sunni', 'zuhd', [], 'al-Manamat — Ibn Abi al-Dunya', 'المنامات لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    348: ('al-iyal', 'zuhd', 'sunni', 'zuhd', [], "al-'Iyal — Ibn Abi al-Dunya", 'العيال', 'Ibn Abi al-Dunya', 281),
+    349: ('al-hamm-wa-l-huzn', 'zuhd', 'sunni', 'zuhd', [], 'al-Hamm wa-l-Huzn — Ibn Abi al-Dunya', 'الهم والحزن لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    350: ('husn-al-zann-bi-llah', 'zuhd', 'sunni', 'zuhd', [], 'Husn al-Zann bi-llah — Ibn Abi al-Dunya', 'حسن الظن بالله لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    351: ('dhamm-al-malahi', 'zuhd', 'sunni', 'zuhd', [], 'Dhamm al-Malahi — Ibn Abi al-Dunya', 'ذم الملاهي لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    352: ('mujabu-al-dawa', 'zuhd', 'sunni', 'zuhd', [], "Mujabu al-Da'wa — Ibn Abi al-Dunya", 'مجابو الدعوة لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    353: ('al-ishraf', 'zuhd', 'sunni', 'zuhd', [], 'al-Ishraf fi Manazil al-Ashraf — Ibn Abi al-Dunya', 'الإشراف في منازل الأشراف', 'Ibn Abi al-Dunya', 281),
+    354: ('al-tahajjud', 'zuhd', 'sunni', 'zuhd', [], 'al-Tahajjud wa-Qiyam al-Layl — Ibn Abi al-Dunya', 'التهجد وقيام الليل لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    355: ('al-tawba-ibn-abi-al-dunya', 'zuhd', 'sunni', 'zuhd', [], 'al-Tawba — Ibn Abi al-Dunya', 'التوبة لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    356: ('al-hilm', 'zuhd', 'sunni', 'zuhd', [], 'al-Hilm — Ibn Abi al-Dunya', 'الحلم لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    357: ('al-riqqa-wa-l-buka', 'zuhd', 'sunni', 'zuhd', [], "al-Riqqa wa-l-Buka' — Ibn Abi al-Dunya", 'الرقة والبكاء لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    358: ('al-sabr', 'zuhd', 'sunni', 'zuhd', [], "al-Sabr wa-l-Thawab 'alayh — Ibn Abi al-Dunya", 'الصبر والثواب عليه', 'Ibn Abi al-Dunya', 281),
+    359: ('al-samt', 'zuhd', 'sunni', 'zuhd', [], 'al-Samt wa-Adab al-Lisan — Ibn Abi al-Dunya', 'الصمت وآداب اللسان', 'Ibn Abi al-Dunya', 281),
+    360: ('al-aql-wa-fadluh', 'zuhd', 'sunni', 'zuhd', [], "al-'Aql wa-Fadluh — Ibn Abi al-Dunya", 'العقل وفضله لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    361: ('al-uqubat', 'zuhd', 'sunni', 'zuhd', [], "al-'Uqubat — Ibn Abi al-Dunya", 'العقوبات لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    362: ('al-mutamannin', 'zuhd', 'sunni', 'zuhd', [], 'al-Mutamannin — Ibn Abi al-Dunya', 'المتمنين لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    363: ('al-muhtadarin', 'zuhd', 'sunni', 'zuhd', [], 'al-Muhtadarin — Ibn Abi al-Dunya', 'المحتضرين لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    364: ('al-matar-wa-l-rad', 'zuhd', 'sunni', 'zuhd', [], "al-Matar wa-l-Ra'd wa-l-Barq — Ibn Abi al-Dunya", 'المطر والرعد والبرق لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    365: ('dhamm-al-ghiba', 'zuhd', 'sunni', 'zuhd', [], 'Dhamm al-Ghiba wa-l-Namima — Ibn Abi al-Dunya', 'ذم الغيبة والنميمة لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    366: ('sifat-al-janna-ibn-abi-al-dunya', 'zuhd', 'sunni', 'zuhd', ['akhira'], 'Sifat al-Janna — Ibn Abi al-Dunya', 'صفة الجنة لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    367: ('sifat-al-nar', 'zuhd', 'sunni', 'zuhd', ['akhira'], 'Sifat al-Nar — Ibn Abi al-Dunya', 'صفة النار لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    368: ('qasr-al-amal', 'zuhd', 'sunni', 'zuhd', [], 'Qasr al-Amal — Ibn Abi al-Dunya', 'قصر الأمل لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    369: ('qada-al-hawaij', 'zuhd', 'sunni', 'zuhd', [], "Qada' al-Hawa'ij — Ibn Abi al-Dunya", 'قضاء الحوائج لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    370: ('muhasabat-al-nafs', 'zuhd', 'sunni', 'zuhd', [], 'Muhasabat al-Nafs — Ibn Abi al-Dunya', 'محاسبة النفس لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    371: ('mudarat-al-nas', 'zuhd', 'sunni', 'zuhd', [], 'Mudarat al-Nas — Ibn Abi al-Dunya', 'مداراة الناس لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    372: ('hawatif-al-jinan', 'zuhd', 'sunni', 'zuhd', [], 'Hawatif al-Jinan — Ibn Abi al-Dunya', 'هواتف الجنان لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    373: ('al-zuhd-ibn-abi-asim', 'zuhd', 'sunni', 'zuhd', [], "al-Zuhd — Ibn Abi 'Asim", 'الزهد لابن أبي عاصم', "Ibn Abi 'Asim", 287),
+    374: ('al-fitan-nuaym', 'zuhd', 'sunni', 'zuhd', ['fitan'], "al-Fitan — Nu'aym ibn Hammad", 'الفتن لنعيم بن حماد', "Nu'aym ibn Hammad", 228),
+    375: ('fadail-al-quran-ibn-al-durays', 'zuhd', 'sunni', 'zuhd', ['fadail-quran'], "Fada'il al-Qur'an — Ibn al-Durays", 'فضائل القرآن لابن الضريس', 'Ibn al-Durays', 294),
+    376: ('tazim-qadr-al-salat', 'zuhd', 'sunni', 'zuhd', ['salat'], "Ta'zim Qadr al-Salat — Muhammad ibn Nasr al-Marwazi", 'تعظيم قدر الصلاة للمروزي', 'Muhammad ibn Nasr al-Marwazi', 294),
+    377: ('fadail-al-quran-firyabi', 'zuhd', 'sunni', 'zuhd', ['fadail-quran'], "Fada'il al-Qur'an — al-Firyabi", 'فضائل القرآن للفريابي', "Ja'far ibn Muhammad al-Firyabi", 301),
+    378: ('al-amr-bi-l-maruf-khallal', 'zuhd', 'sunni', 'zuhd', [], "al-Amr bi-l-Ma'ruf wa-l-Nahy 'an al-Munkar — al-Khallal", 'الأمر بالمعروف والنهي عن المنكر للخلال', 'Abu Bakr al-Khallal', 311),
+    379: ('al-hathth-ala-al-tijara', 'zuhd', 'sunni', 'zuhd', [], "al-Hathth 'ala al-Tijara wa-l-Sina'a — al-Khallal", 'الحث على التجارة والصناعة للخلال', 'Abu Bakr al-Khallal', 311),
+    380: ('akhbar-wa-hikayat', 'zuhd', 'sunni', 'zuhd', [], 'Akhbar wa-Hikayat — al-Ghassani', 'أخبار وحكايات للغساني', 'Muhammad ibn al-Fayd al-Ghassani', 315),
+    381: ('itilal-al-qulub', 'zuhd', 'sunni', 'zuhd', [], "I'tilal al-Qulub — al-Khara'iti", 'اعتلال القلوب للخرائطي', "al-Khara'iti", 327),
+    382: ('shukr-allah-kharaiti', 'zuhd', 'sunni', 'zuhd', [], "Shukr Allah 'ala Ni'amih — al-Khara'iti", 'شكر الله على نعمه للخرائطي', "al-Khara'iti", 327),
+    383: ('al-mujalasa', 'zuhd', 'sunni', 'zuhd', ['ilm'], "al-Mujalasa wa-Jawahir al-'Ilm — al-Dinawari", 'المجالسة وجواهر العلم للدينوري', 'Abu Bakr al-Dinawari', 333),
+    384: ('al-zuhd-ibn-al-arabi', 'zuhd', 'sunni', 'zuhd', [], "al-Zuhd wa-Sifat al-Zahidin — Ibn al-A'rabi", 'الزهد وصفة الزاهدين لابن الأعرابي', "Ibn al-A'rabi", 340),
+    385: ('akhlaq-al-ulama', 'zuhd', 'sunni', 'zuhd', ['ilm'], "Akhlaq al-'Ulama' — al-Ajurri", 'أخلاق العلماء للآجري', 'al-Ajurri', 360),
+    386: ('al-dua-tabarani', 'zuhd', 'sunni', 'zuhd', ['dua'], "al-Du'a' — al-Tabarani", 'الدعاء للطبراني', 'al-Tabarani', 360),
+    387: ('amal-al-yawm-wa-l-layla', 'zuhd', 'sunni', 'zuhd', ['dua'], "'Amal al-Yawm wa-l-Layla — Ibn al-Sunni", 'عمل اليوم والليلة لابن السني', 'Ibn al-Sunni', 364),
+    388: ('al-tawbikh-wa-l-tanbih', 'zuhd', 'sunni', 'zuhd', [], 'al-Tawbikh wa-l-Tanbih — Abu al-Shaykh', 'التوبيخ والتنبيه', 'Abu al-Shaykh al-Isbahani', 369),
+    389: ('tanbih-al-ghafilin', 'zuhd', 'sunni', 'zuhd', [], 'Tanbih al-Ghafilin — Abu al-Layth al-Samarqandi', 'تنبيه الغافلين بأحاديث سيد الأنبياء والمرسلين لسمرقندي', 'Abu al-Layth al-Samarqandi', 373),
+    390: ('bahr-al-fawaid', 'zuhd', 'sunni', 'zuhd', [], "Bahr al-Fawa'id (Ma'ani al-Akhyar) — al-Kalabadhi", 'بحر الفوائد المسمى بمعاني الأخيار للكلاباذي', 'al-Kalabadhi', 384),
+    391: ('al-targhib-ibn-shahin', 'zuhd', 'sunni', 'zuhd', [], "al-Targhib fi Fada'il al-A'mal — Ibn Shahin", 'الترغيب في فضائل الأعمال لابن شاهين', 'Ibn Shahin', 385),
+    392: ('al-uzla', 'zuhd', 'sunni', 'zuhd', [], "al-'Uzla — al-Khattabi", 'العزلة للخطابي', 'al-Khattabi', 388),
+    393: ('al-jalis-al-salih', 'zuhd', 'sunni', 'zuhd', [], "al-Jalis al-Salih al-Kafi — al-Mu'afa ibn Zakariyya", 'الجليس الصالح الكافي والأنيس الناصح الشافي المعافى بن زكريا', "al-Mu'afa ibn Zakariyya", 390),
+    394: ('sifat-al-janna-abu-nuaym', 'zuhd', 'sunni', 'zuhd', ['akhira'], "Sifat al-Janna — Abu Nu'aym", 'صفة الجنة لأبي نعيم', "Abu Nu'aym al-Isbahani", 430),
+    395: ('fadail-al-quran-razi', 'zuhd', 'sunni', 'zuhd', ['fadail-quran'], "Fada'il al-Qur'an wa-Tilawatih — Abu al-Fadl al-Razi", 'فضائل القرآن وتلاوته للرازي', 'Abu al-Fadl al-Razi', 454),
+    396: ('al-daawat-al-kabir', 'zuhd', 'sunni', 'zuhd', ['dua'], "al-Da'awat al-Kabir — al-Bayhaqi", 'الدعوات الكبير للبيهقي', 'al-Bayhaqi', 458),
+    397: ('al-zuhd-al-kabir-bayhaqi', 'zuhd', 'sunni', 'zuhd', [], 'al-Zuhd al-Kabir — al-Bayhaqi', 'الزهد الكبير للبيهقي', 'al-Bayhaqi', 458),
+    398: ('fadail-al-awqat', 'zuhd', 'sunni', 'zuhd', [], "Fada'il al-Awqat — al-Bayhaqi", 'فضائل الأوقات للبيهقي', 'al-Bayhaqi', 458),
+    399: ('jami-bayan-al-ilm', 'zuhd', 'sunni', 'zuhd', ['ilm'], "Jami' Bayan al-'Ilm wa-Fadlih — Ibn 'Abd al-Barr", 'جامع بيان العلم وفضله لابن عبد البر', "Ibn 'Abd al-Barr", 463),
+    400: ('iqtida-al-ilm-al-amal', 'zuhd', 'sunni', 'zuhd', ['ilm'], "Iqtida' al-'Ilm al-'Amal — al-Khatib", 'اقتضاء العلم العمل للخطيب', 'al-Khatib al-Baghdadi', 463),
+    401: ('al-zuhd-khatib', 'zuhd', 'sunni', 'zuhd', ['city'], "al-Zuhd wa-l-Raqa'iq — al-Khatib", 'الزهد والرقائق للخطيب البغدادي', 'al-Khatib al-Baghdadi', 463),
+    402: ('al-faqih-wa-l-mutafaqqih', 'zuhd', 'sunni', 'zuhd', [], 'al-Faqih wa-l-Mutafaqqih — al-Khatib', 'الفقيه والمتفقه للخطيب', 'al-Khatib al-Baghdadi', 463),
+    403: ('al-birr-wa-l-sila-ibn-al-jawzi', 'zuhd', 'sunni', 'zuhd', ['adab'], 'al-Birr wa-l-Sila — Ibn al-Jawzi', 'البر والصلة لابن الجوزي', 'Ibn al-Jawzi', 597),
+    404: ('al-thabat-inda-al-mamat', 'zuhd', 'sunni', 'zuhd', [], "al-Thabat 'ind al-Mamat — Ibn al-Jawzi", 'الثبات عند الممات لابن الجوزي', 'Ibn al-Jawzi', 597),
+    405: ('dhamm-al-hawa', 'zuhd', 'sunni', 'zuhd', [], 'Dhamm al-Hawa — Ibn al-Jawzi', 'ذم الهوى لابن الجوزي', 'Ibn al-Jawzi', 597),
+    406: ('muthir-al-gharam', 'zuhd', 'sunni', 'zuhd', [], 'Muthir al-Gharam al-Sakin — Ibn al-Jawzi', 'مثير الغرام الساكن إلى أشرف الأماكن لابن الجوزي', 'Ibn al-Jawzi', 597),
+    407: ('al-targhib-fi-al-dua', 'zuhd', 'sunni', 'zuhd', ['dua'], "al-Targhib fi al-Du'a' — 'Abd al-Ghani al-Maqdisi", 'الترغيب في الدعاء والحث عليه لعبد الغني المقدسي', "'Abd al-Ghani al-Maqdisi", 600),
+    408: ('sifat-al-nifaq-abu-nuaym', 'zuhd', 'sunni', 'zuhd', [], "Sifat al-Nifaq wa-Na't al-Munafiqin — Abu Nu'aym", 'صفة النفاق ونعت المنافقين لأبي نعيم', "Abu Nu'aym al-Isbahani", 430),
+    409: ('rawdat-al-uqala', 'zuhd', 'sunni', 'zuhd', [], "Rawdat al-'Uqala' — Ibn Hibban", 'روضة العقلاء لابن حبان', 'Ibn Hibban', 354),
+    410: ('al-tabsira', 'zuhd', 'sunni', 'zuhd', [], 'al-Tabsira — Ibn al-Jawzi', 'التبصرة لابن الجوزي', 'Ibn al-Jawzi', 597),
+    411: ('al-adab-ibn-abi-shayba', 'zuhd', 'sunni', 'akhlaq', ['adab'], 'al-Adab — Ibn Abi Shayba', 'الأدب لابن أبي شيبة', 'Ibn Abi Shayba', 235),
+    412: ('al-wara-ahmad', 'zuhd', 'sunni', 'akhlaq', [], "al-Wara' — Ahmad ibn Hanbal (riwayat al-Marwazi)", 'الورع لأحمد رواية المروزي', 'Ahmad ibn Hanbal', 241),
+    413: ('al-wara-ibn-abi-al-dunya', 'zuhd', 'sunni', 'akhlaq', [], "al-Wara' — Ibn Abi al-Dunya", 'الورع لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    414: ('makarim-al-akhlaq-ibn-abi-al-dunya', 'zuhd', 'sunni', 'akhlaq', ['adab'], 'Makarim al-Akhlaq — Ibn Abi al-Dunya', 'مكارم الأخلاق لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    415: ('istina-al-maruf', 'zuhd', 'sunni', 'akhlaq', [], "Istina' al-Ma'ruf — Ibn Abi al-Dunya", 'اصطناع المعروف', 'Ibn Abi al-Dunya', 281),
+    416: ('al-tawadu-wa-l-khumul', 'zuhd', 'sunni', 'akhlaq', [], "al-Tawadu' wa-l-Khumul — Ibn Abi al-Dunya", 'التواضع والخمول لابن أبي الدنيا', 'Ibn Abi al-Dunya', 281),
+    417: ('al-muruwwa', 'zuhd', 'sunni', 'akhlaq', [], 'al-Muruwwa — Ibn al-Marzuban', 'المروءة لابن المرزبان', 'Muhammad ibn Khalaf ibn al-Marzuban', 309),
+    418: ('masawi-al-akhlaq', 'zuhd', 'sunni', 'akhlaq', ['adab'], "Masawi' al-Akhlaq — al-Khara'iti", 'مساوئ الأخلاق للخرائطي', "al-Khara'iti", 327),
+    419: ('makarim-al-akhlaq-kharaiti', 'zuhd', 'sunni', 'akhlaq', ['adab'], "Makarim al-Akhlaq — al-Khara'iti", 'مكارم الأخلاق للخرائطي', "al-Khara'iti", 327),
+    420: ('makarim-al-akhlaq-tabarani', 'zuhd', 'sunni', 'akhlaq', ['adab'], 'Makarim al-Akhlaq — al-Tabarani', 'مكارم الأخلاق للطبراني', 'al-Tabarani', 360),
+    421: ('adab-al-suhba', 'zuhd', 'sunni', 'akhlaq', [], "Adab al-Suhba — Abu 'Abd al-Rahman al-Sulami", 'آداب الصحبة للسلمي', "Abu 'Abd al-Rahman al-Sulami", 412),
+    422: ('al-adab-bayhaqi', 'zuhd', 'sunni', 'akhlaq', ['adab'], 'al-Adab — al-Bayhaqi', 'الآداب للبيهقي', 'al-Bayhaqi', 458),
+    423: ('al-bukhala', 'zuhd', 'sunni', 'akhlaq', ['city'], "al-Bukhala' — al-Khatib", 'البخلاء للخطيب البغدادي', 'al-Khatib al-Baghdadi', 463),
+    424: ('al-tatfil', 'zuhd', 'sunni', 'akhlaq', ['city'], 'al-Tatfil — al-Khatib', 'التطفيل للخطيب البغدادي', 'al-Khatib al-Baghdadi', 463),
+    425: ('al-qussas-wa-l-mudhakkirin', 'usul', 'sunni', 'mawduat', [], 'al-Qussas wa-l-Mudhakkirin — Ibn al-Jawzi', 'القصاص والمذكرين لابن الجوزي', 'Ibn al-Jawzi', 597),
+}
+WORKS_BY_KEY = {v[0]: (i, *v) for i, v in WORKS.items()}
+WORK_SPLIT = 25_000_000       # a language file larger than this is cut into parts (ara-1.json …): GitHub takes 100 MB
+FOLDER.update({v[0]: _hkg_folder(v[5]) for v in WORKS.values()})
+
 
 def classify(entries: list[dict]) -> None:
     """genre and tags of every hadith book (GENRE) into its catalog entry."""
@@ -988,22 +1328,46 @@ def _num(value) -> tuple[str, float | None]:
 
 
 def write_book(target: Path, tradition: str, key: str, title: str, ar: str, compiler: str, license: str | None,
-               credit: str, hadiths: list[dict], langs: dict[str, dict]) -> tuple[int, list[str]]:
-    """One book in isnady's format: book.json (numbers, chapters, references, grades) and a file per language."""
-    folder = target / "hadith" / tradition / FOLDER[key]
+               credit: str, hadiths: list[dict], langs: dict[str, dict], kind: str = "hadith",
+               split: int | None = None) -> tuple[int, list[str]]:
+    """One book in isnady's format: book.json (numbers, chapters, references, grades) and a file per language — or,
+    given split, a language larger than it in parts (ara-1.json, ara-2.json …, its "files" in book.json)."""
+    folder = target / kind / tradition / FOLDER[key]
     codes = [c for c in LANG if c in langs and langs[c]["texts"]]
+    parts: dict[str, list[dict]] = {}
+    if split:
+        for c in codes:
+            size = sum(len(t.encode()) for t in langs[c]["texts"].values())
+            if size > split:
+                n, chunk, cur, out = -(-size // split), size // -(-size // split) + 1, 0, [{}]
+                for k, t in langs[c]["texts"].items():
+                    if cur > chunk * len(out) and len(out) < n:
+                        out.append({})
+                    out[-1][k] = t
+                    cur += len(t.encode())
+                parts[c] = out
+        for old in folder.glob("*.json") if folder.exists() else []:
+            if old.name != "book.json":
+                old.unlink()
     book = {"schema": "isnady-book/1", "key": key, "title": title, "title_ar": ar, "tradition": tradition,
             "compiler": compiler, "license": license, "credit": credit,
-            "languages": {c: {"file": f"{c}.json", "name": LANG[c][0], "direction": LANG[c][1],
+            "languages": {c: {**({"files": [f"{c}-{i}.json" for i in range(1, len(parts[c]) + 1)]} if c in parts
+                                 else {"file": f"{c}.json"}), "name": LANG[c][0], "direction": LANG[c][1],
                               **({"author": langs[c]["author"]} if langs[c].get("author")
                                  and langs[c]["author"] != "Unknown" else {})} for c in codes},
             "hadiths": hadiths}
     book.pop("credit")                             # credits are in README.md only: no other name in the data
     write_json(folder / "book.json", book, compact=True)
     for c in codes:
+        if c in parts:
+            for i, texts in enumerate(parts[c], 1):
+                write_json(folder / f"{c}-{i}.json", {"language": c, "part": i, "sections": langs[c].get("sections", {}),
+                                                     "texts": texts}, compact=True)
+            continue
         write_json(folder / f"{c}.json", {"language": c, "sections": langs[c].get("sections", {}),
                                           "texts": langs[c]["texts"]}, compact=True)
-    print(f"  hadith/{tradition}/{key}: {len(hadiths):,} hadith, {', '.join(codes)}")
+    print(f"  {kind}/{tradition}/{key}: {len(hadiths):,} {'hadith' if kind == 'hadith' else 'reports'}, "
+          f"{', '.join(c + (f' in {len(parts[c])} parts' if c in parts else '') for c in codes)}")
     return len(hadiths), codes
 
 
@@ -1883,10 +2247,56 @@ def readme_groups(cat: dict) -> list[str]:
     return L
 
 
+def readme_works(cat: dict) -> list[str]:
+    """The README's account of the works beyond the hadith collections (catalog.json → works)."""
+    works = cat.get("works") or []
+    if not works:
+        return []
+    marfu = lambda e: (e.get("types") or {}).get("marfu", 0) + (e.get("types") or {}).get("qudsi", 0)  # noqa: E731
+    L = ["## 📚 The works beyond the hadith collections", "",
+         f"**{len(works)} works, {sum(e.get('hadith') or 0 for e in works):,} reports with their chains, "
+         f"{sum(marfu(e) for e in works):,} of them going back to the Prophet ﷺ** — the other collections of "
+         f"[hadith-kg]({HKG_URL}) (CC BY 4.0), each on the shelf of its kind: the sciences of hadith, 'aqida, fiqh, "
+         "tafsir, the sciences of the Qur'an, the sira, history and lives, zuhd and akhlaq; and the hadith books of "
+         "two other roads, the Zaydi and the Ibadi. Each is in the same format as the hadith books "
+         "(`<kind>/<road>/<book>/book.json` and `ara.json`), every report under its number in the source with its "
+         "page in the printed edition and whose word it is (`refs.type`). **A word of the Prophet ﷺ is a hadith in "
+         "whatever book it stands**: these books' marfu' reports join the hadith search, their other reports are "
+         "athar and reports, searched apart.", "",
+         "They are listed under `works` in `catalog.json`. isnady up to 0.8.41 reads `entries` and `library` only, "
+         "so it neither lists them nor puts them in its database, and the ready database does not hold them yet: "
+         "the version that groups the shelves reads them. Not taken again: al-Tirmidhi's al-Shama'il, al-Bukhari's "
+         "al-Adab al-Mufrad, Ibn al-Athir's Usd al-Ghaba and al-Dhahabi's Siyar, which isnady-data has from fuller "
+         "sources. A language file over 25 MB is cut into parts (`ara-1.json`, `ara-2.json` …, listed as `files` in "
+         "`book.json`): al-Tabari's Tafsir in two, Ibn 'Asakir's Tarikh Dimashq in four.", "",
+         "| Shelf (`kind`) | | Türkçe | العربية | Works | Reports | Marfu' and qudsi |", "|---|---|---|---|--:|--:|--:|"]
+    for k, (en, tr, ar) in WORK_KINDS.items():
+        ws = [e for e in works if e.get("kind") == k]
+        if ws:
+            L.append(f"| `{k}` | {en} | {tr} | {ar} | {len(ws)} | {sum(e.get('hadith') or 0 for e in ws):,} | "
+                     f"{sum(marfu(e) for e in ws):,} |")
+    L.append("")
+    for k, (en, tr, ar) in WORK_KINDS.items():
+        ws = [e for e in works if e.get("kind") == k]
+        if not ws:
+            continue
+        L += [f"### {en} · {tr} · {ar}", "", "| Work | | Compiler | Road | Tags | Reports | Marfu' | Import id |",
+              "|---|---|---|---|---|--:|--:|---|"]
+        for e in ws:
+            tags = ", ".join((WORK_TAGS.get(t) or TAGS.get(t) or (t,))[0] for t in e.get("tags") or [])
+            comp = WORKS_BY_KEY[e["book"]][8] + f" (d. {WORKS_BY_KEY[e['book']][9]})" if e.get("book") in WORKS_BY_KEY \
+                else ""
+            L.append(f"| **{e['title']}** | {e['title_ar']} | {comp} | {e.get('tradition')} | {tags} | "
+                     f"{(e.get('hadith') or 0):,} | {marfu(e):,} | `{e['id']}` |")
+        L.append("")
+    L += ["---", ""]
+    return L
+
+
 def readme_sizes(cat: dict, target: Path | None) -> list[str]:
     """The README's account of what is kept where: the raw books here, the ready data in the Releases and on
     isnady.net, with their sizes."""
-    entries = cat["entries"] + cat.get("library", [])
+    entries = cat["entries"] + cat.get("library", []) + cat.get("works", [])
     raw = {}
     for e in entries:
         raw.setdefault(e.get("kind") or "other", [0, 0])
@@ -1899,7 +2309,8 @@ def readme_sizes(cat: dict, target: Path | None) -> list[str]:
          "| | What | Where | Made by |", "|---|---|---|---|",
          "| **Raw books** | each book as it came from its source, in isnady's format: `book.json` (numbers, "
          "chapters, references, grades, whose word) and one file per language | `hadith/`, `quran/`, `sahifa/`, "
-         "`sira/`, `tabaqat/`, `rijal/` here | `tools/build_data_repo.py` of isnady |",
+         "`sira/`, `tabaqat/`, `rijal/` here, and the works' `usul/`, `aqida/`, `fiqh/`, `tafsir/`, "
+         "`ulum-al-quran/`, `tarikh/`, `zuhd/`, `adab/` | `tools/build_data_repo.py` of isnady |",
          "| **IDs** | the isnady ID of every hadith, append-only | `ids/` here | `tools/isnady_ids.py` |",
          "| **Saved computations** | statistics and models already worked out | `derived/` here | isnady |",
          "| **Ready database** | one isnady database of every book, its chains read, its narrators identified, "
@@ -2059,6 +2470,7 @@ def readme(cat: dict, target: Path | None = None) -> str:
          "in the Shia rijal works, judged in the Imami critics' own terms.", "",
          "---", ""])
     add(readme_groups(cat))
+    add(readme_works(cat))
     add(readme_sizes(cat, target))
     for t, heading, note in (
             ("sunni", "📗 Sunni hadith collections",
@@ -2331,7 +2743,7 @@ def add_hashes(target: Path) -> int:
     cat = json.loads(path.read_text(encoding="utf-8"))
     n = 0
     classify(cat.get("entries", []))
-    for e in cat.get("entries", []) + cat.get("library", []):
+    for e in cat.get("entries", []) + cat.get("library", []) + cat.get("works", []):
         if e.get("kind") == "quran":
             continue
         got = fingerprint(target, e.get("location") or "")
@@ -2391,6 +2803,62 @@ def convert_hkg(target: Path, db: Path, key: str) -> tuple[int, list[str]]:
     langs = {"ara": {"texts": texts, "sections": {"1": ar}}}
     return write_book(target, "sunni", key, title, ar, f"{compiler} (d. {year})", HKG_LICENSE, CREDIT["hkg"],
                       hadiths, langs)
+
+
+def _read_hkg(db: Path, hid: int, ar: str) -> tuple[list[dict], dict[str, dict], dict[str, int]]:
+    """The reports of one hadith-kg book: isnady-book hadiths (number, page and whose word in refs), their Arabic
+    texts in one section, and how many of them are marfu, qudsi, mawquf, maqtu."""
+    import sqlite3
+
+    conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    hadiths, texts = [], {}
+    for no, page, type_no, nass in conn.execute(
+            "SELECT no_inbook, page_no, type_no, nass FROM hadiths WHERE book_id = ? ORDER BY no_inbook", (hid,)):
+        text = re.sub(r"[ \t]+", " ", (nass or "").replace("\r", "")).strip()
+        if not text:
+            continue
+        n, kind = str(no), HKG_TYPE.get(type_no, "marfu")
+        h = {"n": n, "sort": float(no), "s": 1, "type": kind, "refs": {"type": kind}}
+        if page:
+            h["refs"]["page"] = str(page)
+        hadiths.append(h)
+        texts[n] = text
+    conn.close()
+    counts = {t: sum(1 for h in hadiths if h["type"] == t) for t in HKG_TYPES}
+    return hadiths, {"ara": {"texts": texts, "sections": {"1": ar}}}, counts
+
+
+def convert_work(target: Path, db: Path, key: str) -> dict:
+    """One work of hadith-kg (WORKS) into <kind>/<tradition>/<book>/, and its catalog entry."""
+    hid, _k, kind, trad, genre, tags, title, ar, compiler, year = WORKS_BY_KEY[key]
+    hadiths, langs, counts = _read_hkg(db, hid, ar)
+    n, codes = write_book(target, trad, key, title, ar, f"{compiler} (d. {year})", HKG_LICENSE, CREDIT["hkg"],
+                          hadiths, langs, kind=kind, split=WORK_SPLIT)
+    return {"id": FOLDER[key], "title": title, "title_ar": ar, "kind": kind, "tradition": trad, "format": "isnady",
+            "location": f"{kind}/{trad}/{FOLDER[key]}/book.json", "book": key, "languages": codes,
+            "license": HKG_LICENSE, "hadith": n, "types": counts, "genre": genre, "tags": list(tags),
+            "source_name": f"isnady-data: {title}", "source_key": f"isnady-{key}",
+            "description": (f"Compiled by {compiler} (d. {year}). Arabic, as hadith-kg gives it (CC BY 4.0), each "
+                            "report under its number in the source, with its page in the printed edition and whose "
+                            f"word it is: {counts['marfu'] + counts['qudsi']:,} of its {n:,} reports go back to the "
+                            "Prophet.")}
+
+
+def works_into_catalog(target: Path, new: list[dict]) -> None:
+    """The works converted into the folder's catalog, under "works" in WORKS' order (the entries the isnady of
+    today reads stay as they are), with their fingerprints; the shipped copy and the README follow."""
+    path = target / "catalog.json"
+    cat = json.loads(path.read_text(encoding="utf-8"))
+    ids = {e["id"] for e in new}
+    keys = list(WORKS_BY_KEY)
+    works = [e for e in cat.get("works", []) if e["id"] not in ids] + new
+    works.sort(key=lambda e: keys.index(e["book"]) if e.get("book") in WORKS_BY_KEY else len(keys))
+    cat["works"] = works
+    write_json(path, cat)
+    add_hashes(target)
+    write_json(BUNDLED / "isnady.json", json.loads(path.read_text(encoding="utf-8")))
+    print(f"  catalog.json: {len(new)} works of hadith-kg under works "
+          f"({sum(e['hadith'] for e in new):,} reports), its shipped copy and the README")
 
 
 def hkg_into_catalog(target: Path, done: dict[str, tuple[int, list[str]]]) -> None:
@@ -2501,7 +2969,12 @@ def main() -> int:
     ap.add_argument("--hkg", metavar="DIR", help="convert the hadith books of hadith-kg (CC BY 4.0) that isnady-data "
                                                  "does not have into the isnady-data folder DIR: hadith/sunni/<book>/, "
                                                  "and add them to its catalog (needs --hkg-db)")
-    ap.add_argument("--hkg-db", metavar="FILE", help="with --hkg: hadith-kg.db, downloaded from " + HKG_URL)
+    ap.add_argument("--hkg-db", metavar="FILE", help="with --hkg or --hkg-works: hadith-kg.db, downloaded from "
+                                                    + HKG_URL)
+    ap.add_argument("--hkg-works", metavar="DIR", help="convert the other works of hadith-kg (CC BY 4.0) — sciences "
+                                                       "of hadith, 'aqida, fiqh, tafsir, sira, history, zuhd … — into "
+                                                       "the isnady-data folder DIR, each under its kind, and list "
+                                                       "them under works in its catalog (needs --hkg-db)")
     ap.add_argument("--hkg-import", nargs="?", const="", metavar="DIR",
                     help="after isnady-data with them is pushed: import the books of hadith-kg into this computer's "
                          "isnady, the changed ones again, and remove the ones taken out (publish_database.py needs "
@@ -2512,6 +2985,13 @@ def main() -> int:
     sys.path.insert(0, str(ROOT / "src"))          # this repository's isnady, not an installed one
     if a.readme:
         write_readme(Path(a.readme).expanduser())
+        return 0
+    if a.hkg_works:
+        if not a.hkg_db:
+            ap.error("--hkg-works needs --hkg-db (hadith-kg.db from " + HKG_URL + ")")
+        target, db = Path(a.hkg_works).expanduser(), Path(a.hkg_db).expanduser()
+        works_into_catalog(target, [convert_work(target, db, key)
+                                    for key in (a.only.split(",") if a.only else WORKS_BY_KEY)])
         return 0
     if a.hkg_import is not None:
         return hkg_import(Path(a.hkg_import).expanduser() if a.hkg_import else None)

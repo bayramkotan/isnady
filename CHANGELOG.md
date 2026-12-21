@@ -5,6 +5,22 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady-data: the 285 works beyond the hadith collections, each on its shelf (2026-12-21: "önce tüm
+  kitapları/hadisleri/diğer eserleri ---> github, isnady-data'da gerekli yapılandırmayı yapalım").**
+  `tools/build_data_repo.py --hkg-works DIR --hkg-db FILE` converts the other collections of hadith-kg (CC BY 4.0)
+  into `<kind>/<road>/<book>/`: the sciences of hadith (`usul`, 28), 'aqida (34), fiqh (42), tafsir (13), the
+  sciences of the Qur'an (`ulum-al-quran`, 7), the sira (7), history and lives (`tarikh`, 49), zuhd and akhlaq (101),
+  language and letters (`adab`, al-Zajjaji's Amali) and the hadith of two other roads (`hadith/zaydi/`: Musnad Zayd,
+  al-Shajari's Amali; `hadith/ibadi/`: Musnad al-Rabi') — 386,222 reports, every one with its number, its page and
+  whose word it is, 159,561 going back to the Prophet. Each work has its genre (hadith-kg's class) and tags (gharib,
+  nasikh-mansukh, dua, fitan, the hereafter, the history of a city …: `WORK_KINDS`, `WORK_GENRES`, `WORK_TAGS`). They
+  are listed under `works` in `catalog.json`, which this isnady does not read: it neither lists them nor imports
+  them, and the ready database does not hold them, until the version that groups the shelves. A language file over
+  25 MB is cut into parts listed as `files` in `book.json` (`write_book(…, split=)`): al-Tabari's Tafsir in two, Ibn
+  'Asakir's Tarikh Dimashq in four, every file far under GitHub's 100 MB. Not taken again: al-Shama'il, al-Adab
+  al-Mufrad, Usd al-Ghaba and the Siyar, already in isnady-data from fuller sources. The isnady-data README lists
+  every shelf and work, the README of isnady tells it under the grouping.
+
 - **isnady-data: every book grouped, every report of hadith-kg marked, two books taken out (2026-12-21: "kitap
   türleri, ham kitap, işlenmiş data … bunları çok güzel kaydedelim … Bir kitap birden fazla şeyde olabilir tabii").**
   `tools/build_data_repo.py` writes for each of the 163 hadith books its **genre** (sahih, mustakhraj, mustadrak,
