@@ -2348,17 +2348,6 @@
     "ar": "ترقيم مصدر isnady-data (hadith-kg)"
    }
   },
-  "ZJJ": {
-   "key": "amali-zajjaji",
-   "title": "Amali al-Zajjaji",
-   "title_ar": "أمالي الزجاج",
-   "tradition": "sunni",
-   "edition": {
-    "en": "the numbering of isnady-data's source (hadith-kg)",
-    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
-    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
-   }
-  },
   "SMU": {
    "key": "amali-ibn-samun",
    "title": "Amali Ibn Sam'un al-Wa'iz",
@@ -2374,17 +2363,6 @@
    "key": "amali-ibn-bishran",
    "title": "Amali Ibn Bishran",
    "title_ar": "أمالي ابن بشران",
-   "tradition": "sunni",
-   "edition": {
-    "en": "the numbering of isnady-data's source (hadith-kg)",
-    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
-    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
-   }
-  },
-  "SHJ": {
-   "key": "amali-shajari",
-   "title": "al-Amali al-Khamisiyya — al-Shajari",
-   "title_ar": "الأمالي الخميسية للشجري",
    "tradition": "sunni",
    "edition": {
     "en": "the numbering of isnady-data's source (hadith-kg)",

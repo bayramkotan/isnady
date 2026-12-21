@@ -368,6 +368,38 @@ isnady-data/                        each KIND in its folder, each ROAD in its ow
 - **Your own data stays yours.** What you import from your own files is never written into a
   ready database for isnady-data: it does not leave your computer.
 
+### How the books are grouped
+
+Every book stands in three layers, written in `catalog.json` so that the desktop, the phone and isnady.net group
+them the same way, and every report, where its source says it, carries a fourth:
+
+| Layer | One or more | What it says | For example |
+|---|---|---|---|
+| **Kind** — the shelf | one | hadith, Qur'an, sahifa, sira, tabaqat, rijal (tafsir, fiqh, zuhd, 'aqida, tarikh and usul when those books come) | al-Bukhari: *hadith* |
+| **Genre** | one | the kind of hadith book, as the literature names it | al-Bukhari: *sahih* · Musnad Ahmad: *musnad* · al-Tabarani's Awsat: *mu'jam* |
+| **Tags** | any number | what else it is | al-Bukhari: *the Six Books*, *the Nine Books* · Riyad al-Salihin: *adab*, *zuhd* · Ibn Abi Shayba: *athar* |
+| **Whose word** — each report | one | marfu' (the Prophet ﷺ), qudsi, mawquf (a Companion), maqtu' (a Follower) | the books from hadith-kg mark every report |
+
+| Genre | Türkçe | العربية | Genre | Türkçe | العربية |
+|---|---|---|---|---|---|
+| Sahih | Sahîh | صحيح | Mu'jam | Mu'cem | معجم |
+| Mustakhraj | Müstahrec | مستخرج | Mashyakha | Meşyaha | مشيخة |
+| Mustadrak | Müstedrek | مستدرك | Juz' | Cüz | جزء |
+| Sunan | Sünen | سنن | Fawa'id | Fevâid | فوائد |
+| Jami' | Câmi' | جامع | Arba'un (forty) | Erbaîn | أربعون |
+| Muwatta' | Muvatta' | موطأ | Amali | Emâlî | أمالي |
+| Musannaf | Musannef | مصنف | Ahkam (hadith of the rulings) | Ahkâm hadisleri | أحاديث الأحكام |
+| Musnad | Müsned | مسند | Selection (muntakhab) | Seçme (müntehab) | منتخب |
+| Zawa'id | Zevâid | زوائد | Book on one subject | Konu kitabı | كتاب في موضوع |
+
+**A book can be more than one thing** — one genre, as many tags as fit — **and a word of the Prophet ﷺ is a hadith
+in whatever book it stands**: a hadith search takes the marfu' and qudsi reports of every book, a book of fiqh or
+zuhd included; the words of the Companions and the Followers are athar, searched apart. The
+[isnady-data README](https://github.com/bayramkotan/isnady-data#-how-the-books-are-grouped) lists every genre and
+tag with its books and counts, and what is kept where — the raw books in the repository, the ready database and
+the packs in its Releases and on isnady.net — with their sizes. The shelves and the search filters by these layers
+come with the next version of the apps.
+
 ### Without the network
 
 isnady-data works the same from a folder on your computer — a `git clone`, a USB stick, a shared

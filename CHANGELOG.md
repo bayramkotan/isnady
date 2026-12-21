@@ -5,6 +5,21 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady-data: every book grouped, every report of hadith-kg marked, two books taken out (2026-12-21: "kitap
+  türleri, ham kitap, işlenmiş data … bunları çok güzel kaydedelim … Bir kitap birden fazla şeyde olabilir tabii").**
+  `tools/build_data_repo.py` writes for each of the 163 hadith books its **genre** (sahih, mustakhraj, mustadrak,
+  sunan, jami', muwatta', musannaf, musnad, zawa'id, mu'jam, mashyakha, juz', fawa'id, arba'un, amali, ahkam,
+  selection, book on one subject: `GENRES`) and its **tags**, any number (the Six, the Nine, the Four Books, qudsi,
+  athar, awali, adab, zuhd, 'aqida …: `TAGS`) into `catalog.json`, beside its kind; and for every report of the books
+  from hadith-kg whose word it is — marfu', qudsi, mawquf, maqtu' — as `refs.type` in `book.json` and `types` with
+  their counts in the catalog. al-Shajari's al-Amali al-Khamisiyya (a Zaydi work) and al-Zajjaji's Amali (a book of
+  language and letters) are taken out again: `--hkg` deletes their folders, their IDs stay retired (SHJ, ZJJ), and
+  `--hkg-import DIR` removes them from this computer's isnady, imports the changed books again and waits until
+  GitHub serves the catalog of the folder DIR. The isnady-data README tells all of it — the layers, every genre and
+  tag with its books and counts, the reports by whose word they are, how hadith are counted — and what is kept where,
+  the raw books here and the ready database and packs in the Releases and on isnady.net, with their sizes; the README
+  of isnady has a section on the grouping, and isnady.net/learn/isnady-id lists the 163 codes in use.
+
 - **isnady-data: 122 hadith books more, from hadith-kg (2026-12-20: "diğerlerinde olup bizde olmayan tüm
   özellikleri eklemek istiyorum … hadith-kg'nin lisansı ne ise oradan gidelim").** The hadith books of
   [hadith-kg](https://huggingface.co/datasets/emadjumaah/hadith-kg) (Emad Jumaah, CC BY 4.0) that isnady-data did not

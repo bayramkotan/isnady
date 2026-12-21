@@ -416,10 +416,8 @@ HKG = {   # hadith-kg book id: (key, code, title, Arabic title, compiler, death 
     132: ('amali-abd-al-razzaq', 'ARA', "al-Amali fi Athar al-Sahaba — 'Abd al-Razzaq", 'الأمالي في آثار الصحابة لعبد الرزاق الصنعاني', "'Abd al-Razzaq al-San'ani", 211, 'مكتبة القرآن', 'الأولى'),
     133: ('amali-abi-ishaq', 'AIH', 'Amali Abi Ishaq al-Hashimi', 'أمالي أبي إسحاق', "Ibrahim ibn 'Abd al-Samad al-Hashimi", 325, 'مكتبة الرشد', 'الأولى'),
     134: ('amali-mahamili', 'MHM', "Amali al-Mahamili (riwayat Ibn Yahya al-Bayyi')", 'أمالي المحاملي رواية ابن يحيى البيع', "al-Husayn ibn Isma'il al-Mahamili", 330, 'المكتبة الإسلامية , دار ابن القيم', 'الأولى'),
-    135: ('amali-zajjaji', 'ZJJ', 'Amali al-Zajjaji', 'أمالي الزجاج', "'Abd al-Rahman ibn Ishaq al-Zajjaji", 340, 'دار الجيل / المؤسسة العربية الحديثة', 'الأولى'),
     136: ('amali-ibn-samun', 'SMU', "Amali Ibn Sam'un al-Wa'iz", 'أمالي ابن سمعون الواعظ', "Ibn Sam'un al-Wa'iz", 387, 'دار البشائر الإسلامية', 'الأولى'),
     137: ('amali-ibn-bishran', 'BSA', 'Amali Ibn Bishran', 'أمالي ابن بشران', 'Abu al-Qasim ibn Bishran', 430, 'دار الوطن', 'الأولى'),
-    138: ('amali-shajari', 'SHJ', 'al-Amali al-Khamisiyya — al-Shajari', 'الأمالي الخميسية للشجري', 'Yahya ibn al-Husayn al-Shajari', 499, 'الكتب العلمية', 'الأولى'),
     139: ('amali-ibn-bishran-2', 'BSB', 'Amali Ibn Bishran (other majalis)', 'أمالي ابن بشران ( مجالس أخرى )', "'Abd al-Malik ibn Bishran", 431, 'دار الوطن', 'الأولى'),
     140: ('amali-ibn-manda', 'MND', 'Majalis min Amali Ibn Manda', 'مجالس من أمالي أبي عبد الله بن منده', "Abu 'Abd Allah ibn Manda", 395, '', ''),
 }
@@ -606,8 +604,249 @@ def _hkg_folder(title: str) -> str:
     return re.sub(r"_+", "_", re.sub(r"[^a-z0-9]+", "_", title.lower().replace("'", ""))).strip("_")
 
 
-FOLDER.update({v[0]: _hkg_folder(v[2]) for v in HKG.values()})
+# 2026-12-21: taken out again the day after they came — what isnady-data holds is the hadith of the Sunni and the Shia
+# roads, each book in its own kind. al-Shajari's al-Amali al-Khamisiyya is a Zaydi work (Musnad Zayd stays out for
+# the same reason) and al-Zajjaji's Amali a book of language and letters (13 of its 225 reports go back to the
+# Prophet); both come back in their own groups when those are added. Their folders are deleted by --hkg, their isnady
+# IDs kept as retired (SHJ, ZJJ: never given again), and --hkg-import takes them out of this computer's isnady.
+_HKG_DROPPED = {   # hadith-kg book id: as in HKG
+    135: ('amali-zajjaji', 'ZJJ', 'Amali al-Zajjaji', 'أمالي الزجاج', "'Abd al-Rahman ibn Ishaq al-Zajjaji", 340, 'دار الجيل / المؤسسة العربية الحديثة', 'الأولى'),
+    138: ('amali-shajari', 'SHJ', 'al-Amali al-Khamisiyya — al-Shajari', 'الأمالي الخميسية للشجري', 'Yahya ibn al-Husayn al-Shajari', 499, 'الكتب العلمية', 'الأولى'),
+}
+HKG_DROPPED = {v[0]: (i, *v) for i, v in _HKG_DROPPED.items()}   # book: (hadith-kg id, key, code, title, …)
+FOLDER.update({v[0]: _hkg_folder(v[2]) for v in (*HKG.values(), *_HKG_DROPPED.values())})
 HKG_BY_KEY = {v[0]: (i, *v) for i, v in HKG.items()}
+
+# ------------------------------------------------------------------ how the books are grouped (2026-12-21)
+# "kitap türleri … uygulamada gruplamalarını çok ince yapmalısın … Bir kitap birden fazla şeyde olabilir tabii":
+# three layers, each in catalog.json (and so in isnady, the phone and isnady.net):
+#   kind   the shelf: hadith, quran, sahifa, sira, tabaqat, rijal (tafsir, fiqh, zuhd, aqida, tarikh and usul when
+#          those books come);
+#   genre  the kind of hadith book it is, as the hadith literature names them (one per book, GENRES below);
+#   tags   what else it is (any number): one of the Six, the Nine or the Four Books, a book of adab, of zuhd, of
+#          the Shama'il, mostly athar, of high chains (awali) …
+# and, for each report where the source says it, whose word it is: marfu' (the Prophet ﷺ), qudsi, mawquf (a
+# Companion), maqtu' (a Follower) — refs.type in book.json, "types" with their counts in the catalog. A word of the
+# Prophet ﷺ is a hadith in whatever book it stands.
+GENRES = {   # genre: (English, Turkish, Arabic)
+    "sahih": ("Sahih", "Sahîh", "صحيح"),
+    "mustakhraj": ("Mustakhraj", "Müstahrec", "مستخرج"),
+    "mustadrak": ("Mustadrak", "Müstedrek", "مستدرك"),
+    "sunan": ("Sunan", "Sünen", "سنن"),
+    "jami": ("Jami'", "Câmi'", "جامع"),
+    "muwatta": ("Muwatta'", "Muvatta'", "موطأ"),
+    "musannaf": ("Musannaf", "Musannef", "مصنف"),
+    "musnad": ("Musnad", "Müsned", "مسند"),
+    "zawaid": ("Zawa'id", "Zevâid", "زوائد"),
+    "mujam": ("Mu'jam", "Mu'cem", "معجم"),
+    "mashyakha": ("Mashyakha", "Meşyaha", "مشيخة"),
+    "juz": ("Juz'", "Cüz", "جزء"),
+    "fawaid": ("Fawa'id", "Fevâid", "فوائد"),
+    "arbain": ("Arba'un (forty)", "Erbaîn", "أربعون"),
+    "amali": ("Amali", "Emâlî", "أمالي"),
+    "ahkam": ("Ahkam (hadith of the rulings)", "Ahkâm hadisleri", "أحاديث الأحكام"),
+    "selection": ("Selection (muntakhab)", "Seçme (müntehab)", "منتخب"),
+    "thematic": ("Book on one subject", "Konu kitabı", "كتاب في موضوع"),
+}
+TAGS = {     # tag: (English, Turkish, Arabic)
+    "kutub-sitta": ("The Six Books", "Kütüb-i Sitte", "الكتب الستة"),
+    "kutub-tisa": ("The Nine Books", "Kütüb-i Tis'a", "الكتب التسعة"),
+    "kutub-arbaa": ("The Four Books (Shia)", "Kütüb-i Erbaa (Şîa)", "الكتب الأربعة"),
+    "qudsi": ("Hadith qudsi", "Kudsî hadis", "حديث قدسي"),
+    "athar": ("Much athar (Companions, Followers)", "Çok eser (sahâbe, tâbiûn)", "آثار"),
+    "sahaba": ("The Companions", "Sahâbe", "الصحابة"),
+    "awali": ("High chains ('awali)", "Âlî isnad", "العوالي"),
+    "awail": ("Firsts (awa'il)", "Evâil", "الأوائل"),
+    "gharaib": ("Rare reports (ghara'ib)", "Garâib", "الغرائب"),
+    "ahkam": ("Rulings", "Ahkâm", "الأحكام"),
+    "fiqh": ("Fiqh", "Fıkıh", "الفقه"),
+    "usul": ("Principles (usul)", "Usûl", "الأصول"),
+    "adab": ("Adab", "Edep", "الأدب"),
+    "zuhd": ("Zuhd", "Zühd", "الزهد"),
+    "targhib": ("Reward and warning (targhib)", "Tergîb ve terhîb", "الترغيب والترهيب"),
+    "aqida": ("Belief ('aqida)", "Akîde", "العقيدة"),
+    "shamail": ("Shama'il", "Şemâil", "الشمائل"),
+    "sira": ("Sira", "Siyer", "السيرة"),
+    "fadail": ("Virtues (fada'il)", "Fezâil", "الفضائل"),
+    "akhbar": ("Reports (akhbar)", "Ahbâr", "الأخبار"),
+    "ziyara": ("Visiting (ziyara)", "Ziyaret", "الزيارة"),
+    "rijal": ("Narrators (rijal)", "Ricâl", "الرجال"),
+    "selection": ("Selection", "Seçme", "منتخب"),
+}
+GENRE = {    # book: (genre, tags)
+    'bukhari': ('sahih', ['kutub-sitta', 'kutub-tisa']),
+    'muslim': ('sahih', ['kutub-sitta', 'kutub-tisa']),
+    'abudawud': ('sunan', ['kutub-sitta', 'kutub-tisa']),
+    'tirmidhi': ('jami', ['kutub-sitta', 'kutub-tisa']),
+    'nasai': ('sunan', ['kutub-sitta', 'kutub-tisa']),
+    'ibnmajah': ('sunan', ['kutub-sitta', 'kutub-tisa']),
+    'malik': ('muwatta', ['kutub-tisa']),
+    'ahmad': ('musnad', ['kutub-tisa']),
+    'darimi': ('sunan', ['kutub-tisa']),
+    'nawawi': ('arbain', []),
+    'qudsi': ('arbain', ['qudsi']),
+    'dehlawi': ('arbain', []),
+    'riyad': ('selection', ['adab', 'zuhd']),
+    'shamail': ('thematic', ['shamail', 'sira']),
+    'bulugh': ('ahkam', ['selection']),
+    'adab': ('thematic', ['adab']),
+    'mishkat': ('selection', []),
+    'mustadrak': ('mustadrak', []),
+    'sunan-kubra': ('sunan', []),
+    'musannaf-ibn-abi-shayba': ('musannaf', ['athar']),
+    'musannaf-abd-al-razzaq': ('musannaf', ['athar']),
+    'ibn-khuzayma': ('sahih', []),
+    'tabarani-kabir': ('mujam', []),
+    'kafi': ('jami', ['kutub-arbaa']),
+    'faqih': ('ahkam', ['kutub-arbaa']),
+    'tahdhib': ('ahkam', ['kutub-arbaa']),
+    'istibsar': ('ahkam', ['kutub-arbaa']),
+    'kashshi': ('thematic', ['rijal']),
+    'uyun': ('thematic', ['akhbar']),
+    'amali-saduq': ('amali', []),
+    'khisal': ('thematic', []),
+    'tawhid': ('thematic', ['aqida']),
+    'maani': ('thematic', []),
+    'thawab': ('thematic', ['targhib']),
+    'sifat-shia': ('thematic', ['fadail']),
+    'fadail-shia': ('thematic', ['fadail']),
+    'amali-mufid': ('amali', []),
+    'kamil-ziyarat': ('thematic', ['ziyara']),
+    'ghayba-numani': ('thematic', ['aqida']),
+    'ghayba-tusi': ('thematic', ['aqida']),
+    'mumin': ('thematic', ['adab']),
+    'zuhd': ('thematic', ['zuhd']),
+    'mujam-mutabara': ('selection', []),
+    'ibn-hibban': ('sahih', []),
+    'abu-awana': ('mustakhraj', []),
+    'mustakhraj-abu-nuaym': ('mustakhraj', []),
+    'mukhtara': ('sahih', []),
+    'mukhtasar-ahkam': ('mustakhraj', ['ahkam']),
+    'nasai-kubra': ('sunan', []),
+    'said-ibn-mansur': ('sunan', ['athar']),
+    'ibn-al-jarud': ('sunan', ['ahkam']),
+    'daraqutni': ('sunan', []),
+    'bayhaqi-saghir': ('sunan', []),
+    'bayhaqi-madkhal': ('sunan', ['usul']),
+    'bayhaqi-marifa': ('sunan', ['fiqh', 'athar']),
+    'muwatta-shaybani': ('muwatta', []),
+    'muwatta-abu-musab': ('muwatta', []),
+    'muwatta-ibn-wahb': ('muwatta', []),
+    'sunan-mathura': ('sunan', []),
+    'tayalisi': ('musnad', []),
+    'ibn-rahawayh': ('musnad', []),
+    'humaydi': ('musnad', []),
+    'ibn-al-jad': ('musnad', []),
+    'musnad-shafii': ('musnad', []),
+    'musnad-ibn-abi-shayba': ('musnad', []),
+    'bazzar': ('musnad', []),
+    'bazzar-10-13': ('musnad', []),
+    'abu-yala': ('musnad', []),
+    'ruyani': ('musnad', []),
+    'shashi': ('musnad', []),
+    'matalib-aliya': ('zawaid', []),
+    'ithaf-khiyara': ('zawaid', []),
+    'bughyat-al-bahith': ('zawaid', []),
+    'musnad-sarraj': ('musnad', []),
+    'musnad-aisha': ('musnad', []),
+    'musnad-shamiyyin': ('musnad', []),
+    'musnad-muwatta-jawhari': ('musnad', []),
+    'abu-hanifa-haskafi': ('musnad', []),
+    'musnad-shihab': ('musnad', []),
+    'musnad-ibn-mubarak': ('musnad', []),
+    'abu-hanifa-abu-nuaym': ('musnad', []),
+    'musnad-saad': ('musnad', []),
+    'abd-ibn-humayd': ('musnad', []),
+    'musnad-ibn-umar': ('musnad', []),
+    'musnad-abu-bakr': ('musnad', []),
+    'musnad-shafii-sanjar': ('musnad', []),
+    'maqsad-ali': ('zawaid', []),
+    'kashf-al-astar': ('zawaid', []),
+    'musnad-uqba': ('musnad', []),
+    'jami-mamar': ('jami', ['athar']),
+    'jami-ibn-wahb': ('jami', ['athar']),
+    'tabarani-saghir': ('mujam', []),
+    'tabarani-awsat': ('mujam', []),
+    'mashyakha-ibn-tahman': ('mashyakha', []),
+    'mujam-abu-yala': ('mujam', []),
+    'mujam-ibn-al-arabi': ('mujam', []),
+    'mujam-ibn-qani': ('mujam', ['sahaba']),
+    'mujam-ismaili': ('mujam', []),
+    'mujam-ibn-al-muqri': ('mujam', []),
+    'mujam-ibn-jumay': ('mujam', []),
+    'mashyakha-shuhda': ('mashyakha', []),
+    'mashyakha-razi': ('mashyakha', []),
+    'mujam-al-safar': ('mujam', []),
+    'mujam-mukhtass': ('mujam', []),
+    'mujam-ibn-al-samani': ('mujam', []),
+    'mujam-sadafi': ('mujam', []),
+    'mashyakha-ibn-jamaa': ('mashyakha', []),
+    'mashyakha-ibn-al-bukhari': ('mashyakha', []),
+    'mujam-dhahabi': ('mujam', []),
+    'mujam-subki': ('mujam', []),
+    'hadith-ismail-ibn-jafar': ('juz', []),
+    'juz-abi-al-jahm': ('juz', []),
+    'hadith-ibn-main': ('juz', ['athar']),
+    'juz-luwayn': ('juz', []),
+    'hadith-hisham-ibn-ammar': ('juz', []),
+    'juz-hanbal': ('juz', []),
+    'awail-ibn-abi-asim': ('juz', ['awail']),
+    'mafarid-abu-yala': ('juz', []),
+    'fawaid-ibn-al-bakhtari-11': ('fawaid', []),
+    'hadith-ibn-al-bakhtari-4': ('juz', []),
+    'amali-ibn-al-bakhtari': ('amali', []),
+    'fawaid-fakihi': ('fawaid', []),
+    'ghaylaniyyat': ('fawaid', []),
+    'turuq-man-kadhaba': ('juz', []),
+    'juz-alf-dinar': ('juz', []),
+    'abu-al-zubayr': ('juz', []),
+    'fawaid-ibn-hayyan': ('fawaid', []),
+    'gharaib-malik': ('juz', ['gharaib']),
+    'hadith-abi-al-fadl-zuhri': ('juz', []),
+    'fawaid-harbi': ('fawaid', []),
+    'juz-abi-al-tahir': ('juz', []),
+    'ibn-marduyah-tabarani': ('juz', []),
+    'arbain-malini': ('arbain', ['zuhd']),
+    'fawaid-tammam': ('fawaid', []),
+    'fawaid-al-iraqiyyin': ('fawaid', []),
+    'arbain-bayhaqi': ('arbain', []),
+    'mihrawaniyyat': ('fawaid', []),
+    'arbain-ibn-al-mufaddal': ('arbain', []),
+    'juz-ibn-al-muqri': ('juz', []),
+    'awali-malik-ibn-al-hajib': ('juz', ['awali']),
+    'awali-malik-abu-ahmad': ('juz', ['awali']),
+    'awail-abu-aruba': ('juz', ['awail']),
+    'nuskhat-ibrahim-ibn-sad': ('juz', []),
+    'fawaid-ibn-bishran': ('fawaid', []),
+    'athar-atima': ('juz', ['athar']),
+    'arbain-musawat': ('arbain', ['awali']),
+    'tuyuriyyat': ('fawaid', []),
+    'juz-ibn-ism': ('juz', []),
+    'juz-ibn-rashiq': ('juz', []),
+    'fawaid-ibn-akhi-mimi': ('fawaid', []),
+    'ahadith-affan': ('juz', []),
+    'juz-sadan': ('juz', []),
+    'musnad-abu-hurayra-2': ('juz', []),
+    'ahadith-miia-ibn-tulun': ('juz', []),
+    'bughyat-al-multamis': ('juz', ['awali']),
+    'nazm-al-laali': ('juz', ['awali']),
+    'amali-abd-al-razzaq': ('amali', ['athar', 'sahaba']),
+    'amali-abi-ishaq': ('amali', []),
+    'amali-mahamili': ('amali', []),
+    'amali-ibn-samun': ('amali', []),
+    'amali-ibn-bishran': ('amali', []),
+    'amali-ibn-bishran-2': ('amali', []),
+    'amali-ibn-manda': ('amali', []),
+}
+HKG_TYPES = ("marfu", "qudsi", "mawquf", "maqtu")
+
+
+def classify(entries: list[dict]) -> None:
+    """genre and tags of every hadith book (GENRE) into its catalog entry."""
+    for e in entries:
+        g = GENRE.get(e.get("book") or "")
+        if e.get("kind") == "hadith" and g:
+            e["genre"], e["tags"] = g[0], list(g[1])
 
 
 def hkg_description(key: str, n: int | None = None) -> str:
@@ -625,7 +864,8 @@ def _book_entry(tradition: str, key: str, title: str, ar: str, languages: list[s
             "kind": "hadith", "tradition": tradition, "format": "isnady",
             "location": f"hadith/{tradition}/{FOLDER[key]}/book.json",
             "book": key, "languages": languages, "license": license, "hadith": hadith,
-            "source_name": f"isnady-data: {title}", "source_key": f"isnady-{key}", "description": description}
+            "source_name": f"isnady-data: {title}", "source_key": f"isnady-{key}", "description": description,
+            **({"genre": GENRE[key][0], "tags": list(GENRE[key][1])} if key in GENRE else {})}
 
 
 def own_entries(counts: dict | None = None, langs: dict | None = None) -> list[dict]:
@@ -1574,7 +1814,133 @@ RIJAL_USES = {
 }
 
 
-def readme(cat: dict) -> str:
+def _mb(n: float) -> str:
+    return f"{n / 1e6:,.0f} MB" if n >= 1e7 else f"{n / 1e6:,.1f} MB"
+
+
+def readme_groups(cat: dict) -> list[str]:
+    """The README's account of how the books are grouped: kind, genre, tags and whose word each report is."""
+    hadith = [e for e in cat["entries"] if e.get("kind") == "hadith"]
+    lib = cat.get("library", [])
+    kinds = [("hadith", "Hadith collections", "Hadis kitapları", "كتب الحديث", len(hadith)),
+             ("quran", "The Qur'an", "Kur'ân", "القرآن", sum(1 for e in lib if e.get("kind") == "quran")),
+             ("sahifa", "Written sources (sahifa)", "Sahîfeler", "الصحف", sum(1 for e in lib if e.get("kind") == "sahifa")),
+             ("sira", "Sira", "Siyer", "السيرة", sum(1 for e in lib if e.get("kind") == "sira")),
+             ("tabaqat", "Lives of the scholars (tabaqat)", "Tabakat", "الطبقات",
+              sum(1 for e in lib if e.get("kind") == "tabaqat")),
+             ("rijal", "Narrators (rijal)", "Ricâl", "الرجال", sum(1 for e in cat["entries"] if e.get("kind") == "rijal"))]
+    L = ["## 🧭 How the books are grouped", "",
+         "Every book is placed in three layers, all of them in `catalog.json` — so isnady, the phone app and "
+         "isnady.net read the same grouping — and every report, where its source says it, carries a fourth:", "",
+         "| Layer | Field | One or more | What it says |", "|---|---|---|---|",
+         "| **Kind** (shelf) | `kind` | one | what sort of book it is: hadith, Qur'an, sahifa, sira, tabaqat, rijal — "
+         "and tafsir, fiqh, zuhd, 'aqida, tarikh and usul when those books come |",
+         "| **Genre** | `genre` | one | what kind of hadith book, in the names the hadith literature gives them "
+         "(sahih, sunan, musnad, mu'jam, juz', amali …) |",
+         "| **Tags** | `tags` | any number | what else it is: one of the Six, the Nine or the Four Books, a book of "
+         "adab or zuhd, mostly athar, of high chains … |",
+         "| **Whose word** | `refs.type` in `book.json`, `types` in the catalog | one per report | marfu' "
+         "(the Prophet ﷺ), qudsi, mawquf (a Companion), maqtu' (a Follower) |", "",
+         "**A book can be more than one thing.** Its genre is one, its tags as many as fit: al-Bukhari is a "
+         "*sahih* and one of the Six and of the Nine; Riyad al-Salihin a *selection* tagged adab and zuhd; "
+         "Bulugh al-Maram a book of *ahkam* tagged selection. **And a word of the Prophet ﷺ is a hadith in "
+         "whatever book it stands** — a musnad, a book of fiqh or of zuhd alike: searching for hadith means the "
+         "marfu' and qudsi reports of every book; the words of the Companions and the Followers are *athar*, "
+         "searched apart.", "",
+         "### Kinds", "", "| Kind | | Türkçe | العربية | Books |", "|---|---|---|---|--:|"]
+    L += [f"| `{k}` | {en} | {tr} | {ar} | {n} |" for k, en, tr, ar, n in kinds]
+    L += ["", "### Genres of the hadith books", "",
+          "| Genre | | Türkçe | العربية | Books | Hadith | For example |", "|---|---|---|---|--:|--:|---|"]
+    for g, (en, tr, ar) in GENRES.items():
+        books = [e for e in hadith if e.get("genre") == g]
+        if books:
+            L.append(f"| `{g}` | {en} | {tr} | {ar} | {len(books)} | {sum(e.get('hadith') or 0 for e in books):,} | "
+                     + ", ".join(e["title"] for e in books[:3]) + (" …" if len(books) > 3 else "") + " |")
+    L += ["", "### Tags", "", "| Tag | | Türkçe | العربية | Books |", "|---|---|---|---|---|"]
+    for t, (en, tr, ar) in TAGS.items():
+        books = [e for e in hadith if t in (e.get("tags") or [])]
+        if books:
+            L.append(f"| `{t}` | {en} | {tr} | {ar} | " + ", ".join(e["title"] for e in books[:6])
+                     + (f" … ({len(books)})" if len(books) > 6 else "") + " |")
+    typed = [e for e in hadith if e.get("types")]
+    if typed:
+        tot = {t: sum(e["types"].get(t, 0) for e in typed) for t in HKG_TYPES}
+        names = {"marfu": ("marfu'", "the Prophet ﷺ", "merfû", "مرفوع"),
+                 "qudsi": ("qudsi", "the Prophet ﷺ telling from God", "kudsî", "قدسي"),
+                 "mawquf": ("mawquf", "a Companion", "mevkûf", "موقوف"),
+                 "maqtu": ("maqtu'", "a Follower", "maktû'", "مقطوع")}
+        L += ["", "### Whose word: the reports of the books that say it", "",
+              f"{len(typed)} books say for each report whose word it is (the books from hadith-kg). Their "
+              f"{sum(tot.values()):,} reports:", "",
+              "| `refs.type` | Whose word | Türkçe | العربية | Reports |", "|---|---|---|---|--:|"]
+        L += [f"| `{t}` | {names[t][0]} — {names[t][1]} | {names[t][2]} | {names[t][3]} | {tot[t]:,} |"
+              for t in HKG_TYPES]
+        L += ["", "The other books do not mark it report by report: the six books, the Muwatta and the musnads are "
+              "books of marfu' hadith with the athar their compilers added; the musannafs carry many athar."]
+    L += ["", "**How hadith are counted.** The number of hadith is the number of reports with their Arabic text in "
+          "the hadith books — every report a book numbers, the athar of the books that carry them included; the "
+          "table above tells how many of them go back to the Prophet ﷺ where the source says it.", "", "---", ""]
+    return L
+
+
+def readme_sizes(cat: dict, target: Path | None) -> list[str]:
+    """The README's account of what is kept where: the raw books here, the ready data in the Releases and on
+    isnady.net, with their sizes."""
+    entries = cat["entries"] + cat.get("library", [])
+    raw = {}
+    for e in entries:
+        raw.setdefault(e.get("kind") or "other", [0, 0])
+        raw[e.get("kind") or "other"][0] += 1
+        raw[e.get("kind") or "other"][1] += e.get("size") or 0
+    L = ["## 📦 Raw books, ready data and their sizes", "",
+         "isnady-data keeps two things apart: the **raw books**, which are this repository, and the **ready "
+         "data** made from them, which is too big for git and lives in the "
+         "[Releases](https://github.com/bayramkotan/isnady-data/releases) and on isnady.net.", "",
+         "| | What | Where | Made by |", "|---|---|---|---|",
+         "| **Raw books** | each book as it came from its source, in isnady's format: `book.json` (numbers, "
+         "chapters, references, grades, whose word) and one file per language | `hadith/`, `quran/`, `sahifa/`, "
+         "`sira/`, `tabaqat/`, `rijal/` here | `tools/build_data_repo.py` of isnady |",
+         "| **IDs** | the isnady ID of every hadith, append-only | `ids/` here | `tools/isnady_ids.py` |",
+         "| **Saved computations** | statistics and models already worked out | `derived/` here | isnady |",
+         "| **Ready database** | one isnady database of every book, its chains read, its narrators identified, "
+         "its takhrij matched | `isnady-db-<date>.zip` in the Release of its date; `database.json` here describes it "
+         "| `tools/publish_database.py` |",
+         "| **Packs** | the same database cut into parts — the narrators, each book, each translation, the "
+         "takhrij, the counts, the IDs — for the phone and for taking one book at a time | `pack-*.zip` in the same "
+         "Release, `packs.json` here, and isnady.net/data/ | `tools/publish_database.py` |", "",
+         "### Raw books here", "", "| Kind | Books | Size |", "|---|--:|--:|"]
+    L += [f"| {k} | {n} | {_mb(b)} |" for k, (n, b) in raw.items()]
+    L += [f"| **all** | **{sum(n for n, _ in raw.values())}** | **{_mb(sum(b for _, b in raw.values()))}** |", ""]
+    dbj = target / "database.json" if target else None
+    pkj = target / "packs.json" if target else None
+    if dbj and dbj.exists():
+        d = json.loads(dbj.read_text(encoding="utf-8"))
+        L += [f"### The ready data of {d.get('date')}", "",
+              "| File | Size | Holds |", "|---|--:|---|",
+              f"| `{d.get('file')}` | {_mb(d.get('size') or 0)} | {d.get('books')} books, {(d.get('hadith') or 0):,} "
+              f"hadith, {(d.get('texts') or 0):,} texts, {(d.get('narrators') or 0):,} narrators |"]
+        if pkj and pkj.exists():
+            p = json.loads(pkj.read_text(encoding="utf-8"))
+            sizes = []
+
+            def walk(x):
+                if isinstance(x, dict):
+                    if "file" in x and isinstance(x.get("size"), int):
+                        sizes.append(x["size"])
+                    for v in x.values():
+                        walk(v)
+            walk(p)
+            L.append(f"| `pack-*.zip` | {_mb(sum(sizes))} | {len(sizes)} packs |")
+        L += ["", "Unzipped, the ready database is about three times its zip."]
+    L += ["", "**Within GitHub's limits.** No file here comes near the 100 MB GitHub allows for one file (a "
+          "book's largest file is some 10 MB), and the repository stays under the size GitHub recommends; the "
+          "ready database and the packs "
+          "are Release files, each well under GitHub's 2 GB a file. isnady.net mirrors the Release, so the apps "
+          "can take the data from either.", "", "---", ""]
+    return L
+
+
+def readme(cat: dict, target: Path | None = None) -> str:
     """The README of isnady-data: what it is, what it holds, its layout and formats, and how isnady uses it."""
     import re
 
@@ -1692,6 +2058,8 @@ def readme(cat: dict) -> str:
          "term, his groups, the chain ending at one of the Fourteen Ma'sumun) and their narrators identified only "
          "in the Shia rijal works, judged in the Imami critics' own terms.", "",
          "---", ""])
+    add(readme_groups(cat))
+    add(readme_sizes(cat, target))
     for t, heading, note in (
             ("sunni", "📗 Sunni hadith collections",
              "The six books, the Muwatta and the Forties in Arabic and up to eight translations, with the grades of "
@@ -1711,9 +2079,10 @@ def readme(cat: dict) -> str:
              "(`isnady-mashyakha/1`), his words from the printed edition. isnady draws these roads at the head of "
              "the chains (\"رويته عن\"); the books' texts are not changed.")):
         add([f"## {heading}", "", f"Folder: `hadith/{t}/`. " + note, "",
-             "| Book | | Compiler | Hadith | Languages | Import id |", "|---|---|---|--:|---|---|"])
+             "| Book | | Compiler | Genre | Hadith | Languages | Import id |", "|---|---|---|---|--:|---|---|"])
         for e in by[t]:
-            add([f"| **{e['title']}** | {e['title_ar']} | {compiler(e)} | {(e.get('hadith') or 0):,} | "
+            add([f"| **{e['title']}** | {e['title_ar']} | {compiler(e)} | "
+                 f"{GENRES[e['genre']][0] if e.get('genre') in GENRES else '—'} | {(e.get('hadith') or 0):,} | "
                  f"{', '.join(LANG_NAMES.get(c, c) for c in e['languages'])} | `{e['id']}` |"])
         add([f"| | | **{len(by[t])} books** | **{total[t]:,}** | | |", ""])
     add(["## 👥 Narrators (rijal)", "", "Folders: `rijal/sunni/` and `rijal/shia/`.", "",
@@ -1866,7 +2235,7 @@ def readme(cat: dict) -> str:
 def write_readme(target: Path) -> None:
     """The README of an isnady-data folder, from its catalog.json (no conversion, no download)."""
     cat = json.loads((target / "catalog.json").read_text(encoding="utf-8"))
-    (target / "README.md").write_text(readme(cat), encoding="utf-8", newline="\n")
+    (target / "README.md").write_text(readme(cat, target), encoding="utf-8", newline="\n")
     print(f"README written to {target / 'README.md'}")
 
 
@@ -1961,6 +2330,7 @@ def add_hashes(target: Path) -> int:
     path = target / "catalog.json"
     cat = json.loads(path.read_text(encoding="utf-8"))
     n = 0
+    classify(cat.get("entries", []))
     for e in cat.get("entries", []) + cat.get("library", []):
         if e.get("kind") == "quran":
             continue
@@ -1969,7 +2339,7 @@ def add_hashes(target: Path) -> int:
             e["sha256"], e["size"] = got
             n += 1
     write_json(path, cat)
-    (target / "README.md").write_text(readme(cat), encoding="utf-8", newline="\n")
+    (target / "README.md").write_text(readme(cat, target), encoding="utf-8", newline="\n")
     return n
 
 
@@ -1992,6 +2362,9 @@ def oi_into_catalog(target: Path, key: str, n: int, codes: list[str]) -> None:
     print(f"  catalog.json: {entry['id']} ({n:,} hadith), its shipped copy and the README")
 
 
+HKG_COUNTS: dict[str, dict[str, int]] = {}     # book: how many of its reports are marfu, qudsi, mawquf, maqtu
+
+
 def convert_hkg(target: Path, db: Path, key: str) -> tuple[int, list[str]]:
     """One book of hadith-kg (HKG) into hadith/sunni/<book>/: each hadith under its number in the source, with the page
     of the printed edition (refs.page) and what it is (type: marfu, mawquf, maqtu, qudsi); the Arabic as hadith-kg
@@ -2007,12 +2380,14 @@ def convert_hkg(target: Path, db: Path, key: str) -> tuple[int, list[str]]:
         if not text:
             continue
         n = str(no)
-        h = {"n": n, "sort": float(no), "s": 1, "type": HKG_TYPE.get(type_no, "marfu")}
+        kind = HKG_TYPE.get(type_no, "marfu")
+        h = {"n": n, "sort": float(no), "s": 1, "type": kind, "refs": {"type": kind}}
         if page:
-            h["refs"] = {"page": str(page)}
+            h["refs"]["page"] = str(page)
         hadiths.append(h)
         texts[n] = text
     conn.close()
+    HKG_COUNTS[key] = {t: sum(1 for h in hadiths if h["type"] == t) for t in HKG_TYPES}
     langs = {"ara": {"texts": texts, "sections": {"1": ar}}}
     return write_book(target, "sunni", key, title, ar, f"{compiler} (d. {year})", HKG_LICENSE, CREDIT["hkg"],
                       hadiths, langs)
@@ -2025,7 +2400,10 @@ def hkg_into_catalog(target: Path, done: dict[str, tuple[int, list[str]]]) -> No
     cat = json.loads(path.read_text(encoding="utf-8"))
     new = [_book_entry("sunni", key, HKG_BY_KEY[key][3], HKG_BY_KEY[key][4], codes, HKG_LICENSE, CREDIT["hkg"], n,
                        hkg_description(key)) for key, (n, codes) in done.items()]
-    ids = {e["id"] for e in new}
+    for e in new:
+        if e["book"] in HKG_COUNTS:
+            e["types"] = HKG_COUNTS[e["book"]]
+    ids = {e["id"] for e in new} | {FOLDER[k] for k in HKG_DROPPED}
     entries = [e for e in cat["entries"] if e["id"] not in ids]
     last = max((i for i, e in enumerate(entries) if e.get("kind") == "hadith" and e.get("tradition") == "sunni"),
                default=len(entries) - 1)
@@ -2040,32 +2418,44 @@ def hkg_into_catalog(target: Path, done: dict[str, tuple[int, list[str]]]) -> No
           "its shipped copy and the README")
 
 
-def hkg_import(tries: int = 20, wait: int = 30) -> int:
+def hkg_import(target: Path | None = None, tries: int = 20, wait: int = 30) -> int:
     """The books of hadith-kg into this computer's isnady, from the repository chosen in Settings → Data sources, once
     isnady-data with them is pushed: its catalog read again (GitHub's raw files are cached for a few minutes after a
-    push, so it is asked again until every book is listed), then only the books not here yet, like iy catalog update,
-    the narrators identified once at the end. publish_database.py needs them in the database."""
+    push, so it is asked again until every book is listed — and, given the isnady-data folder (target), until each
+    book's fingerprint is the one of that folder), then the books not here yet or changed, like iy catalog update, the
+    narrators identified once at the end; the books taken out (HKG_DROPPED) are removed. publish_database.py needs
+    the database so."""
     import time
 
     sys.path.insert(0, str(ROOT / "src"))          # this repository's isnady, not an installed one
-    from isnady.core import catalog, repositories
+    from isnady.core import catalog, imports, repositories
     from isnady.data import db
 
     want = {FOLDER[key] for key in HKG_BY_KEY}
+    sha = {}
+    if target is not None:
+        local = json.loads((target / "catalog.json").read_text(encoding="utf-8"))
+        sha = {e["id"]: e.get("sha256") for e in local["entries"] if e["id"] in want}
     repo = repositories.selected()
     for attempt in range(1, tries + 1):
-        have = {e.id for e in repositories.entries(repo, refresh=True)}
-        if want <= have:
+        listed = {e.id: e.sha256 for e in repositories.entries(repo, refresh=True)}
+        late = {i for i in want if i not in listed or (sha and listed[i] != sha.get(i))}
+        if not late:
             break
-        print(f"  {repo.id}: {len(want - have)} of the {len(want)} books not listed yet; asked again in {wait} s "
+        print(f"  {repo.id}: {len(late)} of the {len(want)} books not as pushed yet; asked again in {wait} s "
               f"({attempt}/{tries})", flush=True)
         time.sleep(wait)
     else:
-        print(f"{repo.id}: the catalog does not list the books of hadith-kg; push isnady-data first", file=sys.stderr)
+        print(f"{repo.id}: the catalog does not list the books of hadith-kg as pushed; push isnady-data first",
+              file=sys.stderr)
         return 1
     conn = db.connect()
     try:
-        items = [i for i in catalog.updates(conn) if i["entry"].id in want and i["why"] == "new"]
+        for key, row in HKG_DROPPED.items():
+            if imports.remove_source(conn, f"isnady-{key}"):
+                print(f"  removed: {row[3]}", flush=True)
+        db.cleanup(conn)
+        items = [i for i in catalog.updates(conn) if i["entry"].id in want and i["why"] in ("new", "changed")]
         print(f"Importing {len(items)} books of hadith-kg", flush=True)
         imported, failed, _narrators = catalog.update(conn, items, progress=lambda m: print(f"  {m}", flush=True))
     finally:
@@ -2112,9 +2502,10 @@ def main() -> int:
                                                  "does not have into the isnady-data folder DIR: hadith/sunni/<book>/, "
                                                  "and add them to its catalog (needs --hkg-db)")
     ap.add_argument("--hkg-db", metavar="FILE", help="with --hkg: hadith-kg.db, downloaded from " + HKG_URL)
-    ap.add_argument("--hkg-import", action="store_true",
+    ap.add_argument("--hkg-import", nargs="?", const="", metavar="DIR",
                     help="after isnady-data with them is pushed: import the books of hadith-kg into this computer's "
-                         "isnady (publish_database.py needs them)")
+                         "isnady, the changed ones again, and remove the ones taken out (publish_database.py needs "
+                         "them); with the isnady-data folder DIR, waits until GitHub serves its catalog")
     ap.add_argument("--local", metavar="DIR", help="with --openiti-hadith: read the OpenITI files from DIR, where they "
                                                    "were downloaded under their own names")
     a = ap.parse_args()
@@ -2122,12 +2513,19 @@ def main() -> int:
     if a.readme:
         write_readme(Path(a.readme).expanduser())
         return 0
-    if a.hkg_import:
-        return hkg_import()
+    if a.hkg_import is not None:
+        return hkg_import(Path(a.hkg_import).expanduser() if a.hkg_import else None)
     if a.hkg:
         if not a.hkg_db:
             ap.error("--hkg needs --hkg-db (hadith-kg.db from " + HKG_URL + ")")
         target, db = Path(a.hkg).expanduser(), Path(a.hkg_db).expanduser()
+        import shutil
+
+        for key, row in HKG_DROPPED.items():
+            gone = target / "hadith" / "sunni" / FOLDER[key]
+            if gone.exists():
+                shutil.rmtree(gone)
+                print(f"  hadith/sunni/{FOLDER[key]}: taken out ({row[3]})")
         done = {key: convert_hkg(target, db, key) for key in (a.only.split(",") if a.only else HKG_BY_KEY)}
         hkg_into_catalog(target, done)
         return 0
