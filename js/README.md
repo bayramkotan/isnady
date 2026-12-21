@@ -389,7 +389,7 @@ them the same way, and every report, where its source says it, carries a fourth:
 
 | Layer | One or more | What it says | For example |
 |---|---|---|---|
-| **Kind** — the shelf | one | hadith, Qur'an, sahifa, sira, tabaqat, rijal (tafsir, fiqh, zuhd, 'aqida, tarikh and usul when those books come) | al-Bukhari: *hadith* |
+| **Kind** — the shelf | one | hadith, Qur'an, sahifa, sira, tabaqat, rijal, and the works beyond the hadith collections: usul (the sciences of hadith), 'aqida, fiqh, tafsir, ulum al-Qur'an, tarikh (history and lives), zuhd, adab | al-Bukhari: *hadith* · al-Tabari's Jami' al-Bayan: *tafsir* |
 | **Genre** | one | the kind of hadith book, as the literature names it | al-Bukhari: *sahih* · Musnad Ahmad: *musnad* · al-Tabarani's Awsat: *mu'jam* |
 | **Tags** | any number | what else it is | al-Bukhari: *the Six Books*, *the Nine Books* · Riyad al-Salihin: *adab*, *zuhd* · Ibn Abi Shayba: *athar* |
 | **Whose word** — each report | one | marfu' (the Prophet ﷺ), qudsi, mawquf (a Companion), maqtu' (a Follower) | the books from hadith-kg mark every report |
@@ -411,8 +411,12 @@ in whatever book it stands**: a hadith search takes the marfu' and qudsi reports
 zuhd included; the words of the Companions and the Followers are athar, searched apart. The
 [isnady-data README](https://github.com/bayramkotan/isnady-data#-how-the-books-are-grouped) lists every genre and
 tag with its books and counts, and what is kept where — the raw books in the repository, the ready database and
-the packs in its Releases and on isnady.net — with their sizes. The shelves and the search filters by these layers
-come with the next version of the apps.
+the packs in its Releases and on isnady.net — with their sizes. On the main branch (in the next release of the
+apps) isnady reads all four layers: **Books** has a **Shelf** list — the hadith collections, then every shelf of
+works — with each road and each genre under its own heading and a book's tags when the pointer rests on it;
+**Search** has *Hadith* and *Athar* beside Books, and the book picker every shelf as one group; **Data sources**
+has a button for every shelf; **Learn** has *Kinds of books* with the shelves, the genres and the counts of this
+computer; isnady.net lists the works on its Books page and searches by shelf and by whose word.
 
 **Beyond the hadith collections (2026-12-21).** isnady-data also holds **285 works** with their chains — the other
 collections of [hadith-kg](https://huggingface.co/datasets/emadjumaah/hadith-kg) (CC BY 4.0), each on the shelf of its
@@ -420,8 +424,16 @@ kind: the sciences of hadith (28), 'aqida (34), fiqh (42), tafsir (13, al-Tabari
 the sciences of the Qur'an (7), the sira (7), history and lives (49: Ibn Sa'd, al-Khatib's Tarikh Baghdad, Ibn
 'Asakir's Tarikh Dimashq, al-Mizzi's Tahdhib al-Kamal …), zuhd and akhlaq (101), and the hadith books of the Zaydi
 and the Ibadi roads (3) — 386,222 reports, 159,561 of them going back to the Prophet ﷺ. They are listed under
-`works` in its `catalog.json`, which isnady 0.8.41 does not read yet: the version that groups the shelves brings
-them in, their marfu' reports into the hadith search.
+`works` in its `catalog.json`, which isnady 0.8.41 does not read; from the next release isnady lists them on their
+shelves and imports them like the hadith books (a language over 25 MB in parts: al-Tabari's Tafsir in two, Tarikh
+Dimashq in four), their marfu' reports in the hadith search.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/books-shelves.png" alt="Books — the shelf of zuhd and akhlaq, genre by genre: al-Du'a' of al-Tabarani open, each report with its chain" width="850">
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/learn-booktypes.png" alt="Learn — Kinds of books: the shelves as a tree, the hadith on the Qur'an, the sciences of the religion, the lives and conduct" width="850">
+</p>
 
 ### Without the network
 
@@ -458,6 +470,9 @@ ready database is published with every release of isnady, so it carries the newe
 <p align="center">
   <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/data-sources-sahifa.png" alt="Data sources → Written sources — the Sunni ones under isnady-data/sahifa/sunni/ and the Shia ones under sahifa/shia/, each with the same card" width="49%">
   <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/data-sources-quran.png" alt="Data sources → The Qur'an — the translations ticked by language, Translators… for the others, and the same four buttons" width="49%">
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/data-sources-works.png" alt="Data sources → Zuhd and akhlaq — a button for every shelf, the works under isnady-data/zuhd/sunni/ genre by genre, each with the same card" width="760">
 </p>
 
 ### Other repositories
@@ -575,7 +590,8 @@ the `D` ID stays valid.
 | **Unknown letters** | `?` stands for one letter you do not know, `*` for any letters: `ي?من` finds `يؤمن`, `مسل*` finds `مسلم`, `مسلمون` … |
 | **Misspellings** | A search that finds nothing as typed is tried again with each word one letter away — a letter more, less or different, in as many words as needed: `لا يمن احدكم حتى يحب لاخبه` finds `لا يؤمن أحدكم حتى يحب لأخيه`. The spellings used are named on the result line |
 | **Pasted passages** | Punctuation and quotation marks clinging to the words do not matter |
-| **Books** | All books, all Sunni, all Shia, or any few ticked one by one |
+| **Books** | All books, all Sunni, all Shia (and the Zaydi and Ibadi hadith), every shelf of works at once or one shelf — tafsir, fiqh, zuhd … — or any few ticked one by one |
+| **Hadith or athar** | **Hadith**: the words of the Prophet ﷺ in whatever book they stand — a hadith collection, a tafsir, a book of fiqh or zuhd (marfu' and qudsi, and every report of a book that does not mark whose word it is). **Athar**: the words of the Companions and the Followers (mawquf, maqtu'). `iy search الصلاة --words-of hadith --shelf fiqh` |
 | **Order** | Book by book in the order of the book lists — Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud … then the Shia books — and within a book by its numbering |
 | **Language** | One language or several to search in — tick them in the list (Arabic and Turkish, say); the languages you do not read are folded behind an arrow on each hadith, a click opens them. The list holds the languages imported; the languages the same books have in isnady-data (Urdu, Indonesian, Bengali, French, Russian, Tamil) are named at its end — choosing them opens **File → Data Sources** to import them |
 | **Active books** | A book can be switched off in **Settings → Books and languages**: it stays imported but is left out of searches, book lists and statistics until switched on |
@@ -598,7 +614,10 @@ Results appear at once and fill in as you read; the window never waits for them.
   <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/search-folded.png" alt="Search in two books with Arabic chosen: the English and Turkish texts folded behind ▸ Other languages, opened with a click" width="850">
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/book-picker.png" alt="Books — tick all books, all Sunni, all Shia, or any few one by one" width="420">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/search-athar.png" alt="Search — Athar on the shelf of zuhd: الدنيا in the words of the Companions and the Followers — 'Ali on the four pillars of faith, in al-Ghassani's Akhbar wa-Hikayat" width="850">
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/book-picker.png" alt="Books — tick all books, all Sunni, all Shia, the Zaydi and Ibadi hadith, the works beyond them shelf by shelf, or any few one by one" width="420">
 </p>
 
 ---
@@ -1304,12 +1323,14 @@ category alone), the dot before each term, the band of the term's card, its "In 
 related terms; the card reads from the top: the term large with its Arabic, its names in the other languages,
 *In short*, *In detail*, the source, the related terms, and more of the same category to read on.
 
-**History and method** (the 📜 button at the top of Learn, and `iy learn`): eight articles in English, Turkish and
+**History and method** (the 📜 button at the top of Learn, and `iy learn`): nine articles in English, Turkish and
 Arabic, each step with its source — *Why there is no Islam without the Prophet and his hadith* (the verses that bind
 obeying the Prophet to obeying God, the prayer, zakat, fast and pilgrimage the Qur'an commands and the Sunnah shows,
 the hadith of the couch, al-Shafi'i's *al-Risala*), *How the hadith were kept, by memory and by writing side by side*
 (a timeline of three lanes and six eras beside the Qur'an's own road), *Kinds of hadith, in diagrams* (by the number
-of narrators, the five gates of a sahih hadith, by whom the words end, where a chain breaks), *How isnady weighs a hadith* (the algorithms in fifteen
+of narrators, the five gates of a sahih hadith, by whom the words end, where a chain breaks), *Kinds of books* (the
+shelves and the genres of the hadith books as trees after al-Kattani's *al-Risala al-Mustatrafa*, the tags, whose word
+a report is, and the books, reports, the Prophet's words and athar of every shelf counted on this computer), *How isnady weighs a hadith* (the algorithms in fifteen
 pictures, above), *How the hadith were written down and gathered* (the Companions' written sheets,
 'Umar b. 'Abd al-'Aziz's order and al-Zuhri, the books by subject, the Musnads, the two Sahihs and the Sunans, the
 science and its commentaries, with a timeline), *Transmission in writing, and its numbers*, *The logic of the

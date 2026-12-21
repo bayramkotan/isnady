@@ -42,6 +42,54 @@ KIND_LABELS = {"quran": N_("The Qur'an"), "hadith": N_("Hadith collections"), "s
                "usul": N_("Sciences of hadith"), "aqida": N_("Belief ('aqida)"), "fiqh": N_("Fiqh"),
                "tafsir": N_("Tafsir"), "ulum-al-quran": N_("Sciences of the Qur'an"),
                "tarikh": N_("History and lives"), "zuhd": N_("Zuhd and akhlaq"), "adab": N_("Language and letters")}
+# the genre of each book (catalog "genre": isnady-data's GENRES and WORK_GENRES) and its tags, any number ("tags":
+# TAGS and WORK_TAGS), as the shelves, the book picker and the Learn page name them
+GENRE_LABELS = {
+    "sahih": N_("Sahih"), "mustakhraj": N_("Mustakhraj"), "mustadrak": N_("Mustadrak"), "sunan": N_("Sunan"),
+    "jami": N_("Jami'"), "muwatta": N_("Muwatta'"), "musannaf": N_("Musannaf"), "musnad": N_("Musnad"),
+    "zawaid": N_("Zawa'id"), "mujam": N_("Mu'jam"), "mashyakha": N_("Mashyakha"), "juz": N_("Juz'"),
+    "fawaid": N_("Fawa'id"), "arbain": N_("Arba'un (forty)"), "amali": N_("Amali"),
+    "ahkam": N_("Ahkam (hadith of the rulings)"), "selection": N_("Selection (muntakhab)"),
+    "thematic": N_("Book on one subject"),
+    "ulum-al-hadith": N_("Sciences of hadith"), "aqida": N_("'Aqida"), "fiqh": N_("Fiqh"), "tafsir": N_("Tafsir"),
+    "ulum-al-quran": N_("Sciences of the Qur'an"), "sira": N_("Sira and Shama'il"),
+    "tarajim": N_("Lives and histories"), "manaqib": N_("Virtues of the Companions"), "zuhd": N_("Zuhd and raqa'iq"),
+    "akhlaq": N_("Akhlaq"), "mawduat": N_("Fabricated reports")}
+TAG_LABELS = {
+    "kutub-sitta": N_("The Six Books"), "kutub-tisa": N_("The Nine Books"), "kutub-arbaa": N_("The Four Books (Shia)"),
+    "qudsi": N_("Hadith qudsi"), "athar": N_("Much athar (Companions, Followers)"), "sahaba": N_("The Companions"),
+    "awali": N_("High chains ('awali)"), "awail": N_("Firsts (awa'il)"), "gharaib": N_("Rare reports (ghara'ib)"),
+    "ahkam": N_("Rulings"), "fiqh": N_("Fiqh"), "usul": N_("Principles (usul)"), "adab": N_("Adab"),
+    "zuhd": N_("Zuhd"), "targhib": N_("Reward and warning (targhib)"), "aqida": N_("Belief ('aqida)"),
+    "shamail": N_("Shama'il"), "sira": N_("Sira"), "fadail": N_("Virtues (fada'il)"), "akhbar": N_("Reports (akhbar)"),
+    "ziyara": N_("Visiting (ziyara)"), "rijal": N_("Narrators (rijal)"), "selection": N_("Selection"),
+    "gharib": N_("Rare words (gharib)"), "marasil": N_("Mursal reports"),
+    "nasikh-mansukh": N_("Abrogating and abrogated"), "mukhtalif": N_("Reports that seem to differ"),
+    "mubhamat": N_("Unnamed people (mubhamat)"), "dua": N_("Supplication"), "fitan": N_("Trials (fitan)"),
+    "fadail-quran": N_("Virtues of the Qur'an"), "jihad": N_("Jihad and siyar"), "amwal": N_("Wealth and taxes"),
+    "city": N_("History of a city"), "dalail": N_("Proofs of prophethood"), "akhira": N_("The hereafter"),
+    "iman": N_("Faith (iman)"), "sunna": N_("The Sunna"), "tawhid": N_("Tawhid"), "qadar": N_("Decree (qadar)"),
+    "salat": N_("Prayer"), "siyam": N_("Fasting"), "hajj": N_("Pilgrimage"), "tabaqat": N_("Tabaqat"),
+    "tarikh": N_("History"), "ilal": N_("Hidden defects ('ilal)"), "asbab-al-nuzul": N_("Occasions of revelation"),
+    "ilm": N_("Knowledge"), "zaydi": N_("Zaydi"), "ibadi": N_("Ibadi")}
+# the roads of the books: the Sunni and the Shia (Imami) collections, and the hadith of two other roads (2026-12-21)
+ROADS = ("sunni", "shia", "zaydi", "ibadi")
+ROAD_LABELS = {"sunni": N_("Sunni"), "shia": N_("Shia"), "zaydi": N_("Zaydi"), "ibadi": N_("Ibadi")}
+
+
+def genre_label(genre: str | None) -> str:
+    """A genre's name in the interface language ("" for none)."""
+    return tr(GENRE_LABELS[genre]) if genre in GENRE_LABELS else (genre or "")
+
+
+def tag_label(tag: str) -> str:
+    return tr(TAG_LABELS[tag]) if tag in TAG_LABELS else tag
+
+
+def shelf_label(kind: str) -> str:
+    return tr(KIND_LABELS[kind]) if kind in KIND_LABELS else kind
+
+
 # whose word a report is (refs.type): the Prophet's ﷺ (a hadith, wherever it stands) or a Companion's or a Follower's
 HADITH_TYPES = ("marfu", "qudsi")
 ATHAR_TYPES = ("mawquf", "maqtu")

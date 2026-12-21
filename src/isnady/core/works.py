@@ -116,14 +116,16 @@ def list_works(conn: sqlite3.Connection) -> list[dict]:
     # counted once per change of the database and kept (core.cache): counting every hadith of every book
     # again on each click of the Books page made it slow on a full database (2026-10-12)
     # a written source's parallels (its "par:" chapters) are not its own hadith and are not counted (SHF1b)
-    rows = cache.kept(conn, "works-2", lambda c: [list(r) for r in c.execute(
+    # each book's shelf, genre, tags and road (collection_groups, 2026-12-21)
+    rows = cache.kept(conn, "works-3", lambda c: [list(r) for r in c.execute(
         """SELECT w.id, w.key, w.kind, w.title, w.title_ar, w.author,
                   (SELECT COUNT(*) FROM work_nodes n WHERE n.work_id = w.id AND n.kind IN ('hadith', 'entry', 'paragraph')
                      AND NOT EXISTS (SELECT 1 FROM work_nodes p WHERE p.id = n.parent_id AND p.label LIKE 'par:%')),
                   (SELECT COUNT(*) FROM work_nodes n WHERE n.work_id = w.id AND n.parent_id IS NULL),
                   COALESCE((SELECT c.tradition FROM collections c WHERE c.id = w.collection_id),
-                           (SELECT p.tradition FROM persons p WHERE p.source_id = w.source_id LIMIT 1), 'sunni')
-           FROM works w""")])
+                           (SELECT p.tradition FROM persons p WHERE p.source_id = w.source_id LIMIT 1), 'sunni'),
+                  g.kind, g.genre, g.tags, g.road
+           FROM works w LEFT JOIN collection_groups g ON g.collection_id = w.collection_id""")])
     from isnady.core import books as core_books
 
     order = {b["key"]: i for i, b in enumerate(core_books.all_books(conn, include_inactive=True))}
@@ -136,10 +138,16 @@ def list_works(conn: sqlite3.Connection) -> list[dict]:
     for r in rows:                          # a written source walks its own road (SH1)
         if r[2] == "sahifa":
             r[8] = "shia" if r[1] in shia_sahifa else "sunni"
+    import json
+
+    # "shelf": hadith for the hadith collections, else the work's kind (tafsir, fiqh, zuhd …: catalog.KIND_ORDER);
+    # "road": sunni, shia, zaydi or ibadi — "tradition" stays sunni / shia / other as before
     works = [{"id": r[0], "key": r[1], "kind": r[2],
               "title": titles.book(r[1], r[3]) if r[2] in ("hadith", "sahifa", "sira", "tabaqat") else r[3],
               "title_ar": r[4], "author": r[5],
-              "leaves": r[6], "chapters": r[7], "tradition": r[8] if r[8] in ("sunni", "shia") else "other"}
+              "leaves": r[6], "chapters": r[7], "tradition": r[8] if r[8] in ("sunni", "shia") else "other",
+              "shelf": r[9] or r[2], "genre": r[10] or "", "tags": json.loads(r[11] or "[]"),
+              "road": r[12] or (r[8] if r[8] in ("sunni", "shia") else "other")}
              for r in rows if not (r[2] == "hadith" and r[1] in off)]
     rank = {"sunni": 0, "shia": 1, "other": 2}
     return sorted(works, key=lambda w: (rank[w["tradition"]], w["kind"] != "hadith", order.get(w["key"], len(order)),

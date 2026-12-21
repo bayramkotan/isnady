@@ -255,7 +255,8 @@ def ref_ids(conn: sqlite3.Connection, refs: list[str]) -> list[int]:
     return list(dict.fromkeys(out))
 
 
-SEARCH_FILTERS = ("mode", "whole_words", "collections", "languages", "grades", "every_grader", "sahihayn", "chapters")
+SEARCH_FILTERS = ("mode", "whole_words", "collections", "languages", "grades", "every_grader", "sahihayn", "chapters",
+                  "kinds", "words")
 
 
 def search_ids(conn: sqlite3.Connection, text: str, limit: int = 1000, books: list[str] | None = None,
@@ -292,6 +293,11 @@ def search_method(conn: sqlite3.Connection, query: str, filters: dict | None) ->
             trail = works.path(conn, int(cid))
             names.append(" › ".join(((n["label"] + ". ") if n["label"] else "") + (n["title"] or "") for n in trail))
         out["chapters"] = names
+    if f.get("words") in ("hadith", "athar"):     # whose word (2026-12-21)
+        out["whose_words"] = ("the Prophet's: marfu and qudsi, and every report of a book that does not say"
+                              if f["words"] == "hadith" else "the Companions' and the Followers': mawquf and maqtu")
+    if f.get("kinds"):
+        out["shelves"] = list(f["kinds"])
     return out
 
 

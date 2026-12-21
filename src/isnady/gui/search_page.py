@@ -60,6 +60,9 @@ KIND_TEXT = {   # placeholder, start-page title, start-page lead, examples
                     "by name in any spelling, or by the title of a work. Try one of these:"),
                  ("Buhârî", "Albani", "ابن حجر", "Riyad al-Salihin")),
 }
+# whose word a report is (2026-12-21: "Peygamber sav'in söylediği bir söz varsa bu tabii ki hadis olarak
+# değerlendirilecek"): the Prophet's ﷺ, in whatever book it stands, or a Companion's or a Follower's
+WORDS = (("", N_("All reports")), ("hadith", N_("Hadith")), ("athar", N_("Athar")))
 TRADITIONS = (("", N_("Both traditions")), ("sunni", N_("Sunni")), ("shia", N_("Shia")))
 
 
@@ -666,6 +669,13 @@ class SearchPage(QWidget):
         self.language_combo = LanguagePicker()     # all languages, or any few ticked (LANG3)
         self.language_combo.changed.connect(self._rerun_if_searched)
         self.language_combo.wants_import.connect(self.wants_sources.emit)
+        self.words_combo = QComboBox()             # every report, the Prophet's words ﷺ, or the athar (2026-12-21)
+        for key, label in WORDS:
+            self.words_combo.addItem(tr(label), key)
+        self.words_combo.setToolTip(tr("Hadith: the words of the Prophet ﷺ wherever they stand — in a hadith collection, "
+                                       "a tafsir, a book of fiqh or of zuhd (marfu' and qudsi; every report of a book "
+                                       "that does not say whose word it is).\nAthar: the words of the Companions and "
+                                       "the Followers (mawquf and maqtu')."))
         self.grade_combo = GradePicker()           # every grade, or sahih / hasan / … ticked (GR-FLT)
         self.grade_combo.changed.connect(self._rerun_if_searched)
         # a chapter of a book to search in (SRCH-SEC1): set from Books ("Search in this chapter"), cleared with ✕
@@ -677,7 +687,7 @@ class SearchPage(QWidget):
         self.chapter_chip.setToolTip(tr("Searching in this chapter only — click to search the whole book again"))
         self.chapter_chip.clicked.connect(self.clear_chapter_scope)
         self.chapter_chip.hide()
-        for combo in (self.mode_combo,):
+        for combo in (self.mode_combo, self.words_combo):
             combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
             combo.currentIndexChanged.connect(self._rerun_if_searched)
         self.whole_words.toggled.connect(self._rerun_if_searched)
@@ -720,7 +730,8 @@ class SearchPage(QWidget):
         row.setContentsMargins(0, 0, 0, 0)
         row.setSpacing(8)
         for text, widget in ((tr("Match"), self.mode_combo), (None, self.whole_words),
-                             (tr("Books"), self.book_combo), (None, self.chapter_chip), (tr("Grade"), self.grade_combo),
+                             (tr("Books"), self.book_combo), (None, self.chapter_chip), (None, self.words_combo),
+                             (tr("Grade"), self.grade_combo),
                              (tr("Language"), self.language_combo)):
             if text:
                 row.addSpacing(10)
@@ -814,7 +825,7 @@ class SearchPage(QWidget):
         self.query_edit.setEnabled(False)
         self.search_button.setEnabled(False)
         for widget in (self.kind_combo, self.mode_combo, self.whole_words, self.book_combo, self.grade_combo,
-                       self.language_combo):
+                       self.language_combo, self.words_combo):
             widget.setEnabled(False)
         self._clear_body()
         box_widget = QWidget()
@@ -899,6 +910,7 @@ class SearchPage(QWidget):
             collections=books or [], languages=self.language_combo.selected(),
             grades=self.grade_combo.selected(), every_grader=self.grade_combo.every,
             sahihayn=self.grade_combo.sahihayn, chapters=[c["id"] for c in self._chapter_scope],
+            words=self.words_combo.currentData() or "",
             limit=PAGE_SIZE, offset=offset,
         )
 
@@ -1075,7 +1087,7 @@ class SearchPage(QWidget):
 
     def go_home(self) -> None:
         """The page as it opens (NAV1): no words, every filter at its default, the welcome with the recent searches."""
-        for combo in (self.mode_combo, self.tradition_combo):
+        for combo in (self.mode_combo, self.tradition_combo, self.words_combo):
             combo.blockSignals(True)
             combo.setCurrentIndex(0)
             combo.blockSignals(False)

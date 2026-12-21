@@ -1170,9 +1170,9 @@ class PreferencesDialog(QDialog):
             none = QLabel(tr("No books imported yet: Data sources."))
             none.setObjectName("Caption")
             lay.addWidget(none)
-        for _t, label, group in groups:
+        for gid, label, group in groups:
             head = QHBoxLayout()
-            g = QLabel(tr("{group} collections", group=tr(label)))
+            g = QLabel(core_books.group_title(gid, label))
             g.setObjectName("FilterTitle")
             head.addWidget(g)
             head.addStretch(1)

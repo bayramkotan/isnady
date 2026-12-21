@@ -259,10 +259,10 @@ def fill_book_combo(combo, conn, all_label: str | None = None) -> None:
     combo.clear()
     if all_label is not None:
         combo.addItem(all_label, None)
-    for _t, label, group in core_books.grouped(conn):
+    for gid, label, group in core_books.grouped(conn):
         if combo.count():
             combo.insertSeparator(combo.count())
-        combo.addItem(tr("{group} collections", group=tr(label)), "__heading__")
+        combo.addItem(core_books.group_title(gid, label), "__heading__")
         item = combo.model().item(combo.count() - 1)
         item.setEnabled(False)
         font = QFont(combo.font())
@@ -333,9 +333,11 @@ class BookPicker(QWidget):
         if self._chosen is None:
             text = tr("All books")
         else:
-            whole = [label for _t, label, g in self._groups if {b["key"] for b in g} == self._chosen]
+            whole = [(gid, label) for gid, label, g in self._groups if {b["key"] for b in g} == self._chosen]
             if whole:
-                text = f"{tr(whole[0])} ({len(self._chosen)})"
+                from isnady.core import books as core_books
+
+                text = f"{core_books.group_title(*whole[0])} ({len(self._chosen)})"
             elif len(self._chosen) == 1:
                 key = next(iter(self._chosen))
                 text = next(b["name"] for _t, _l, g in self._groups for b in g if b["key"] == key)
@@ -358,8 +360,10 @@ class BookPicker(QWidget):
         tree.setMinimumSize(420, 460)
         everything = {b["key"] for _t, _l, g in self._groups for b in g}
         chosen = everything if self._chosen is None else self._chosen
-        for _t, label, group in self._groups:
-            head = QTreeWidgetItem(tree, [tr("{group} collections", group=tr(label))])
+        from isnady.core import books as core_books
+
+        for gid, label, group in self._groups:
+            head = QTreeWidgetItem(tree, [core_books.group_title(gid, label) + f"  · {len(group)}"])
             head.setFlags(head.flags() | Qt.ItemFlag.ItemIsUserCheckable | Qt.ItemFlag.ItemIsAutoTristate)
             font = head.font(0)
             font.setBold(True)
@@ -369,7 +373,9 @@ class BookPicker(QWidget):
                 item.setData(0, Qt.ItemDataRole.UserRole, b["key"])
                 item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
                 item.setCheckState(0, Qt.CheckState.Checked if b["key"] in chosen else Qt.CheckState.Unchecked)
-            head.setExpanded(True)
+            # the roads open; a shelf of works folded unless some of its books are chosen alone
+            head.setExpanded(gid in core_books.TRADITIONS_KEYS or (chosen != everything and
+                                                                   any(b["key"] in chosen for b in group)))
         lay.addWidget(tree)
         row = QHBoxLayout()
 
@@ -380,8 +386,13 @@ class BookPicker(QWidget):
                     c = head.child(j)
                     c.setCheckState(0, Qt.CheckState.Checked if c.data(0, Qt.ItemDataRole.UserRole) in keys
                                     else Qt.CheckState.Unchecked)
-        for text, keys in [(tr("All"), everything)] + [(tr(label), {b["key"] for b in g}) for _t, label, g in
-                                                         self._groups] + [(tr("None"), set())]:
+        roads = list(core_books.TRADITIONS_KEYS)
+        works = {b["key"] for gid, _l, g in self._groups if gid not in roads for b in g}
+        quick = [(tr("All"), everything)] + [(tr(label), {b["key"] for b in g}) for gid, label, g in self._groups
+                                             if gid in roads]
+        if works:            # the works beyond the hadith collections, every shelf at once (2026-12-21)
+            quick.append((tr("Other works"), works))
+        for text, keys in quick + [(tr("None"), set())]:
             b = QPushButton(text)
             b.setObjectName("Quiet")
             b.clicked.connect(lambda _c=False, k=keys: tick(k))

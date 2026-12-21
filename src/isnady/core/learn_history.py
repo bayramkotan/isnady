@@ -260,7 +260,10 @@ def _corpus_counted(conn) -> dict:
 
     out = {}
     for road in ROADS:
-        where = "COALESCE(c.tradition, 'sunni') = ?"
+        # the hadith collections only: the works beyond them (tafsir, fiqh, zuhd …, 2026-12-21) are counted on their
+        # shelves (the block "shelves")
+        where = ("COALESCE(c.tradition, 'sunni') = ? AND NOT EXISTS (SELECT 1 FROM collection_groups g "
+                 "WHERE g.collection_id = c.id AND g.kind <> 'hadith')")
         books, hadith = conn.execute(
             f"SELECT COUNT(DISTINCT c.id), COUNT(h.id) FROM hadiths h JOIN collections c ON c.id = h.collection_id "
             f"WHERE {where}", (road,)).fetchone()
@@ -310,6 +313,21 @@ def _corpus_counted(conn) -> dict:
                      "chains_to_end": len(lengths), "generations": generations, "top_companions": top,
                      "grades": graded, "graded_hadith": graded_hadith}
     return out
+
+
+def shelves(conn) -> list[list]:
+    """The books on their shelves (2026-12-21): [shelf, road, genre, books, reports, the Prophet's words (marfu and
+    qudsi), athar (mawquf and maqtu)] — a book whose reports are not marked has them under reports alone."""
+    from isnady.core import cache
+
+    return cache.kept(conn, "learn-shelves", lambda c: [list(r) for r in c.execute(
+        """SELECT COALESCE(g.kind, 'hadith'), COALESCE(g.road, c.tradition, 'sunni'), COALESCE(g.genre, ''),
+                  COUNT(DISTINCT c.id), COUNT(h.id), COALESCE(SUM(r.value IN ('marfu', 'qudsi')), 0),
+                  COALESCE(SUM(r.value IN ('mawquf', 'maqtu')), 0)
+           FROM hadiths h JOIN collections c ON c.id = h.collection_id
+           LEFT JOIN collection_groups g ON g.collection_id = c.id
+           LEFT JOIN hadith_refs r ON r.hadith_id = h.id AND r.scheme = 'type'
+           GROUP BY 1, 2, 3""")])
 
 
 def mutawatir(conn) -> dict:
@@ -397,6 +415,43 @@ def block(conn, kind: str, lang: str) -> list[tuple[str, str, str]]:
                 r = d["in_text"].get(key)
                 if r:
                     rows.append((L("t:" + key), f"{r['n']:,}", _examples(r, lang)))
+        return rows
+    if kind in ("shelves", "words"):
+        from isnady.core import catalog, i18n
+
+        words_of = i18n.catalog(lang)               # the names of shelves and genres in the article's language
+
+        def in_lang(text: str) -> str:
+            return words_of.get(text) or text
+
+        def shelf_name(k: str) -> str:
+            return in_lang(catalog.KIND_LABELS[k]) if k in catalog.KIND_LABELS else k
+
+        def genre_name(g: str) -> str:
+            return in_lang(catalog.GENRE_LABELS[g]) if g in catalog.GENRE_LABELS else g
+
+        data = shelves(conn)
+        kinds = [k for k in catalog.KIND_ORDER if any(r[0] == k for r in data)]
+        genres = list(catalog.GENRE_LABELS)
+        roads = list(catalog.ROADS)
+        for k in kinds:
+            mine = sorted((r for r in data if r[0] == k),
+                          key=lambda r: (roads.index(r[1]) if r[1] in roads else 9,
+                                         genres.index(r[2]) if r[2] in genres else 99))
+            books, reports = sum(r[3] for r in mine), sum(r[4] for r in mine)
+            prophet, athar = sum(r[5] for r in mine), sum(r[6] for r in mine)
+            if kind == "shelves":
+                rows.append((f"{shelf_name(k)} — {books:,} {L('books_unit')}, {reports:,} {L('reports_unit')}",
+                             "", ""))
+                for _shelf, road, genre, b, n, _p, _a in mine:
+                    name = genre_name(genre) or L("no_genre")
+                    if road not in ("sunni", None):
+                        name += f" ({L('road:' + road)})"
+                    rows.append((name, f"{b:,}", f"{n:,} {L('reports_unit')}"))
+            else:
+                unmarked = reports - prophet - athar
+                rows.append((shelf_name(k), f"{prophet:,}",
+                             L("words_note").format(athar=f"{athar:,}", unmarked=f"{unmarked:,}")))
         return rows
     if kind == "mutawatir":
         d = mutawatir(conn)

@@ -61,12 +61,21 @@ foreach ($src->query("SELECT c.id, (SELECT count(*) FROM hadiths h WHERE h.colle
                       FROM collections c") as $r) {
     $ins->execute([$r['id'], $r['hadith'], $r['sections']]);
 }
+// the hadith collections are counted as before; the works beyond them (tafsir, fiqh, zuhd …: collection_groups, isnady
+// 2026-12-21) apart, as works and their reports
+$groups = (bool) $src->query("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'collection_groups'")->fetchColumn();
+$hadith_book = $groups ? "NOT EXISTS (SELECT 1 FROM collection_groups g WHERE g.collection_id = c.id AND g.kind <> 'hadith')" : '1';
+$work_book = $groups ? "EXISTS (SELECT 1 FROM collection_groups g WHERE g.collection_id = c.id AND g.kind <> 'hadith')" : '0';
+$arabic = "EXISTS (SELECT 1 FROM texts t JOIN editions e ON e.id = t.edition_id WHERE t.hadith_id = h.id AND e.language = 'Arabic')";
 $meta = [
-    'books' => $src->query("SELECT count(*) FROM collections c WHERE EXISTS (SELECT 1 FROM hadiths h JOIN texts t ON t.hadith_id = h.id
-                                                                        WHERE h.collection_id = c.id)")->fetchColumn(),
+    'books' => $src->query("SELECT count(*) FROM collections c WHERE $hadith_book AND EXISTS (SELECT 1 FROM hadiths h JOIN texts t
+                                                                        ON t.hadith_id = h.id WHERE h.collection_id = c.id)")->fetchColumn(),
     // a hadith is the book's own Arabic text, as in the apps (240,726; a translation alone does not add one)
-    'hadith' => $src->query("SELECT count(*) FROM hadiths h WHERE EXISTS (SELECT 1 FROM texts t JOIN editions e ON e.id = t.edition_id
-                                                                         WHERE t.hadith_id = h.id AND e.language = 'Arabic')")->fetchColumn(),
+    'hadith' => $src->query("SELECT count(*) FROM hadiths h JOIN collections c ON c.id = h.collection_id
+                             WHERE $hadith_book AND $arabic")->fetchColumn(),
+    'works' => $src->query("SELECT count(*) FROM collections c WHERE $work_book")->fetchColumn(),
+    'work_reports' => $src->query("SELECT count(*) FROM hadiths h JOIN collections c ON c.id = h.collection_id
+                                   WHERE $work_book AND $arabic")->fetchColumn(),
     'texts' => $src->query('SELECT count(*) FROM texts')->fetchColumn(),
     'narrators' => $src->query('SELECT count(*) FROM persons')->fetchColumn(),
     'links' => $src->query('SELECT count(*) FROM isnad_links')->fetchColumn(),

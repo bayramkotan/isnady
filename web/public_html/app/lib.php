@@ -65,6 +65,27 @@ function n($x): string
 // the books in isnady's order: Sunni first, each road in the order the books were added (core.books.order_sql)
 const BOOK_ORDER = "CASE c.tradition WHEN 'sunni' THEN 0 ELSE 1 END, c.id";
 
+// the shelves (isnady 2026-12-21): a database that knows them has collection_groups — each book's shelf (hadith, tafsir,
+// fiqh, zuhd …), genre, tags and road (sunni, shia, zaydi, ibadi); an older one has none and every book is a hadith book
+const SHELVES = ['hadith', 'usul', 'aqida', 'fiqh', 'tafsir', 'ulum-al-quran', 'sira', 'tarikh', 'zuhd', 'adab'];
+const ROADS = ['sunni', 'shia', 'zaydi', 'ibadi'];
+
+function has_groups(): bool
+{
+    static $has = null;
+    if ($has === null) {
+        $has = db() !== null && (bool) q1("SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'collection_groups'");
+    }
+    return $has;
+}
+
+/** The join that gives every collection c its shelf g.kind, genre g.genre and road g.road (NULL on an older database). */
+function groups_join(): string
+{
+    return has_groups() ? ' LEFT JOIN collection_groups g ON g.collection_id = c.id '
+                        : ' LEFT JOIN (SELECT NULL AS collection_id, NULL AS kind, NULL AS genre, NULL AS road) g ON 0 ';
+}
+
 // ----------------------------------------------------------------- normalisation (core/normalize.py, version 1)
 
 function _fold_table(): array

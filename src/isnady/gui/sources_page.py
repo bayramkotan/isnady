@@ -281,11 +281,16 @@ class AddSourceDialog(QDialog):
 
 
 # the kinds of book, as isnady-data's folders are (0.7.3): (kind, sign, name)
+# the works beyond the hadith collections on their own shelves (isnady-data "works", 2026-12-21)
 KINDS = (("quran", "📖", N_("The Qur'an")), ("hadith", "📚", N_("Hadith collections")),
          ("sahifa", "📜", N_("Written sources")), ("sira", "🕌", N_("Sira")), ("tabaqat", "👥", N_("Tabaqat")),
-         ("rijal", "⚖", N_("Rijal")))
+         ("rijal", "⚖", N_("Rijal")), ("usul", "🔎", N_("Sciences of hadith")), ("aqida", "✦", N_("Belief ('aqida)")),
+         ("fiqh", "⚖", N_("Fiqh")), ("tafsir", "📗", N_("Tafsir")), ("ulum-al-quran", "📘", N_("Sciences of the Qur'an")),
+         ("tarikh", "🏛", N_("History and lives")), ("zuhd", "🌿", N_("Zuhd and akhlaq")),
+         ("adab", "✒", N_("Language and letters")))
 ONE = {"quran": N_("Qur'an"), "hadith": N_("Hadith collection"), "sahifa": N_("Written source"), "sira": N_("Sira"),
        "tabaqat": N_("Tabaqat"), "rijal": N_("Rijal")}
+ROADS = ("sunni", "shia", "zaydi", "ibadi")
 
 # the languages of the Qur'an's translations in isnady-data, marked so that their names are translated
 QURAN_LANGUAGES = (N_("Albanian"), N_("Azerbaijani"), N_("Bengali"), N_("Bosnian"), N_("English"), N_("French"),
@@ -301,11 +306,16 @@ def _sign(kind: str) -> str:
     return next((k[1] for k in KINDS if k[0] == kind), "•")
 
 
+def entry_is_work(entry) -> bool:
+    """A work beyond the hadith collections (isnady-data "works")."""
+    return bool(getattr(entry, "work", False))
+
+
 def _road(entry) -> str | None:
     """The road of a book; None for the Qur'an, which is both roads'."""
     if entry.kind == "quran":
         return None
-    return "shia" if entry.tradition == "shia" else "sunni"
+    return entry.tradition if entry.tradition in ROADS else "sunni"
 
 
 class SourcesPage(QWidget):
@@ -366,10 +376,12 @@ class SourcesPage(QWidget):
         conn = db.connect()
         try:
             intro = QLabel(tr("isnady reads every book from a REPOSITORY: its own by default (isnady-data). Its books "
-                              "stand in one folder per kind — the Qur'an, hadith, written sources, sira, tabaqat, "
-                              "rijal — and in each the Sunni road and the Shia road have their own. This page shows them "
-                              "the same way: choose a kind, then a road. Every book has the same buttons and its "
-                              "languages. The same from the command line: iy repo, iy catalog."))
+                              "stand in one folder per kind — the Qur'an, hadith, written sources, sira, tabaqat, rijal, "
+                              "and the works beyond the hadith collections: the sciences of hadith, 'aqida, fiqh, "
+                              "tafsir, history, zuhd … — and in each every road has its own: Sunni, Shia, and the Zaydi "
+                              "and Ibadi hadith. This page shows them the same way: choose a kind, then a road. Every "
+                              "book has the same buttons and its languages. The same from the command line: iy repo, "
+                              "iy catalog."))
             intro.setObjectName("Lead")
             intro.setWordWrap(True)
             self.box.addWidget(intro)
@@ -419,9 +431,9 @@ class SourcesPage(QWidget):
             if kinds:
                 self.box.addWidget(self._kind_bar(entries, kinds))
             shown = [e for e in entries if e.kind == self._kind]
-            roads = [r for r in ("sunni", "shia") if any(_road(e) == r for e in shown)]
+            roads = [r for r in ROADS if any(_road(e) == r for e in shown)]
             if len(roads) > 1:
-                self.box.addWidget(self._road_bar())
+                self.box.addWidget(self._road_bar(roads))
             elif self._road not in ("all", *roads):
                 self._road = "all"
             # the kind's folder in the repository, and under it one group for each road (SH1); the Qur'an is both roads'
@@ -431,19 +443,28 @@ class SourcesPage(QWidget):
                     continue
                 folder = f"{self._kind}/{road}/" if road else f"{self._kind}/"
                 band = QLabel(f"{_sign(self._kind)}  {tr(_kind_name(self._kind))}" +
-                              (f" · {tr('Sunni') if road == 'sunni' else tr('Shia')}" if road else "") +
+                              (f" · {tr(catalog.ROAD_LABELS[road])}" if road else "") +
                               f"  ·  {len(group)}")
                 band.setObjectName("CardTitle")
                 band.setFont(theme.reading_font(16, bold=True))
                 if road:
-                    band.setStyleSheet(f"color: {theme.current().gold if road == 'shia' else theme.current().lapis};"
+                    band.setStyleSheet(f"color: {theme.current().lapis if road == 'sunni' else theme.current().gold};"
                                        "padding-top: 8px;")
                 self._anchors[f"{self._kind}-{road}" if road else self._kind] = band
                 self.box.addWidget(band)
                 where = QLabel(tr("In the repository: {folder}", folder=f"isnady-data/{folder}"))
                 where.setObjectName("Caption")
                 self.box.addWidget(where)
-                for entry in group:
+                # the works genre by genre, each under its own small heading (2026-12-21)
+                genre = None
+                for entry in sorted(group, key=lambda e: list(catalog.GENRE_LABELS).index(e.genre)
+                                    if entry_is_work(e) and e.genre in catalog.GENRE_LABELS else -1):
+                    if entry_is_work(entry) and entry.genre != genre:
+                        genre = entry.genre
+                        sub = QLabel(f"{catalog.genre_label(genre)}  ·  "
+                                     f"{sum(1 for x in group if x.genre == genre)}")
+                        sub.setObjectName("FilterTitle")
+                        self.box.addWidget(sub)
                     self.box.addWidget(self._card(conn, entry))
             if self._kind == "hadith" and shown:
                 self.box.addWidget(self._languages_card(conn))
@@ -511,13 +532,14 @@ class SourcesPage(QWidget):
             flow.addWidget(b)
         return bar
 
-    def _road_bar(self) -> QWidget:
-        """Both roads, or one only."""
+    def _road_bar(self, roads=("sunni", "shia")) -> QWidget:
+        """Every road, or one only (Sunni, Shia, and the Zaydi and Ibadi hadith where the shelf has them)."""
         bar = QWidget()
         row = QHBoxLayout(bar)
         row.setContentsMargins(0, 0, 0, 0)
         row.setSpacing(6)
-        for key, text in (("all", tr("Both roads")), ("sunni", tr("Sunni")), ("shia", tr("Shia"))):
+        for key, text in [("all", tr("Both roads") if len(roads) == 2 else tr("All roads"))] + \
+                [(r, tr(catalog.ROAD_LABELS[r])) for r in roads]:
             b = QPushButton(text)
             b.setObjectName("Segment")
             b.setCheckable(True)

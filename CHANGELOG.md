@@ -5,6 +5,32 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **The shelves in the window, the search and the site: Books, Data sources, Search, Learn and isnady.net group the
+  books by shelf, road, genre and tags (2026-12-21: "ok başla, ama tüm yerlerde ekran görüntüleri ile websitesindeki
+  verilerle beraber değiştir").** **Books** has a **Shelf** list — the hadith collections (with the written sources,
+  the rijal and the library as before), then every shelf of works: the sciences of hadith, 'aqida, fiqh, tafsir, the
+  sciences of the Qur'an, history and lives, zuhd and akhlaq, language and letters, and All — each with how many books
+  it holds, the books not imported yet among them (a click imports one); on a shelf every road (Sunni, Shia, Zaydi,
+  Ibadi) and every genre stands under its own heading, a book's row names its genre (Sahih, Sunan, Musnad, Tafsir …)
+  in place of its kind and its tags show when the pointer rests on it. **Data sources** has a button for every shelf,
+  the roads of the shelf and its works genre by genre. **Search** has *All reports / Hadith / Athar* beside Books:
+  Hadith the words of the Prophet ﷺ in whatever book they stand, Athar those of the Companions and the Followers; the
+  book picker lists the Zaydi and Ibadi hadith and every shelf of works as a group of its own (folded), with *Other
+  works* to tick them all; the exported results say whose words and which shelves were searched. **Learn** has a
+  ninth article, *Kinds of books: shelves, genres, tags*, in English, Turkish and Arabic: the shelves and the genres
+  of the hadith books as trees (after al-Kattani's al-Risala al-Mustatrafa), the tags, whose word a report is (Ibn
+  Hajar's Nuzhat al-Nazar), and two blocks counted on this computer — every shelf with its genres, books and reports,
+  and on every shelf the Prophet's words, the athar and the reports not marked (`iy learn booktypes`). *Hadith in
+  numbers* counts the hadith collections alone. The titles of the 124 new hadith books and of the 285 works are in
+  Turkish (`titles/tr.json`, as the literature writes them), the shelf, genre and tag names in all fifteen languages.
+  The works are known as books of their own wherever isnady looks a book up (their keys are no second editions).
+  **isnady.net** (on the next database that holds the works): the Books page lists the hadith collections road by
+  road — the Zaydi and Ibadi ones too — and under them the works shelf by shelf; a work's page names its shelf; the
+  search has *Whose word* beside the books and every shelf choosable whole; the home page counts the hadith
+  collections as before and the works apart (`build_site_index.php`: books, hadith, works, work_reports). Every
+  screenshot of the README made again (`tools/make_screenshots.py`, four new: books-shelves, search-athar,
+  learn-booktypes, data-sources-works) and the site's desktop pictures of Books and Learn.
+
 - **isnady reads the shelves: the works beyond the hadith collections, their genres, tags and roads, and whose
   word each report is (2026-12-21: "ok başla").** The core of the version that groups the books, the interfaces
   follow it. `repositories.entries()` takes the `works` of `catalog.json` too, each with its kind (`WORK_KINDS`:

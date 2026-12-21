@@ -29,11 +29,35 @@ function search_form(string $q = '', string $book = '', string $mode = 'hadith',
 {
     $opts = '<option value="">' . h(t('all_books')) . '</option>';
     if (db()) {
-        foreach (q("SELECT c.key, c.name, c.tradition FROM collections c
+        // the hadith collections road by road, then the works beyond them shelf by shelf, each shelf choosable whole
+        $groups = [];
+        foreach (q("SELECT c.key, c.name, c.tradition, coalesce(g.kind, 'hadith') AS kind, coalesce(g.road, c.tradition) AS road
+                    FROM collections c" . groups_join() . "
                     WHERE EXISTS (SELECT 1 FROM hadiths h WHERE h.collection_id = c.id) ORDER BY " . BOOK_ORDER) as $c) {
-            $sel = $c['key'] === $book ? ' selected' : '';
-            $opts .= '<option value="' . h($c['key']) . '"' . $sel . '>' . h($c['name']) . '</option>';
+            $groups[$c['kind'] === 'hadith' ? 'road:' . $c['road'] : 'shelf:' . $c['kind']][] = $c;
         }
+        $order = array_merge(array_map(fn ($r) => "road:$r", ROADS), ['road:other'], array_map(fn ($k) => "shelf:$k", SHELVES));
+        foreach ($order as $gid) {
+            if (empty($groups[$gid])) {
+                continue;
+            }
+            [$what, $name] = explode(':', $gid, 2);
+            $label = $what === 'road' ? t($name) : t('k_' . $name);
+            $opts .= '<optgroup label="' . h($label) . '">';
+            if ($what === 'shelf') {
+                $opts .= '<option value="' . h($gid) . '"' . ($gid === $book ? ' selected' : '') . '>' . h(t('whole_shelf', ['shelf' => $label])) . '</option>';
+            }
+            foreach ($groups[$gid] as $c) {
+                $sel = $c['key'] === $book ? ' selected' : '';
+                $opts .= '<option value="' . h($c['key']) . '"' . $sel . '>' . h($c['name']) . '</option>';
+            }
+            $opts .= '</optgroup>';
+        }
+    }
+    $words = (string) ($_GET['words'] ?? '');
+    $wopts = '';
+    foreach (['' => 'w_all', 'hadith' => 'w_hadith', 'athar' => 'w_athar'] as $v => $k) {
+        $wopts .= '<option value="' . h($v) . '"' . ($v === $words ? ' selected' : '') . '>' . h(t($k)) . '</option>';
     }
     $m1 = $mode === 'hadith' ? ' checked' : '';
     $m2 = $mode === 'narrator' ? ' checked' : '';
@@ -44,7 +68,9 @@ function search_form(string $q = '', string $book = '', string $mode = 'hadith',
          . '" aria-label="' . h(t('search')) . '"' . ($big ? '' : ' autofocus') . ' dir="auto"><button type="submit">' . h(t('search')) . '</button></div>'
          . '<div class="opts"><span class="seg"><label><input type="radio" name="mode" value="hadith"' . $m1 . '><span>' . h(t('hadith')) . '</span></label>'
          . '<label><input type="radio" name="mode" value="narrator"' . $m2 . '><span>' . h(t('narrators')) . '</span></label></span>'
-         . '<select name="book" aria-label="' . h(t('books')) . '">' . $opts . '</select></div>'
+         . '<select name="book" aria-label="' . h(t('books')) . '">' . $opts . '</select>'
+         . (has_groups() ? '<select name="words" aria-label="' . h(t('w_label')) . '" title="' . h(t('w_hint')) . '">' . $wopts . '</select>' : '')
+         . '</div>'
          . '<p class="hint">' . h(t('search_hint')) . '</p></form>';
 }
 
@@ -152,7 +178,11 @@ function page_home(): array
 {
     $m = db() ? meta_counts() : [];
     $figs = '';
-    foreach (['hadith' => 'fig_hadith', 'narrators' => 'fig_narrators', 'books' => 'fig_books'] as $k => $label) {
+    // the works beyond the hadith collections beside the books (isnady 2026-12-21), once the database has them
+    foreach (['hadith' => 'fig_hadith', 'narrators' => 'fig_narrators', 'books' => 'fig_books', 'works' => 'fig_works'] as $k => $label) {
+        if ($k === 'works' && (int) ($m[$k] ?? 0) === 0) {
+            continue;
+        }
         if (isset($m[$k])) {
             $figs .= '<div><dd>' . n($m[$k]) . '</dd><dt>' . h(t($label)) . '</dt></div>';
         }
@@ -448,13 +478,15 @@ function install_block(): string
 /** The books of both roads as shelves: a row per book, its bar as long as its share of the road's largest. */
 function shelves(int $limit = 0): string
 {
-    $rows = q("SELECT c.id, c.key, c.name, c.tradition, coalesce(b.hadith, 0) AS hadith
+    $rows = q("SELECT c.id, c.key, c.name, c.tradition, coalesce(b.hadith, 0) AS hadith, coalesce(g.kind, 'hadith') AS kind,
+                      coalesce(g.road, c.tradition) AS road, g.genre
                FROM collections c " . (has_site_index() ? 'LEFT JOIN site.book_stats b ON b.collection_id = c.id' :
                'LEFT JOIN (SELECT collection_id, count(*) AS hadith FROM hadiths GROUP BY collection_id) b ON b.collection_id = c.id')
-             . " ORDER BY " . BOOK_ORDER);
+             . groups_join() . " ORDER BY " . BOOK_ORDER);
     $out = '<div class="shelves">';
-    foreach (['sunni', 'shia'] as $road) {
-        $mine = array_values(array_filter($rows, fn ($r) => $r['tradition'] === $road && (int) $r['hadith'] > 0));
+    // the hadith collections road by road (the Zaydi and Ibadi hadith too); the works beyond them under works_shelves()
+    foreach (ROADS as $road) {
+        $mine = array_values(array_filter($rows, fn ($r) => $r['kind'] === 'hadith' && $r['road'] === $road && (int) $r['hadith'] > 0));
         if (!$mine) {
             continue;
         }
@@ -467,8 +499,38 @@ function shelves(int $limit = 0): string
                    . '<span class="ct">' . n($r['hadith']) . '</span><span class="meter"><i style="width:' . $w . '%"></i></span></a></li>';
         }
         $more = $limit && count($mine) > $limit ? '<p class="more"><a href="/books">' . h(t('more_books', ['n' => count($mine) - $limit])) . '</a></p>' : '';
-        $out .= '<section class="shelf ' . $road . '"><h3>' . h(t($road)) . '<span>' . h(t('n_books', ['n' => n(count($mine))])) . ', '
+        $out .= '<section class="shelf ' . ($road === 'sunni' ? 'sunni' : 'shia') . '"><h3>' . h(t($road)) . '<span>' . h(t('n_books', ['n' => n(count($mine))])) . ', '
               . h(t('n_hadith', ['n' => n($total)])) . '</span></h3><ol>' . $list . '</ol>' . $more . '</section>';
+    }
+    $out .= '</div>';
+    return $limit ? $out : $out . works_shelves($rows);
+}
+
+/** The works beyond the hadith collections, shelf by shelf (tafsir, fiqh, 'aqida, zuhd, history …), each book with its
+ *  reports — the words of the Prophet ﷺ in them are hadith too, and the search finds them under Hadith. */
+function works_shelves(array $rows): string
+{
+    $works = array_values(array_filter($rows, fn ($r) => $r['kind'] !== 'hadith' && (int) $r['hadith'] > 0));
+    if (!$works) {
+        return '';
+    }
+    $out = '<header class="page-head works-head"><h2>' . h(t('works_title')) . '</h2><p class="lead">' . h(t('works_lead')) . '</p></header>'
+         . '<div class="shelves works">';
+    foreach (SHELVES as $kind) {
+        $mine = array_values(array_filter($works, fn ($r) => $r['kind'] === $kind));
+        if (!$mine) {
+            continue;
+        }
+        $max = max(array_map(fn ($r) => (int) $r['hadith'], $mine));
+        $total = array_sum(array_map(fn ($r) => (int) $r['hadith'], $mine));
+        $list = '';
+        foreach ($mine as $r) {
+            $w = max(1.5, round(100 * (int) $r['hadith'] / $max, 1));
+            $list .= '<li><a href="' . h(url('book/' . $r['key'])) . '"><span class="nm">' . h($r['name']) . '</span>'
+                   . '<span class="ct">' . n($r['hadith']) . '</span><span class="meter"><i style="width:' . $w . '%"></i></span></a></li>';
+        }
+        $out .= '<section class="shelf work"><h3>' . h(t('k_' . $kind)) . '<span>' . h(t('n_books', ['n' => n(count($mine))])) . ', '
+              . h(t('n_reports', ['n' => n($total)])) . '</span></h3><ol>' . $list . '</ol></section>';
     }
     return $out . '</div>';
 }
@@ -481,7 +543,8 @@ function page_books(): array
 
 function book_row(string $key): ?array
 {
-    return q1('SELECT id, key, name, tradition FROM collections WHERE key = ?', [$key]);
+    return q1("SELECT c.id, c.key, c.name, c.tradition, coalesce(g.kind, 'hadith') AS kind, coalesce(g.road, c.tradition) AS road
+               FROM collections c" . groups_join() . "WHERE c.key = ?", [$key]);
 }
 
 /** The title of a section in the interface language when an edition gives it, else in English or Arabic. */
@@ -510,7 +573,7 @@ function page_book(string $key): array
     $rows = q('SELECT section_number AS s, count(*) AS n, min(number_sort) AS first FROM hadiths WHERE collection_id = ?
                GROUP BY section_number ORDER BY first', [$b['id']]);
     $html = '<header class="page-head"><p class="crumbs"><a href="/books">' . h(t('books')) . '</a></p><h1>' . h($b['name']) . '</h1>'
-          . '<p class="lead">' . h(t($b['tradition'] . '_short')) . '</p></header>';
+          . '<p class="lead">' . h(($b['kind'] !== 'hadith' ? t('k_' . $b['kind']) . ' · ' : '') . t($b['road'] . '_short')) . '</p></header>';
     if (count($rows) <= 1) {
         return [$b['name'], $html . hadith_list((int) $b['id'], $key, null), 'books'];
     }
@@ -768,12 +831,21 @@ function hadith_results(string $qtext, string $book): string
             $params[] = $w;
         }
     }
-    if ($book !== '') {
+    if (str_starts_with($book, 'shelf:') && has_groups()) {       // a whole shelf: every tafsir, every book of fiqh …
+        $where[] = "coalesce(g.kind, 'hadith') = ?";
+        $params[] = substr($book, 6);
+    } elseif ($book !== '') {
         $where[] = 'c.key = ?';
         $params[] = $book;
     }
+    // whose word (isnady 2026-12-21): the Prophet's ﷺ wherever it stands, or the Companions' and the Followers'
+    $words = (string) ($_GET['words'] ?? '');
+    if (in_array($words, ['hadith', 'athar'], true) && has_groups()) {
+        $athar = "EXISTS (SELECT 1 FROM hadith_refs r WHERE r.hadith_id = h.id AND r.scheme = 'type' AND r.value IN ('mawquf', 'maqtu'))";
+        $where[] = $words === 'athar' ? $athar : "NOT $athar";
+    }
     $sql = 'FROM text_norm n JOIN texts t ON t.id = n.text_id JOIN hadiths h ON h.id = t.hadith_id
-            JOIN collections c ON c.id = h.collection_id WHERE ' . implode(' AND ', $where);
+            JOIN collections c ON c.id = h.collection_id' . groups_join() . 'WHERE ' . implode(' AND ', $where);
     try {
         $total = (int) q1("SELECT count(DISTINCT t.hadith_id) AS n $sql", $params)['n'];
         $rows = q("SELECT t.hadith_id, min(t.id) AS tid, h.number, c.key, c.name $sql GROUP BY t.hadith_id

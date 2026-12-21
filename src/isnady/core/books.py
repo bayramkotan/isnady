@@ -21,7 +21,9 @@ import sqlite3
 from isnady import config
 from isnady.core.i18n import N_
 
-TRADITIONS = (("sunni", N_("Sunni")), ("shia", N_("Shia")), ("other", N_("Other")))
+TRADITIONS = (("sunni", N_("Sunni")), ("shia", N_("Shia")), ("zaydi", N_("Zaydi")), ("ibadi", N_("Ibadi")),
+              ("other", N_("Other")))
+TRADITIONS_KEYS = tuple(t for t, _l in TRADITIONS)
 CANON = {"sunni": ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik", "ahmad", "darimi"],
          "shia": ["kafi", "faqih", "tahdhib", "istibsar"]}
 
@@ -34,12 +36,18 @@ def sort_name(name: str) -> str:
 
 
 def _key(row: dict) -> tuple:
-    tradition = row["tradition"] if row["tradition"] in CANON else "other"
-    order = [t for t, _l in TRADITIONS].index(tradition)
-    canon = CANON.get(tradition, [])
+    # the hadith collections first, road by road; then the works beyond them, shelf by shelf (2026-12-21)
+    from isnady.core.catalog import KIND_ORDER
+
+    kind = row.get("kind") or "hadith"
+    shelf = KIND_ORDER.index(kind) if kind in KIND_ORDER else len(KIND_ORDER)
+    road = row.get("road") or row["tradition"]
+    roads = [t for t, _l in TRADITIONS]
+    order = roads.index(road) if road in roads else len(roads)
+    canon = CANON.get(row["tradition"], []) if kind == "hadith" else []
     base = row["key"].split("-")[0]
     rank = canon.index(base) if base in canon else len(canon)
-    return order, rank, sort_name(row.get("source_name") or row["name"]), row["key"]
+    return shelf, order, rank, sort_name(row.get("source_name") or row["name"]), row["key"]
 
 
 def _keys(name: str) -> set[str]:
@@ -153,12 +161,34 @@ def active_keys(conn: sqlite3.Connection) -> list[str] | None:
     return [r["key"] for r in rows if r["active"]]
 
 
+def group_of(book: dict) -> str:
+    """The group a book is listed in: its road for a hadith collection (sunni, shia, zaydi, ibadi, other), its shelf
+    for a work beyond them (tafsir, fiqh, zuhd …)."""
+    if (book.get("kind") or "hadith") != "hadith":
+        return book["kind"]
+    road = book.get("road") or book["tradition"]
+    return road if road in [t for t, _l in TRADITIONS] else "other"
+
+
+def group_title(gid: str, label: str) -> str:
+    """A group's heading: "Sunni collections" for a road, the shelf's name ("Tafsir") for a shelf."""
+    from isnady.core.i18n import tr
+
+    if gid in [t for t, _l in TRADITIONS]:
+        return tr("{group} collections", group=tr(label))
+    return tr(label)
+
+
 def grouped(conn: sqlite3.Connection, include_inactive: bool = False) -> list[tuple[str, str, list[dict]]]:
-    """[(tradition, label, books)] — Sunni, then Shia, then any other; empty groups left out."""
+    """[(group, label, books)] — the hadith collections road by road (Sunni, Shia, Zaydi, Ibadi, any other), then the
+    works beyond them shelf by shelf (2026-12-21); empty groups left out. group_title() gives the heading."""
+    from isnady.core.catalog import KIND_LABELS, KIND_ORDER
+
     books = all_books(conn, include_inactive)
-    return [(t, label, [b for b in books if (b["tradition"] if b["tradition"] in CANON else "other") == t])
-            for t, label in TRADITIONS if any((b["tradition"] if b["tradition"] in CANON else "other") == t
-                                              for b in books)]
+    present = {group_of(b) for b in books}
+    order = [(t, label) for t, label in TRADITIONS] + [(k, KIND_LABELS.get(k, k)) for k in KIND_ORDER if k != "hadith"]
+    order += [(g, g) for g in sorted(present - {g for g, _l in order})]
+    return [(g, label, [b for b in books if group_of(b) == g]) for g, label in order if g in present]
 
 
 # ------------------------------------------------------------------ full names (NM2)
@@ -174,7 +204,8 @@ def _full_names() -> dict[str, str]:
         try:
             from isnady.core.repositories import bundled
 
-            for e in bundled().get("isnady", {}).get("entries", []):
+            cat = bundled().get("isnady", {})
+            for e in cat.get("entries", []) + cat.get("works", []):
                 if e.get("book"):
                     _FULL[e["book"]] = e["id"]
         except Exception:      # a broken install must not stop a file name

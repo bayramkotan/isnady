@@ -69,7 +69,10 @@ def _catalog() -> dict[str, dict]:
     try:
         from isnady.core.repositories import bundled
 
-        return {e["book"]: e for e in bundled().get("isnady", {}).get("entries", []) if e.get("book")}
+        cat = bundled().get("isnady", {})
+        # the works beyond the hadith collections too (2026-12-21): their titles, and their keys known as books of
+        # their own ("tahdhib-al-kamal" is no second edition of al-Tahdhib)
+        return {e["book"]: e for e in cat.get("entries", []) + cat.get("works", []) if e.get("book")}
     except Exception:      # a broken install must not stop a page
         return {}
 

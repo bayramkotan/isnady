@@ -1,7 +1,8 @@
 """Regenerate the README screenshots in assets/screenshots/.
 
 Needs a database imported from isnady-data with, at least, Sahih al-Bukhari, Sunan Abi Dawud (Arabic, Turkish,
-English), al-Kafi of al-Kulayni, Ibn Hajar's Taqrib and al-Najashi's Rijal. Run from the repository root:
+English), al-Kafi of al-Kulayni, Ibn Hajar's Taqrib and al-Najashi's Rijal, and a few of the works beyond the hadith
+collections (al-Du'a' of al-Tabarani on the shelf of zuhd). Run from the repository root:
 
     python tools/make_screenshots.py
 
@@ -101,6 +102,18 @@ for b in p.body.findChildren(QPushButton):
         break
 settle(600)
 w.grab().save(D + "search-folded.png")
+# whose word (2026-12-21): the athar — the words of the Companions and the Followers — on the shelf of zuhd
+from isnady.core import books as core_books  # noqa: E402
+
+p.words_combo.setCurrentIndex(p.words_combo.findData("athar"))
+p.book_combo._chosen = {b["key"] for gid, _l, g in core_books.grouped(p.connection()) if gid == "zuhd" for b in g} or None
+p.book_combo._label()
+p.search_for("الدنيا")
+settle(1500)
+w.grab().save(D + "search-athar.png")
+p.words_combo.setCurrentIndex(0)
+p.book_combo._chosen = None
+p.book_combo._label()
 language.set_content_languages([])
 p.book_combo._chosen = None
 p.book_combo._label()
@@ -158,6 +171,12 @@ w.grab().save(D + "books-sira.png")
 w.books_page.select_work("sahifat_hammam_ibn_munabbih")
 settle(1500)
 w.grab().save(D + "books-sahifa.png")
+# the shelves (2026-12-21): a work beyond the hadith collections, on the shelf of zuhd
+w.books_page.select_work("al-dua-tabarani")
+settle(1500)
+w.grab().save(D + "books-shelves.png")
+w.books_page.set_shelf_kind("hadith")
+settle(800)
 w._open_sira("badr")                                # the Sira timeline (SIY1) and the written sources (SHF1)
 settle(2500)
 w.grab().save(D + "sira.png")
@@ -211,6 +230,9 @@ w.nav.setCurrentRow(ROW["learn"])
 w.learn_page.show_term("mursal")
 settle()
 w.grab().save(D + "learn.png")
+w.learn_page.show_article("booktypes")              # Kinds of books: shelves, genres, tags (2026-12-21)
+settle(4000)
+w.grab().save(D + "learn-booktypes.png")
 
 # Genealogies: the prophets around Ibrahim; a narrator's family (Salim b. 'Abdullah b. 'Umar)
 genealogy = w.genealogy_page
@@ -264,6 +286,7 @@ prefs("Reading text", "preferences.png", (900, 660))
 prefs("Data sources", "data-sources.png", (1100, 900), kind="hadith")
 prefs("Data sources", "data-sources-sahifa.png", (1100, 900), kind="sahifa")
 prefs("Data sources", "data-sources-quran.png", (1100, 900), kind="quran")
+prefs("Data sources", "data-sources-works.png", (1100, 900), kind="zuhd")
 prefs("Books and languages", "books-languages.png", (1000, 980))
 prefs("Reset", "reset.png", (1000, 760))
 
