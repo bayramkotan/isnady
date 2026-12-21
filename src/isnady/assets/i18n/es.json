@@ -1922,6 +1922,8 @@
  "{hadith:,} hadith in {n} book": "{hadith:,} hadices en {n} libro",
  "{hadith:,} hadith in {n} books": "{hadith:,} hadices en {n} libros",
  "{k} of the {n} books on this computer": "{k} de los {n} libros en este ordenador",
+ "{n} work of tafsir, fiqh, zuhd …": "{n} obra de tafsir, fiqh, zuhd …",
+ "{n} works of tafsir, fiqh, zuhd …": "{n} obras de tafsir, fiqh, zuhd …",
  "Search by meaning": "Buscar por significado",
  "Search by meaning finds hadith that say the same thing in other words or in another language. It learns from the texts imported here; building it takes a few seconds to a minute.": "La búsqueda por significado encuentra hadices que dicen lo mismo con otras palabras o en otro idioma. Aprende de los textos importados aquí; construirla lleva de unos segundos a un minuto.",
  "Build the meaning index now": "Construir ahora el índice de significado",

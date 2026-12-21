@@ -1922,6 +1922,8 @@
  "{hadith:,} hadith in {n} book": "{n} kitabda {hadith:,} hədis",
  "{hadith:,} hadith in {n} books": "{n} kitabda {hadith:,} hədis",
  "{k} of the {n} books on this computer": "{n} kitabdan {k} ədədi bu kompüterdə",
+ "{n} work of tafsir, fiqh, zuhd …": "təfsir, fiqh, zöhd … {n} əsər",
+ "{n} works of tafsir, fiqh, zuhd …": "təfsir, fiqh, zöhd … {n} əsər",
  "Search by meaning": "Mənaya görə axtar",
  "Search by meaning finds hadith that say the same thing in other words or in another language. It learns from the texts imported here; building it takes a few seconds to a minute.": "Mənaya görə axtarış eyni şeyi başqa sözlərlə və ya başqa dildə deyən hədisləri tapır. O, burada idxal edilmiş mətnlərdən öyrənir; qurulması bir neçə saniyədən bir dəqiqəyə qədər çəkir.",
  "Build the meaning index now": "Məna indeksini indi qur",

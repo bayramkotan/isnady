@@ -281,11 +281,11 @@ def catalog(repo: Repository, refresh: bool = False) -> tuple[dict, str]:
     fresh = cache.exists() and time.time() - cache.stat().st_mtime < REFRESH_SECONDS
     ship_id = _shipped_id(repo.id)
     if fresh and ship_id in bundled():
-        # the copy shipped with this isnady knows parts the saved one lacks (the library, LIB1): read it again now,
-        # not a day later
+        # the copy shipped with this isnady knows parts the saved one lacks (the library, LIB1; the works beyond the
+        # hadith collections, 2026-12-21): read it again now, not a day later
         try:
             saved = json.loads(cache.read_text(encoding="utf-8"))
-            fresh = not any(k in bundled()[ship_id] and k not in saved for k in ("library", "quran"))
+            fresh = not any(k in bundled()[ship_id] and k not in saved for k in ("library", "quran", "works"))
             # isnady-data moved to <kind>/<road>/ (0.7.3): a saved catalog of the old layout is read again now
             ship = bundled()[ship_id]
             if fresh and _layout(ship) != _layout(saved):

@@ -1922,6 +1922,8 @@
  "{hadith:,} hadith in {n} book": "{hadith:,} хадисов в {n} книге",
  "{hadith:,} hadith in {n} books": "{hadith:,} хадисов в {n} книгах",
  "{k} of the {n} books on this computer": "{k} из {n} книг на этом компьютере",
+ "{n} work of tafsir, fiqh, zuhd …": "{n} труд по тафсиру, фикху, зухду …",
+ "{n} works of tafsir, fiqh, zuhd …": "{n} трудов по тафсиру, фикху, зухду …",
  "Search by meaning": "Поиск по смыслу",
  "Search by meaning finds hadith that say the same thing in other words or in another language. It learns from the texts imported here; building it takes a few seconds to a minute.": "Поиск по смыслу находит хадисы, говорящие то же самое другими словами или на другом языке. Он учится на импортированных здесь текстах; построение занимает от нескольких секунд до минуты.",
  "Build the meaning index now": "Построить индекс смысла сейчас",

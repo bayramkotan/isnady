@@ -1922,6 +1922,8 @@
  "{hadith:,} hadith in {n} book": "{hadith:,} hadith in {n} book",
  "{hadith:,} hadith in {n} books": "{hadith:,} hadith in {n} books",
  "{k} of the {n} books on this computer": "{k} of the {n} books on this computer",
+ "{n} work of tafsir, fiqh, zuhd …": "{n} work of tafsir, fiqh, zuhd …",
+ "{n} works of tafsir, fiqh, zuhd …": "{n} works of tafsir, fiqh, zuhd …",
  "Search by meaning": "Search by meaning",
  "Search by meaning finds hadith that say the same thing in other words or in another language. It learns from the texts imported here; building it takes a few seconds to a minute.": "Search by meaning finds hadith that say the same thing in other words or in another language. It learns from the texts imported here; building it takes a few seconds to a minute.",
  "Build the meaning index now": "Build the meaning index now",

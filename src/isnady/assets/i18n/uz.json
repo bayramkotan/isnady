@@ -1922,6 +1922,8 @@
  "{hadith:,} hadith in {n} book": "{n} kitobda {hadith:,} hadis",
  "{hadith:,} hadith in {n} books": "{n} kitobda {hadith:,} hadis",
  "{k} of the {n} books on this computer": "{n} ta kitobdan {k} tasi shu kompyuterda",
+ "{n} work of tafsir, fiqh, zuhd …": "tafsir, fiqh, zuhd … {n} asar",
+ "{n} works of tafsir, fiqh, zuhd …": "tafsir, fiqh, zuhd … {n} asar",
  "Search by meaning": "Ma’no bo‘yicha qidirish",
  "Search by meaning finds hadith that say the same thing in other words or in another language. It learns from the texts imported here; building it takes a few seconds to a minute.": "Ma’no bo‘yicha qidiruv ayni narsani boshqa so‘zlar bilan yoki boshqa tilda aytgan hadislarni topadi. U bu yerga import qilingan matnlardan o‘rganadi; uni qurish bir necha soniyadan bir daqiqagacha vaqt oladi.",
  "Build the meaning index now": "Ma’no indeksini hozir qurish",

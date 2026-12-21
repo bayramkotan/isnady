@@ -1922,6 +1922,8 @@
  "{hadith:,} hadith in {n} book": "{n} kitapta {hadith:,} hadis",
  "{hadith:,} hadith in {n} books": "{n} kitapta {hadith:,} hadis",
  "{k} of the {n} books on this computer": "{n} kitabın {k} tanesi bu bilgisayarda",
+ "{n} work of tafsir, fiqh, zuhd …": "tefsir, fıkıh, zühd … {n} eser",
+ "{n} works of tafsir, fiqh, zuhd …": "tefsir, fıkıh, zühd … {n} eser",
  "Search by meaning": "Anlamca arama",
  "Search by meaning finds hadith that say the same thing in other words or in another language. It learns from the texts imported here; building it takes a few seconds to a minute.": "Anlamca arama, aynı şeyi başka kelimelerle veya başka bir dilde söyleyen hadisleri bulur. Burada içe aktarılan metinlerden öğrenir; kurulması birkaç saniyeden bir dakikaya kadar sürer.",
  "Build the meaning index now": "Anlam dizinini şimdi kur",

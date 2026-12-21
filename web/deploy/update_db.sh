@@ -32,8 +32,26 @@ fi
 url=$(field database.json.new url)
 sha=$(field database.json.new sha256)
 file=$(field database.json.new file)
-echo "downloading $file"
-curl -fL --retry 3 -C - "$url" -o "$file.part"
+# the whole zip isnady.net already keeps (tools/mirror_isnady_net.sh), else the zip, else its parts joined (2026-12-21)
+if [ -f "$SITE/data/$file" ] && echo "$sha  $SITE/data/$file" | sha256sum -c --quiet - >/dev/null 2>&1; then
+    echo "using $SITE/data/$file"
+    cp -f "$SITE/data/$file" "$file.part"
+else
+    echo "downloading $file"
+    "$PHP" -r '$d=json_decode(file_get_contents($argv[1]),true); foreach(($d["parts"] ?? []) as $p){ echo $p["url"]," ",$p["sha256"]," ",$p["file"],"\n"; }' database.json.new > parts.list
+    if [ -s parts.list ]; then
+        : > "$file.part"
+        while read -r purl psha pfile; do
+            curl -fL --retry 3 -C - "$purl" -o "$pfile"
+            echo "$psha  $pfile" | sha256sum -c -
+            cat "$pfile" >> "$file.part"
+            rm -f "$pfile"
+        done < parts.list
+    else
+        curl -fL --retry 3 -C - "$url" -o "$file.part"
+    fi
+    rm -f parts.list
+fi
 echo "$sha  $file.part" | sha256sum -c -
 rm -rf unpack && mkdir unpack
 unzip -q "$file.part" isnady.db -d unpack

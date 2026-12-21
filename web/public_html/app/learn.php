@@ -155,9 +155,11 @@ function page_learn_ids(): array
         try {
             $info = is_file(DATABASE_JSON) ? json_decode((string) file_get_contents(DATABASE_JSON), true) : null;
             $numbered = (int) ($info['numbered'] ?? 0);
-            $rows = (int) (q1('SELECT count(*) AS n FROM hadiths')['n'] ?? 0);
-            $noAr = q("SELECT c.key, count(*) AS n FROM hadiths h JOIN collections c ON c.id = h.collection_id
-                       WHERE NOT EXISTS (SELECT 1 FROM texts t JOIN editions e ON e.id = t.edition_id
+            // the hadith collections alone: the works beyond them (tafsir, fiqh, zuhd …) have no isnady ID (2026-12-21)
+            $shelf = groups_join() . " WHERE COALESCE(g.kind, 'hadith') = 'hadith'";
+            $rows = (int) (q1("SELECT count(*) AS n FROM hadiths h JOIN collections c ON c.id = h.collection_id $shelf")['n'] ?? 0);
+            $noAr = q("SELECT c.key, count(*) AS n FROM hadiths h JOIN collections c ON c.id = h.collection_id $shelf
+                       AND NOT EXISTS (SELECT 1 FROM texts t JOIN editions e ON e.id = t.edition_id
                                          WHERE t.hadith_id = h.id AND e.language = 'Arabic')
                        GROUP BY c.key ORDER BY n DESC");
             foreach ($noAr as $b) {
@@ -198,7 +200,10 @@ function page_learn_ids(): array
                            . ($parts ? '<p class="small">' . h($say($c['bybook'])) . ' ' . h(implode(' · ', $parts)) . '</p>' : '');
     }
     $tr = '';
-    foreach (['sunni', 'shia'] as $trad) {
+    foreach (['sunni', 'shia', 'zaydi', 'ibadi'] as $trad) {
+        if (!array_filter($data['codes'], fn ($b) => $b['tradition'] === $trad)) {
+            continue;
+        }
         $tr .= '<tr class="lt-group"><th colspan="5">' . h($say($s['codes'][$trad])) . '</th></tr>';
         foreach ($data['codes'] as $cc => $b) {
             if ($b['tradition'] !== $trad) {

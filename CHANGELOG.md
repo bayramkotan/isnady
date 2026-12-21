@@ -3,7 +3,23 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
-## [Unreleased]
+## [0.8.42] — 2026-12-21
+
+- **Version 0.8.42: the shelves everywhere, the library's numbers of today, and a ready database larger than 2 GB
+  (2026-12-21: "tamam o zaman yeni sürümü yap. Lütfen tüm her şeyi güncelle, tüm ekran görüntüleri, tüm
+  platformlardaki resimler ve datalar … uygulama içindeki tüm veriler").** The library's numbers
+  (`assets/library.json`, `tools/library_counts.py`) are the hadith shelf's alone — **166 hadith collections, 395,923
+  hadith** with their Arabic text (Sunni 143 books, 341,932; Shia 20, 50,185; Zaydi and Ibadi 3, 3,806) — and the
+  works beyond them apart: **282 works, 382,416 reports** (`works`, `per_work`), the status line says how many works
+  there are. The grades of the start page and the Statistics count the Sunni and Shia hadith collections alone
+  (`grades.counts`, `stats_corpus`), not the works nor the Zaydi and Ibadi books, which neither scale grades. The
+  ready database is published in parts when it is larger than GitHub's 2 GB a file (`tools/publish_database.py`:
+  `.001`, `.002` … each with its sha256 in `database.json`); isnady joins them as it downloads them
+  (`data.ready`), and isnady.net keeps the whole zip (`tools/mirror_isnady_net.sh`, `web/deploy/update_db.sh`), so
+  an isnady made before the parts still finds one file. The Zaydi and Ibadi books have isnady IDs too (`ZYD`,
+  `RBH`; al-Shajari's `SHJ` taken out of retirement with its IDs: `core.ids` reads the hadith among the works). The
+  READMEs (GitHub, PyPI, npm) with the new numbers, every screenshot made again; isnady.net 0.0.45 (its pictures
+  load again). Released together with isnady-rs 0.8.42 and isnady-mobile 0.4.28.
 
 - **The shelves in the window, the search and the site: Books, Data sources, Search, Learn and isnady.net group the
   books by shelf, road, genre and tags (2026-12-21: "ok başla, ama tüm yerlerde ekran görüntüleri ile websitesindeki

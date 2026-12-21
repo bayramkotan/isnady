@@ -188,13 +188,16 @@ def counts(conn) -> dict:
         for hid, grade in c.execute("SELECT hadith_id, grade FROM grades"):
             given.setdefault(hid, []).append(grade or "")
         out: dict = {}
+        from isnady.core.books import HADITH_SHELF
         from isnady.core.library import ORIGINAL_TEXT
 
         for hid, key, tradition in c.execute(
                 # the hadith of the book's own text, as the library and the sidebar count them (core.library, 0.8.25;
                 # a number with no text was left out since 0.8.15, a translation's own numbers now too)
+                # the hadith collections of the two roads alone: not the works beyond them, not the Zaydi and Ibadi
+                # books, which neither scale grades (2026-12-21)
                 "SELECT h.id, c.key, COALESCE(c.tradition, 'sunni') FROM hadiths h JOIN collections c ON c.id = h.collection_id "
-                f"WHERE {ORIGINAL_TEXT}"):
+                f"WHERE {ORIGINAL_TEXT} AND {HADITH_SHELF} AND COALESCE(c.tradition, 'sunni') IN ('sunni', 'shia')"):
             v = verdict(given.get(hid, []), tradition, key)
             road = "shia" if v["shia"] else "sunni"
             what = ("imami-ungraded" if v["shia"] else "ungraded") if not v["codes"] else \
@@ -204,7 +207,7 @@ def counts(conn) -> dict:
             box["total"] = box.get("total", 0) + 1
         return out
 
-    return cache.kept(conn, "grade-counts-3", count)
+    return cache.kept(conn, "grade-counts-4", count)
 
 
 def describe_choice(wanted, every: bool = True) -> str:

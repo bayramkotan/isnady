@@ -1922,6 +1922,8 @@
  "{hadith:,} hadith in {n} book": "{hadith:,} حديثًا في كتاب واحد ({n})",
  "{hadith:,} hadith in {n} books": "{hadith:,} حديثًا في {n} كتب",
  "{k} of the {n} books on this computer": "{k} من {n} كتابًا على هذا الحاسوب",
+ "{n} work of tafsir, fiqh, zuhd …": "{n} كتاب في التفسير والفقه والزهد …",
+ "{n} works of tafsir, fiqh, zuhd …": "{n} كتابًا في التفسير والفقه والزهد …",
  "Search by meaning": "البحث بالمعنى",
  "Search by meaning finds hadith that say the same thing in other words or in another language. It learns from the texts imported here; building it takes a few seconds to a minute.": "يجد البحث بالمعنى الأحاديث التي تقول الشيء نفسه بكلمات أخرى أو بلغة أخرى. يتعلّم من النصوص المستوردة هنا؛ ويستغرق بناؤه من ثوانٍ إلى دقيقة.",
  "Build the meaning index now": "ابنِ فهرس المعنى الآن",

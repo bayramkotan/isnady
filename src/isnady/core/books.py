@@ -24,6 +24,9 @@ from isnady.core.i18n import N_
 TRADITIONS = (("sunni", N_("Sunni")), ("shia", N_("Shia")), ("zaydi", N_("Zaydi")), ("ibadi", N_("Ibadi")),
               ("other", N_("Other")))
 TRADITIONS_KEYS = tuple(t for t, _l in TRADITIONS)
+# a hadith collection (c: collections): not one of the works beyond them on their shelves (collection_groups,
+# 2026-12-21) — the grades, the statistics and the library count these alone
+HADITH_SHELF = "NOT EXISTS (SELECT 1 FROM collection_groups g WHERE g.collection_id = c.id AND g.kind <> 'hadith')"
 CANON = {"sunni": ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik", "ahmad", "darimi"],
          "shia": ["kafi", "faqih", "tahdhib", "istibsar"]}
 

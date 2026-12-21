@@ -31,13 +31,27 @@ if [ -f "$file" ] && echo "$sha  $file" | sha256sum -c --quiet - >/dev/null 2>&1
     echo "isnady.net already has $file"
 else
     echo "downloading $file from isnady-data"
-    curl -fL --retry 3 -C - "$url" -o "$file.part"
+    # a zip over GitHub's 2 GiB comes in parts (.001, .002 …): each fetched and checked, then joined into the whole
+    # zip, which isnady.net keeps for every isnady (2026-12-21)
+    "$PHP" -r '$d=json_decode(file_get_contents($argv[1]),true); foreach(($d["parts"] ?? []) as $p){ echo $p["url"]," ",$p["sha256"]," ",$p["file"],"\n"; }' database.json.src > parts.list
+    if [ -s parts.list ]; then
+        : > "$file.part"
+        while read -r purl psha pfile; do
+            curl -fL --retry 3 -C - "$purl" -o "$pfile"
+            echo "$psha  $pfile" | sha256sum -c -
+            cat "$pfile" >> "$file.part"
+            rm -f "$pfile"
+        done < parts.list
+    else
+        curl -fL --retry 3 -C - "$url" -o "$file.part"
+    fi
+    rm -f parts.list
     echo "$sha  $file.part" | sha256sum -c -
     mv -f "$file.part" "$file"
 fi
 
 # the same database.json, its url the zip beside it (isnady-core resolves it against the database.json's address)
-"$PHP" -r '$d=json_decode(file_get_contents($argv[1]),true); $d["url"]=$argv[2]; $d["mirror"]="isnady.net";
+"$PHP" -r '$d=json_decode(file_get_contents($argv[1]),true); $d["url"]=$argv[2]; $d["mirror"]="isnady.net"; unset($d["parts"]);
   file_put_contents($argv[3], json_encode($d, JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE)."\n");' \
   database.json.src "$file" database.json.new
 mv -f database.json.new database.json

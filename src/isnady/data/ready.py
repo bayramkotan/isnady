@@ -144,6 +144,10 @@ def available(timeout: float | None = 30) -> dict:
         raise ReadyError("The ready database of isnady-data cannot be read: database.json names no file.")
     info["url"] = fetch.resolve(where, str(info["url"]))
     info["file"] = str(info.get("file") or Path(info["url"]).name)
+    # a zip over GitHub's 2 GiB comes in parts (tools/publish_database.py, 2026-12-21): each with its address
+    parts = info.get("parts") if isinstance(info.get("parts"), list) else []
+    info["parts"] = [{**p, "url": fetch.resolve(where, str(p.get("url") or p.get("file") or ""))}
+                     for p in parts if isinstance(p, dict) and (p.get("url") or p.get("file"))]
     for key in ("schema", "books", "hadith", "texts", "narrators", "grades", "size"):
         try:
             info[key] = int(info.get(key) or 0)
@@ -151,6 +155,39 @@ def available(timeout: float | None = 30) -> dict:
             info[key] = 0
     info["usable"] = info["schema"] <= SCHEMA_VERSION
     return info
+
+
+def _fetch_parts(info: dict, target: Path, progress=None) -> int:
+    """The zip's parts one after the other into one file (each checked against its own sha256); when a part cannot be
+    had from any copy of isnady-data, the whole zip from "url" (isnady.net keeps it joined)."""
+    from isnady.data import fetch
+
+    total = int(info.get("size") or 0)
+    done = 0
+    try:
+        with open(target, "wb") as out:
+            for p in info["parts"]:
+                piece = target.with_name(target.name + ".piece")
+                try:
+                    got = fetch.save_to(p["url"], piece,
+                                        (lambda d, _t, base=done: progress(base + d, total)) if progress else None)
+                    if p.get("size") and got != int(p["size"]):
+                        raise fetch.ResourceError(f"{p.get('file')} is incomplete ({got:,} of {int(p['size']):,} bytes)")
+                    if p.get("sha256"):
+                        digest = hashlib.sha256()
+                        with open(piece, "rb") as f:
+                            for block in iter(lambda: f.read(1 << 20), b""):
+                                digest.update(block)
+                        if digest.hexdigest() != p["sha256"]:
+                            raise fetch.ResourceError(f"{p.get('file')} does not match its sha256")
+                    with open(piece, "rb") as f:
+                        shutil.copyfileobj(f, out, 1 << 20)
+                    done += got
+                finally:
+                    piece.unlink(missing_ok=True)
+        return done
+    except fetch.ResourceError:
+        return fetch.save_to(info["url"], target, progress)
 
 
 def describe(info: dict) -> str:
@@ -172,7 +209,7 @@ def download(info: dict | None = None, progress=None) -> dict:
     target = incoming_path().with_name(Path(info["file"]).name)
     part = target.with_name(target.name + ".part")
     try:
-        got = fetch.save_to(info["url"], part, progress)
+        got = _fetch_parts(info, part, progress) if info.get("parts") else fetch.save_to(info["url"], part, progress)
     except fetch.ResourceError as exc:
         raise ReadyError(f"The ready database could not be downloaded: {exc}") from exc
     try:

@@ -208,6 +208,9 @@ BOOKS: dict[str, tuple[str, str]] = {
     "amali-ibn-samun": ("SMU", "the numbering of isnady-data's source (hadith-kg)"),
     "amali-ibn-bishran": ("BSA", "the numbering of isnady-data's source (hadith-kg)"),
     "amali-shajari": ("SHJ", "the numbering of isnady-data's source (hadith-kg)"),
+    # the Zaydi and Ibadi hadith, on the hadith shelf among the works (2026-12-21)
+    "musnad-zayd": ("ZYD", "the numbering of isnady-data's source (hadith-kg)"),
+    "musnad-al-rabi": ("RBH", "the numbering of isnady-data's source (hadith-kg)"),
     "amali-ibn-bishran-2": ("BSB", "the numbering of isnady-data's source (hadith-kg)"),
     "amali-ibn-manda": ("MND", "the numbering of isnady-data's source (hadith-kg)"),
 }
@@ -248,7 +251,8 @@ def _write(path: Path, data: dict) -> None:
 
 def _books(repo: Path) -> list[tuple[str, Path]]:
     cat = json.loads((repo / "catalog.json").read_text(encoding="utf-8"))
-    return [(e["book"], repo / e["location"]) for e in cat.get("entries", [])
+    # the hadith collections, and the hadith among the works (the Zaydi and Ibadi books, 2026-12-21)
+    return [(e["book"], repo / e["location"]) for e in cat.get("entries", []) + cat.get("works", [])
             if e.get("kind") == "hadith" and e.get("book") and e.get("location")]
 
 
@@ -264,6 +268,11 @@ def update(repo: Path, today: str | None = None) -> dict:
     out = {}
     for key, path in _books(repo):
         code = by_key.get(key)
+        if code and reg["books"][code].get("retired"):
+            # a book taken out and come back (al-Shajari, now among the Zaydi books): its own code again, its IDs kept
+            back = json.loads(path.read_text(encoding="utf-8"))
+            reg["books"][code].pop("retired")
+            reg["books"][code]["tradition"] = back.get("tradition", reg["books"][code].get("tradition", ""))
         if not code:
             if key not in BOOKS:
                 raise ValueError(f"{key}: no code yet; add it to isnady.core.ids.BOOKS (a code never used before)")

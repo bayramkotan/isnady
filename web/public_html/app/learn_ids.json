@@ -310,9 +310,9 @@
     "rows": [
      [
       {
-       "en": "One running number over all books (1, 2, 3 … 241,222)",
-       "tr": "Bütün kitaplara tek sıra numarası (1, 2, 3 … 241.222)",
-       "ar": "رقم متسلسل واحد عبر الكتب كلها (1، 2، 3 … 241,222)"
+       "en": "One running number over all books (1, 2, 3 … 396,399)",
+       "tr": "Bütün kitaplara tek sıra numarası (1, 2, 3 … 396.399)",
+       "ar": "رقم متسلسل واحد عبر الكتب كلها (1، 2، 3 … 396,399)"
       },
       {
        "en": "A book added in between shifts every number after it; every saved reference and link breaks.",
@@ -579,6 +579,16 @@
      "en": "Shia",
      "tr": "Şiî",
      "ar": "الشيعة"
+    },
+    "zaydi": {
+     "en": "Zaydi",
+     "tr": "Zeydî",
+     "ar": "الزيدية"
+    },
+    "ibadi": {
+     "en": "Ibadi",
+     "tr": "İbâzî",
+     "ar": "الإباضية"
     }
    }
   },
@@ -2386,6 +2396,39 @@
    "title": "Majalis min Amali Ibn Manda",
    "title_ar": "مجالس من أمالي أبي عبد الله بن منده",
    "tradition": "sunni",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "SHJ": {
+   "key": "amali-shajari",
+   "title": "al-Amali al-Khamisiyya — al-Shajari",
+   "title_ar": "الأمالي الخميسية للشجري",
+   "tradition": "zaydi",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "ZYD": {
+   "key": "musnad-zayd",
+   "title": "Musnad Zayd ibn 'Ali",
+   "title_ar": "مسند زيد",
+   "tradition": "zaydi",
+   "edition": {
+    "en": "the numbering of isnady-data's source (hadith-kg)",
+    "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",
+    "ar": "ترقيم مصدر isnady-data (hadith-kg)"
+   }
+  },
+  "RBH": {
+   "key": "musnad-al-rabi",
+   "title": "Musnad al-Rabi' ibn Habib",
+   "title_ar": "مسند الربيع بن حبيب",
+   "tradition": "ibadi",
    "edition": {
     "en": "the numbering of isnady-data's source (hadith-kg)",
     "tr": "isnady-data'nın kaynağındaki numaralama (hadith-kg)",

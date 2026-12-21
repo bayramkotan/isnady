@@ -1922,6 +1922,8 @@
  "{hadith:,} hadith in {n} book": "{hadith:,} hadis dalam {n} kitab",
  "{hadith:,} hadith in {n} books": "{hadith:,} hadis dalam {n} kitab",
  "{k} of the {n} books on this computer": "{k} dari {n} kitab ada di komputer ini",
+ "{n} work of tafsir, fiqh, zuhd …": "{n} karya tafsir, fikih, zuhud …",
+ "{n} works of tafsir, fiqh, zuhd …": "{n} karya tafsir, fikih, zuhud …",
  "Search by meaning": "Cari menurut makna",
  "Search by meaning finds hadith that say the same thing in other words or in another language. It learns from the texts imported here; building it takes a few seconds to a minute.": "Pencarian menurut makna menemukan hadis yang mengatakan hal yang sama dengan kata lain atau dalam bahasa lain. Ia belajar dari teks yang diimpor di sini; membangunnya butuh beberapa detik hingga satu menit.",
  "Build the meaning index now": "Bangun indeks makna sekarang",

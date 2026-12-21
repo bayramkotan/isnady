@@ -1922,6 +1922,8 @@
  "{hadith:,} hadith in {n} book": "{hadith:,} حدیث در {n} کتاب",
  "{hadith:,} hadith in {n} books": "{hadith:,} حدیث در {n} کتاب",
  "{k} of the {n} books on this computer": "{k} از {n} کتاب روی این رایانه",
+ "{n} work of tafsir, fiqh, zuhd …": "{n} کتاب تفسیر، فقه، زهد …",
+ "{n} works of tafsir, fiqh, zuhd …": "{n} کتاب تفسیر، فقه، زهد …",
  "Search by meaning": "جستجو بر پایهٔ معنا",
  "Search by meaning finds hadith that say the same thing in other words or in another language. It learns from the texts imported here; building it takes a few seconds to a minute.": "جستجو بر پایهٔ معنا حدیث‌هایی را می‌یابد که همان سخن را با واژه‌های دیگر یا به زبانی دیگر می‌گویند. از متن‌های واردشده در اینجا می‌آموزد؛ ساختنش از چند ثانیه تا یک دقیقه طول می‌کشد.",
  "Build the meaning index now": "ساختن نمایهٔ معنا اکنون",

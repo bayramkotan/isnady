@@ -890,6 +890,9 @@ class SearchPage(QWidget):
         text = n_("{hadith:,} hadith in {n} book", "{hadith:,} hadith in {n} books", lib["books"], hadith=lib["hadith"])
         if here < lib["books"]:
             text += " · " + tr("{k} of the {n} books on this computer", k=here, n=lib["books"])
+        works = (lib.get("works") or {}).get("books", 0)
+        if works:             # the works beyond the hadith collections, on their shelves (2026-12-21)
+            text += " · " + n_("{n} work of tafsir, fiqh, zuhd …", "{n} works of tafsir, fiqh, zuhd …", works)
         self._status(text)
         if not self._page:
             self._show_start()

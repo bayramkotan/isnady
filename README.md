@@ -7,12 +7,12 @@
 
 <p align="center">
   <a href="https://pypi.org/project/isnady/">
-    <img src="https://img.shields.io/badge/PyPI-v0.8.41-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
+    <img src="https://img.shields.io/badge/PyPI-v0.8.42-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
   </a>
   <img src="https://img.shields.io/pypi/pyversions/isnady?style=for-the-badge&color=A47E24&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-5B6878?style=for-the-badge" alt="Platform">
   <a href="https://www.npmjs.com/package/isnady">
-    <img src="https://img.shields.io/badge/npm-v0.8.41-14304F?style=for-the-badge&logo=npm" alt="npm">
+    <img src="https://img.shields.io/badge/npm-v0.8.42-14304F?style=for-the-badge&logo=npm" alt="npm">
   </a>
   <a href="https://github.com/bayramkotan/isnady-data">
     <img src="https://img.shields.io/badge/data-isnady--data-2E6B4F?style=for-the-badge&logo=github" alt="isnady-data">
@@ -52,8 +52,8 @@
   <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/search-arabic.png" alt="Searching النيات finds بالنيات in Sahih al-Bukhari 1, with the chain above the text" width="850">
 </p>
 
-> **Pre-alpha (0.8.41).** Search, chains of transmission, narrators, books, scholars, statistics and
-> the glossary work today, Sunni and Shia, on data you import in one click — **43 books, 240,739 hadith** — and any hadith can be
+> **Pre-alpha (0.8.42).** Search, chains of transmission, narrators, books, scholars, statistics and
+> the glossary work today, Sunni and Shia, on data you import in one click — **166 hadith collections, 395,923 hadith**, and 282 works of tafsir, fiqh, 'aqida, zuhd and history with 382,416 reports — and any hadith can be
 > shared as a picture. Everything is built in the open, one piece at a time, by Kotan Tech.
 
 ---
@@ -65,13 +65,14 @@ isnady is two repositories that work as one:
 | | [**bayramkotan/isnady**](https://github.com/bayramkotan/isnady) — the application | [**bayramkotan/isnady-data**](https://github.com/bayramkotan/isnady-data) — the data |
 |---|---|---|
 | **What it is** | The program: a desktop window and a command line on one engine | Every book isnady reads — the Qur'an, the hadith, the sira, the lives of the scholars, the rijal — in one format |
-| **What is in it** | Search, the chain reader (Sunni and Shia), narrator identification, books, scholars, statistics, the glossary, meaning search | **The Qur'an** with 60 translations in 18 languages · **23 Sunni and 20 Shia hadith collections — 240,739 hadith** — in Arabic and up to eight translations, with their grades · **Ibn Hisham's *Sira*** · **al-Dhahabi's *Siyar* and *Tadhkira*** · **Ibn Hajar's *al-Isaba* and Ibn al-Athir's *Usd al-Ghaba*** · **Ibn Hajar's *Taqrib*** (8,824 narrators), **al-Najashi's *Rijal*** (1,269) and **al-Tusi's *Fihrist* and *Rijal*** (910 and 6,429) |
+| **What is in it** | Search, the chain reader (Sunni and Shia), narrator identification, books, scholars, statistics, the glossary, meaning search | **The Qur'an** with 60 translations in 18 languages · **143 Sunni, 20 Shia, 2 Zaydi and 1 Ibadi hadith collections — 395,923 hadith** — in Arabic and up to eight translations, with their grades · **282 works beyond them — 382,416 reports**: the sciences of hadith, 'aqida, fiqh, tafsir, history and lives, zuhd · **Ibn Hisham's *Sira*** · **al-Dhahabi's *Siyar* and *Tadhkira*** · **Ibn Hajar's *al-Isaba* and Ibn al-Athir's *Usd al-Ghaba*** · **Ibn Hajar's *Taqrib*** (8,824 narrators), **al-Najashi's *Rijal*** (1,269) and **al-Tusi's *Fihrist* and *Rijal*** (910 and 6,429) |
 | **How you get it** | [PyPI](https://pypi.org/project/isnady/) (`pip install isnady`), the desktop applications of the [Releases](https://github.com/bayramkotan/isnady/releases/latest), or the one-line installers | Nothing to download by hand: isnady lists its books in **Data sources** and imports them in one click — or clone it and read it offline, or take a whole [ready database](https://github.com/bayramkotan/isnady-data/releases) |
 | **Licence** | MIT | each book its own, recorded with it (Help → Licences) |
 
 Every count isnady shows — the sidebar, the grades on the start page, the statistics, the phone and isnady.net —
-counts the same hadith: a hadith is the book's own Arabic text — the library's 43 books hold 240,739 (Sunni
-190,554, Shia 50,185), however many of them are on this computer. A number that has only a translation adds none,
+counts the same hadith: a hadith is the book's own Arabic text — the library's 166 hadith collections hold 395,923
+(Sunni 341,932, Shia 50,185, Zaydi and Ibadi 3,806), however many of them are on this computer; the 382,416
+reports of the 282 works beyond them are counted on their own shelves. A number that has only a translation adds none,
 and the 123 numbers the sources keep with no text in any language (their words stand in the hadith before them:
 al-Nasa'i 85, the Muwatta 20, al-Tirmidhi 17, Ibn Majah 1) are not counted and not drawn as empty cards; the books
 themselves are not changed.
@@ -297,7 +298,8 @@ repository added to a book that you read in your other books. Nothing else is re
 | What | Books | Read in isnady |
 |---|---|---|
 | 📖 **The Qur'an** | The Arabic (Tanzil's text, verbatim) and **60 translations in 18 languages** — Turkish 20 (Diyanet İşleri, Diyanet Vakfı, Elmalılı Hamdi Yazır, Ali Bulaç, Süleyman Ateş, Hasan Basri Çantay …), English 12 (Saheeh International, Abdel Haleem, Mustafa Khattab …), Urdu, Indonesian, Bengali, French, Russian, Tamil, German, Persian, Spanish, Bosnian, Albanian, Azerbaijani, Uzbek, Kazakh, Tatar, Malay | Books → The Qur'an: each verse with the translations chosen, and the hadith that name it |
-| 📚 **Hadith** | 23 Sunni and 20 Shia collections — 240,739 hadith (below) | Search, Books, Isnad Chains, Statistics |
+| 📚 **Hadith** | 143 Sunni, 20 Shia, 2 Zaydi and 1 Ibadi collections — 395,923 hadith (below) | Search, Books, Isnad Chains, Statistics |
+| 📗 **Works beyond the hadith collections** | 282 books, 382,416 reports, each on its shelf: tafsir 13 (65,147), fiqh 42 (46,420), 'aqida 34 (33,282), the sciences of hadith 28 (19,570), the sciences of the Qur'an 7 (4,122), history and lives 49 (162,425), sira 7 (6,611), zuhd and akhlaq 101 (44,614), language and letters 1 (225) — Arabic, each report marked whose word it is where the source says | Books (choose the shelf), Search (Books, Hadith or athar) |
 | 📜 **Written sources** | 6 Sunni (the Sahifa of Hammam b. Munabbih 138, al-Sahifa al-Sadiqa 253, the sahifa of 'Ali, Abu Bakr's letter on zakat, the letter for 'Amr b. Hazm, writing in the chains) and 4 Shia (the Book of 'Ali, al-Jami'a, Mushaf Fatima as the Shia books relate it, the letters to the Imams) — each a list of where its hadith stand in the collections | Books, as a book of its own; Written sources |
 | 🕌 **Sira** | Ibn Hisham, *al-Sira al-Nabawiyya* (from Ibn Ishaq) — 264 chapters, 2,109 sections | Books, chapter by chapter |
 | 👥 **Tabaqat** | al-Dhahabi, *Siyar A'lam al-Nubala'* (5,851 lives) and *Tadhkirat al-Huffaz* (1,176 huffaz in 21 generations) · Ibn Hajar, *al-Isaba fi Tamyiz al-Sahaba* (12,303 entries) and Ibn al-Athir, *Usd al-Ghaba* (7,715), the Companions | Books; the text beside a narrator's written life; a Companion's entries beside his life; Hadith Scholars → Huffaz |
@@ -307,8 +309,12 @@ The hadith collections, Sunni and Shia apart:
 
 | | Sunni | Shia |
 |---|---|---|
-| **Hadith collections** | **23 books, 190,554 hadith.** Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' al-Tirmidhi, Sunan al-Nasa'i, Sunan Ibn Majah, the Muwatta — Arabic and up to eight translations (English, Turkish, Urdu, Indonesian, Bengali, French, Russian, Tamil), graded by al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others · the Forty of al-Nawawi, Forty Hadith Qudsi, the Forty of Shah Waliullah · Musnad Ahmad ibn Hanbal (26,363) and Sunan al-Darimi, fully voweled · Riyad al-Salihin, al-Shama'il al-Muhammadiyya, Bulugh al-Maram, al-Adab al-Mufrad, Mishkat al-Masabih, Arabic and English · al-Hakim's **al-Mustadrak** (8,855), Arabic from the OpenITI corpus, his own word on each hadith as its grade · **five great collections** from the OpenITI corpus, Arabic: al-Bayhaqi's *al-Sunan al-Kubra* (22,008), Ibn Abi Shayba's *al-Musannaf* (37,862), 'Abd al-Razzaq's *al-Musannaf* (21,056), *Sahih Ibn Khuzayma* (3,069) and al-Tabarani's *al-Mu'jam al-Kabir* (22,051) | **20 books, 50,185 hadith.** **The Four Books:** al-Kulayni's **al-Kafi** (8 volumes, 14,241 hadith, al-Majlisi's grade on nearly every one, al-Behbudi's selection), al-Saduq's **Man La Yahduruhu al-Faqih** (4 volumes, 5,967) and al-Tusi's **Tahdhib al-Ahkam** (10 volumes, 13,932) and **al-Istibsar** (4 volumes, 5,514), these three in Arabic from the OpenITI corpus · al-Saduq's 'Uyun Akhbar al-Rida, al-Amali, al-Khisal, al-Tawhid, Ma'ani al-Akhbar, Thawab al-A'mal, Sifat al-Shi'a, Fada'il al-Shi'a · al-Mufid's al-Amali · Ibn Qulawayh's Kamil al-Ziyarat · al-Nu'mani's and al-Tusi's Kitab al-Ghayba · al-Ahwazi's al-Mu'min and al-Zuhd · al-Muhsini's Mu'jam al-Ahadith al-Mu'tabara — Arabic and English · the reports of al-Kashshi's *Ikhtiyar Ma'rifat al-Rijal* (1,162), each with its chain |
+| **Hadith collections** | **143 books, 341,932 hadith.** Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' al-Tirmidhi, Sunan al-Nasa'i, Sunan Ibn Majah, the Muwatta — Arabic and up to eight translations (English, Turkish, Urdu, Indonesian, Bengali, French, Russian, Tamil), graded by al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others · the Forty of al-Nawawi, Forty Hadith Qudsi, the Forty of Shah Waliullah · Musnad Ahmad ibn Hanbal (26,363) and Sunan al-Darimi, fully voweled · Riyad al-Salihin, al-Shama'il al-Muhammadiyya, Bulugh al-Maram, al-Adab al-Mufrad, Mishkat al-Masabih, Arabic and English · al-Hakim's **al-Mustadrak** (8,855), Arabic from the OpenITI corpus, his own word on each hadith as its grade · **five great collections** from the OpenITI corpus, Arabic: al-Bayhaqi's *al-Sunan al-Kubra* (22,008), Ibn Abi Shayba's *al-Musannaf* (37,862), 'Abd al-Razzaq's *al-Musannaf* (21,056), *Sahih Ibn Khuzayma* (3,069) and al-Tabarani's *al-Mu'jam al-Kabir* (22,051) · **120 more collections from hadith-kg** (151,378), Arabic: *Sahih Ibn Hibban*, Abu 'Awana's *Mustakhraj*, al-Nasa'i's *al-Sunan al-Kubra*, *Sunan al-Daraqutni*, al-Tabarani's *al-Mu'jam al-Awsat* and *al-Saghir*, the musnads of al-Tayalisi, al-Humaydi, Ibn Rahawayh, al-Bazzar and Abu Ya'la, and the mu'jams, mashyakhas, amalis and juz's of the hadith masters | **20 books, 50,185 hadith.** **The Four Books:** al-Kulayni's **al-Kafi** (8 volumes, 14,241 hadith, al-Majlisi's grade on nearly every one, al-Behbudi's selection), al-Saduq's **Man La Yahduruhu al-Faqih** (4 volumes, 5,967) and al-Tusi's **Tahdhib al-Ahkam** (10 volumes, 13,932) and **al-Istibsar** (4 volumes, 5,514), these three in Arabic from the OpenITI corpus · al-Saduq's 'Uyun Akhbar al-Rida, al-Amali, al-Khisal, al-Tawhid, Ma'ani al-Akhbar, Thawab al-A'mal, Sifat al-Shi'a, Fada'il al-Shi'a · al-Mufid's al-Amali · Ibn Qulawayh's Kamil al-Ziyarat · al-Nu'mani's and al-Tusi's Kitab al-Ghayba · al-Ahwazi's al-Mu'min and al-Zuhd · al-Muhsini's Mu'jam al-Ahadith al-Mu'tabara — Arabic and English · the reports of al-Kashshi's *Ikhtiyar Ma'rifat al-Rijal* (1,162), each with its chain |
 | **Narrators** | Ibn Hajar, *Taqrib al-Tahdhib* — 8,824 narrators: verdict, rank of twelve, tabaqa, death year, book marks | al-Najashi, *Rijal* — 1,269 authors and narrators; al-Tusi, *al-Fihrist* — 910 authors, and *Rijal* — 6,429 companions of the Prophet and the Imams: reliability and creed in the Imami terms; al-Kashshi, *Ikhtiyar Ma'rifat al-Rijal* — 498 men with the reports about them |
+
+The Zaydi and the Ibadi hadith stand on the hadith shelf too, each road on its own: Zayd b. 'Ali's *Musnad*
+(687) and al-Shajari's *al-Amali al-Khamisiyya* (2,229), Zaydi, and al-Rabi' b. Habib's *Musnad* (890), Ibadi —
+Arabic from hadith-kg, each report marked whose word it is.
 
 ### How it is laid out
 
@@ -560,10 +566,10 @@ the `D` ID stays valid.
 
 | | hadith |
 |---|--:|
-| with their Arabic text (Sunni 190,554, Shia 50,185) — the count the apps show | **240,739** |
-| a translation only, the Arabic not in the source yet (Muslim 201, Muwatta 98, al-Nasa'i 86, al-Tirmidhi 70, al-Bukhari 10, Ibn Majah 5, Abu Dawud 2, al-Kafi 2, Thawab al-A'mal 2) | 476 |
-| a number in the book without a text yet | 7 |
-| **numbered, each with an ID (43 books)** | **241,222** |
+| with their Arabic text (Sunni 341,932, Shia 50,185, Zaydi and Ibadi 3,806) — the count the apps show | **395,923** |
+| a translation only, the Arabic not in the source yet (Muslim 201, Muwatta 88, al-Tirmidhi 69, al-Nasa'i 11, al-Bukhari 10, Ibn Majah 5, Abu Dawud 2, al-Kafi 2, Thawab al-A'mal 2) | 390 |
+| a number in the book without a text yet (al-Nasa'i 75, the Muwatta 10, al-Tirmidhi 1) | 86 |
+| **numbered, each with an ID (166 books)** | **396,399** |
 
 ## 🔎 Search
 

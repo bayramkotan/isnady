@@ -604,9 +604,10 @@ class StatisticsPage(QWidget):
 
         from isnady.core import books as core_books
 
-        active = core_books.all_books(conn)
-        sunni = sum(1 for b in active if b["tradition"] != "shia")
-        shia = len(active) - sunni
+        # the hadith collections of each road (2026-12-21: the works beyond them are not in "all books")
+        active = [b for b in core_books.all_books(conn) if b["kind"] == "hadith"]
+        sunni = sum(1 for b in active if b["road"] == "sunni")
+        shia = sum(1 for b in active if b["road"] == "shia")
         current = self.scope.currentData()
         self.scope.blockSignals(True)
         # road A first ("all books" are the Sunni ones), road B beside it: never the two measured together (SH1)

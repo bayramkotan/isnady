@@ -1922,6 +1922,8 @@
  "{hadith:,} hadith in {n} book": "{n}টি বইয়ে {hadith:,}টি হাদিস",
  "{hadith:,} hadith in {n} books": "{n}টি বইয়ে {hadith:,}টি হাদিস",
  "{k} of the {n} books on this computer": "{n}টি কিতাবের {k}টি এই কম্পিউটারে",
+ "{n} work of tafsir, fiqh, zuhd …": "তাফসীর, ফিকহ, যুহদ … {n}টি গ্রন্থ",
+ "{n} works of tafsir, fiqh, zuhd …": "তাফসীর, ফিকহ, যুহদ … {n}টি গ্রন্থ",
  "Search by meaning": "অর্থ অনুযায়ী খুঁজুন",
  "Search by meaning finds hadith that say the same thing in other words or in another language. It learns from the texts imported here; building it takes a few seconds to a minute.": "অর্থ অনুযায়ী অনুসন্ধান এমন হাদিস খুঁজে পায় যা একই কথা অন্য শব্দে বা অন্য ভাষায় বলে। এটি এখানে আমদানি করা পাঠ থেকে শেখে; তৈরি করতে কয়েক সেকেন্ড থেকে এক মিনিট লাগে।",
  "Build the meaning index now": "এখনই অর্থ-সূচি তৈরি করুন",

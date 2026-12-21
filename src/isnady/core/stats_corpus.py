@@ -233,8 +233,10 @@ def _books(conn: sqlite3.Connection, collection: str | None) -> list[tuple[int, 
     from isnady.core import titles
 
     # the English title: saved results are the same whatever the interface language; the screen translates them
+    # the hadith collections of the road alone: the works beyond them (tafsir, fiqh, zuhd …) and the Zaydi and Ibadi
+    # books are not measured with them (2026-12-21)
     return [(ids[b["key"]], b["key"], titles.book(b["key"], b["source_name"], "en")) for b in core_books.all_books(conn)
-            if (b["tradition"] == "shia") == (want == "shia")]
+            if b["kind"] == "hadith" and b["road"] == want]
 
 
 def fingerprint(conn: sqlite3.Connection, collection: str | None) -> str:

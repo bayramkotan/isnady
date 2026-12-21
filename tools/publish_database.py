@@ -49,7 +49,9 @@ def _own_keys(repo: Path) -> set[str]:
 
     cat = json.loads((repo / "catalog.json").read_text(encoding="utf-8"))
     own = repositories.find(repositories.DEFAULT_ID)
-    return {entry_from_catalog(raw, own, "").source_key for raw in cat.get("entries", []) + cat.get("library", [])}
+    # the works beyond the hadith collections too (2026-12-21): tafsir, fiqh, zuhd … on their shelves
+    return {entry_from_catalog(raw, own, "").source_key
+            for raw in cat.get("entries", []) + cat.get("library", []) + cat.get("works", [])}
 
 
 def _missing(repo: Path, keys: set[str]) -> list[tuple[str, str]]:
@@ -63,6 +65,10 @@ def _missing(repo: Path, keys: set[str]) -> list[tuple[str, str]]:
     for raw in cat.get("entries", []):
         e = entry_from_catalog(raw, own, "")
         if e.kind in ("hadith", "rijal") and e.source_key not in keys:
+            out.append((e.id, e.title))
+    for raw in cat.get("works", []):                     # every work of every shelf too (2026-12-21)
+        e = entry_from_catalog({**raw, "_work": True}, own, "")
+        if e.source_key not in keys:
             out.append((e.id, e.title))
     return out
 
@@ -109,6 +115,43 @@ def _takhrij(conn: sqlite3.Connection) -> None:
         return
     print(f"  {meta['same']:,} pairs of the same hadith, {meta['same_report']:,} probably the same report "
           f"({meta['seconds']} s)")
+
+
+# a work beyond the hadith collections, over collection_groups g (2026-12-21)
+WORK = "g.kind <> 'hadith'"
+# the largest Release file: GitHub takes 2 GiB (2,147,483,648 bytes) at most
+SPLIT_AT = 1_900_000_000
+
+
+def sha256_of(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 24), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def split(path: Path, size: int) -> list[Path]:
+    """The file cut into parts of at most size bytes beside it: name.001, name.002 … (joined again they are the file)."""
+    parts = []
+    with open(path, "rb") as f:
+        n = 0
+        while True:
+            n += 1
+            part = path.with_name(f"{path.name}.{n:03d}")
+            written = 0
+            with open(part, "wb") as out:
+                while written < size:
+                    block = f.read(min(1 << 24, size - written))
+                    if not block:
+                        break
+                    out.write(block)
+                    written += len(block)
+            if not written:
+                part.unlink()
+                break
+            parts.append(part)
+    return parts
 
 
 def conn_numbered(repo: Path):
@@ -203,8 +246,11 @@ def main() -> int:
         return 4
     named = ids.apply(conn, repo)
     conn.commit()
+    # the hadith collections are numbered; the works beyond them have no isnady ID yet (2026-12-21)
     unnamed = conn.execute("SELECT COUNT(*) FROM hadiths h WHERE NOT EXISTS (SELECT 1 FROM hadith_refs r "
-                           "WHERE r.hadith_id = h.id AND r.scheme = 'isnady')").fetchone()[0]
+                           "WHERE r.hadith_id = h.id AND r.scheme = 'isnady') AND NOT EXISTS (SELECT 1 FROM "
+                           f"collection_groups g WHERE g.collection_id = h.collection_id AND {WORK}"
+                           ")").fetchone()[0]
     print(f"isnady IDs: {named:,} hadith ({sum(v[1] for v in given.values()):,} new)")
     if unnamed:
         print(f"isnady IDs: {unnamed:,} hadith of the database are not in isnady-data's books as they are now; "
@@ -213,8 +259,14 @@ def main() -> int:
     if not a.no_takhrij:
         _takhrij(conn)
     one = lambda sql: conn.execute(sql).fetchone()[0]  # noqa: E731
-    info = {"date": stamp, "schema": one("PRAGMA user_version"), "books": one("SELECT COUNT(*) FROM collections"),
-            "hadith": one("SELECT COUNT(*) FROM hadiths"), "texts": one("SELECT COUNT(*) FROM texts"),
+    # books and hadith: the hadith collections; the works beyond them counted apart (2026-12-21)
+    work = f"EXISTS (SELECT 1 FROM collection_groups g WHERE g.collection_id = {{}} AND {WORK})"
+    info = {"date": stamp, "schema": one("PRAGMA user_version"),
+            "books": one(f"SELECT COUNT(*) FROM collections c WHERE NOT {work.format('c.id')}"),
+            "hadith": one(f"SELECT COUNT(*) FROM hadiths h WHERE NOT {work.format('h.collection_id')}"),
+            "works": one(f"SELECT COUNT(*) FROM collections c WHERE {work.format('c.id')}"),
+            "work_reports": one(f"SELECT COUNT(*) FROM hadiths h WHERE {work.format('h.collection_id')}"),
+            "texts": one("SELECT COUNT(*) FROM texts"),
             "narrators": one("SELECT COUNT(*) FROM persons"), "grades": one("SELECT COUNT(*) FROM grades"),
             "sources": [k for (k,) in conn.execute("SELECT key FROM sources ORDER BY key")]}
     # the date of the packs cut from this database: they fit it, and only it
@@ -251,7 +303,7 @@ def main() -> int:
 
     library = library_counts.counts(copy)
     (repo / "library.json").write_text(json.dumps(library, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    info["library"] = {k: library[k] for k in ("books", "hadith", "narrators", "traditions")}
+    info["library"] = {k: library[k] for k in ("books", "hadith", "narrators", "traditions", "works")}
     info["numbered"] = sum(1 for _ in conn_numbered(repo))
     print(f"library: {library['hadith']:,} hadith with their Arabic text, {info['numbered']:,} numbered (isnady IDs)")
 
@@ -260,9 +312,23 @@ def main() -> int:
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         z.write(copy, "isnady.db")
     copy.unlink()
-    digest = hashlib.sha256(target.read_bytes()).hexdigest()
-    info.update(file=target.name, size=target.stat().st_size, sha256=digest,
+    digest = hashlib.sha256()
+    with open(target, "rb") as f:
+        for block in iter(lambda: f.read(1 << 24), b""):
+            digest.update(block)
+    info.update(file=target.name, size=target.stat().st_size, sha256=digest.hexdigest(),
                 url=f"https://github.com/bayramkotan/isnady-data/releases/download/db-{stamp}/{target.name}")
+    # GitHub takes at most 2 GiB a Release file: a larger zip goes in parts (.001, .002 …) that the apps join again
+    # and check against the whole zip's sha256; isnady.net keeps the whole zip (tools/mirror_isnady_net.sh joins
+    # them), and "url" names it there, so an isnady made before the parts still finds one file (2026-12-21)
+    if target.stat().st_size > SPLIT_AT:
+        parts = split(target, SPLIT_AT)
+        target.unlink()
+        info["parts"] = [{"file": p.name, "size": p.stat().st_size, "sha256": sha256_of(p),
+                          "url": f"https://github.com/bayramkotan/isnady-data/releases/download/db-{stamp}/{p.name}"}
+                         for p in parts]
+        info["url"] = f"https://isnady.net/data/{target.name}"
+        print(f"{target.name}: {info['size'] / 1e6:,.0f} MB in {len(parts)} parts of at most {SPLIT_AT / 1e9:.1f} GB")
     (repo / "database.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     derived = data / "derived"
@@ -285,7 +351,9 @@ def main() -> int:
     lines = ignore.read_text(encoding="utf-8").splitlines() if ignore.exists() else []
     if "release/" not in lines:
         ignore.write_text("\n".join(lines + ["release/"]) + "\n", encoding="utf-8")
-    print(f"{target} ({target.stat().st_size / 1e6:,.0f} MB, sha256 {digest[:12]}…): {info['books']} books, "
+    # the zip itself may be gone by now (cut into parts above): its size and sha256 are in info (0.8.42: the whole
+    # run, takhrij and all, stopped here on digest[:12] after everything was written)
+    print(f"{target.name} ({info['size'] / 1e6:,.0f} MB, sha256 {info['sha256'][:12]}…): {info['books']} books, "
           f"{info['hadith']:,} hadith, {info['texts']:,} texts, {info['narrators']:,} narrators; "
           f"{n} saved computations in derived/")
     print(f"tag db-{stamp}")
