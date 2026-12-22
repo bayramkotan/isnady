@@ -43,6 +43,7 @@ class Node:
     claim: bool = False             # a seyyid lineage's link with no document (SEY1): drawn dashed, never "proven"
     proofs: list | None = None      # a seyyid lineage's documents for the link to the parent (SEY1)
     lineage: str | None = None      # the seyyid lineage the node belongs to (SEY1)
+    female: bool = False            # a woman (Maryam, Fatima …): "daughter of", and her son's "mother" (2026-12-21)
 
     def name(self, lang: str | None = None) -> str:
         code = lang or i18n.language()
@@ -90,7 +91,8 @@ def written(key: str, lang: str | None = None) -> Tree:
     nodes = {}
     for x in d["nodes"]:
         nodes[x["id"]] = Node(x["id"], {"en": x["en"], "tr": x["tr"], "ar": x["ar"]}, x.get("kind", "person"),
-                              x.get("parent"), bool(x.get("gap")), x.get("disputed"), x.get("note"))
+                              x.get("parent"), bool(x.get("gap")), x.get("disputed"), x.get("note"),
+                              female=bool(x.get("female")))
     for n in nodes.values():
         if n.parent:
             nodes[n.parent].children.append(n.id)
@@ -110,7 +112,8 @@ def seyyid(lineages: list[dict], lang: str | None = None) -> Tree:
     for key, parent, kind in (("muhammad", None, "prophet"), ("fatima", "muhammad", "person"),
                               ("hasan", "fatima", "imam"), ("husayn", "fatima", "imam")):
         x = q[key]
-        nodes[key] = Node(key, {"en": x["en"], "tr": x["tr"], "ar": x["ar"]}, kind, parent)
+        nodes[key] = Node(key, {"en": x["en"], "tr": x["tr"], "ar": x["ar"]}, kind, parent,
+                          female=bool(x.get("female")))
     nodes["hasan"].note = nodes["husayn"].note = {
         "en": "Son of 'Ali b. Abi Talib and Fatima al-Zahra', daughter of the Prophet ﷺ.",
         "tr": "Ali b. Ebî Tâlib ile Hz. Peygamber'in ﷺ kızı Fâtımatü'z-Zehrâ'nın oğlu.",

@@ -609,6 +609,7 @@ class SearchPage(QWidget):
     wants_export = Signal(str)        # "Export" on a card: File → Export… with that hadith ("bukhari:1")
     wants_search_export = Signal(str, dict)   # "Export these results": the words and every filter of the page
     retry_requested = Signal()        # "Try again" after a locked database: the window is built again
+    open_term = Signal(str)           # "What are the works?" on the start page: Learn opens the article (0.8.43)
 
     def __init__(self, status_message=None, parent=None) -> None:
         super().__init__(parent)
@@ -1246,6 +1247,16 @@ class SearchPage(QWidget):
             if kind == "hadith" and hadith:
                 self._add_favourites(box)
             self._add_recent(box)
+            if kind == "hadith" and hadith:
+                # the library at a glance: the hadith large, the works and the totals small (0.8.43)
+                try:
+                    from isnady.core import library
+                    from isnady.gui.library_card import LibraryCard
+
+                    box.addSpacing(18)
+                    box.addWidget(LibraryCard(library.numbers(), lambda: self.open_term.emit("article:booktypes")))
+                except Exception:  # noqa: BLE001 — the start page is drawn without it
+                    pass
             if kind == "hadith" and hadith:
                 # how many hadith of each grade, each road on its own scale (GR-HEAD, 0.8.11)
                 try:

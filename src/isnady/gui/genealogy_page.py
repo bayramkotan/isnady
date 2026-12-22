@@ -67,6 +67,14 @@ def _layout(tree: core.Tree, start: str, direction: int, x0: float = 0.0) -> dic
     return pos
 
 
+def _child_of(node, parent_name: str) -> str:
+    """"Son of …" or, for a woman (Maryam, Fatima …), "Daughter of …" (2026-12-21: Isa's mother Maryam was shown as his
+    father on the phone; the daughters of the Prophet ﷺ as his sons here)."""
+    if getattr(node, "female", False):
+        return tr("Daughter of {parent}", parent=html.escape(parent_name))
+    return tr("Son of {parent}", parent=html.escape(parent_name))
+
+
 class _NodeItem(QGraphicsPathItem):
     def __init__(self, node: core.Node, view: "TreeView") -> None:
         super().__init__()
@@ -459,7 +467,7 @@ class GenealogyPage(QWidget):
             line = core.path_to(self.tree, node.id)
             if len(line) > 1:
                 parent = line[-2]
-                widgets.append(_label(tr("Son of {parent}", parent=html.escape(parent.name()))
+                widgets.append(_label(_child_of(node, parent.name())
                                       + (" — " + tr("generations between not known") if node.gap else ""), "Lead", rich=True))
             kids = [self.tree.nodes[c].name() for c in node.children]
             if kids:
@@ -711,7 +719,7 @@ class GenealogyPage(QWidget):
 
         out = []
         if self.tree is not None and node.parent in self.tree.nodes:
-            out.append(_label(tr("Son of {parent}", parent=html.escape(self.tree.nodes[node.parent].name())), "Lead",
+            out.append(_label(_child_of(node, self.tree.nodes[node.parent].name()), "Lead",
                               rich=True))
         if node.claim:
             box = _label("╌ " + tr("A claim: no document was given for this link. It is not shown as proven."),

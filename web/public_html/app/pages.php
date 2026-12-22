@@ -178,16 +178,22 @@ function page_home(): array
 {
     $m = db() ? meta_counts() : [];
     $figs = '';
-    // the works beyond the hadith collections beside the books (isnady 2026-12-21), once the database has them
-    foreach (['hadith' => 'fig_hadith', 'narrators' => 'fig_narrators', 'books' => 'fig_books', 'works' => 'fig_works'] as $k => $label) {
-        if ($k === 'works' && (int) ($m[$k] ?? 0) === 0) {
-            continue;
-        }
+    // the hadith first and large: the hadith, the hadith books, the narrators (0.0.47; Bayram, 2026-12-22: "önceliğimiz
+    // hadis ve hadis kitapları … bunları büyük göstereceğiz. Ama diğer kaynakları küçükte olsa göstermemiz lazım")
+    foreach (['hadith' => 'fig_hadith', 'books' => 'fig_hbooks', 'narrators' => 'fig_narrators'] as $k => $label) {
         if (isset($m[$k])) {
             $figs .= '<div><dd>' . n($m[$k]) . '</dd><dt>' . h(t($label)) . '</dt></div>';
         }
     }
     $figs .= '<div><dd>' . count(LANGS) . '</dd><dt>' . h(t('fig_langs')) . '</dt></div>';
+    // the works beyond the hadith collections (isnady 2026-12-21) small, under them, with what they are and the totals
+    $more = '';
+    $works = (int) ($m['works'] ?? 0);
+    if ($works > 0 && isset($m['books'], $m['hadith'])) {
+        $reports = (int) ($m['work_reports'] ?? 0);
+        $more = '<p class="figmore">' . h(t('fig_more', ['works' => n($works), 'reports' => n($reports),
+                 'books' => n((int) $m['books'] + $works), 'texts' => n((int) $m['hadith'] + $reports)])) . '</p>';
+    }
     $books = isset($m['books']) ? n($m['books']) : '166';
 
     $feature = function (string $glyph, string $title, string $text, string $shot, array $points = [], bool $flip = false): string {
@@ -260,7 +266,7 @@ function page_home(): array
           . '<div class="hero-phones" aria-hidden="false">'
           . phone('narrator', 'light', 'back l', null, false) . phone('home', 'light', 'front', null, false) . phone('chain', 'dark', 'back r', null, false)
           . '</div></div></section>'
-          . '<section class="figband"><div class="wrap"><dl class="figures">' . $figs . '</dl></div></section>'
+          . '<section class="figband"><div class="wrap"><dl class="figures">' . $figs . '</dl>' . $more . '</div></section>'
           . roads_band()
           . $feature('chain', t('f1_title'), t('f1_text'), phone('chain'), ['f1_b1', 'f1_b2', 'f1_b3'])
           . $feature('narrator', t('f2_title'), t('f2_text'), phone('sheet'), [], true)

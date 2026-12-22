@@ -383,6 +383,7 @@ class MainWindow(QMainWindow):
         self.search_page.wants_search_export.connect(
             lambda words, filters: self.export_dialog("search", query=words, search=filters))
         self.search_page.retry_requested.connect(self.language_switched)   # main.py builds the window again
+        self.search_page.open_term.connect(self._open_term)
         self.search_page.data_changed.connect(lambda: setattr(self, "_books_loaded", False))
         self.nav.currentRowChanged.connect(self._load_books_when_shown)
         self.narrators_page.open_in_book.connect(self._open_person_in_book)

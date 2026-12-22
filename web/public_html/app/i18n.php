@@ -34,6 +34,8 @@ const T = [
     'fig_narrators' => ['tr' => 'râvi', 'en' => 'narrators', 'ar' => 'راوٍ'],
     'fig_books' => ['tr' => 'kitap', 'en' => 'books', 'ar' => 'كتابًا'],
     'fig_works' => ['tr' => 'tefsir, fıkıh, zühd … eseri', 'en' => 'works of tafsir, fiqh, zuhd …', 'ar' => 'كتابًا في التفسير والفقه والزهد …'],
+    'fig_hbooks' => ['tr' => 'hadis kitabı', 'en' => 'hadith books', 'ar' => 'كتابًا في الحديث'],
+    'fig_more' => ['tr' => 'Yanlarında, ayrı sayılarak: tefsir, fıkıh, zühd, tarih ve başka alanlarda {works} eser, {reports} rivayet — çoğu sahâbe ve tâbiûn sözü ya da hadis kitaplarında zaten bulunan hadislerin başka senetlerle gelişi. Toplam {books} kitap, {texts} metin.', 'en' => 'Beside them, counted apart: {works} works of tafsir, fiqh, zuhd, history and other fields, with {reports} reports — many of them sayings of the Companions and the Successors, or hadith already in the hadith books with other chains. In all {books} books, {texts} texts.', 'ar' => 'وإلى جانبها، وتُعدّ على حدة: {works} كتابًا في التفسير والفقه والزهد والتاريخ وغيرها، فيها {reports} رواية — كثير منها أقوال الصحابة والتابعين، أو أحاديث في كتب الحديث نفسها بأسانيد أخرى. المجموع: {books} كتابًا، {texts} نصًّا.'],
     'fig_langs' => ['tr' => 'arayüz dili', 'en' => 'interface languages', 'ar' => 'لغات للواجهة'],
     'f1_title' => ['tr' => 'Senet, halka halka', 'en' => 'The chain, link by link', 'ar' => 'السند حلقةً حلقة'],
     'f1_text' => ['tr' => 'Her râvi kendi rivayet lafzıyla — haddesenâ, ahberanî, an — ve hakkındaki hükümle görünür. Tanınmayan halka kesik çizilir; kitapta yazmayan bir ad uydurulmaz.',

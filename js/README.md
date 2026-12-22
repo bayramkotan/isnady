@@ -8,12 +8,12 @@
 
 <p align="center">
   <a href="https://pypi.org/project/isnady/">
-    <img src="https://img.shields.io/badge/PyPI-v0.8.42-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
+    <img src="https://img.shields.io/badge/PyPI-v0.8.43-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
   </a>
   <img src="https://img.shields.io/pypi/pyversions/isnady?style=for-the-badge&color=A47E24&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-5B6878?style=for-the-badge" alt="Platform">
   <a href="https://www.npmjs.com/package/isnady">
-    <img src="https://img.shields.io/badge/npm-v0.8.42-14304F?style=for-the-badge&logo=npm" alt="npm">
+    <img src="https://img.shields.io/badge/npm-v0.8.43-14304F?style=for-the-badge&logo=npm" alt="npm">
   </a>
   <a href="https://github.com/bayramkotan/isnady-data">
     <img src="https://img.shields.io/badge/data-isnady--data-2E6B4F?style=for-the-badge&logo=github" alt="isnady-data">
@@ -53,7 +53,7 @@
   <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/search-arabic.png" alt="Searching النيات finds بالنيات in Sahih al-Bukhari 1, with the chain above the text" width="850">
 </p>
 
-> **Pre-alpha (0.8.42).** Search, chains of transmission, narrators, books, scholars, statistics and
+> **Pre-alpha (0.8.43).** Search, chains of transmission, narrators, books, scholars, statistics and
 > the glossary work today, Sunni and Shia, on data you import in one click — **166 hadith collections, 395,923 hadith**, and 282 works of tafsir, fiqh, 'aqida, zuhd and history with 382,416 reports — and any hadith can be
 > shared as a picture. Everything is built in the open, one piece at a time, by Kotan Tech.
 
@@ -90,6 +90,16 @@ reports of the 282 works beyond them are counted on their own shelves. A number 
 and the 123 numbers the sources keep with no text in any language (their words stand in the hadith before them:
 al-Nasa'i 85, the Muwatta 20, al-Tirmidhi 17, Ibn Majah 1) are not counted and not drawn as empty cards; the books
 themselves are not changed.
+
+**The library in numbers.** The hadith come first and are counted alone; the works beside them are shown smaller and
+counted apart, because many of their reports are sayings of the Companions and the Successors, or hadith already in
+the hadith collections with other chains:
+
+| | books | texts |
+|---|--:|--:|
+| 📚 **Hadith collections** — the count every app shows; beside them 17,930 narrators | **166** | **395,923 hadith** |
+| 📗 Works beyond them — tafsir, fiqh, 'aqida, the sciences of hadith and the Qur'an, history, sira, zuhd | 282 | 382,416 reports |
+| In all | 448 | 778,339 texts |
 
 ```
    bayramkotan/isnady-data                         bayramkotan/isnady

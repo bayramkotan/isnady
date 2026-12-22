@@ -175,6 +175,7 @@ html[dir="ltr"] .mark { text-align: left; }
 .figures div:first-child { border: 0; padding-inline-start: 0; }
 .figures dd { margin: 0; font-family: var(--serif); font-size: 2.4rem; line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
 .figures dt { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+.figmore { margin: 0; padding: 0 0 20px; max-width: 78ch; color: var(--muted); font-size: .82rem; line-height: 1.55; }
 
 /* features: words beside a phone, alternating */
 .feature { padding: 88px 0; }

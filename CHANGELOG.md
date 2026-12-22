@@ -3,6 +3,21 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.43] — 2026-12-22
+
+- **Isa's mother, the Prophet's daughters (2026-12-21: "seçerelerde İsa a.s.'ın babası Meryem diye görünüyor").**
+  The women of the written trees are marked as women (`assets/genealogy/trees.json` "female": Maryam, Zaynab, Ruqayya,
+  Umm Kulthum, Fatima; `core.genealogy.Node.female`): Genealogies says "Daughter of Muhammad ﷺ" for the daughters of
+  the Prophet ﷺ, where it said "Son of", and Isa stays "Son of Maryam". In fifteen languages.
+- **The library at a glance: the hadith large, the works beside them small (2026-12-22: "önceliğimiz hadis ve hadis
+  kitapları … bunları büyük göstereceğiz. Ama diğer kaynakları küçükte olsa göstermemiz lazım. Ne olduklarını da
+  açıklamamız lazım").** The start page has a card for the library (`gui/library_card.py`): **395,923 hadith, 166
+  hadith books, 17,930 narrators** in large figures, and under them, small, the 282 works of tafsir, fiqh, zuhd,
+  history and the other fields with their 382,416 reports — counted apart, because many of them are sayings of the
+  Companions and the Successors or hadith already in the hadith books with other chains — and the totals, **448
+  books, 778,339 texts**; "What are the works?" opens Learn → Kinds of books. In fifteen languages. The README
+  (GitHub, PyPI, npm) has the same in a small table, The library in numbers.
+
 ## [0.8.42] — 2026-12-21
 
 - **Version 0.8.42: the shelves everywhere, the library's numbers of today, and a ready database larger than 2 GB
