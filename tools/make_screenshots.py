@@ -11,7 +11,7 @@ On a machine without a display, set QT_QPA_PLATFORM=offscreen first.
 
 from pathlib import Path
 
-from PySide6.QtCore import QEventLoop, Qt, QTimer
+from PySide6.QtCore import QEvent, QEventLoop, Qt, QTimer
 from PySide6.QtWidgets import QApplication, QFrame, QPushButton, QTabWidget
 
 app = QApplication([])
@@ -35,6 +35,9 @@ def settle(ms=900):
     loop = QEventLoop()
     QTimer.singleShot(ms, loop.quit)
     loop.exec()
+    # a long page (166 books) laid out before it is grabbed: else its cards stand squeezed into thin lines (2026-12-22)
+    QApplication.sendPostedEvents(None, QEvent.Type.LayoutRequest)
+    QApplication.processEvents()
 
 
 def wait_statistics(page):

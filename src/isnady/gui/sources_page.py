@@ -428,8 +428,10 @@ class SourcesPage(QWidget):
             kinds = [k for k in KINDS if any(e.kind == k[0] for e in entries)]
             if kinds and self._kind not in [k[0] for k in kinds]:
                 self._kind = kinds[0][0]
+            self._kinds_widget = None
             if kinds:
-                self.box.addWidget(self._kind_bar(entries, kinds))
+                self._kinds_widget = self._kind_bar(entries, kinds)
+                self.box.addWidget(self._kinds_widget)
             shown = [e for e in entries if e.kind == self._kind]
             roads = [r for r in ROADS if any(_road(e) == r for e in shown)]
             if len(roads) > 1:
@@ -560,17 +562,32 @@ class SourcesPage(QWidget):
 
     def _go_to(self, gid: str) -> None:
         """A kind, or a kind on one road ("sahifa-shia"), shown and in view."""
-        from PySide6.QtWidgets import QScrollArea
+        from PySide6.QtCore import QTimer
 
         kind, _, road = gid.partition("-")
         self._kind, self._road = kind, road or "all"
         self.refresh()
-        target = self._anchors.get(gid) or self._anchors.get(kind)
+        # scrolled once the new page is laid out: before it, the cards stand squeezed at the old height and the scroll
+        # goes to where they were (the README's Data sources stood empty, 2026-12-22)
+        QTimer.singleShot(0, lambda: self._scroll_to(gid, kind, road))
+
+    def _scroll_to(self, gid: str, kind: str, road: str) -> None:
+        from PySide6.QtCore import QEvent
+        from PySide6.QtWidgets import QApplication, QScrollArea
+
+        QApplication.sendPostedEvents(None, QEvent.Type.LayoutRequest)
         w = self.parentWidget()
         while w is not None and not isinstance(w, QScrollArea):
             w = w.parentWidget()
-        if target is not None and w is not None:
-            w.verticalScrollBar().setValue(max(0, target.mapTo(w.widget(), target.rect().topLeft()).y() - 10))
+        if w is None:
+            return
+        w.widget().resize(w.viewport().width(), max(w.viewport().height(), w.widget().minimumSizeHint().height()))
+        # a kind alone: its buttons at the top, then its roads and its first books; a kind on one road: that road's books
+        target = self._anchors.get(gid) if road else (getattr(self, "_kinds_widget", None) or self._anchors.get(kind))
+        if target is not None:
+            bar = w.verticalScrollBar()
+            bar.setRange(0, max(0, w.widget().height() - w.viewport().height()))
+            bar.setValue(max(0, target.mapTo(w.widget(), target.rect().topLeft()).y() - 10))
 
     def _languages_card(self, conn) -> QFrame:
         """One language for every book at once (LANG2): added to or taken out of all the imported books that offer

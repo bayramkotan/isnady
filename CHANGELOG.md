@@ -3,6 +3,17 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [Unreleased]
+
+- **The README's broken screens and the order of the other repositories (2026-12-22: "readme'de bu hatalar
+  olmasın"; "büyükleri listenin başına al").** Settings → Data sources stood empty in the README and the Chains
+  overview showed its 166 books as thin lines: the page was grabbed, and Data sources scrolled, before the long list
+  of cards was laid out. `SourcesPage._go_to` lays the page out before it scrolls to a kind (in the window too), and
+  `tools/make_screenshots.py` before every grab; the screens of Settings show a plain data folder
+  (`~/.local/share/isnady`), not a test folder. The table Other repositories opens with the large ones: OpenITI, the
+  LK Hadith Corpus (Leeds University & King Saud University), lib.eshia.ir, Hadith-Data-Sets, Open Hadith Data and
+  hadith-kg, then the others.
+
 ## [0.8.43] — 2026-12-22
 
 - **Isa's mother, the Prophet's daughters (2026-12-21: "seçerelerde İsa a.s.'ın babası Meryem diye görünüyor").**
