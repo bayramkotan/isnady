@@ -56,7 +56,7 @@ jobs:
             kind: windows
           - os: ubuntu-22.04          # an older glibc: the AppImage then runs on older and newer Linux alike
             kind: linux
-          - os: macos-15              # Apple silicon
+          - os: macos-26              # Apple silicon (0.8.43: macos-15 was not acquired three times; isnady-rs builds on macos-26)
             kind: macos
           - os: macos-15-intel        # Intel
             kind: macos
