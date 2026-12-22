@@ -142,6 +142,7 @@ const T = [
     'dl_appimage' => ['tr' => 'AppImage — taşınabilir', 'en' => 'AppImage — portable', 'ar' => 'AppImage — محمول'],
     'dl_deb' => ['tr' => '.deb — Debian, Ubuntu', 'en' => '.deb — Debian, Ubuntu', 'ar' => '‏.deb — دبيان وأوبونتو'],
     'dl_mac_arm' => ['tr' => 'Apple silicon (M1 ve sonrası)', 'en' => 'Apple silicon (M1 and later)', 'ar' => 'Apple silicon ‏(M1 وما بعده)'],
+    'dl_mac_any' => ['tr' => 'macOS (Intel ve Apple silicon)', 'en' => 'macOS (Intel and Apple silicon)', 'ar' => 'macOS ‏(Intel وApple silicon)'],
     'dl_mac_intel' => ['tr' => 'Intel işlemcili Mac', 'en' => 'Mac with Intel', 'ar' => 'ماك بمعالج Intel'],
     'dl_all' => ['tr' => 'Bütün dosyalar ve SHA256', 'en' => 'All files and SHA256', 'ar' => 'كل الملفات وSHA256'],
     'dl_version' => ['tr' => 'Sürüm {v}', 'en' => 'Version {v}', 'ar' => 'الإصدار {v}'],

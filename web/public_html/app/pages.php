@@ -359,8 +359,7 @@ function page_desktop(): array
           . $edition('isnady', 'Python · PySide6', t('ed_py'), 'pip install isnady', 'https://github.com/kotan-tech/isnady', 'https://pypi.org/project/isnady/', 'PyPI', [
                 ['win', 'dl_win_portable', 'isnady-{v}-windows-portable.exe'],
                 ['linux', 'dl_appimage', 'isnady-{v}-linux-x86_64.AppImage'],
-                ['mac', 'dl_mac_arm', 'isnady-{v}-macos-arm64.zip'],
-                ['mac', 'dl_mac_intel', 'isnady-{v}-macos-x86_64.zip']])
+                ['mac', 'dl_mac_any', 'isnady-{v}-macos-x86_64.zip']])
           . $edition('isnady-rs', 'Rust · Tauri', t('ed_rs'), 'cargo install isnady-gui', 'https://github.com/kotan-tech/isnady-rs', 'https://crates.io/crates/isnady-gui', 'crates.io', [
                 ['win', 'dl_win_portable', 'isnady-rs-{v}-windows-x86_64-portable.exe'],
                 ['win', 'dl_win_setup', 'isnady-rs-{v}-windows-x86_64-setup.exe'],

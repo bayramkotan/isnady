@@ -26,9 +26,10 @@ is taken from its section here.
   (`~/.local/share/isnady`), not a test folder. The table Other repositories opens with the large ones: OpenITI, the
   LK Hadith Corpus (Leeds University & King Saud University), lib.eshia.ir, Hadith-Data-Sets, Open Hadith Data and
   hadith-kg, then the others.
-- **The release waits on no Apple silicon runner.** At 0.8.43 the runner of the Apple silicon build was not
-  acquired for hours; the build is now optional: when it is built its zip is in the release, otherwise the release
-  goes out without it and the Intel zip runs on Apple silicon too.
+- **One macOS application, for every Mac.** The runner of the Apple silicon build was not acquired at 0.8.43 and
+  again at 0.8.44, and a job no runner takes fails the release before PyPI. The build left the release: the Intel
+  application (`isnady-<version>-macos-x86_64.zip`) runs on Apple silicon too, through Rosetta 2, and isnady.net's
+  Desktop page offers it for every Mac.
 
 ## [0.8.43] — 2026-12-22
 
