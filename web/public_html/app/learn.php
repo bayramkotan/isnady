@@ -86,7 +86,7 @@ function learn_topics(string $here): string
          . h((string) learn_say($i['article']['topics'], $code)) . '</b><ul>' . $out . '</ul></nav>';
 }
 
-/** A number as the reader's language writes it: 241.222 in Turkish, 241,222 otherwise. */
+/** A number as the reader's language writes it: 395.923 in Turkish, 395,923 otherwise. */
 function learn_n(int $x, string $code): string
 {
     return number_format($x, 0, ',', $code === 'tr' ? '.' : ',');

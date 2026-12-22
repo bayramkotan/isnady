@@ -188,7 +188,7 @@ function page_home(): array
         }
     }
     $figs .= '<div><dd>' . count(LANGS) . '</dd><dt>' . h(t('fig_langs')) . '</dt></div>';
-    $books = isset($m['books']) ? n($m['books']) : '43';
+    $books = isset($m['books']) ? n($m['books']) : '166';
 
     $feature = function (string $glyph, string $title, string $text, string $shot, array $points = [], bool $flip = false): string {
         $li = '';

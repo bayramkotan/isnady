@@ -70,7 +70,7 @@ $arabic = "EXISTS (SELECT 1 FROM texts t JOIN editions e ON e.id = t.edition_id 
 $meta = [
     'books' => $src->query("SELECT count(*) FROM collections c WHERE $hadith_book AND EXISTS (SELECT 1 FROM hadiths h JOIN texts t
                                                                         ON t.hadith_id = h.id WHERE h.collection_id = c.id)")->fetchColumn(),
-    // a hadith is the book's own Arabic text, as in the apps (240,726; a translation alone does not add one)
+    // a hadith is the book's own Arabic text, as in the apps (395,923; a translation alone does not add one)
     'hadith' => $src->query("SELECT count(*) FROM hadiths h JOIN collections c ON c.id = h.collection_id
                              WHERE $hadith_book AND $arabic")->fetchColumn(),
     'works' => $src->query("SELECT count(*) FROM collections c WHERE $work_book")->fetchColumn(),
