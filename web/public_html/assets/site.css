@@ -151,6 +151,9 @@ html[dir="ltr"] .mark { text-align: left; }
 .store span { display: flex; flex-direction: column; line-height: 1.15; }
 .store small { font-size: .74rem; color: var(--on-deep2); }
 .store b { font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; }
+.hero-free { display: inline-flex; align-items: center; gap: 10px; margin: 16px 0 0; padding: 10px 16px 10px 14px; border-radius: 14px;
+  background: rgba(226, 192, 110, .14); border: 1px solid rgba(226, 192, 110, .38); color: #f3e3b6; font-size: .93rem; line-height: 1.45; max-width: 36rem; }
+.hero-free::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #e2c06e; box-shadow: 0 0 0 4px rgba(226, 192, 110, .2); }
 .hero-desk { margin: 22px 0 0; font-size: .95rem; }
 .hero-desk a { color: #e2c06e; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(226, 192, 110, .45); }
 .hero-phones { position: relative; height: 600px; }

@@ -36,7 +36,7 @@ function layout(string $title, string $body, string $active = ''): string
     $full = $title === '' ? 'isnady — ' . t('hero_title') : $title . ' — isnady';
     $year = date('Y');
     $version = SITE_VERSION;
-    $desc = h(t('hero_text'));
+    $desc = h(t('hero_text') . ' ' . t('free_line'));
     $skip = h(t('skip'));
     $theme = h(t('theme'));
     $note = h(t('tagline'));

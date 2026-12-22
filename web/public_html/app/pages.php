@@ -240,7 +240,7 @@ function page_home(): array
         $promise .= '<li>' . glyph($g, 40) . '<div><h3>' . h(t($k)) . '</h3><p>' . h(t($k . '_t')) . '</p></div></li>';
     }
     $faq = '';
-    foreach (range(1, 5) as $i) {
+    foreach (range(1, 6) as $i) {
         $faq .= '<details><summary>' . h(t("q$i")) . '</summary><p>' . h(t("a$i")) . '</p></details>';
     }
     $langs_row = '';
@@ -260,6 +260,7 @@ function page_home(): array
           . '<h1>' . h(t('hero_title')) . '</h1>'
           . '<p class="hero-text">' . h(t('hero_text')) . '</p>'
           . store_buttons()
+          . '<p class="hero-free">' . h(t('free_line')) . '</p>'
           . '<p class="hero-legal"><a href="/privacy">' . h(t('privacy')) . '</a><a href="/terms">' . h(t('terms_of_service')) . '</a></p>'
           . '<p class="hero-desk"><a href="/desktop">' . h(t('desktop_now')) . '</a></p>'
           . '</div>'
