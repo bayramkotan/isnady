@@ -3,8 +3,21 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
-## [Unreleased]
+## [0.8.44] — 2026-12-22
 
+- **A window that keeps up with the whole library (2026-12-22: "çok kasıyor, hem Python hem Rust" — while scrolling,
+  on opening a page and while searching, since the 448 books).** The rows of chips (`gui.widgets.FlowLayout`: the
+  chapters of a book, the recent searches, the chips of a card) counted their lines again each time a layout asked —
+  36,000 times on opening Books — and each one that grew asked the whole window to be laid out again, on its own: a
+  page of cards made thousands of window layouts while it was scrolled. The lines are now counted once for each
+  width until something in the row changes, and the rows that grew in one pass ask the window together, once
+  (PERF3). A wrapped label (`WrapLabel`) keeps its height for each width until its text or font changes (it laid its
+  text out again on every question: 3.5 s on Written sources). Measured on the full library: opening Books 4.6 s of
+  freezes → 0.4 s, scrolling Books 2.0 s → 0.15 s, Written sources 4.2 s → 0.4 s, scrolling it 0.7 s → none. The
+  pages drawn ahead after the start wait while the reader types, clicks or scrolls; the words of every text (the
+  spellings of a search) are read in the background at the start, so the first search no longer waits half a second
+  for them; the cards of a search come one at a time after the first four, so the window never holds for more than
+  about a tenth of a second; the window's event filter looks only at the few events it handles.
 - **The README's broken screens and the order of the other repositories (2026-12-22: "readme'de bu hatalar
   olmasın"; "büyükleri listenin başına al").** Settings → Data sources stood empty in the README and the Chains
   overview showed its 166 books as thin lines: the page was grabbed, and Data sources scrolled, before the long list
@@ -13,6 +26,9 @@ is taken from its section here.
   (`~/.local/share/isnady`), not a test folder. The table Other repositories opens with the large ones: OpenITI, the
   LK Hadith Corpus (Leeds University & King Saud University), lib.eshia.ir, Hadith-Data-Sets, Open Hadith Data and
   hadith-kg, then the others.
+- **The release waits on no Apple silicon runner.** At 0.8.43 the runner of the Apple silicon build was not
+  acquired for hours; the build is now optional: when it is built its zip is in the release, otherwise the release
+  goes out without it and the Intel zip runs on Apple silicon too.
 
 ## [0.8.43] — 2026-12-22
 

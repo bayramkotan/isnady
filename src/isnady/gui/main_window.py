@@ -5,6 +5,7 @@ Sections without their own page yet show a short description.
 
 from contextlib import contextmanager
 from importlib import resources
+import time
 
 from PySide6.QtCore import QEvent, QSize, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QAction, QActionGroup, QDesktopServices, QGuiApplication, QIcon, QKeySequence
@@ -173,6 +174,12 @@ def _nav_delegate(window):
     return Delegate(window.nav)
 
 
+# the kinds of event the window's filter looks at (the "+ Add books" row, the mouse's back and forward buttons)
+_INPUT = frozenset((QEvent.Type.KeyPress, QEvent.Type.Wheel, QEvent.Type.MouseButtonPress))
+_FILTERED = frozenset((QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonRelease, QEvent.Type.MouseMove,
+                       QEvent.Type.ToolTip)) | _INPUT
+
+
 class MainWindow(QMainWindow):
     language_switched = Signal()          # another interface language chosen: main.py builds the window again
 
@@ -206,6 +213,7 @@ class MainWindow(QMainWindow):
         side.addWidget(arabic)
         side.addSpacing(14)
         # ◀ ▶ back and forward through what was opened (NAV2), like a browser
+        self._last_input = 0.0                 # when the reader last typed, clicked or scrolled (PERF3)
         self._history: list[tuple] = []
         self._at = -1
         self._replaying = False
@@ -535,6 +543,24 @@ class MainWindow(QMainWindow):
             from PySide6.QtCore import QTimer
 
             QTimer.singleShot(300, self._warm_next)
+            # the words of every text (the spellings of a search, 0.5 s) read on their own connection in the
+            # background, so the first search does not wait for them (PERF3)
+            import threading
+
+            def words() -> None:
+                try:
+                    from isnady.core import search as core_search
+                    from isnady.data import db
+
+                    conn = db.connect()
+                    try:
+                        core_search._vocabulary(conn)
+                    finally:
+                        conn.close()
+                except Exception:  # noqa: BLE001 — the first search reads them itself
+                    pass
+
+            threading.Thread(target=words, daemon=True).start()
             # the written sources are counted in the background a little later, so their page opens at once
             if hasattr(self.sahifa_page, "warm"):
                 QTimer.singleShot(4000, self.sahifa_page.warm)
@@ -559,6 +585,11 @@ class MainWindow(QMainWindow):
     def _warm_next(self) -> None:
         from PySide6.QtCore import QTimer
 
+        # PERF3 (Bayram 2026-12-22, "arama yazarken kasıyor"): a page drawn ahead holds the window for up to a second;
+        # while the reader types, clicks or scrolls it waits until they have stopped for a moment
+        if time.monotonic() - self._last_input < 1.5:
+            QTimer.singleShot(700, self._warm_next)
+            return
         current = self._order[self.nav.currentRow()] if self.nav.currentRow() >= 0 else None
         waiting = [k for k in ("chains", "narrators", "scholars") if k in self._pending and k != current]
         if not waiting:
@@ -1100,8 +1131,15 @@ class MainWindow(QMainWindow):
         self._update_history_buttons()
 
     def eventFilter(self, obj, event) -> bool:  # noqa: N802 (Qt name)
+        # PERF3: every event of the application passes here (400,000 in a few minutes): the rare kinds are told first
+        kind = event.type()
+        if kind not in _FILTERED:
+            return False
+        if kind in _INPUT:
+            self._last_input = time.monotonic()
+            if kind != QEvent.Type.MouseButtonPress:
+                return False
         if self._add_books_text and obj is self.nav.viewport():
-            kind = event.type()
             if kind in (QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonRelease, QEvent.Type.MouseMove):
                 on = self._on_add_books(event.position().toPoint())
                 if kind == QEvent.Type.MouseMove:
@@ -1118,7 +1156,7 @@ class MainWindow(QMainWindow):
                                                         "Click to add them (File → Data Sources).",
                                                         n=self._missing_books), self.nav)
                 return True
-        if event.type() == QEvent.Type.MouseButtonPress and self.isActiveWindow():
+        if kind == QEvent.Type.MouseButtonPress and self.isActiveWindow():
             if event.button() == Qt.MouseButton.BackButton:
                 self._go_history(-1)
                 return True

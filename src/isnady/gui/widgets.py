@@ -10,8 +10,33 @@ class WrapLabel(QLabel):
     width of the layout even when the label is narrower (setMaximumWidth), so a text of three lines was counted as two
     and the last row of what came under it was cut (Bayram 2026-10-31, the recent searches on Search)."""
 
+    # PERF3 (0.8.44, Bayram 2026-12-22: "çok kasıyor"): a layout asks the height of a label many times at the same
+    # width, and QLabel lays its wrapped text out again each time (3.5 s on Written sources, 12 s in a session of
+    # page changes). The height is kept for each width until the text or the font changes.
     def heightForWidth(self, width: int) -> int:  # noqa: N802
-        return super().heightForWidth(min(width, self.maximumWidth()))
+        width = min(width, self.maximumWidth())
+        text = self.text()
+        cache = self.__dict__.get("_hfw")
+        if cache is None or cache[0] != text:
+            cache = (text, {})
+            self._hfw = cache
+        height = cache[1].get(width)
+        if height is None:
+            height = super().heightForWidth(width)
+            if len(cache[1]) < 64:
+                cache[1][width] = height
+        return height
+
+    def changeEvent(self, event) -> None:  # noqa: N802
+        from PySide6.QtCore import QEvent
+
+        if event.type() in (QEvent.Type.FontChange, QEvent.Type.StyleChange, QEvent.Type.LayoutDirectionChange):
+            self._hfw = None
+        super().changeEvent(event)
+
+
+
+_GROW: dict = {}                       # owner widget → True, waiting for the one pass after the current layout pass
 
 
 def _grow_parents(widget) -> None:
@@ -27,18 +52,50 @@ def _grow_parents(widget) -> None:
         pass                            # the widget was deleted before the timer came
 
 
+def _grow_later(owner) -> None:
+    """PERF3: the flows whose height changed in one layout pass ask their parents again together, once, after it. Each
+    flow asked on its own timer, and each asked the whole window: a page of cards made thousands of window layouts
+    while scrolling (3,220 in a few seconds on Books)."""
+    if not _GROW:
+        QTimer.singleShot(0, _grow_pending)
+    _GROW[id(owner)] = owner
+
+
+def _grow_pending() -> None:
+    owners = list(_GROW.values())
+    _GROW.clear()
+    done: set = set()
+    for owner in owners:
+        try:
+            w = owner
+            while w is not None and id(w) not in done:
+                done.add(id(w))
+                if w.layout() is not None:
+                    w.layout().invalidate()
+                w.updateGeometry()
+                w = w.parentWidget()
+        except RuntimeError:
+            pass                        # the widget was deleted before the timer came
+
+
 class FlowLayout(QLayout):
     """Lays items out left to right and wraps them onto new lines (Qt's flow layout example)."""
 
     def __init__(self, parent=None, spacing: int = 6, rtl: bool = False) -> None:
         super().__init__(parent)
         self._items = []
+        self._hfw: dict[int, int] = {}       # width → height of the lines (PERF3), until the layout is invalidated
         self._rtl = rtl                      # lay items out from the right edge (Arabic reading order)
         self.setSpacing(spacing)
         self.setContentsMargins(0, 0, 0, 0)
 
     def addItem(self, item) -> None:  # noqa: N802
         self._items.append(item)
+        self._hfw = {}
+
+    def invalidate(self) -> None:
+        self._hfw = {}                   # PERF3: the heights kept for each width are measured again
+        super().invalidate()
 
     def count(self) -> int:
         return len(self._items)
@@ -47,6 +104,7 @@ class FlowLayout(QLayout):
         return self._items[index] if 0 <= index < len(self._items) else None
 
     def takeAt(self, index):  # noqa: N802
+        self._hfw = {}
         return self._items.pop(index) if 0 <= index < len(self._items) else None
 
     def expandingDirections(self):  # noqa: N802
@@ -56,7 +114,12 @@ class FlowLayout(QLayout):
         return True
 
     def heightForWidth(self, width: int) -> int:  # noqa: N802
-        return self._do_layout(QRect(0, 0, width, 0), test_only=True)
+        # PERF3: a layout asks at the same width many times in one pass (36,000 times on opening Books); the lines are
+        # counted once per width until an item is added, taken or changes its size (invalidate)
+        height = self._hfw.get(width)
+        if height is None:
+            height = self._hfw[width] = self._do_layout(QRect(0, 0, width, 0), test_only=True)
+        return height
 
     def setGeometry(self, rect: QRect) -> None:  # noqa: N802
         super().setGeometry(rect)
@@ -73,7 +136,7 @@ class FlowLayout(QLayout):
                 # asked inside the parent's own layout pass, the new minimum is not seen until something else moves:
                 # the last row stayed cut (Bayram 2026-10-31, screenshot — the recent searches with harakat). Ask
                 # the parents again once this pass is over.
-                QTimer.singleShot(0, lambda o=owner: _grow_parents(o))
+                _grow_later(owner)
 
     def sizeHint(self) -> QSize:  # noqa: N802
         return self.minimumSize()

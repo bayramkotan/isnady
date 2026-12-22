@@ -42,7 +42,7 @@ from isnady.core.i18n import N_, n_, tr
 
 PAGE_SIZE = 25
 FIRST_BATCH = 4     # cards shown at once; the rest follow in small batches
-NEXT_BATCH = 3
+NEXT_BATCH = 1       # one card at a time after the first ones: each holds the window ~0.1 s (PERF3)
 MODE_LABELS = (("all", N_("All words")), ("any", N_("Any word")), ("phrase", N_("Exact phrase")),
                ("meaning", N_("By meaning (AI)")))
 EXAMPLES = ("النيات", "الصلاة", "niyet", "komşu")

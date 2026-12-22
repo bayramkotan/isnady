@@ -56,11 +56,16 @@ jobs:
             kind: windows
           - os: ubuntu-22.04          # an older glibc: the AppImage then runs on older and newer Linux alike
             kind: linux
-          - os: macos-26              # Apple silicon (0.8.43: macos-15 was not acquired three times; isnady-rs builds on macos-26)
+          # Apple silicon: optional (0.8.44). Its runner was "not acquired" for hours at 0.8.43, and macos-26 the same
+          # for isnady-rs; the release waits on it no more: when it builds, its zip is in the release, otherwise the
+          # release goes out without it and the Intel zip runs on Apple silicon too (Rosetta)
+          - os: macos-15
             kind: macos
+            optional: true
           - os: macos-15-intel        # Intel
             kind: macos
     runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.optional == true }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
