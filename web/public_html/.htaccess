@@ -4,6 +4,10 @@ DirectoryIndex index.php
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^app(/|$) - [F,L]
+  # the crawlers that do not keep to robots.txt, and the SEO crawlers that bring no readers, turned away before PHP
+  # runs (2026-12-23: Hostinger restricted isnady.net for using too much CPU)
+  RewriteCond %{HTTP_USER_AGENT} (Bytespider|meta-externalagent|AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|DataForSeoBot|BLEXBot|Barkrowler|SeekportBot|ImagesiftBot|Timpibot) [NC]
+  RewriteRule ^ - [F,L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.php [L,QSA]

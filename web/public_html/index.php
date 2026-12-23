@@ -26,6 +26,11 @@ require __DIR__ . '/app/admin.php';
 lang();
 $path = trim(rawurldecode(strtok($_SERVER['REQUEST_URI'] ?? '/', '?')), '/');
 $parts = $path === '' ? [] : explode('/', $path);
+// a page that runs past 20 seconds of the processor is stopped (2026-12-23: Hostinger restricted isnady.net for using
+// too much CPU): one search no longer holds the server; the accounts and the admin panel (its backups) keep their time
+if (!in_array($parts[0] ?? '', ['admin', 'account', 'auth', 'seyyid'], true)) {
+    set_time_limit(20);
+}
 
 try {
     $seyyid = seyyid_route($parts);          // the seyyid lineages need no database (app/seyyid.php)
