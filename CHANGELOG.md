@@ -3,6 +3,24 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.50] — 2026-12-23
+
+- **Learn → Basitçe (In simple words): every term and every article in plain words, with a picture (Bayram,
+  2026-12-23: "Normal hadis ilmini hiç bilmeyene daha basit anlatma yolu!! … basitleştirilmiş anlatım diye vermemiz
+  lazım her başlığa", "çok hoş grafiklerle (isnady.net'teki learn'deki gibi) süsle").** A box above "In short" on each
+  of the 81 terms: two to four sentences in everyday words with a small example ("Ahmed heard it from Mehmed, Mehmed from
+  Ali…", "as we know Istanbul exists without having been there"), and a picture drawn for it in the palette and type of
+  the other learn figures — the four grades on a scale, a chain with the dropped link circled, the roads counted level by
+  level, the twelve ranks of Ibn Hajar with the narrator's own, a teacher and a student for each way of receiving a
+  hadith, al-A'mash's full name piece by piece. Each of the 9 articles opens with a Basitçe paragraph.
+  - The texts in Turkish, English and Arabic (`simple` in assets/learn/terms.json and articles.json); the other
+    languages show the English until their translations come.
+  - The pictures: tools/learn_simple.py, written by tools/build_learn_figures.py (and `--mobile`) into
+    assets/learn/figures/<theme>/<lang>/simple/<term>.svg, light and dark, in Arabic laid out from the right; isnady.net,
+    which has no glossary, does not take them.
+  - Learn's headings in Turkish and Azerbaijani with the dotted capital: BASİTÇE, not BASITÇE.
+- isnady.net 0.0.60: DESKTOP_VERSION 0.8.50. Released together with isnady-rs 0.8.50 and isnady-mobile 0.4.33.
+
 ## [0.8.49] — 2026-12-23
 
 - **The window no longer stops while the database is read (Bayram, 2026-12-23: "hâlâ fena kasılıyor" — at the start,

@@ -2773,5 +2773,6 @@
  "Translations: {languages}": "Translations: {languages}",
  "Searching…": "Searching…",
  "Weighing its roads…": "Weighing its roads…",
- "The roads could not be weighed: {error}": "The roads could not be weighed: {error}"
+ "The roads could not be weighed: {error}": "The roads could not be weighed: {error}",
+ "In simple words": "In simple words"
 }

@@ -2773,5 +2773,6 @@
  "Translations: {languages}": "Tarjimalar: {languages}",
  "Searching…": "Qidirilmoqda…",
  "Weighing its roads…": "Yo‘llari tortilmoqda…",
- "The roads could not be weighed: {error}": "Yo‘llarni tortib bo‘lmadi: {error}"
+ "The roads could not be weighed: {error}": "Yo‘llarni tortib bo‘lmadi: {error}",
+ "In simple words": "Oddiy qilib aytganda"
 }

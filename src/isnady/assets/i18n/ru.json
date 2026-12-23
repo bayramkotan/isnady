@@ -2773,5 +2773,6 @@
  "Translations: {languages}": "Переводы: {languages}",
  "Searching…": "Идёт поиск…",
  "Weighing its roads…": "Взвешиваются его пути…",
- "The roads could not be weighed: {error}": "Не удалось взвесить пути: {error}"
+ "The roads could not be weighed: {error}": "Не удалось взвесить пути: {error}",
+ "In simple words": "Простыми словами"
 }

@@ -2773,5 +2773,6 @@
  "Translations: {languages}": "অনুবাদ: {languages}",
  "Searching…": "খোঁজা হচ্ছে…",
  "Weighing its roads…": "এর সনদগুলো যাচাই করা হচ্ছে…",
- "The roads could not be weighed: {error}": "সনদগুলো যাচাই করা গেল না: {error}"
+ "The roads could not be weighed: {error}": "সনদগুলো যাচাই করা গেল না: {error}",
+ "In simple words": "সহজ কথায়"
 }

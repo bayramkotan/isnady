@@ -438,6 +438,11 @@
     "en": "The Qur'an commands obedience to the Prophet ﷺ and makes him its explainer; how the prayer, the zakat, the fast and the pilgrimage are done is learnt only from his Sunnah. The generations that handed down the Qur'an are the very ones that handed down the Sunnah. Every step below is given with its verse and its hadith.",
     "ar": "يأمر القرآن بطاعة الرسول ﷺ ويجعله مبيّنًا له، ولا تُعرف كيفية الصلاة والزكاة والصيام والحج إلا من سنته. والأجيال التي نقلت القرآن هي نفسها التي نقلت السنة. وكل خطوة أدناه مذكورة بآيتها وحديثها."
    },
+   "simple": {
+    "tr": "Kur'an bize namaz kılmamızı söyler ama kaç rekât, nasıl kılınacağını anlatmaz. Bunu Peygamber ﷺ kılarak gösterdi ve arkadaşları da sonraki nesillere aktardı. Kur'an \"Peygamber'e uyun\" der. Yani onun sözleri ve örnekliği olmadan Kur'an'ı tam anlamak ve yaşamak mümkün değildir. Kur'an'ı bize ulaştıranlar da hadisleri ulaştıranlar da aynı insanlardır.",
+    "en": "The Qur'an tells us to pray, but it does not say how many rak'as or how to pray them. The Prophet ﷺ showed this by praying, and his Companions passed it on to the generations after them. The Qur'an says \"Obey the Messenger\". So without his words and his example, the Qur'an cannot be fully understood and lived. The people who brought us the Qur'an are the same people who brought us the hadith.",
+    "ar": "يأمرنا القرآن بالصلاة، لكنه لا يبيّن عدد ركعاتها ولا كيف تُصلّى. بيّن ذلك النبي ﷺ بصلاته، ونقله أصحابه إلى من بعدهم. ويقول القرآن «أطيعوا الرسول»؛ فبغير أقواله وقدوته لا يمكن فهم القرآن والعمل به على التمام. والذين نقلوا إلينا القرآن هم أنفسهم الذين نقلوا إلينا الحديث."
+   },
    "sections": [
     {
      "heading": {
@@ -598,6 +603,11 @@
     "en": "Like the Qur'an, the hadith were kept in two ways: by memory and hearing, and by writing. Each way checked the other: a written copy was read out before the teacher, memory was set against the written copy. The diagram below shows the keeping of the Qur'an and of the hadith side by side, period by period.",
     "ar": "حُفظ الحديث كالقرآن بطريقين: بالحفظ والسماع، وبالكتابة. وكان كل طريق رقيبًا على الآخر: تُقرأ النسخة المكتوبة على الشيخ، ويُقابَل المحفوظ بالمكتوب. ويعرض الرسم أدناه حفظ القرآن والحديث جنبًا إلى جنب عبر العصور."
    },
+   "simple": {
+    "tr": "Hadisler iki yolla korundu: ezberleyerek ve yazarak. Hocanın kitabı dinlenerek okundu, ezber de yazılı nüshayla karşılaştırıldı. Biri hata yapsa öteki yakaladı. Tıpkı bir sözü hem not alıp hem akılda tutmak gibi.",
+    "en": "The hadith were kept in two ways: by memory and by writing. A teacher's book was read out while people listened, and memory was checked against the written copy. If one made a mistake, the other caught it. Just like keeping a saying both in your notes and in your head.",
+    "ar": "حُفظت الأحاديث بطريقين: بالحفظ وبالكتابة. كان كتاب الشيخ يُقرأ ويُسمع، ويُقابَل الحفظ بالنسخة المكتوبة؛ فإن أخطأ أحدهما كشفه الآخر. كما تحفظ قولًا في دفترك وفي ذاكرتك معًا."
+   },
    "sections": [
     {
      "heading": {
@@ -678,6 +688,11 @@
     "tr": "Hadis âlimleri her rivayeti dört soruyla tartar: kaç kişi naklediyor, senet kesintisiz mi, râviler güvenilir mi, söz kime ulaşıyor. Aşağıdaki şemalar bu soruların cevaplarını ve cevaplara göre konan adları gösterir.",
     "en": "The scholars of hadith weigh every narration by four questions: how many carry it, is the chain unbroken, are the narrators reliable, whose word does it reach. The diagrams below show the answers and the names given by them.",
     "ar": "يزن المحدثون كل رواية بأربعة أسئلة: كم رواها، وهل اتصل سندها، وهل رواتها ثقات، وإلى من تنتهي. وتعرض الرسوم أدناه أجوبة هذه الأسئلة والأسماء المترتبة عليها."
+   },
+   "simple": {
+    "tr": "Âlimler her hadise dört soru sorar: Kaç kişi aktarıyor? Zincir kopuk mu? Aktaranlar güvenilir mi? Söz kime ait? Bu sorulara verilen cevaplar hadise adını verir: sahih, zayıf, garîb, mürsel… Aşağıdaki resimler her cevabı gösteriyor.",
+    "en": "Scholars ask four questions of every hadith: How many people pass it on? Is the chain broken? Are those who passed it on reliable? Whose words are they? The answers give the hadith its name: sahih, weak, gharib, mursal… The pictures below show each answer.",
+    "ar": "يسأل العلماء كل حديثٍ أربعة أسئلة: كم يرويه؟ هل السند متصل؟ هل رواته ثقات؟ لمن القول؟ والأجوبة تعطي الحديث اسمه: صحيح، ضعيف، غريب، مرسل… والصور أدناه تبيّن كل جواب."
    },
    "sections": [
     {
@@ -774,6 +789,11 @@
     "tr": "isnady her kitabı ne olduğuna göre yerleştirir: tek bir rafa (hadis, tefsir, fıkıh, zühd …), rafın içinde tek bir türe (sahîh, sünen, müsned …) ve istediği kadar etikete (Kütüb-i Sitte, kudsî, garîb …). Her rivayetin de kime ait olduğu yazılır: Peygamber'in ﷺ sözü hangi kitapta durursa dursun hadistir.",
     "en": "isnady places every book by what it is: on one shelf (hadith, tafsir, fiqh, zuhd …), under one genre on it (sahih, sunan, musnad …) and with any number of tags (the Six Books, qudsi, gharib …). For every report it also says whose word it is: a word of the Prophet ﷺ is a hadith in whatever book it stands.",
     "ar": "يضع isnady كل كتاب بحسب ما هو: على رفّ واحد (الحديث، التفسير، الفقه، الزهد …)، وتحت صنف واحد فيه (الصحيح، السنن، المسند …)، ومعه ما شاء من الوسوم (الكتب الستة، القدسي، الغريب …). ويُذكر لكل رواية قائلها: فقول النبي ﷺ حديث في أي كتاب ورد."
+   },
+   "simple": {
+    "tr": "isnady her kitabı bir kütüphane gibi yerleştirir. Önce rafına (hadis, tefsir, fıkıh…), sonra türüne (sahîh, sünen, müsned…), en son da etiketlerine (Kütüb-i Sitte, kudsî…). Aradığınız kitabı böylece kolayca bulursunuz.",
+    "en": "isnady places every book as a library would. First on its shelf (hadith, tafsir, fiqh…), then by its kind (sahih, sunan, musnad…), last by its tags (the Six Books, qudsi…). That way you easily find the book you are looking for.",
+    "ar": "يرتّب isnady كل كتابٍ كما تُرتّب المكتبة: أولًا على رفّه (حديث، تفسير، فقه…)، ثم على نوعه (صحيح، سنن، مسند…)، وأخيرًا على وسومه (الكتب الستة، القدسي…). فتجد الكتاب الذي تطلبه بسهولة."
    },
    "sections": [
     {
@@ -907,6 +927,11 @@
     "en": "Every number isnady gives about a chain is computed, and every step can be checked. This article draws the steps one by one on hadith of the imported books: how a name in a chain becomes a narrator, how often two narrators meet, how a narrator's rank becomes a reliability, how the roads of a hadith are weighed, and how they are counted as gharib, 'aziz or mashhur. It is a model of the chains, written out and shown — not a verdict on the hadith; the scholars' grades stay where they are.",
     "tr": "isnady'nin bir senet hakkında verdiği her sayı hesaplanır ve her adımı denetlenebilir. Bu yazı o adımları, yüklü kitaplardaki hadisler üzerinde tek tek çizer: senetteki bir isim nasıl bir râviye bağlanır, iki râvi kaç senette buluşur, râvinin mertebesi nasıl bir güvenilirliğe döner, bir hadisin yolları nasıl tartılır ve garîb, azîz, meşhûr diye nasıl sayılır. Bu, senetlerin açıkça yazılmış ve gösterilmiş bir modelidir; hadis hakkında hüküm değildir. Âlimlerin hükümleri yerinde durur.",
     "ar": "كل رقم يعطيه isnady عن سند فهو محسوب، وكل خطوة منه يمكن التحقق منها. يرسم هذا المقال الخطوات واحدة واحدة على أحاديث من الكتب المستوردة: كيف يصير الاسم في السند راويًا معيّنًا، وكم مرة يلتقي الراويان، وكيف تصير مرتبة الراوي نسبةَ ثقة، وكيف تُوزن طرق الحديث، وكيف تُعدّ فيقال غريب أو عزيز أو مشهور. هو نموذج للأسانيد مكتوب ومعروض، لا حكم على الحديث؛ وأحكام العلماء باقية في مكانها."
+   },
+   "simple": {
+    "tr": "isnady bir hadisin ne kadar sağlam olduğunu hesaplarken önce zincirdeki her ismin kim olduğunu bulur. Sonra her kişinin güvenilirliğine bakar, sonra zincirin en zayıf yerini arar. En son da hadisin başka yolları varsa hepsini birlikte tartar. Sonucu dört kelimeyle söyler: Güçlü, İyi, Zayıf, Çok zayıf.",
+    "en": "When isnady works out how sound a hadith is, it first finds who each name in the chain is. Then it looks at each person's reliability, then at the weakest point of the chain. Last, if the hadith has other routes, it weighs them all together. It gives the result in four words: Strong, Good, Weak, Very weak.",
+    "ar": "حين يقدّر isnady مقدار سلامة حديث، يعرف أولًا من هو كل اسمٍ في السند، ثم ينظر في ثقة كل راوٍ، ثم في أضعف موضعٍ في السند، وأخيرًا إن كان للحديث طرقٌ أخرى يزنها جميعًا معًا. ويعطي النتيجة بأربع كلمات: قوي، جيد، ضعيف، ضعيف جدًّا."
    },
    "sections": [
     {
@@ -1240,6 +1265,11 @@
     "en": "The hadith were memorised and written down in the Prophet's ﷺ own lifetime, and reached us by an unbroken line that runs from the Companions' written leaves to the Successors' collections and on to the great works arranged by subject. Every step below is given with its source.",
     "ar": "حُفظ الحديث وكُتب في حياة رسول الله ﷺ، ووصل إلينا بسلسلة متصلة من صحف الصحابة إلى مجاميع التابعين ثم إلى المصنفات الكبرى المرتبة على الأبواب. وكل خطوة أدناه مذكورة بمصدرها."
    },
+   "simple": {
+    "tr": "Hadisler Peygamber ﷺ hayattayken yazılmaya başladı. Sahâbîlerin küçük defterleri sonraki nesilde toplandı, sonra konulara göre büyük kitaplar hâline geldi. Buhârî ve Müslim bu zincirin üçüncü asırdaki halkasıdır; hiçbir yerde kopukluk yoktur.",
+    "en": "The hadith began to be written down while the Prophet ﷺ was alive. The Companions' small notebooks were gathered in the next generation, then became large books arranged by topic. Al-Bukhari and Muslim are a link of this chain in the third century; nowhere is it broken.",
+    "ar": "بدأت كتابة الحديث في حياة النبي ﷺ. جُمعت صحف الصحابة الصغيرة في الجيل الذي بعدهم، ثم صارت كتبًا كبيرة مرتّبة على الأبواب. والبخاري ومسلم حلقةٌ من هذه السلسلة في القرن الثالث، ولا انقطاع فيها."
+   },
    "sections": [
     {
      "heading": {
@@ -1403,6 +1433,11 @@
     "en": "The muhaddiths used memory and the book together: a narrator's report is accepted for the soundness of his memory or of the book he kept. The words of the chains themselves often tell of a written text between two narrators; the numbers below count those words in the books of this database.",
     "ar": "جمع المحدثون بين الحفظ والكتاب: يُقبل الراوي لضبط صدره أو لضبط كتابه. وكثيرًا ما تدل صيغ الأداء نفسها على كتاب مكتوب بين الراويين، والأرقام أدناه تعدّ هذه الصيغ في كتب هذه القاعدة."
    },
+   "simple": {
+    "tr": "Âlimler hem ezbere hem kitaba güvendi. Bir kişinin aktardığı söz, ya hafızası ya da sakladığı kitabı sağlamsa kabul edildi. Senetlerdeki \"yazdı\", \"kitabında buldum\" gibi sözler de arada yazılı bir metin olduğunu gösterir.",
+    "en": "Scholars trusted both memory and books. A person's report was accepted if either his memory or the book he kept was sound. Words in the chains such as \"he wrote\" or \"I found in his book\" also show there was a written text in between.",
+    "ar": "وثق العلماء بالحفظ وبالكتاب معًا. فتُقبل رواية الراوي إذا كان حفظه متقنًا أو كان كتابه مصونًا. وألفاظٌ في الأسانيد مثل «كتب إليّ» و«وجدت في كتابه» تدلّ على نصٍّ مكتوبٍ بينهما."
+   },
    "sections": [
     {
      "heading": {
@@ -1486,6 +1521,11 @@
     "tr": "Hadis ilmi, rivayeti kaynağına kadar senedle izleyen, her râviyi tek tek tartan ve zayıfı sahihten ayıran, başka hiçbir tarih geleneğinde eşi olmayan bir doğrulama sistemidir. Mütevâtir hadisler kesin bilgi verir; sahih hadislerin güvenilirliği bu sistemle sabittir; Sahîhayn'ı ümmet kabul etmiştir. Zayıf ve mevzû rivayetlerin tespit edilip ayrılmış olması da sistemin işlediğinin delilidir.",
     "en": "The science of hadith is a system of verification without equal in any other historical tradition: it follows each report to its source by its chain, weighs every narrator one by one, and sets the weak apart from the sound. The mutawatir hadith give certain knowledge; the reliability of the sahih hadith is established by this system; the community accepted the two Sahihs. That the weak and the fabricated reports were found and set aside is itself the proof that the system works.",
     "ar": "علم الحديث منهج تحقّق لا نظير له في تراث تاريخي آخر: يتتبع الخبر بإسناده إلى مصدره، ويزن الرواة واحدًا واحدًا، ويميز الضعيف من الصحيح. والمتواتر يفيد العلم القطعي، وصحة الصحيح ثابتة بهذا المنهج، وقد تلقت الأمة الصحيحين بالقبول. وكشفُ الضعيف والموضوع وتمييزهما دليلٌ على أن المنهج يعمل."
+   },
+   "simple": {
+    "tr": "Hadis ilmi bir sözün doğru olup olmadığını anlamak için kurulmuş bir sistemdir. Söz geldiği yoldan geriye doğru takip edilir, aktaran her kişi tek tek tartılır, zayıf olan sağlamdan ayrılır. Başka hiçbir tarih geleneğinde böyle bir sistem yoktur.",
+    "en": "The science of hadith is a system built to find out whether a saying is true. The words are followed back along the route they came, each person who passed them on is weighed one by one, and the weak is separated from the sound. No other tradition of history has such a system.",
+    "ar": "علم الحديث نظامٌ وُضع لمعرفة صحة القول. يُتتبّع القول في الطريق الذي جاء منه، ويوزن كل من نقله واحدًا واحدًا، ويُميَّز الضعيف من الصحيح. وليس في أي تراثٍ تاريخيٍّ آخر نظامٌ مثله."
    },
    "sections": [
     {
@@ -1636,6 +1676,11 @@
     "tr": "Bu sayfadaki her rakam bu bilgisayardaki veritabanından, içe aktarılan kitaplardan sayılır; kitap eklendikçe büyür. Sünnî ve Şiî yollar ayrı sayılır, birbirine eklenmez.",
     "en": "Every number on this page is counted from the database on this computer, from the books imported; it grows as books are added. The Sunni and the Shia roads are counted apart and never added together.",
     "ar": "كل رقم في هذه الصفحة معدود من قاعدة البيانات على هذا الحاسوب، من الكتب المستوردة، ويزيد بإضافة الكتب. ويُعدّ طريق أهل السنة وطريق الشيعة كلٌّ على حدة ولا يُجمعان."
+   },
+   "simple": {
+    "tr": "Bu sayfadaki sayılar bilgisayarınızdaki kitaplardan sayılır: kaç hadis, kaç kişi, kaç kitap. Kitap ekledikçe sayılar büyür. Sünnî ve Şiî kitaplar ayrı ayrı sayılır.",
+    "en": "The numbers on this page are counted from the books on your computer: how many hadith, how many people, how many books. As you add books, the numbers grow. Sunni and Shia books are counted separately.",
+    "ar": "الأعداد في هذه الصفحة تُحصى من الكتب التي على جهازك: كم حديثًا، وكم راويًا، وكم كتابًا. وكلما أضفت كتبًا زادت الأعداد. وتُحصى كتب السنة وكتب الشيعة كلٌّ على حدة."
    },
    "sections": [
     {

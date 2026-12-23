@@ -332,6 +332,11 @@ class LearnPage(QWidget):
                   if o != self.lang]
         inner.addWidget(_label(" &nbsp;·&nbsp; ".join(others), "Caption", rich=True))
 
+        simple = self._simple_box(learn.text(t, "simple", self.lang) if t.get("simple") else "",
+                                  f"simple/{t['id']}", learn.name(t, self.lang), colour, bright, rtl)
+        if simple is not None:
+            inner.addWidget(simple)
+
         short_box = QFrame()
         short_box.setStyleSheet(f"QFrame {{ background: {_soft(colour, th.dark)}; border-left: 5px solid {colour};"
                                 f" border-radius: 8px; }}")
@@ -465,6 +470,9 @@ class LearnPage(QWidget):
         lb.addWidget(lead)
         texts.append(lead)
         inner.addWidget(lead_box)
+        simple = self._simple_box(say(a.get("simple")), None, "", colour, bright, arabic)
+        if simple is not None:
+            inner.addWidget(simple)
         for sec in a["sections"]:
             inner.addSpacing(6)
             inner.addWidget(self._heading(say(sec.get("heading")), bright))
@@ -613,8 +621,42 @@ class LearnPage(QWidget):
         if live:
             lay.addWidget(_label("ⓘ " + learn_history.label("live", self.lang), "Caption"))
 
+    def _simple_box(self, text: str, figure: str | None, name: str, colour: str, bright: str, rtl: bool):
+        """Basitçe (0.8.50): the term or the article in plain words, for a reader who knows nothing of the sciences of
+        hadith, with its picture (tools/learn_simple.py) above; None where there is no such text."""
+        if not text:
+            return None
+        from isnady.gui.learn_diagram import FigureView
+
+        th = theme.current()
+        box = QFrame()
+        box.setObjectName("Simple")
+        box.setStyleSheet(f"QFrame#Simple {{ background: {th.surface}; border: 1px solid {_soft(colour, th.dark, 0.45)};"
+                          f" border-radius: 12px; }}")
+        lay = QVBoxLayout(box)
+        lay.setContentsMargins(16, 12, 16, 14)
+        lay.setSpacing(8)
+        lay.addWidget(self._heading(tr("In simple words"), bright))
+        if figure:
+            pic = FigureView(figure, self.lang)
+            pic.MAX = 620
+            pic.setToolTip(name)
+            lay.addWidget(pic)
+        words = _label(html.escape(text), "Lead", rich=True)
+        words.setFont(theme.script_font("arabic", factor=0.9) if rtl else theme.reading_font(16))
+        words.setStyleSheet(f"color: {th.ink}; line-height: 150%; background: transparent; border: none;")
+        if rtl:
+            words.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignAbsolute)
+            words.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
+        lay.addWidget(words)
+        return box
+
     @staticmethod
     def _heading(text: str, colour: str) -> QLabel:
+        from isnady.core import i18n
+
+        if i18n.language() in ("tr", "az"):          # i → İ: BASİTÇE, not BASITÇE
+            text = text.replace("i", "İ")
         lab = QLabel(text.upper())
         lab.setStyleSheet(f"color: {colour}; font-weight: 700; letter-spacing: 1px; font-size: 11px;"
                           f" background: transparent; border: none;")

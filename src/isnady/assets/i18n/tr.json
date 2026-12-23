@@ -2773,5 +2773,6 @@
  "Translations: {languages}": "Mealler: {languages}",
  "Searching…": "Aranıyor…",
  "Weighing its roads…": "Yolları tartılıyor…",
- "The roads could not be weighed: {error}": "Yollar tartılamadı: {error}"
+ "The roads could not be weighed: {error}": "Yollar tartılamadı: {error}",
+ "In simple words": "Basitçe"
 }

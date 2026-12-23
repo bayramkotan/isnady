@@ -968,13 +968,22 @@ def render() -> dict[str, str]:
     return out
 
 
+def render_simple() -> dict[str, str]:
+    """The pictures of Basitçe, one for every term (tools/learn_simple.py, 0.8.50): the desktops and the phone, not
+    isnady.net, which has no glossary."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import learn_simple
+
+    return learn_simple.render(LANGS)
+
+
 SITE_JSON = ROOT / "web" / "public_html" / "app" / "learn_weighing.json"
 
 
 def site_json() -> str:
     """The article and the titles of its figures for isnady.net's /learn page (app/learn.php), from articles.json."""
     d = json.loads((FIG.parent / "articles.json").read_text(encoding="utf-8"))
-    art = next(a for a in d["articles"] if a["id"] == "weighing")
+    art = {k: v for k, v in next(a for a in d["articles"] if a["id"] == "weighing").items() if k != "simple"}
     return json.dumps({"about": "Written by tools/build_learn_figures.py from assets/learn/articles.json.",
                        "article": art, "figures": d["figures"], "labels": {k: d["labels"][k] for k in ("sources",)}},
                       ensure_ascii=False, indent=1) + "\n"
@@ -991,7 +1000,7 @@ def render_mobile() -> dict[str, str]:
     wide, W = W, 440
     try:
         return {f"{theme}/{lang}/{fid}.svg": FIGURES[fid](d, th, lang)
-                for theme, th in THEMES.items() for lang in LANGS for fid in MOBILE}
+                for theme, th in THEMES.items() for lang in LANGS for fid in MOBILE} | render_simple()
     finally:
         W = wide
 
@@ -1016,11 +1025,13 @@ def main() -> int:
         DATA.write_text(json.dumps(collect(db), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"wrote {DATA.relative_to(ROOT)}")
     files = render()
+    simple = render_simple()
     bad = 0
     for base in OUTS:
         if base != FIG and not base.parent.parent.exists():
             continue
-        for rel, text in files.items():
+        site = base == OUTS[2]
+        for rel, text in (files if site else files | simple).items():
             p = base / rel
             if "--check" in args:
                 if not p.exists() or p.read_text(encoding="utf-8") != text:
@@ -1038,7 +1049,7 @@ def main() -> int:
     if "--check" in args:
         print("the figures are in step" if not bad else f"{bad} figures not in step: python tools/build_learn_figures.py")
         return 1 if bad else 0
-    print(f"wrote {len(files)} figures to " + ", ".join(str(b.relative_to(ROOT.parent)) for b in OUTS
+    print(f"wrote {len(files)} figures and {len(simple)} simple pictures to " + ", ".join(str(b.relative_to(ROOT.parent)) for b in OUTS
                                                          if b == FIG or b.parent.parent.exists()))
     return 0
 
