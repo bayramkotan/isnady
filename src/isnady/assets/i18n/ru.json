@@ -2767,5 +2767,8 @@
  "More languages: {names} — import": "Ещё языки: {names} — импортировать",
  "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Эти книги есть в репозитории данных на других языках: {names}. Файл → Источники данных импортирует их (отметьте языки рядом с книгой); затем они появятся в этом списке.",
  "kept whole": "оставлены целыми",
- "Find a book": "Найти книгу"
+ "Find a book": "Найти книгу",
+ "Rijal & Sira": "Риджал и сира",
+ "Rijal · {count}": "Риджал · {count}",
+ "Translations: {languages}": "Переводы: {languages}"
 }

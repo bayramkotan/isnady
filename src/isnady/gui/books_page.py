@@ -29,6 +29,8 @@ from PySide6.QtWidgets import (
 from isnady import config
 from isnady.core import search as core
 from isnady.core import readmarks
+from isnady.core import books as core_books
+from isnady.core import language as core_language
 from isnady.core import works as core_works
 from isnady.core.names import latin
 from isnady.core.normalize import normalize
@@ -45,11 +47,17 @@ PAGE = 60            # items per "show more"
 
 
 LIBRARY = ("sira", "tabaqat")                 # works of the library (LIB1), on a shelf of their own
-# the shelves of the page (2026-12-21: "uygulamada gruplamalarını çok ince yapmalısın"): the hadith collections with
-# the written sources, the rijal and the library, as before; then one shelf for each kind of work beyond them, each
-# road on it apart and each genre under its own heading
-HADITH_SHELF = ("hadith", "sahifa", "rijal", *LIBRARY)
+# the shelves of the page (2026-12-21: "uygulamada gruplamalarını çok ince yapmalısın"; 0.8.48, Bayram 2026-12-23:
+# "Mobile da ne güzel … Buhari Muslim … diye sıralamışsın. Desktopda çok kötü yapmışsın! Kur'an'ı hadislerin arasına
+# koymuşsun"): the Qur'an on a shelf of its own; the hadith collections alone, Bukhari first; the written sources,
+# the rijal, the sira and the tabaqat together on the shelf "Rijal & Sira", as on the phone; then one shelf for each
+# kind of work beyond them, each road on it apart and each genre under its own heading
+OTHER = ("sahifa", "rijal", *LIBRARY)
 ROADS = ("sunni", "shia", "zaydi", "ibadi", "other")
+# the two letters of a translation's language under a book (the phone's LANG2)
+LANG2 = {"English": "EN", "Turkish": "TR", "Urdu": "UR", "Indonesian": "ID", "Bengali": "BN", "French": "FR",
+         "Russian": "RU", "Tamil": "TA", "Persian": "FA", "German": "DE", "Spanish": "ES", "Malay": "MS",
+         "Uzbek": "UZ", "Azerbaijani": "AZ", "Portuguese": "PT", "Bosnian": "BS", "Chinese": "ZH"}
 
 
 def shelf_of(w: dict) -> str:
@@ -59,15 +67,15 @@ def shelf_of(w: dict) -> str:
     is on the works' own Sira shelf (NUM1, 2026-12-23: "bir yerde 166 kitap bir yerde 162, the works 275 … neden hepsi
     farklı"): the works' shelves add up to the 282 works the library counts, the hadith shelf to its 166."""
     shelf = w.get("shelf") or w["kind"]
-    if w["kind"] == "hadith" and shelf != "hadith":
+    if w["kind"] == "hadith":
         return shelf
-    return "hadith" if shelf in HADITH_SHELF else shelf
+    return "other" if w["kind"] in OTHER else shelf
 
 
 def counted(w: dict) -> bool:
-    """Whether a book is one of the library's 448 (166 hadith collections + 282 works): the written sources, the
-    rijal and the tabaqat on the hadith shelf stand beside them, each under its own heading with its own count."""
-    return w["kind"] == "hadith"
+    """Whether a book is counted on its shelf: the library's 448 (166 hadith collections + 282 works), and the 19
+    books of the shelf "Rijal & Sira" (written sources, rijal, sira, tabaqat), counted on it apart."""
+    return w["kind"] == "hadith" or w["kind"] in OTHER
 
 
 def road_of(w: dict) -> str:
@@ -345,7 +353,9 @@ class BooksPage(QWidget):
         def group(w):
             if w["kind"] in LIBRARY:
                 return "library"
-            if shelf_of(w) == "hadith":
+            if w["kind"] == "rijal":
+                return "rijal"
+            if shelf_of(w) in ("hadith", "other"):
                 return f"{road_of(w)}-sahifa" if w["kind"] == "sahifa" else road_of(w)
             return f"w:{shelf_of(w)}:{w.get('genre') or ''}"           # a shelf of works, genre by genre
 
@@ -355,16 +365,19 @@ class BooksPage(QWidget):
             _w, kind, genre = g.split(":")
             return (len(order) + (core_catalog.KIND_ORDER.index(kind) if kind in core_catalog.KIND_ORDER else 99),
                     genres.index(genre) if genre in genres else len(genres))
-        order = ["library", "sunni", "sunni-sahifa", "shia", "shia-sahifa", "zaydi", "ibadi", "other", "other-sahifa"]
+        order = ["sunni", "sunni-sahifa", "shia", "shia-sahifa", "zaydi", "ibadi", "other", "other-sahifa", "rijal",
+                 "library"]
         # the shelves with their counts; a shelf that is not there any more falls back to the hadith collections
         # each shelf counted as the library counts (NUM1): the hadith shelf by its hadith collections, a works'
         # shelf by its works — together the 448 of the home page
         counts = {}
         for w in every:
             counts[shelf_of(w)] = counts.get(shelf_of(w), 0) + (1 if counted(w) else 0)
-        if self._shelf_kind is not None and self._shelf_kind not in counts:
+        if self._shelf_kind is not None and self._shelf_kind != "quran" and self._shelf_kind not in counts:
             self._shelf_kind = "hadith" if "hadith" in counts else None
         self._fill_shelf_bar(counts)
+        langs = core_books.languages_of(conn)               # the translations of each book, under its name
+        reader = core_language.ui_language()
         on_shelf = [w for w in every if self._shelf_kind is None or shelf_of(w) == self._shelf_kind]
         roads = {road_of(w) for w in on_shelf if w["kind"] not in LIBRARY}
         for b in self._shelf_buttons.buttons():                # the roads this shelf has, and All
@@ -383,7 +396,7 @@ class BooksPage(QWidget):
         shelf.sort(key=lambda w: rank(group(w)))
         self.works.blockSignals(True)
         self.works.clear()
-        if self._shelf_kind in (None, "hadith"):
+        if self._shelf_kind in (None, "quran"):
             self._add_quran_row()
         heading = None
         for w in shelf:
@@ -400,7 +413,7 @@ class BooksPage(QWidget):
                 else:
                     text = tr({"sunni": N_("Sunni books · {count}"), "shia": N_("Shia books · {count}"),
                                "zaydi": N_("Zaydi books · {count}"), "ibadi": N_("Ibadi books · {count}"),
-                               "library": N_("Sira and tabaqat · {count}"),
+                               "library": N_("Sira and tabaqat · {count}"), "rijal": N_("Rijal · {count}"),
                                "sunni-sahifa": N_("Sunni written sources · {count}"),
                                "shia-sahifa": N_("Shia written sources · {count}")}.get(heading,
                                                                                         N_("Other books · {count}")),
@@ -425,7 +438,7 @@ class BooksPage(QWidget):
             name.setFont(theme.reading_font(14, bold=True))
             box.addWidget(name)
             author = find_scholar(w["author"]) if w["author"] else None
-            work = shelf_of(w) != "hadith" or w.get("shelf") == "sira"     # a work beyond the hadith collections
+            work = w["kind"] == "hadith" and shelf_of(w) != "hadith"     # a work beyond the hadith collections
             leaves = (tr("{n:,} reports", n=w["leaves"]) if work else
                       tr("{n:,} hadith", n=w["leaves"]) if w["kind"] in ("hadith", "sahifa") else
                       tr("{n:,} sections", n=w["leaves"]) if w["kind"] == "sira" else tr("{n:,} entries", n=w["leaves"]))
@@ -439,6 +452,17 @@ class BooksPage(QWidget):
                 facts.insert(0, f"<span style='color:{theme.current().gold}'><b>"
                                 f"{tr(core_catalog.ROAD_LABELS[road_of(w)])}</b></span>")
             box.addWidget(_label(" · ".join(facts), "Caption", wrap=False, rich=True))
+            have = langs.get(w["key"], [])
+            if have:                       # its translations, the reader's language first (as on the phone)
+                mine = i18n.LANGUAGES.get(reader, ("", "English", False))[1]
+                have = sorted(have, key=lambda x: (x != mine, x != "English", x))
+                codes = [LANG2.get(x, x[:2].upper()) for x in have]
+                shown = " ".join(f"<span style='color:{theme.current().lapis}'><b>{c}</b></span>" for c in codes[:6])
+                more = f" +{len(codes) - 6}" if len(codes) > 6 else ""
+                tip = ", ".join(tr(x) for x in have)
+                line = _label(tr("Translations: {languages}", languages=shown + more), "Caption", wrap=False, rich=True)
+                line.setToolTip(tip)
+                box.addWidget(line)
             left_at = readmarks.last(w["key"])
             if left_at and (left_at["number"] or left_at["place"]):
                 where = (tr("hadith {number}", number=left_at["number"]) if left_at["number"]
@@ -450,12 +474,17 @@ class BooksPage(QWidget):
             self.works.addItem(item)
             self.works.setItemWidget(item, row)
         self.works.blockSignals(False)
+        if self._shelf_kind == "quran":                    # the Qur'an's shelf: only the Qur'an, opened
+            self.road_bar.setVisible(False)
+            if not (keep_open and self._quran_mode):
+                self.select_work("quran")
+            return
         if not [w for w in shelf if not w.get("waiting")]:
             self._clear()
             self.where.setText("")
             self.body_layout.addWidget(_label(tr("No books yet: import a collection (File → Data Sources)."), "Lead"))
             return
-        keys = [w["key"] for w in shelf if not w.get("waiting")] + ["quran"]
+        keys = [w["key"] for w in shelf if not w.get("waiting")] + (["quran"] if self._shelf_kind is None else [])
         wanted = ("quran" if self._quran_mode else (self._work or {}).get("key")) or \
             config.state_get("reader.last_work") or keys[0]
         if keep_open and self._quran_mode:
@@ -552,16 +581,20 @@ class BooksPage(QWidget):
         from isnady.gui.sources_page import _sign
 
         kinds = [k for k in ("hadith", "sira", *core_catalog.WORK_KINDS) if k in counts]
-        kinds += sorted(set(counts) - set(kinds))
+        kinds += sorted(set(counts) - set(kinds) - {"other"})
+        kinds = ["quran", *kinds] + (["other"] if "other" in counts else [])
         self.shelf_bar.setVisible(len(kinds) > 1)
         self.shelf_combo.blockSignals(True)
         self.shelf_combo.clear()
         for key in [*kinds, None]:
             if key is None:
-                text = f"{tr('All shelves')}  ·  {sum(counts.values())}"
+                text = tr("All shelves")        # no count: the 448 books and the 19 of "Rijal & Sira" apart
+            elif key == "quran":                            # the Qur'an, one book, no count
+                text = _sign("tafsir") + "  " + tr(N_("The Holy Qur'an"))
             else:
-                name = tr(N_("Hadith collections")) if key == "hadith" else core_catalog.shelf_label(key)
-                text = f"{_sign(key)}  {name}  ·  {counts[key]}"
+                name = (tr(N_("Hadith collections")) if key == "hadith" else tr(N_("Rijal & Sira")) if key == "other"
+                        else core_catalog.shelf_label(key))
+                text = f"{_sign('rijal' if key == 'other' else key)}  {name}  ·  {counts[key]}"
             self.shelf_combo.addItem(text, key)
         # by hand: findData(None) does not find the entry of every shelf
         self.shelf_combo.setCurrentIndex(next((i for i in range(self.shelf_combo.count())
@@ -581,6 +614,10 @@ class BooksPage(QWidget):
         self.refresh()
 
     def select_work(self, key: str) -> None:
+        if key == "quran" and self._shelf_kind not in (None, "quran"):
+            self._shelf_kind = "quran"                       # the Qur'an asked for: its shelf
+            self.refresh()
+            return
         if key == "quran":
             for i in range(self.works.count()):
                 if self.works.item(i).data(Qt.ItemDataRole.UserRole) == "quran":

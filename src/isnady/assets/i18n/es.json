@@ -2767,5 +2767,8 @@
  "More languages: {names} — import": "Más idiomas: {names} — importar",
  "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Estos libros están en el repositorio de datos en más idiomas: {names}. Archivo → Fuentes de datos los importa (marca los idiomas junto a un libro); luego aparecen en esta lista.",
  "kept whole": "dejadas enteras",
- "Find a book": "Buscar un libro"
+ "Find a book": "Buscar un libro",
+ "Rijal & Sira": "Riyal y Sira",
+ "Rijal · {count}": "Riyal · {count}",
+ "Translations: {languages}": "Traducciones: {languages}"
 }

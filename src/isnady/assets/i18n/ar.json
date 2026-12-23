@@ -2767,5 +2767,8 @@
  "More languages: {names} — import": "لغات أخرى: {names} — استيراد",
  "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "هذه الكتب موجودة في مستودع البيانات بلغات أخرى: {names}. ملف ← مصادر البيانات يستوردها (علّم اللغات بجانب الكتاب)؛ ثم تظهر في هذه القائمة.",
  "kept whole": "تُركت كاملة",
- "Find a book": "ابحث عن كتاب"
+ "Find a book": "ابحث عن كتاب",
+ "Rijal & Sira": "الرجال والسيرة",
+ "Rijal · {count}": "الرجال · {count}",
+ "Translations: {languages}": "الترجمات: {languages}"
 }

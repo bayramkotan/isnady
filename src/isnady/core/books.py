@@ -75,17 +75,28 @@ def _key(row: dict, read: set | None = None) -> tuple:
 def read_keys(conn: sqlite3.Connection) -> set | None:
     """The books with a translation in the interface language (view.ui_language), for the order of the books; None
     for Arabic (every book is read in it) and when nothing is known of the translations."""
-    from isnady.core import cache, language
+    from isnady.core import language
     from isnady.core.i18n import LANGUAGES
 
     code = language.ui_language()
     if code == "ar":
         return None
     name = LANGUAGES.get(code, ("", "English", False))[1]
-    langs = cache.kept(conn, "book-languages-1", lambda c: [list(r) for r in c.execute(
+    return {k for k, have in languages_of(conn).items() if name in have}
+
+
+def languages_of(conn: sqlite3.Connection) -> dict:
+    """{book key: [the languages of its translations]} (not Arabic, the language of every book): under each book on
+    the Books page (0.8.48) and for the order of the books (read_keys)."""
+    from isnady.core import cache
+
+    pairs = cache.kept(conn, "book-languages-1", lambda c: [list(r) for r in c.execute(
         "SELECT DISTINCT c.key, e.language FROM editions e JOIN collections c ON c.id = e.collection_id "
         "WHERE e.language IS NOT NULL AND e.language <> 'Arabic'")])
-    return {k for k, lang in langs if lang == name}
+    out: dict = {}
+    for key, lang in pairs:
+        out.setdefault(key, []).append(lang)
+    return out
 
 
 def _keys(name: str) -> set[str]:

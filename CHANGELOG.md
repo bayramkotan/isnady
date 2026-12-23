@@ -3,6 +3,19 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.48] — 2026-12-23
+
+- **The Books page as the phone has it (Bayram, 2026-12-23: "Mobilde ne güzel translationları koymuşsun altına,
+  Buhârî, Müslim … diye sıralamışsın. Desktopta çok kötü yapmışsın! Kur'an'ı hadislerin arasına koymuşsun").** The
+  shelf of the hadith collections holds the hadith collections alone, Sahih al-Bukhari first: the Qur'an, the sira
+  and the tabaqat no longer stand above them. The Qur'an is on a shelf of its own, the first of the list; the written
+  sources, the rijal, the sira of Ibn Hisham and the tabaqat together on the shelf "Rijal & Sira" (19), as on the
+  phone, each under its own heading. Under every book its translations, the reader's language first: "Translations:
+  TR EN BN FR ID RU +2" (the languages named in full on hovering). `books.languages_of`; "All shelves" without a
+  count (the 448 books and the 19 of "Rijal & Sira" are counted apart).
+- isnady.net 0.0.57: DESKTOP_VERSION 0.8.48, the desktop screen of the Books page taken again (Sahih al-Bukhari).
+  Released together with isnady-rs 0.8.48.
+
 ## [0.8.47] — 2026-12-23
 
 - **Numbers written as the interface language writes them (2026-12-23: the Turkish window wrote 395,923, the phone

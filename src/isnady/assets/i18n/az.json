@@ -2767,5 +2767,8 @@
  "More languages: {names} — import": "Daha çox dil: {names} — idxal et",
  "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Bu kitablar məlumat repozitoriyasında daha çox dildə var: {names}. Fayl → Məlumat mənbələri onları idxal edir (kitabın yanındakı dilləri işarələyin); sonra onlar bu siyahıda görünür.",
  "kept whole": "bütöv saxlanılan",
- "Find a book": "Kitab tap"
+ "Find a book": "Kitab tap",
+ "Rijal & Sira": "Rical və Siyər",
+ "Rijal · {count}": "Rical · {count}",
+ "Translations: {languages}": "Tərcümələr: {languages}"
 }

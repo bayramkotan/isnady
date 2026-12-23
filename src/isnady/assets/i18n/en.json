@@ -2767,5 +2767,8 @@
  "More languages: {names} — import": "More languages: {names} — import",
  "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.",
  "kept whole": "kept whole",
- "Find a book": "Find a book"
+ "Find a book": "Find a book",
+ "Rijal & Sira": "Rijal & Sira",
+ "Rijal · {count}": "Rijal · {count}",
+ "Translations: {languages}": "Translations: {languages}"
 }

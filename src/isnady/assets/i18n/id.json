@@ -2767,5 +2767,8 @@
  "More languages: {names} — import": "Bahasa lain: {names} — impor",
  "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Kitab-kitab ini ada di repositori data dalam bahasa lain: {names}. Berkas → Sumber Data mengimpornya (centang bahasa di samping kitab); setelah itu muncul di daftar ini.",
  "kept whole": "dibiarkan utuh",
- "Find a book": "Cari kitab"
+ "Find a book": "Cari kitab",
+ "Rijal & Sira": "Rijal & Sirah",
+ "Rijal · {count}": "Rijal · {count}",
+ "Translations: {languages}": "Terjemahan: {languages}"
 }

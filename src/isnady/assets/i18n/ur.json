@@ -2767,5 +2767,8 @@
  "More languages: {names} — import": "مزید زبانیں: {names} — درآمد کریں",
  "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "یہ کتب ڈیٹا ذخیرے میں مزید زبانوں میں ہیں: {names}۔ فائل → ڈیٹا ماخذ انہیں درآمد کرتا ہے (کسی کتاب کے ساتھ زبانوں پر نشان لگائیں)؛ پھر وہ اس فہرست میں آتی ہیں۔",
  "kept whole": "مکمل چھوڑی گئیں",
- "Find a book": "کتاب تلاش کریں"
+ "Find a book": "کتاب تلاش کریں",
+ "Rijal & Sira": "رجال و سیرت",
+ "Rijal · {count}": "رجال · {count}",
+ "Translations: {languages}": "تراجم: {languages}"
 }
