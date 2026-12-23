@@ -53,9 +53,21 @@ ROADS = ("sunni", "shia", "zaydi", "ibadi", "other")
 
 
 def shelf_of(w: dict) -> str:
-    """The shelf chip a book is on: "hadith" for the hadith collections and what stood with them, else its kind."""
+    """The shelf chip a book is on: "hadith" for the hadith collections and what stood with them, else its kind.
+
+    A book of the library counted among the works (a collection on the sira shelf: Dala'il al-Nubuwwa, the Shama'il)
+    is on the works' own Sira shelf (NUM1, 2026-12-23: "bir yerde 166 kitap bir yerde 162, the works 275 … neden hepsi
+    farklı"): the works' shelves add up to the 282 works the library counts, the hadith shelf to its 166."""
     shelf = w.get("shelf") or w["kind"]
+    if w["kind"] == "hadith" and shelf != "hadith":
+        return shelf
     return "hadith" if shelf in HADITH_SHELF else shelf
+
+
+def counted(w: dict) -> bool:
+    """Whether a book is one of the library's 448 (166 hadith collections + 282 works): the written sources, the
+    rijal and the tabaqat on the hadith shelf stand beside them, each under its own heading with its own count."""
+    return w["kind"] == "hadith"
 
 
 def road_of(w: dict) -> str:
@@ -331,7 +343,7 @@ class BooksPage(QWidget):
         genres = list(core_catalog.GENRE_LABELS)
 
         def group(w):
-            if w["kind"] in LIBRARY or w.get("shelf") == "sira":
+            if w["kind"] in LIBRARY:
                 return "library"
             if shelf_of(w) == "hadith":
                 return f"{road_of(w)}-sahifa" if w["kind"] == "sahifa" else road_of(w)
@@ -345,9 +357,11 @@ class BooksPage(QWidget):
                     genres.index(genre) if genre in genres else len(genres))
         order = ["library", "sunni", "sunni-sahifa", "shia", "shia-sahifa", "zaydi", "ibadi", "other", "other-sahifa"]
         # the shelves with their counts; a shelf that is not there any more falls back to the hadith collections
+        # each shelf counted as the library counts (NUM1): the hadith shelf by its hadith collections, a works'
+        # shelf by its works — together the 448 of the home page
         counts = {}
         for w in every:
-            counts[shelf_of(w)] = counts.get(shelf_of(w), 0) + 1
+            counts[shelf_of(w)] = counts.get(shelf_of(w), 0) + (1 if counted(w) else 0)
         if self._shelf_kind is not None and self._shelf_kind not in counts:
             self._shelf_kind = "hadith" if "hadith" in counts else None
         self._fill_shelf_bar(counts)
@@ -537,7 +551,7 @@ class BooksPage(QWidget):
 
         from isnady.gui.sources_page import _sign
 
-        kinds = [k for k in ("hadith", *core_catalog.WORK_KINDS) if k in counts]
+        kinds = [k for k in ("hadith", "sira", *core_catalog.WORK_KINDS) if k in counts]
         kinds += sorted(set(counts) - set(kinds))
         self.shelf_bar.setVisible(len(kinds) > 1)
         self.shelf_combo.blockSignals(True)

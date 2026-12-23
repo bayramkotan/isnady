@@ -3,6 +3,18 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.46] — 2026-12-23
+
+- **One way of counting the books, everywhere (NUM1, 2026-12-23: "bir yerde 166 kitap bir yerde 162, the works 275 …
+  neden hepsi farklı?").** The library holds 448 books: 166 hadith collections (143 Sunni, 20 Shia, 2 Zaydi, 1 Ibadi)
+  and 282 works beyond them. The Books page's hadith shelf said "192": it counted with the collections the seven
+  books of sira and shama'il that are among the 282 works, the written sources, the rijal and the tabaqat. It now
+  says 166, as the home page; the seven are on the works' own Sira shelf, so the works' shelves add up to 282 and
+  every shelf together to 448; the written sources, the rijal and the tabaqat stay under their own headings, each
+  with its own count.
+- The desktop screens of the README and isnady.net taken again on the published library of 448 books (the last
+  ones came from a copy that held only 204 of them, with other numbers in Statistics).
+
 ## [0.8.45] — 2026-12-23
 
 - **A window that no longer stutters beside its own work (PERF4, 2026-12-23: "0.8.44 çok çok kötü. Sürekli
