@@ -3,6 +3,28 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.47] — 2026-12-23
+
+- **Numbers written as the interface language writes them (2026-12-23: the Turkish window wrote 395,923, the phone
+  395.923).** Every count of the window — the library's figures, the statistics, the books, the chains, the narrators
+  — is written with the thousands and decimal marks of the interface language, as isnady-mobile writes it: 395.923 in
+  Turkish, German, Indonesian, Spanish, Portuguese and Azerbaijani, 395 923 in French, Russian and Uzbek, 395,923 in
+  English and the others; the shares too (42,9% in Turkish). `i18n.num()` and the `{n:,}` / `{x:.1f}` of every
+  translated text (core/i18n.py); the command line keeps the English marks.
+- **The road-strength card opens on Python 3.10 and 3.11 again.** gui/strength_card.py had a quote of the f-string's
+  own kind inside it, which only Python 3.12 reads: on 3.10 and 3.11 the card's module did not load.
+- **The books in the order a reader looks for them (TODO "kitap sırası").** In each road the canon first (the six
+  books, the Muwatta, the Musnad of Ahmad, al-Darimi; al-Kafi, al-Faqih, al-Tahdhib, al-Istibsar), then the
+  well-known collections (Riyad al-Salihin, Bulugh al-Maram, Mishkat, al-Nawawi's forty …, then Ibn Hibban, Ibn
+  Khuzayma, al-Mustadrak, al-Nasa'i's and al-Bayhaqi's Sunan al-Kubra, the Musannafs, al-Tabarani's three Mu'jams,
+  Abu Ya'la, al-Bazzar …), then the rest by name: the little-known juz', fawa'id and amali last. And the books with a
+  translation in the interface language before those without: a Turkish reader is no longer shown first a book that
+  has no Turkish (in Arabic every book is read). al-Nasa'i's al-Sunan al-Kubra is a book of its own, no longer ranked
+  with his Sunan. `books.KNOWN`, `books.read_keys`; the book lists, the search results and the narrators' hadith
+  follow it.
+- The 22 desktop screens of the README and isnady.net taken again (the Turkish ones with 395.923). isnady.net 0.0.55:
+  DESKTOP_VERSION 0.8.47 and the phone screens of isnady-mobile 0.4.30. Released together with isnady-rs 0.8.47.
+
 ## [0.8.46] — 2026-12-23
 
 - **One way of counting the books, everywhere (NUM1, 2026-12-23: "bir yerde 166 kitap bir yerde 162, the works 275 …

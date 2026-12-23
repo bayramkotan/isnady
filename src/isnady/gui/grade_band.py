@@ -17,7 +17,7 @@ from PySide6.QtGui import QBrush, QColor, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QLayout, QVBoxLayout, QWidget
 
 from isnady.core import grades as core_grades
-from isnady.core.i18n import tr
+from isnady.core.i18n import tr, num
 from isnady.gui import theme
 
 # the same colours as the Statistics page (statistics_page.GRADE_COLORS / IMAMI_GRADE_COLORS), by grade
@@ -164,14 +164,14 @@ class GradeCounts(QFrame):
                 col = (i % 2) * 4
                 grid.addWidget(dot, i // 2, col)
                 grid.addWidget(QLabel(label), i // 2, col + 1)
-                num = QLabel(f"{k:,}")
+                num = QLabel(f"{num(k)}")
                 num.setStyleSheet("font-weight: 700;")
                 num.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
                 grid.addWidget(num, i // 2, col + 2)
                 for w in (dot, num):
                     w.setMinimumHeight(w.fontMetrics().height() + 4)     # each row its own height
                 share = 100 * k / total
-                pct = QLabel(f"{share:.0f}%" if share >= 10 else f"{share:.1f}%" if share >= 1 else "<1%")
+                pct = QLabel(f"{num(share, '.0f')}%" if share >= 10 else f"{num(share, '.1f')}%" if share >= 1 else "<1%")
                 pct.setStyleSheet(f"color: {t.muted};")
                 pct.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
                 grid.addWidget(pct, i // 2, col + 3)

@@ -183,11 +183,42 @@ class _Keep(dict):
         return "{" + key + "}"
 
 
+# How a number is written in the interface language (0.8.47, Bayram 2026-12-23: the Turkish window wrote 395,923, the
+# phone 395.923): the thousands and the decimal mark of the phone's locales (isnady-mobile, toLocaleString); the
+# languages not here (English, Arabic, Persian, Urdu, Bengali, Malay) keep 395,923 and Latin digits.
+_MARKS = {"tr": (".", ","), "de": (".", ","), "id": (".", ","), "es": (".", ","), "pt": (".", ","), "az": (".", ","),
+          "fr": ("\u202f", ","), "ru": ("\u00a0", ","), "uz": ("\u00a0", ",")}
+
+
+def local_number(text: str) -> str:
+    """A number formatted the English way ("395,923", "1,234.5") written as the interface language writes it."""
+    marks = _MARKS.get(_current)
+    if not marks:
+        return text
+    return text.replace(",", "\0").replace(".", marks[1]).replace("\0", marks[0])
+
+
+def num(value, spec: str = ",") -> str:
+    """num(395923) → "395.923" in Turkish, "395,923" in English; spec is a format spec with the thousands comma."""
+    return local_number(format(value, spec))
+
+
+class _Local(string.Formatter):
+    """str.format whose {n:,} (and {x:.1f}, {s:.1%}) writes the number as the interface language does."""
+
+    def format_field(self, value, format_spec):
+        out = super().format_field(value, format_spec)
+        if ("," in format_spec or format_spec[-1:] in ("f", "%")) and isinstance(value, (int, float)) \
+                and not isinstance(value, bool):
+            return local_number(out)
+        return out
+
+
 def _fill(text: str, values: dict) -> str | None:
     if not values:
         return text
     try:
-        return string.Formatter().vformat(text, (), _Keep(values))
+        return _Local().vformat(text, (), _Keep(values))
     except (ValueError, IndexError, KeyError, TypeError, AttributeError):
         return None
 

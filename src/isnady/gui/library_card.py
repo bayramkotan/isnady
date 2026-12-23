@@ -13,7 +13,7 @@ from typing import Callable
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QLayout, QPushButton, QVBoxLayout
 
-from isnady.core.i18n import tr
+from isnady.core.i18n import tr, num
 from isnady.gui import theme
 
 
@@ -47,7 +47,7 @@ class LibraryCard(QFrame):
                 continue
             cell = QVBoxLayout()
             cell.setSpacing(0)
-            number = QLabel(f"{int(value):,}")
+            number = QLabel(f"{num(int(value))}")
             number.setFont(theme.reading_font(26, bold=True))
             number.setStyleSheet(f"color: {t.ink};")
             name = QLabel(label)

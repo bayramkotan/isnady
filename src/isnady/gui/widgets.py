@@ -2,7 +2,7 @@
 
 from PySide6.QtCore import QPoint, QRect, QSize, Qt, QTimer, Signal
 from PySide6.QtWidgets import QLabel, QLayout, QSizePolicy, QWidget
-from isnady.core.i18n import tr
+from isnady.core.i18n import tr, num
 
 
 class WrapLabel(QLabel):
@@ -332,7 +332,7 @@ def fill_book_combo(combo, conn, all_label: str | None = None) -> None:
         font.setBold(True)
         item.setFont(font)
         for b in group:
-            combo.addItem(f"    {b['name']} ({b['count']:,})", b["key"])
+            combo.addItem(f"    {b['name']} ({num(b['count'])})", b["key"])
     # no choice yet and no "all" entry: findData(None) found the line between the Sunni and the Shia books, and the
     # page opened with no book chosen and its buttons off (RS-WIN3b, 2026-11-08)
     index = combo.findData(current) if current is not None or all_label is not None else -1
@@ -432,7 +432,7 @@ class BookPicker(QWidget):
             font.setBold(True)
             head.setFont(0, font)
             for b in group:
-                item = QTreeWidgetItem(head, [f"{b['name']}  ({b['count']:,})"])
+                item = QTreeWidgetItem(head, [f"{b['name']}  ({num(b['count'])})"])
                 item.setData(0, Qt.ItemDataRole.UserRole, b["key"])
                 item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
                 item.setCheckState(0, Qt.CheckState.Checked if b["key"] in chosen else Qt.CheckState.Unchecked)

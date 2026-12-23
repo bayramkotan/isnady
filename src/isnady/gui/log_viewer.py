@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
 )
 
 from isnady.core import log
-from isnady.core.i18n import tr
+from isnady.core.i18n import tr, num
 
 
 class LogViewer(QDialog):
@@ -121,7 +121,7 @@ class LogViewer(QDialog):
         for f in log.files() or [log.path()]:
             if f.exists():
                 stamp = time.strftime("%Y-%m-%d %H:%M", time.localtime(f.stat().st_mtime))
-                size = f"{f.stat().st_size / 1024:,.0f} KB"
+                size = f"{num(f.stat().st_size / 1024, ',.0f')} KB"
             else:
                 stamp, size = "", ""
             kind = tr("crash report") if f.name.startswith("crash_") else tr("log")
@@ -153,7 +153,7 @@ class LogViewer(QDialog):
             self.text.moveCursor(QTextCursor.MoveOperation.StartOfLine)    # the newest line in view, from its start
             self.text.horizontalScrollBar().setValue(0)
         lines = body.count("\n") + 1 if body else 0
-        self.info.setText(tr("{lines} lines · {path}", lines=f"{lines:,}", path=str(target)))
+        self.info.setText(tr("{lines} lines · {path}", lines=f"{num(lines)}", path=str(target)))
 
     def _zoom(self, step: int) -> None:
         self._size = max(7, min(24, self._size + step))
@@ -172,7 +172,7 @@ class LogViewer(QDialog):
             return
         n = log.delete_before(day)
         self._fill_files()
-        self.info.setText(tr("{n} line(s) before {day} removed.", n=f"{n:,}", day=day))
+        self.info.setText(tr("{n} line(s) before {day} removed.", n=f"{num(n)}", day=day))
 
     def _clear(self) -> None:
         if QMessageBox.question(self, tr("isnady log"), tr("Empty the log and remove the crash reports?")) \

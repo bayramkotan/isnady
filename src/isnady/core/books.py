@@ -29,6 +29,17 @@ TRADITIONS_KEYS = tuple(t for t, _l in TRADITIONS)
 HADITH_SHELF = "NOT EXISTS (SELECT 1 FROM collection_groups g WHERE g.collection_id = c.id AND g.kind <> 'hadith')"
 CANON = {"sunni": ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik", "ahmad", "darimi"],
          "shia": ["kafi", "faqih", "tahdhib", "istibsar"]}
+# the well-known collections after the canon, before the rest by name (0.8.47, TODO "kitap sırası": the important
+# books first, the little-known juz', fawa'id and amali last): the books readers learn from, then the great sahih,
+# sunan, musannaf, mu'jam and musnad collections
+KNOWN = {"sunni": ["riyad", "bulugh", "mishkat", "nawawi", "qudsi", "adab", "shamail", "dehlawi", "nasai-kubra",
+                   "ibn-hibban", "ibn-khuzayma", "mustadrak", "sunan-kubra", "daraqutni", "musannaf-ibn-abi-shayba",
+                   "musannaf-abd-al-razzaq", "tabarani-kabir", "tabarani-awsat", "tabarani-saghir", "abu-yala",
+                   "bazzar", "abu-awana", "tayalisi", "humaydi", "said-ibn-mansur", "ibn-rahawayh", "abd-ibn-humayd",
+                   "musnad-shafii", "mukhtara", "bayhaqi-marifa", "bayhaqi-saghir", "ibn-al-jarud", "ibn-al-jad",
+                   "jami-mamar", "musnad-shihab", "matalib-aliya", "ithaf-khiyara", "kashf-al-astar"],
+         "shia": ["amali-saduq", "khisal", "tawhid", "uyun", "maani", "thawab", "amali-mufid", "kamil-ziyarat",
+                  "ghayba-numani", "ghayba-tusi"]}
 
 
 def sort_name(name: str) -> str:
@@ -38,8 +49,12 @@ def sort_name(name: str) -> str:
     return re.sub(r"^[\s'‘’`ʿʾ\"]+", "", n)
 
 
-def _key(row: dict) -> tuple:
-    # the hadith collections first, road by road; then the works beyond them, shelf by shelf (2026-12-21)
+def _key(row: dict, read: set | None = None) -> tuple:
+    """The hadith collections first, road by road; then the works beyond them, shelf by shelf (2026-12-21). In a
+    road (0.8.47): the canon (the six books, the Muwatta, the Musnad, al-Darimi; al-Kafi and the three after it),
+    the well-known collections (KNOWN), the rest by name — and when `read` is given (the keys of the books with a
+    translation in the interface language), the books the reader can read before those he cannot, each part in
+    that order: a Turkish reader is not shown first a book that has no Turkish."""
     from isnady.core.catalog import KIND_ORDER
 
     kind = row.get("kind") or "hadith"
@@ -48,9 +63,29 @@ def _key(row: dict) -> tuple:
     roads = [t for t, _l in TRADITIONS]
     order = roads.index(road) if road in roads else len(roads)
     canon = CANON.get(row["tradition"], []) if kind == "hadith" else []
-    base = row["key"].split("-")[0]
-    rank = canon.index(base) if base in canon else len(canon)
-    return shelf, order, rank, sort_name(row.get("source_name") or row["name"]), row["key"]
+    known = KNOWN.get(row["tradition"], []) if kind == "hadith" else []
+    key = row["key"]
+    # a second edition ("bukhari-lk") beside its book; a book of its own ("nasai-kubra") is not al-Nasa'i's Sunan
+    base = key.split("-")[0] if key not in canon and second_edition(key) else key
+    rank = canon.index(base) if base in canon else len(canon) + (known.index(key) if key in known else len(known))
+    unread = 0 if read is None or key in read else 1
+    return shelf, order, unread, rank, sort_name(row.get("source_name") or row["name"]), key
+
+
+def read_keys(conn: sqlite3.Connection) -> set | None:
+    """The books with a translation in the interface language (view.ui_language), for the order of the books; None
+    for Arabic (every book is read in it) and when nothing is known of the translations."""
+    from isnady.core import cache, language
+    from isnady.core.i18n import LANGUAGES
+
+    code = language.ui_language()
+    if code == "ar":
+        return None
+    name = LANGUAGES.get(code, ("", "English", False))[1]
+    langs = cache.kept(conn, "book-languages-1", lambda c: [list(r) for r in c.execute(
+        "SELECT DISTINCT c.key, e.language FROM editions e JOIN collections c ON c.id = e.collection_id "
+        "WHERE e.language IS NOT NULL AND e.language <> 'Arabic'")])
+    return {k for k, lang in langs if lang == name}
 
 
 def _keys(name: str) -> set[str]:
@@ -127,7 +162,8 @@ def all_books(conn: sqlite3.Connection, include_inactive: bool = False) -> list[
              "active": not is_off(k, off, on), "kind": kind, "genre": genre or "", "tags": json.loads(tags or "[]"),
              "road": road or t or "sunni"}
             for k, n, t, c, kind, genre, tags, road in counted]
-    rows.sort(key=_key)
+    read = read_keys(conn)
+    rows.sort(key=lambda r: _key(r, read))
     return rows if include_inactive else [r for r in rows if r["active"]]
 
 

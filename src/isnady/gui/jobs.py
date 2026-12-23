@@ -16,7 +16,7 @@ from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QProgressBar, QPushButton, QWidget
 
 from isnady.core import transfer as T
-from isnady.core.i18n import tr
+from isnady.core.i18n import tr, num
 
 
 def _clock(seconds: float) -> str:
@@ -83,7 +83,7 @@ def describe(job: Job, done: int, total: int) -> tuple[int, str]:
     """(percent, "12,345 / 99,567 · 1 min 20 s gone · about 3 min left")."""
     percent = int(done * 100 / total) if total else 0
     gone = time.monotonic() - job.started_at
-    text = f"{done:,} / {total:,} · " + tr("{t} gone", t=_clock(gone))
+    text = f"{num(done)} / {num(total)} · " + tr("{t} gone", t=_clock(gone))
     if 0 < done < total and gone > 3:
         text += " · " + tr("about {t} left", t=_clock(gone * (total - done) / done))
     return percent, text

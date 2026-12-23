@@ -29,7 +29,7 @@ from PySide6.QtWidgets import (
 
 from isnady.core import i18n
 from isnady.core import narrators as core_narrators
-from isnady.core.i18n import N_, n_, tr
+from isnady.core.i18n import N_, n_, tr, num
 from isnady.core import shia_rijal, traditions
 from isnady.core.names import latin
 from isnady.core.rijal import BOOK_MARKS, RANK_LABELS, TABAQA_LABELS, display_name, short_name
@@ -364,7 +364,7 @@ class NarratorsPage(QWidget):
             persons += ov["persons"]
             if not ov["persons"]:
                 continue
-            share = f"{100 * ov['identified'] / ov['links']:.1f}%" if ov["links"] else "—"
+            share = f"{num(100 * ov['identified'] / ov['links'], '.1f')}%" if ov["links"] else "—"
             tag = ("<span style='color:%s'><b>%s</b></span>" % (theme.current().gold, tr("Shia")) if road == "shia"
                    else f"<b>{tr('Sunni')}</b>")
             if road == "shia":
@@ -840,7 +840,7 @@ class NarratorsPage(QWidget):
             cols.addLayout(col, 1)
         box.addLayout(cols)
         if rel["compilers"]:
-            parts = " · ".join(f"{html.escape(c['book'])} ({c['count']:,})" for c in rel["compilers"])
+            parts = " · ".join(f"{html.escape(c['book'])} ({num(c['count'])})" for c in rel["compilers"])
             box.addWidget(_label(tr("<b>Compilers who narrate from him directly:</b> {parts}", parts=parts), "Lead", rich=True))
 
         # the hadith

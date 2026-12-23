@@ -269,7 +269,9 @@ def _method_html() -> str:
         "bounds, the same every time. No number of roads makes the hadith stronger than the trunk all its roads "
         "share, and a road is as strong as its weakest narrator. A model of the chains: the grades of the scholars, "
         "the matn and its defects ('illa, shudhudh) are not in it."))
-    return (f"<p>{text}</p><p><b>{html.escape(tr("Ibn Hajar's rank"))}</b></p>"
+    # the heading apart: a quote of the f-string's own kind inside it is Python 3.12's, and isnady runs from 3.10
+    rank = html.escape(tr("Ibn Hajar's rank"))
+    return (f"<p>{text}</p><p><b>{rank}</b></p>"
             f"<table cellspacing='0' cellpadding='3'>{head}{rows}</table>"
             f"<p><b>{html.escape(tr('Shia'))}</b></p><table cellspacing='0' cellpadding='3'>{head}{shia}</table>")
 

@@ -37,7 +37,7 @@ from isnady.gui import theme
 from isnady.gui.hadith_nav import HadithNavigator
 from isnady.gui.widgets import FlowLayout, TextBlock
 from isnady.core import i18n
-from isnady.core.i18n import N_, tr
+from isnady.core.i18n import N_, tr, num
 
 BATCH = 12           # items drawn at a time, so a long chapter never freezes the window
 FIRST = 4            # the first few drawn at once, the rest after the window has shown them (2026-10-12)
@@ -687,8 +687,8 @@ class BooksPage(QWidget):
         self.chapter_spin.blockSignals(True)
         self.chapter_spin.setMaximum(max(1, len(self._order)))
         self.chapter_spin.blockSignals(False)
-        self.chapter_count.setText("/ " + f"{len(self._order):,}")
-        self.chapter_count.setToolTip(tr("{n} chapters in this book", n=f"{len(self._order):,}"))
+        self.chapter_count.setText("/ " + f"{num(len(self._order))}")
+        self.chapter_count.setToolTip(tr("{n} chapters in this book", n=f"{num(len(self._order))}"))
         self.nav.setVisible(work["kind"] == "hadith")
         # the export and the search across hadith are a hadith collection's (a sira is read, and found with "Find")
         self.pdf_button.setVisible(work["kind"] == "hadith")

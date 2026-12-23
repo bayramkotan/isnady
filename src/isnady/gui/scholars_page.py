@@ -24,7 +24,7 @@ from PySide6.QtWidgets import (
 from isnady.core import i18n
 from isnady.core import narrators as core_narrators
 from isnady.core import scholars as core_scholars
-from isnady.core.i18n import N_, n_, tr
+from isnady.core.i18n import N_, n_, tr, num
 from isnady.core.rijal import short_name
 from isnady.gui import theme
 from isnady.gui.name_card import NameCard
@@ -76,7 +76,7 @@ class Bar(QWidget):
         p.drawRoundedRect(QRectF(label_w, 6, bar_w * self._value / self._max, self.height() - 12), 4, 4)
         p.setPen(QColor(t.muted))
         p.drawText(QRectF(label_w + bar_w + 8, 0, num_w - 8, self.height()), Qt.AlignmentFlag.AlignVCenter,
-                   f"{self._value:,}{self._suffix}")
+                   f"{num(self._value)}{self._suffix}")
         p.end()
 
 
@@ -448,7 +448,7 @@ class ScholarsPage(QWidget):
 
         for st in core_scholars.compiler_stats(conn, scholar):
             card, box = self._card(tr("His collection: {book}", book=st['book']))
-            pct = lambda a, b: f"{100 * a / b:.1f}%" if b else "—"  # noqa: E731
+            pct = lambda a, b: f"{num(100 * a / b, '.1f')}%" if b else "—"  # noqa: E731
             values = dict(hadith=st["hadith"], chains=st["chains"], split=pct(st["split"], st["chains"]),
                           reach=pct(st["reach"], st["chains"]), identified=pct(st["identified"], st["links"]))
             box.addWidget(_label(
@@ -474,12 +474,12 @@ class ScholarsPage(QWidget):
             top = max(g["distribution"].values() or [1])
             for label, n in g["distribution"].items():
                 box.addWidget(Bar(tr(label), n, top, theme.rank_color(colors.get(label, 8)),
-                                  f"  ({100 * n / max(1, g['graded']):.0f}%)"))
+                                  f"  ({num(100 * n / max(1, g['graded']), '.0f')}%)"))
             if imami:
                 box.addWidget(_label(tr(core_scholars.MEASURE_HELP["imami"]), "Caption"))
             arabic = theme.script_font("arabic", factor=0.7)
-            words = ", ".join((f"<span style='font-family:\"{arabic.family()}\"'>{html.escape(w)}</span> ({n:,})"
-                               if any("\u0600" <= ch <= "\u06ff" for ch in w) else f"{html.escape(w)} ({n:,})")
+            words = ", ".join((f"<span style='font-family:\"{arabic.family()}\"'>{html.escape(w)}</span> ({num(n)})"
+                               if any("\u0600" <= ch <= "\u06ff" for ch in w) else f"{html.escape(w)} ({num(n)})")
                               for w, n in g["wordings"])
             box.addWidget(_label((tr("Grouped in the Imami categories for comparison; the wording is kept. His most "
                                      "frequent wordings: {words}", words=words) if imami else

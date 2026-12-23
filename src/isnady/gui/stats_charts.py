@@ -184,11 +184,11 @@ class IntervalPlot(QWidget):
 from PySide6.QtCore import QPointF, Signal  # noqa: E402
 from PySide6.QtGui import QPainterPath  # noqa: E402
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QVBoxLayout  # noqa: E402
-from isnady.core.i18n import tr
+from isnady.core.i18n import tr, num
 
 
 def _fmt(n: float) -> str:
-    return f"{n:,.0f}" if abs(n) >= 1 or n == 0 else f"{n:.2f}"
+    return f"{num(n, ',.0f')}" if abs(n) >= 1 or n == 0 else f"{n:.2f}"
 
 
 def _rounded_bar(p: QPainter, rect: QRectF, radius: float = 4.0, round_left: bool = False, round_right: bool = True) -> None:
@@ -309,7 +309,7 @@ class StackedBars(QWidget):
         for r, c, rect, n, total in self._segments():
             if n and rect.contains(e.position()):
                 QToolTip.showText(e.globalPosition().toPoint(),
-                                  f"{self.rows[r][0]}\n{self.categories[c][0]}: {n:,} ({100 * n / total:.1f}%)", self)
+                                  f"{self.rows[r][0]}\n{self.categories[c][0]}: {num(n)} ({num(100 * n / total, '.1f')}%)", self)
                 return
         QToolTip.hideText()
 

@@ -42,7 +42,7 @@ from isnady.core import stats_corpus as corpus
 from isnady.core import stats_graders as core
 from isnady.core import stats_lab as lab
 from isnady.core import stats_words as sw
-from isnady.core.i18n import N_, n_, tr
+from isnady.core.i18n import N_, n_, tr, num
 from isnady.core.rijal import RANK_LABELS, TABAQA_LABELS
 from isnady.core.scholars import SCHOLARS
 from isnady.gui import theme
@@ -142,7 +142,7 @@ def _grade(label: str) -> str:
 
 
 def _pct(x: float) -> str:
-    return f"{100 * x:.1f}%"
+    return f"{num(100 * x, '.1f')}%"
 
 
 ALL_SCOPE, SHIA_SCOPE_KEY = "@all", "@shia"
@@ -709,10 +709,10 @@ class StatisticsPage(QWidget):
 
                 for box in self._data_boxes().values():
                     # each figure says it counts hadith, not books: "Hadith · Sunni books", 190,554, "in 23 books"
-                    tiles = [(f"{tr('Hadith')} · {tr('All books')}", f"{lib['hadith']:,}", note(lib["books"], sum(here)))]
+                    tiles = [(f"{tr('Hadith')} · {tr('All books')}", f"{num(lib['hadith'])}", note(lib["books"], sum(here)))]
                     for o, (title, _note), road in zip(counts, heads, ("sunni", "shia")):
                         whole = roads.get(road) or {}
-                        tiles.append((f"{tr('Hadith')} · {title}", f"{whole.get('hadith', o.get('hadith', 0)):,}",
+                        tiles.append((f"{tr('Hadith')} · {title}", f"{num(whole.get('hadith', o.get('hadith', 0)))}",
                                       note(whole.get("books", o.get("books", 0)), o.get("books", 0))))
                     card = QFrame()
                     card.setObjectName("Card")
@@ -790,11 +790,11 @@ class StatisticsPage(QWidget):
             if whole.get("books", 0) > o["books"]:
                 books_note += " · " + tr("{k} of the {n} books on this computer", k=o["books"], n=whole["books"])
         tiles = StatTiles([
-            (tr("Hadith"), f"{o['hadith']:,}", books_note),
-            (tr("Chains read"), f"{o['chains']:,}", tr("{share} reach {end}", share=_pct(reach), end=self._words()["end"])),
+            (tr("Hadith"), f"{num(o['hadith'])}", books_note),
+            (tr("Chains read"), f"{num(o['chains'])}", tr("{share} reach {end}", share=_pct(reach), end=self._words()["end"])),
             (tr("Names identified"), _pct(share_id), tr("{identified:,} of {links:,} names in the chains",
                                                          identified=o["identified"], links=o["links"])),
-            (tr("Narrators"), f"{o['narrators']:,}", tr("different people identified in the chains")),
+            (tr("Narrators"), f"{num(o['narrators'])}", tr("different people identified in the chains")),
         ])
         self._say([tr("{share} of the names in the chains are matched to one definite narrator of {rijal}; the other "
                       "names are shown in the chains but are not counted in the figures below.", share=_pct(share_id),
@@ -862,7 +862,7 @@ class StatisticsPage(QWidget):
         if c.get("gini") is not None:
             tiles = StatTiles([(tr("Busiest 1%"), _pct(c["top1"]), tr("of all identified names")),
                                (tr("Busiest 10%"), _pct(c["top10"]), tr("of all identified names")),
-                               (tr("Half of all names"), f"{c['half_by']:,}", tr("narrators, of {people:,}", people=c["people"])),
+                               (tr("Half of all names"), f"{num(c['half_by'])}", tr("narrators, of {people:,}", people=c["people"])),
                                (tr("Gini"), f"{c['gini']:.2f}", tr("0 equal shares, 1 one man carries all"))])
             self._say([tr("The busiest tenth of the narrators carry {top10} of all appearances in the chains.",
                           top10=_pct(c["top10"])),
@@ -1073,7 +1073,7 @@ class StatisticsPage(QWidget):
             cells = []
             for row in table:
                 total = sum(row)
-                cells.append([(cnt / total if total else None, [f"{100 * cnt / total:.0f}%" if total else "—"])
+                cells.append([(cnt / total if total else None, [f"{num(100 * cnt / total, '.0f')}%" if total else "—"])
                               for cnt in row])
             keep = [k for k, row in enumerate(table) if sum(row)]
             # one per row: two side by side were wider than the page and cut everything off on the right
@@ -1250,7 +1250,7 @@ class StatisticsPage(QWidget):
                                                        for t in tests]))
         # how much the chain explains
         tiles = StatTiles([
-            (tr("Hadith"), f"{m['n']:,}", tr("graded by {name}, with a chain", name=name)),
+            (tr("Hadith"), f"{num(m['n'])}", tr("graded by {name}, with a chain", name=name)),
             (tr("Right"), _pct(m["accuracy"]), tr("against {share} by always saying “{grade}”", share=_pct(m["base_rate"]),
                                                   grade=_grade(m.get("base_label") or m["labels"][0]))),
             ("McFadden R²", f"{m['mcfadden']:.3f}" if m["mcfadden"] is not None else "—",
@@ -1372,8 +1372,8 @@ class StatisticsPage(QWidget):
             first.setData(Qt.ItemDataRole.UserRole, d["hadith_id"])
             table.setItem(row, 0, first)
             f = d["factors"]
-            probs = " · ".join(f"{_grade(lab)} {100 * q:.0f}%" for lab, q in zip(labels, d["probs"]))
-            for j, v in enumerate([_grade(d["grade"]), _grade(d["likely"]), f"{100 * d['p']:.1f}%", tr(f["weakest"]),
+            probs = " · ".join(f"{_grade(lab)} {num(100 * q, '.0f')}%" for lab, q in zip(labels, d["probs"]))
+            for j, v in enumerate([_grade(d["grade"]), _grade(d["likely"]), f"{num(100 * d['p'], '.1f')}%", tr(f["weakest"]),
                                    f"{f['length']} / {f['unidentified']}"], start=1):
                 item = QTableWidgetItem(v)
                 item.setToolTip(tr("The model's grades for this hadith: {probs}", probs=probs))
@@ -1636,8 +1636,8 @@ class StatisticsPage(QWidget):
                     table.insertRow(row)
                     alike = (tr("no — χ² {chi2:.0f}, {p}", chi2=t["chi2"], p=_q(t["p_holm"]).replace("q", "p"))
                              if t["p_holm"] < lab.ALPHA else tr("cannot tell apart"))
-                    for j, v in enumerate([f"{_short(t['a'])} / {_short(t['b'])}", f"{t['n']:,}", f"{t['a_stronger']:,}",
-                                           f"{t['a_weaker']:,}", alike]):
+                    for j, v in enumerate([f"{_short(t['a'])} / {_short(t['b'])}", f"{num(t['n'])}", f"{num(t['a_stronger'])}",
+                                           f"{num(t['a_weaker'])}", alike]):
                         item = QTableWidgetItem(v)
                         item.setToolTip(tr("Stuart–Maxwell χ² {chi2:.1f} on {df} df; p {p:.2g}, Holm-adjusted {p_holm:.2g}", chi2=t['chi2'], df=t['df'], p=t['p'], p_holm=t['p_holm']))
                         table.setItem(row, j, item)
@@ -1831,8 +1831,8 @@ class StatisticsPage(QWidget):
         table.verticalHeader().hide()
         table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         for i, row in enumerate(rows):
-            for j, v in enumerate([_bk(row["name"]), f"{row['chains']:,}", str(row["median_length"] or "—"),
-                                   _pct(row["identified"]), _pct(row["reaching"]), f"{row['narrators']:,}"]):
+            for j, v in enumerate([_bk(row["name"]), f"{num(row['chains'])}", str(row["median_length"] or "—"),
+                                   _pct(row["identified"]), _pct(row["reaching"]), f"{num(row['narrators'])}"]):
                 table.setItem(i, j, QTableWidgetItem(v))
         header = table.horizontalHeader()
         header.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
@@ -1850,7 +1850,7 @@ class StatisticsPage(QWidget):
                        [[row["name"], row["chains"], row["median_length"], round(row["identified"], 4),
                          round(row["reaching"], 4), row["narrators"]] + list(row["groups"]) for row in rows]))
         if len(b["names"]) > 1:
-            cells = [[(None, []) if i == j else (v, [f"{100 * v:.0f}%"]) for j, v in enumerate(row)]
+            cells = [[(None, []) if i == j else (v, [f"{num(100 * v, '.0f')}%"]) for j, v in enumerate(row)]
                      for i, row in enumerate(b["overlap"])]
             self._say([tr("A cell of 40% means four in ten of the narrators of the two books appear in both.")],
                       ("jaccard",))
@@ -1960,16 +1960,16 @@ class StatisticsPage(QWidget):
         if found is None:
             return
         x, y = found["books"]
-        rows = [(tr("Hadith"), f"{x['hadith']:,}", f"{y['hadith']:,}"),
-                (tr("Chains read"), f"{x['chains']:,}", f"{y['chains']:,}"),
+        rows = [(tr("Hadith"), f"{num(x['hadith'])}", f"{num(y['hadith'])}"),
+                (tr("Chains read"), f"{num(x['chains'])}", f"{num(y['chains'])}"),
                 (tr("Narrators a chain, on average"), core_compare.hundredths(x["mean_length_hundredths"]),
                  core_compare.hundredths(y["mean_length_hundredths"])),
-                (tr("Links naming a known narrator"), f"{x['identified']:,} ({core_compare.tenths(x['identified_tenths'])}%)",
-                 f"{y['identified']:,} ({core_compare.tenths(y['identified_tenths'])}%)"),
-                (tr("Chains reaching the Prophet ﷺ"), f"{x['reaches']:,} ({core_compare.tenths(x['reaches_tenths'])}%)",
-                 f"{y['reaches']:,} ({core_compare.tenths(y['reaches_tenths'])}%)"),
-                (tr("Narrators"), f"{x['narrators']:,}", f"{y['narrators']:,}"),
-                (tr("Hadith with a grade"), f"{x['graded']:,}", f"{y['graded']:,}")]
+                (tr("Links naming a known narrator"), f"{num(x['identified'])} ({core_compare.tenths(x['identified_tenths'])}%)",
+                 f"{num(y['identified'])} ({core_compare.tenths(y['identified_tenths'])}%)"),
+                (tr("Chains reaching the Prophet ﷺ"), f"{num(x['reaches'])} ({core_compare.tenths(x['reaches_tenths'])}%)",
+                 f"{num(y['reaches'])} ({core_compare.tenths(y['reaches_tenths'])}%)"),
+                (tr("Narrators"), f"{num(x['narrators'])}", f"{num(y['narrators'])}"),
+                (tr("Hadith with a grade"), f"{num(x['graded'])}", f"{num(y['graded'])}")]
         card = self._cmp_card(tr("{a} and {b}", a=x["title"], b=y["title"]))
         table = QTableWidget(len(rows), 3)
         table.setHorizontalHeaderLabels(["", x["title"], y["title"]])
@@ -1985,12 +1985,12 @@ class StatisticsPage(QWidget):
         self._cmp_box.addWidget(card)
         shared = self._cmp_card(tr("The narrators they share"))
         shared.layout().addWidget(_label(tr("{n} narrators are in both books; {a} only in the first, {b} only in the "
-                                            "second. Those most often in both:", n=f"{found['shared']:,}",
-                                            a=f"{found['only_a']:,}", b=f"{found['only_b']:,}"), "Lead"))
+                                            "second. Those most often in both:", n=f"{num(found['shared'])}",
+                                            a=f"{num(found['only_a'])}", b=f"{num(found['only_b'])}"), "Lead"))
         t2 = QTableWidget(len(found["top"]), 3)
         t2.setHorizontalHeaderLabels([tr("Narrator"), x["title"], y["title"]])
         for i, p in enumerate(found["top"]):
-            for j, v in enumerate((p["name"], f"{p['a']:,}", f"{p['b']:,}")):
+            for j, v in enumerate((p["name"], f"{num(p['a'])}", f"{num(p['b'])}")):
                 t2.setItem(i, j, QTableWidgetItem(v))
         t2.verticalHeader().setVisible(False)
         t2.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
@@ -2167,7 +2167,7 @@ class StatisticsPage(QWidget):
                 card.layout().addWidget(_label(tr("{grader} graded this book; agreement and the model need two or more. "
                                                   "His grades:", grader=names[0] if names else "—"), "Lead"))
                 dist = r["distribution"].get(graders[0], []) if graders else []
-                card.layout().addWidget(_label(" · ".join(f"{labels[k]} {dist[k]:,}" for k in order if k < len(dist)),
+                card.layout().addWidget(_label(" · ".join(f"{labels[k]} {num(dist[k])}" for k in order if k < len(dist)),
                                                "Lead"))
                 self.box.addWidget(card)
             elif graders:
@@ -2176,7 +2176,7 @@ class StatisticsPage(QWidget):
                     tr("Besides the selection above, only {grader} grades this book in more than one grade, so "
                        "agreement beyond chance, strictness and the model of the true grade (which need two graders who "
                        "could each have said otherwise) cannot be measured here. His grades: {grades}.", grader=names[0],
-                       grades=" · ".join(f"{labels[k]} {r['distribution'][graders[0]][k]:,}" for k in order)), "Lead"))
+                       grades=" · ".join(f"{labels[k]} {num(r['distribution'][graders[0]][k])}" for k in order)), "Lead"))
                 self.box.addWidget(card)
             self.box.addStretch(1)
             return
@@ -2198,7 +2198,7 @@ class StatisticsPage(QWidget):
             card.layout().addWidget(_label(
                 tr("Grades of the <b>chain only</b> (\"Isnaad Sahih\": the chain is sound, the text is not judged) "
                    "answer another question than a grade of the hadith, so they are left out of every comparison "
-                   "here: {graders}.", graders=", ".join(f"{html.escape(_short(g))} {n:,}" for g, n in
+                   "here: {graders}.", graders=", ".join(f"{html.escape(_short(g))} {num(n)}" for g, n in
                                                           sorted(left.items(), key=lambda kv: -kv[1]))),
                 "Caption", rich=True))
         for ov in r.get("one_voice", []):
@@ -2232,12 +2232,12 @@ class StatisticsPage(QWidget):
                         row.append((None, []))
                         continue
                     lo, hi = p["ci"][field]
-                    row.append((p[field], [fmt(p[field]), ci_fmt(lo, hi) + f" · n {p['common']:,}"]))
+                    row.append((p[field], [fmt(p[field]), ci_fmt(lo, hi) + f" · n {num(p['common'])}"]))
                 cells.append(row)
             return cells
         # one under the other: side by side they are wider than the page
         card.layout().addWidget(_label(tr("<b>Same grade</b>"), "Lead", rich=True))
-        card.layout().addWidget(HeatMap(names, names, matrix("agree", lambda v: f"{100 * v:.1f}%",
+        card.layout().addWidget(HeatMap(names, names, matrix("agree", lambda v: f"{num(100 * v, '.1f')}%",
                                                              lambda a, b: f"{100 * a:.1f}–{100 * b:.1f}"), low=0.5, high=1.0,
                                         label_w=210))
         card.layout().addWidget(_label(tr("<b>Ordinal (weighted) kappa</b>"), "Lead", rich=True))
@@ -2295,20 +2295,20 @@ class StatisticsPage(QWidget):
             th = r["model"]["theta"][g]
             # a true grade the model finds (almost) no hadith of has no row to measure: left out, and named below
             rows_k = [k for k in order if k not in few_all]
-            cells = [[(th[k][l], [f"{100 * th[k][l]:.0f}%"]) for l in order] for k in rows_k]
+            cells = [[(th[k][l], [f"{num(100 * th[k][l], '.0f')}%"]) for l in order] for k in rows_k]
             grid.addWidget(_label(f"<b>{html.escape(name)}</b>", "Lead", rich=True), (n // 2) * 2, n % 2)
             grid.addWidget(HeatMap([labels[k] for k in rows_k], [labels[k] for k in order], cells,
                                    cell=QSize(78, 40), label_w=118, head_h=52,
                                    corner=tr("true grade ↓\nthe grader says →"),
                                    tips=[[tr("A hadith whose true grade is {true}: {grader} calls it {said} in {share} of "
                                              "cases.", true=labels[k], grader=name, said=labels[l],
-                                             share=f"{100 * th[k][l]:.0f}%") for l in order] for k in rows_k]),
+                                             share=f"{num(100 * th[k][l], '.0f')}%") for l in order] for k in rows_k]),
                            (n // 2) * 2 + 1, n % 2)
         grid.setColumnStretch(2, 1)
         card.layout().addLayout(grid)
         prior = r["model"]["prior"]
         card.layout().addWidget(_label(tr("How common each true grade is, by the model: {shares}.", shares=" · ".join(
-            f"{labels[k]} {100 * prior[k]:.1f}%" for k in order))
+            f"{labels[k]} {num(100 * prior[k], '.1f')}%" for k in order))
             + ("" if not few_all else " " + tr("No row for {grades}: too few hadith of that true grade to measure how a "
                                                "grader treats it.", grades=", ".join(labels[k] for k in order
                                                                                     if k in few_all))), "Lead"))
@@ -2386,7 +2386,7 @@ class StatisticsPage(QWidget):
                                 tr("The model's grade is the grade these voices most probably mean, given how each grades the whole "
                                   "book.")))
             table.setItem(row, 1, model)
-            cert = QTableWidgetItem(f"{100 * d['certainty']:.0f}%")
+            cert = QTableWidgetItem(f"{num(100 * d['certainty'], '.0f')}%")
             cert.setToolTip(model.toolTip())
             table.setItem(row, 2, cert)
             tally = Counter(given[g] for g in voted)

@@ -28,7 +28,7 @@ from PySide6.QtWidgets import (
 
 from isnady.core import genealogy as core
 from isnady.core import i18n
-from isnady.core.i18n import N_, tr
+from isnady.core.i18n import N_, tr, num
 from isnady.gui import theme
 
 NODE_W, NODE_H, GAP_X, GAP_Y = 178, 50, 18, 42
@@ -630,7 +630,7 @@ class GenealogyPage(QWidget):
             if not items:
                 continue
             count = found["counts"][road]
-            out.append(_label(f"<b>{html.escape(heading)}</b> · {count:,}", "Lead", rich=True))
+            out.append(_label(f"<b>{html.escape(heading)}</b> · {num(count)}", "Lead", rich=True))
             holder = QWidget()
             flow = QVBoxLayout(holder)
             flow.setContentsMargins(0, 0, 0, 0)

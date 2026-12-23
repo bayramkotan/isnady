@@ -29,7 +29,7 @@ from PySide6.QtWidgets import (
 
 from isnady.core import isnad as core_isnad
 from isnady.core import narrators as core_narrators
-from isnady.core.i18n import tr
+from isnady.core.i18n import tr, num
 from isnady.gui import theme
 from isnady.gui.chain_widgets import SHIA_COLOR, ChainNode, end_chip
 from isnady.gui.widgets import expanding_width_policy
@@ -182,7 +182,7 @@ def draw_chain(add, conn, chain: dict, info: dict, *, on_book=None, on_person=No
                 if 0 <= a and b < len(links):
                     pair = pair_count(conn, links[a].get("person_id"), links[b].get("person_id"))
             if pair:
-                sentence += "  ·  " + tr("Met in {n} chains", n=f"{pair:,}")
+                sentence += "  ·  " + tr("Met in {n} chains", n=f"{num(pair)}")
         add(ChainNode(args.pop("title"), args.pop("subtitle", ""), term, tell=sentence, **args))
 
 

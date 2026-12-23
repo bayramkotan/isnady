@@ -28,7 +28,7 @@ from PySide6.QtWidgets import (
 from isnady.core import isnad as core_isnad
 from isnady.core import narrators as core_narrators
 from isnady.core import i18n
-from isnady.core.i18n import n_, tr
+from isnady.core.i18n import n_, tr, num
 from isnady.gui import hadith_panes, theme
 from isnady.core import traditions
 from isnady.gui.hadith_nav import HadithNavigator
@@ -311,7 +311,7 @@ class IsnadPage(QWidget):
                 # the two roads apart, as on every page (SH1): each with its own measures (Taqrib, al-Najashi)
                 for road, text in (("sunni", tr("Sunni books")), ("shia", tr("Shia books"))):
                     n = sum(1 for b in books if (b.get("tradition") or "sunni") == road)
-                    button = QPushButton(f"{text} · {n:,}")
+                    button = QPushButton(f"{text} · {num(n)}")
                     button.setObjectName("Segment")
                     button.setCheckable(True)
                     button.setChecked(road == self._overview_road)
@@ -390,14 +390,14 @@ class IsnadPage(QWidget):
             name.setData(Qt.ItemDataRole.UserRole, b.get("key"))
             name.setToolTip(f"{b['name']}\n{tip}")
             cells = [name,
-                     _Cell(f"{b['chains']:,}", b["chains"]),
-                     _Cell(f"{split_pct:.1f}%", split_pct),
-                     _Cell(f"{marfu_pct:.1f}%", marfu_pct),
+                     _Cell(f"{num(b['chains'])}", b["chains"]),
+                     _Cell(f"{num(split_pct, '.1f')}%", split_pct),
+                     _Cell(f"{num(marfu_pct, '.1f')}%", marfu_pct),
                      _Cell(f"{avg:.1f}", avg),
-                     _Cell(f"{ident:.1f}%" if ident is not None else "—", ident if ident is not None else -1.0),
-                     _Cell(f"{kept:,}" if kept else "—", kept)]
+                     _Cell(f"{num(ident, '.1f')}%" if ident is not None else "—", ident if ident is not None else -1.0),
+                     _Cell(f"{num(kept)}" if kept else "—", kept)]
             if b["problems"]:
-                cells[6].setToolTip("\n".join(f"{n:,}  {tr(p)}" for p, n in b["problems"]))
+                cells[6].setToolTip("\n".join(f"{num(n)}  {tr(p)}" for p, n in b["problems"]))
             for col, cell in enumerate(cells):
                 if col:
                     cell.setTextAlignment(right)

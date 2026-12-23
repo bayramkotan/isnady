@@ -33,7 +33,7 @@ from PySide6.QtWidgets import (
 
 from isnady import config
 from isnady.gui import theme
-from isnady.core.i18n import tr
+from isnady.core.i18n import tr, num
 
 
 def _expression_names() -> tuple:
@@ -1185,7 +1185,7 @@ class PreferencesDialog(QDialog):
             holder = QWidget()
             flow = FlowLayout(holder, spacing=10)
             for b in group:
-                c = QCheckBox(f"{b['name']} ({b['count']:,})")
+                c = QCheckBox(f"{b['name']} ({num(b['count'])})")
                 c.setChecked(b["active"])
                 c.toggled.connect(lambda on, k=b["key"]: toggle(k, on))
                 flow.addWidget(c)

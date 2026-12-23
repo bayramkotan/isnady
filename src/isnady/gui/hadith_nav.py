@@ -12,7 +12,7 @@ from PySide6.QtCore import QStringListModel, Qt, Signal
 from PySide6.QtWidgets import QCompleter, QLabel, QLineEdit, QPushButton, QWidget
 
 from isnady.core import isnad as core_isnad
-from isnady.core.i18n import tr
+from isnady.core.i18n import tr, num
 from isnady.gui.widgets import FlowLayout
 
 
@@ -116,7 +116,7 @@ class HadithNavigator(QWidget):
         self.last_label.setToolTip(tr("The last number of this book") + "\n" + why)
         self.field.setToolTip(tr("This book's numbers run from {first} to {last} ({n} hadith). The arrow keys and "
                                  "the mouse wheel go to the next or the previous one; typing shows the numbers "
-                                 "that begin so.", first=rng["first"], last=rng["last"], n=f"{rng['count']:,}")
+                                 "that begin so.", first=rng["first"], last=rng["last"], n=f"{num(rng['count'])}")
                               + "\n" + why)
         self.place.setToolTip(why)
         self._show_place()
@@ -162,13 +162,13 @@ class HadithNavigator(QWidget):
             return
         at = core_isnad.position(self.conn, self._book, self.number()) if self.number() and self.conn is not None else None
         if at is None:
-            self.place.setText(tr("{n} hadith · numbers {first} – {last}", n=f"{rng['count']:,}",
+            self.place.setText(tr("{n} hadith · numbers {first} – {last}", n=f"{num(rng['count'])}",
                                   first=rng["first"], last=rng["last"]))
             self.prev_button.setEnabled(True)
             self.next_button.setEnabled(True)
             return
         place, count = at
-        self.place.setText(tr("hadith {place} of {count} in this book", place=f"{place:,}", count=f"{count:,}"))
+        self.place.setText(tr("hadith {place} of {count} in this book", place=f"{num(place)}", count=f"{num(count)}"))
         self.first_button.setEnabled(place > 1)
         self.prev_button.setEnabled(place > 1)
         self.next_button.setEnabled(place < count)

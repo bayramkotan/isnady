@@ -19,7 +19,7 @@ from PySide6.QtWidgets import (
 )
 
 from isnady.core import sahifa as core
-from isnady.core.i18n import N_, tr
+from isnady.core.i18n import N_, tr, num
 from isnady.gui import theme
 
 PAGE = 20                      # hadith cards drawn at a time
@@ -298,7 +298,7 @@ class SahifaPage(QWidget):
         box.addWidget(title)
         books = core.by_book(conn, self._ids)
         if books:
-            box.addWidget(_label(" · ".join(f"<b>{html.escape(titles.book(k, name))}</b> {n:,}"
+            box.addWidget(_label(" · ".join(f"<b>{html.escape(titles.book(k, name))}</b> {num(n)}"
                                             for k, name, n in books), "Lead", rich=True))
         elif source_id == "hammam":
             box.addWidget(_label(tr("Not found: import Musnad Ahmad ibn Hanbal (File → Data Sources) — the sahifa "
@@ -310,7 +310,7 @@ class SahifaPage(QWidget):
             others = [h for v in data.values() for h in v]
             box.addWidget(_label(tr("{with_} of the {n} have a parallel in the other books through Hammam's chain "
                                     "— {count:,} hadith:", with_=len(data), n=len(self._ids), count=len(others))
-                                 + " " + " · ".join(f"{html.escape(titles.book(k, name))} {c:,}"
+                                 + " " + " · ".join(f"{html.escape(titles.book(k, name))} {num(c)}"
                                                     for k, name, c in core.by_book(conn, others)), "Caption", rich=True))
         self._shown = 0
         self._draw_more()

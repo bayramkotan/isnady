@@ -23,11 +23,11 @@ from PySide6.QtWidgets import (
 )
 
 from isnady.core import narrator_rules as nr
-from isnady.core.i18n import t, tr
+from isnady.core.i18n import t, tr, num
 
 
 def _number(value) -> str:
-    return f"{value:g}" if isinstance(value, float) else f"{value:,}"
+    return f"{value:g}" if isinstance(value, float) else f"{num(value)}"
 
 
 class NarratorRulesDialog(QDialog):
