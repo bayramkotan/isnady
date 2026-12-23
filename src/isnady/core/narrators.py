@@ -1436,6 +1436,25 @@ def link_narrators(conn: sqlite3.Connection, progress: Callable[[str], None] | N
 _alias_cache: dict = {}
 
 
+def _count_aliases(conn: sqlite3.Connection) -> dict:
+    """person id → the aliases that name him by himself (known_aliases)."""
+    uses = dict(conn.execute("SELECT person_id, COUNT(*) FROM isnad_links WHERE person_id IS NOT NULL "
+                             "GROUP BY person_id").fetchall())
+    owners: dict = {}
+    for pid, name in conn.execute("SELECT person_id, name FROM person_names WHERE kind = 'variant'"):
+        owners.setdefault(name, []).append(pid)
+    allowed: dict = {}
+    for name, pids in owners.items():
+        pids = sorted(set(pids), key=lambda p: -uses.get(p, 0))
+        if len(pids) == 1:
+            allowed.setdefault(pids[0], []).append(name)
+        else:
+            first, second = uses.get(pids[0], 0), uses.get(pids[1], 0)
+            if first >= 10 and first >= 2 * second:
+                allowed.setdefault(pids[0], []).append(name)
+    return allowed
+
+
 def known_aliases(conn: sqlite3.Connection, person_id: int) -> list[str]:
     """The aliases that may name this person by themselves. An alias of one narrator is his; an alias shared by
     several (التيمي: 7, بن عمر: 7) only for the one the chains cite most, at least twice as often as the next —
@@ -1453,20 +1472,8 @@ def known_aliases(conn: sqlite3.Connection, person_id: int) -> list[str]:
         tuple(cache.stamp(conn))
     _alias_cache["quick"] = quick
     if _alias_cache.get("stamp") != stamp:
-        uses = dict(conn.execute("SELECT person_id, COUNT(*) FROM isnad_links WHERE person_id IS NOT NULL "
-                                 "GROUP BY person_id").fetchall())
-        owners: dict = {}
-        for pid, name in conn.execute("SELECT person_id, name FROM person_names WHERE kind = 'variant'"):
-            owners.setdefault(name, []).append(pid)
-        allowed: dict = {}
-        for name, pids in owners.items():
-            pids = sorted(set(pids), key=lambda p: -uses.get(p, 0))
-            if len(pids) == 1:
-                allowed.setdefault(pids[0], []).append(name)
-            else:
-                first, second = uses.get(pids[0], 0), uses.get(pids[1], 0)
-                if first >= 10 and first >= 2 * second:
-                    allowed.setdefault(pids[0], []).append(name)
+        # kept on disk too (PERF5): the count of every narrator's links held the window 0.8 s at each start
+        allowed = cache.kept(conn, f"known-aliases-{stamp[0]}-{stamp[1]}", _count_aliases)
         _alias_cache.update(stamp=stamp, allowed=allowed)
     return _alias_cache["allowed"].get(person_id, [])
 

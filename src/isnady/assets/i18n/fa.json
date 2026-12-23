@@ -2770,5 +2770,8 @@
  "Find a book": "یافتن کتاب",
  "Rijal & Sira": "رجال و سیره",
  "Rijal · {count}": "رجال · {count}",
- "Translations: {languages}": "ترجمه‌ها: {languages}"
+ "Translations: {languages}": "ترجمه‌ها: {languages}",
+ "Searching…": "در حال جست‌وجو…",
+ "Weighing its roads…": "در حال سنجش طرق آن…",
+ "The roads could not be weighed: {error}": "طرق سنجیده نشد: {error}"
 }

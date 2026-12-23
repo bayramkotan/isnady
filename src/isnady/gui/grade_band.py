@@ -164,11 +164,11 @@ class GradeCounts(QFrame):
                 col = (i % 2) * 4
                 grid.addWidget(dot, i // 2, col)
                 grid.addWidget(QLabel(label), i // 2, col + 1)
-                num = QLabel(f"{num(k)}")
-                num.setStyleSheet("font-weight: 700;")
-                num.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-                grid.addWidget(num, i // 2, col + 2)
-                for w in (dot, num):
+                many = QLabel(f"{num(k)}")
+                many.setStyleSheet("font-weight: 700;")
+                many.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                grid.addWidget(many, i // 2, col + 2)
+                for w in (dot, many):
                     w.setMinimumHeight(w.fontMetrics().height() + 4)     # each row its own height
                 share = 100 * k / total
                 pct = QLabel(f"{num(share, '.0f')}%" if share >= 10 else f"{num(share, '.1f')}%" if share >= 1 else "<1%")

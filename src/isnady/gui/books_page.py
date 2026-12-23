@@ -41,9 +41,11 @@ from isnady.gui.widgets import FlowLayout, TextBlock
 from isnady.core import i18n
 from isnady.core.i18n import N_, tr, num
 
-BATCH = 12           # items drawn at a time, so a long chapter never freezes the window
+BATCH = 4            # items drawn at a time, so a long chapter never freezes the window (12 held it ~1.3 s, PERF5)
 FIRST = 4            # the first few drawn at once, the rest after the window has shown them (2026-10-12)
-PAGE = 60            # items per "show more"
+PAGE = 20            # items per "show more", as the phone (60 laid out held the window 1.7 s, PERF5)
+ROWS_FIRST = 24      # books' rows drawn at once on the shelf; the rest ROWS_NEXT at a time after (PERF5)
+ROWS_NEXT = 12
 
 
 LIBRARY = ("sira", "tabaqat")                 # works of the library (LIB1), on a shelf of their own
@@ -398,38 +400,8 @@ class BooksPage(QWidget):
         self.works.clear()
         if self._shelf_kind in (None, "quran"):
             self._add_quran_row()
-        heading = None
-        for w in shelf:
-            if group(w) != heading:
-                heading = group(w)
-                head = QListWidgetItem()
-                head.setFlags(Qt.ItemFlag.NoItemFlags)          # a heading, not a book
-                count = sum(1 for x in shelf if group(x) == heading)
-                if heading.startswith("w:"):
-                    _w, kind, genre = heading.split(":")
-                    shelf_name, genre_name = core_catalog.shelf_label(kind), core_catalog.genre_label(genre)
-                    text = " · ".join(x for x in (shelf_name, genre_name if genre_name != shelf_name else "",
-                                                  f"{count}") if x)
-                else:
-                    text = tr({"sunni": N_("Sunni books · {count}"), "shia": N_("Shia books · {count}"),
-                               "zaydi": N_("Zaydi books · {count}"), "ibadi": N_("Ibadi books · {count}"),
-                               "library": N_("Sira and tabaqat · {count}"), "rijal": N_("Rijal · {count}"),
-                               "sunni-sahifa": N_("Sunni written sources · {count}"),
-                               "shia-sahifa": N_("Shia written sources · {count}")}.get(heading,
-                                                                                        N_("Other books · {count}")),
-                              count=count)
-                label = _label(text, "FilterTitle", wrap=False)
-                label.setContentsMargins(10, 10, 10, 2)
-                if heading.startswith("shia"):
-                    label.setStyleSheet(f"color: {theme.current().gold};")
-                head.setSizeHint(label.sizeHint())
-                self.works.addItem(head)
-                self.works.setItemWidget(head, label)
-            if w.get("waiting"):
-                self._add_waiting_row(w)
-                continue
-            item = QListWidgetItem()
-            item.setData(Qt.ItemDataRole.UserRole, w["key"])
+        def make_row(w: dict) -> QWidget:
+            """One book's row: its name, author, kind, size and translations."""
             row = QWidget()
             box = QVBoxLayout(row)
             box.setContentsMargins(10, 7, 10, 7)
@@ -468,12 +440,48 @@ class BooksPage(QWidget):
                 where = (tr("hadith {number}", number=left_at["number"]) if left_at["number"]
                          else tr("chapter {position}", position=left_at["place"]))
                 box.addWidget(_label("🔖 " + tr("You left off at {where}", where=where), "Caption", wrap=False))
+            return row
+
+        rows: list = []           # the books' rows: their widgets drawn a few at a time (_draw_rows, PERF5)
+        heading = None
+        for w in shelf:
+            if group(w) != heading:
+                heading = group(w)
+                head = QListWidgetItem()
+                head.setFlags(Qt.ItemFlag.NoItemFlags)          # a heading, not a book
+                count = sum(1 for x in shelf if group(x) == heading)
+                if heading.startswith("w:"):
+                    _w, kind, genre = heading.split(":")
+                    shelf_name, genre_name = core_catalog.shelf_label(kind), core_catalog.genre_label(genre)
+                    text = " · ".join(x for x in (shelf_name, genre_name if genre_name != shelf_name else "",
+                                                  f"{count}") if x)
+                else:
+                    text = tr({"sunni": N_("Sunni books · {count}"), "shia": N_("Shia books · {count}"),
+                               "zaydi": N_("Zaydi books · {count}"), "ibadi": N_("Ibadi books · {count}"),
+                               "library": N_("Sira and tabaqat · {count}"), "rijal": N_("Rijal · {count}"),
+                               "sunni-sahifa": N_("Sunni written sources · {count}"),
+                               "shia-sahifa": N_("Shia written sources · {count}")}.get(heading,
+                                                                                        N_("Other books · {count}")),
+                              count=count)
+                label = _label(text, "FilterTitle", wrap=False)
+                label.setContentsMargins(10, 10, 10, 2)
+                if heading.startswith("shia"):
+                    label.setStyleSheet(f"color: {theme.current().gold};")
+                head.setSizeHint(label.sizeHint())
+                self.works.addItem(head)
+                self.works.setItemWidget(head, label)
+            if w.get("waiting"):
+                self._add_waiting_row(w)
+                continue
+            item = QListWidgetItem()
+            item.setData(Qt.ItemDataRole.UserRole, w["key"])
             if w.get("tags"):                      # the tags, any number (The Six Books, qudsi, gharib …)
                 item.setToolTip(" · ".join(core_catalog.tag_label(t) for t in w["tags"]))
-            item.setSizeHint(row.sizeHint())
             self.works.addItem(item)
-            self.works.setItemWidget(item, row)
+            rows.append((item, w))
         self.works.blockSignals(False)
+        self._rows_token = getattr(self, "_rows_token", 0) + 1
+        self._draw_rows(self._rows_token, rows, make_row, ROWS_FIRST)
         if self._shelf_kind == "quran":                    # the Qur'an's shelf: only the Qur'an, opened
             self.road_bar.setVisible(False)
             if not (keep_open and self._quran_mode):
@@ -497,6 +505,26 @@ class BooksPage(QWidget):
                     self.works.blockSignals(False)
             return
         self.select_work(wanted if wanted in keys else keys[0])
+
+    def _draw_rows(self, token: int, rows: list, make_row, count: int) -> None:
+        """The books' rows drawn `count` at a time, the rest after the window has answered (PERF5: the 166 rows of the
+        hadith shelf held the window 2.2 s); the rows not drawn yet keep the height of the last one drawn."""
+        if token != getattr(self, "_rows_token", 0):
+            return                                   # the shelf was drawn again: these items are gone
+        hint = None
+        for item, w in rows[:count]:
+            row = make_row(w)
+            hint = row.sizeHint()
+            item.setSizeHint(hint)
+            self.works.setItemWidget(item, row)
+        rest = rows[count:]
+        if not rest:
+            return
+        if hint is not None:
+            for item, _w in rest:
+                if item.sizeHint().height() <= 0:
+                    item.setSizeHint(hint)
+        QTimer.singleShot(0, lambda: self._draw_rows(token, rest, make_row, ROWS_NEXT))
 
     def _waiting(self) -> list:
         """The books of the library (sira, tabaqat, written sources) the repository has and this computer has not
@@ -1102,6 +1130,15 @@ class BooksPage(QWidget):
         end = min(len(self._items), self._shown + PAGE)
 
         self.more.setParent(None)
+        # PERF5: the hadith of these cards read ahead on the reader beside the window (their texts, chains,
+        # narrators, other narrations): the cards drawn after the first few find them read, not on a cold disk
+        hids = [i["hadith_id"] for i in self._items[self._shown + FIRST:end] if i["kind"] == "hadith"]
+        if hids:
+            from isnady.gui import background
+
+            languages = [l for l, b in self._language_checks.items() if b.isChecked()]
+            alive = (lambda: self._token == token)
+            background.submit(lambda c: background.read_ahead(c, hids, languages, alive), lambda _r, _e: None, alive)
         self._draw(token, self._shown, end, FIRST)
 
     def _draw(self, token: int, start: int, end: int, batch: int = BATCH) -> None:

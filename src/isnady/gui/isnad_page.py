@@ -521,27 +521,28 @@ class IsnadPage(QWidget):
 
         if text:
             self.body_layout.addWidget(self._text_card(text, chain, drawn))
-        # ST7-L: where the chains of its narrations meet (when the takhrij is built and two chains are read)
-        from isnady.core import common_link
+        # ST7-L where its narrations meet, 0.8.8 the number of its roads, 0.8.33 the strength of its roads: weighed on
+        # the reader beside the window and set in here when ready (PERF5: 12.6 s on a cold disk held the window)
+        from isnady.gui import background
 
-        found = common_link.analyse(self.conn, hid)
-        if found["chains"] >= 2:
-            self.body_layout.addSpacing(14)
-            self.body_layout.addWidget(self._common_link_card(found))
-        # 0.8.8: gharib, aziz, mashhur by the count of its roads; mutawatir where al-Kattani says
-        from isnady.core import turuq
+        waiting = _label(tr("Weighing its roads…"), "Caption")
+        self.body_layout.addSpacing(14)
+        self.body_layout.addWidget(waiting)
+        self._shown_hid = hid
 
-        roads = turuq.classify(self.conn, hid)
-        if roads["mutawatir"] or roads["kind"]:
-            self.body_layout.addSpacing(14)
-            self.body_layout.addWidget(self._turuq_card(roads))
-        # 0.8.33: the strength of its roads on its isnad tree (core.strength), in full
-        from isnady.gui import strength_card
+        def done(read, error) -> None:
+            place = self.body_layout.indexOf(waiting)
+            waiting.deleteLater()
+            if error is not None or place < 0:
+                return
+            for card in hadith_panes.roads_cards(self.conn, read, self, strength_first=False):
+                self.body_layout.insertWidget(place, card)
+                place += 1
+                self.body_layout.insertSpacing(place, 14)
+                place += 1
 
-        found_card = strength_card.card(self.conn, hid)
-        if found_card is not None:
-            self.body_layout.addSpacing(14)
-            self.body_layout.addWidget(found_card)
+        background.submit(lambda c: hadith_panes.roads_read(c, hid), done,
+                          lambda: getattr(self, "_shown_hid", None) == hid and hadith_panes._alive(waiting))
         self.body_layout.addStretch(1)
         self.scroll.verticalScrollBar().setValue(0)
 

@@ -2770,5 +2770,8 @@
  "Find a book": "Kitob topish",
  "Rijal & Sira": "Rijol va siyrat",
  "Rijal · {count}": "Rijol · {count}",
- "Translations: {languages}": "Tarjimalar: {languages}"
+ "Translations: {languages}": "Tarjimalar: {languages}",
+ "Searching…": "Qidirilmoqda…",
+ "Weighing its roads…": "Yo‘llari tortilmoqda…",
+ "The roads could not be weighed: {error}": "Yo‘llarni tortib bo‘lmadi: {error}"
 }

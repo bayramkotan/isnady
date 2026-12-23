@@ -2770,5 +2770,8 @@
  "Find a book": "Cari kitab",
  "Rijal & Sira": "Rijal & Sirah",
  "Rijal · {count}": "Rijal · {count}",
- "Translations: {languages}": "Terjemahan: {languages}"
+ "Translations: {languages}": "Terjemahan: {languages}",
+ "Searching…": "Mencari…",
+ "Weighing its roads…": "Menimbang jalur-jalurnya…",
+ "The roads could not be weighed: {error}": "Jalur-jalurnya tidak dapat ditimbang: {error}"
 }

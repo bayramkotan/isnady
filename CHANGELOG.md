@@ -3,6 +3,28 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.49] — 2026-12-23
+
+- **The window no longer stops while the database is read (Bayram, 2026-12-23: "hâlâ fena kasılıyor" — at the start,
+  opening a book, searching, showing an isnad tree).** Measured on a cold disk with the 448 books: the isnad tree held
+  the window 12.6 s, a search 4.8 s, a chapter's cards up to 1.4 s at a time, the Books list 2.2 s.
+  - **The isnad tree in 0.25 s.** Each link's "met in n chains" searched the 3.8 million links once per link; every
+    pair of narrators is now counted once in one ordered read (`isnad.pair_counts`, 67,000 pairs, ~3 s once after an
+    update, in a process of its own beside the window) and kept in cache/chain-pairs-1.json. Where the chains of its
+    narrations meet, the number of its roads and the strength of its roads are weighed on a reader thread beside the
+    window ("Weighing its roads…") and set in when ready, on the isnad page and in a card's Roads pane.
+  - **A search never holds the window**: it runs on the reader with a connection of its own ("Searching…" in the
+    summary); a search typed again before the answer drops the old one. The cards of a search and of a chapter are
+    read ahead on the reader (plain SQL sums, without Python's lock) while the first ones are drawn; old cards are
+    hidden and deleted when the window is free (0.2–0.3 s less on every new search).
+  - **Books**: a chapter shows 20 hadith and "Show 20 more", as the phone does (60 cards laid out held the window
+    1.7 s when the page was shown), drawn four at a time (twelve held it ~1.3 s); the books of a shelf 24 at once and
+    the rest a dozen at a time; the Narrators list a dozen rows at a time while the window warms up (forty held it
+    ~1 s); the narrators' aliases (0.8 s at each start) are kept in the cache.
+  - **The grades card of the start page is back**: since 0.8.47 a name of the card shadowed `num` and the card was
+    left out without a word (gui/grade_band.py).
+- isnady.net 0.0.59: DESKTOP_VERSION 0.8.49. Released together with isnady-rs 0.8.49 and isnady-mobile 0.4.32.
+
 ## [0.8.48] — 2026-12-23
 
 - **The Books page as the phone has it (Bayram, 2026-12-23: "Mobilde ne güzel translationları koymuşsun altına,

@@ -2770,5 +2770,8 @@
  "Find a book": "Kitap bul",
  "Rijal & Sira": "Ricâl ve Siyer",
  "Rijal · {count}": "Ricâl · {count}",
- "Translations: {languages}": "Mealler: {languages}"
+ "Translations: {languages}": "Mealler: {languages}",
+ "Searching…": "Aranıyor…",
+ "Weighing its roads…": "Yolları tartılıyor…",
+ "The roads could not be weighed: {error}": "Yollar tartılamadı: {error}"
 }

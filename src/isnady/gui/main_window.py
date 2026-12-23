@@ -565,6 +565,7 @@ class MainWindow(QMainWindow):
             if hasattr(self.sahifa_page, "warm"):
                 QTimer.singleShot(4000, self.sahifa_page.warm)
             QTimer.singleShot(6000, self._count_prophets)
+            QTimer.singleShot(2500, self._count_pairs)
             # Windows: shortcuts that start a broken pip launcher (pythonww.exe) written anew to start pythonw.exe
             # -m isnady, quietly, in the background (2026-12-16)
             import os
@@ -604,6 +605,29 @@ class MainWindow(QMainWindow):
                 pass
 
         threading.Thread(target=run, name="prophets-count", daemon=True).start()
+
+    def _count_pairs(self) -> None:
+        """How often each two narrators meet in the chains, counted once in a process of its own when not kept yet
+        (after an update): an isnad tree then reads them from memory (PERF5)."""
+        import threading
+
+        def run() -> None:
+            from isnady.core import cache, stats_jobs
+            from isnady.core import isnad as core_isnad
+            from isnady.data import db
+
+            try:
+                conn = db.connect()
+                try:
+                    if cache.ready(conn, core_isnad.PAIRS) is not None:
+                        return
+                finally:
+                    conn.close()
+                stats_jobs.task("pairs")
+            except Exception:  # noqa: BLE001 — a tree counts its own links until they are kept
+                pass
+
+        threading.Thread(target=run, name="pairs-count", daemon=True).start()
 
     def _warm_next(self) -> None:
         from PySide6.QtCore import QTimer

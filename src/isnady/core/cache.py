@@ -183,13 +183,19 @@ def memo(conn: sqlite3.Connection, name: str, key, compute):
     table = _MEMO.setdefault((_db(conn), name), OrderedDict())
     hit = table.get(key)
     if hit is not None and hit[0] == now:
-        table.move_to_end(key)
+        try:
+            table.move_to_end(key)
+        except KeyError:          # dropped meanwhile by the reader beside the window (gui.background)
+            pass
         return hit[1]
     value = compute()
     table[key] = (now, value)
-    table.move_to_end(key)
-    while len(table) > MEMO_SIZE:
-        table.popitem(last=False)
+    try:
+        table.move_to_end(key)
+        while len(table) > MEMO_SIZE:
+            table.popitem(last=False)
+    except KeyError:
+        pass
     return value
 
 

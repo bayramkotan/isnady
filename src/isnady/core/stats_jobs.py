@@ -115,7 +115,14 @@ def _task_prophets(conn, progress, *args):
     genealogy.count_prophets(conn)
 
 
-TASKS = {"sahifa": _task_sahifa, "prophets": _task_prophets, "catchup": _task_catchup, "takhrij": _task_takhrij, "learn": _task_learn,
+def _task_pairs(conn, progress, *args):
+    """How often each two narrators meet in the chains (core.isnad.pair_counts), kept for the isnad trees."""
+    from isnady.core import isnad as core_isnad
+
+    core_isnad.pair_counts(conn)
+
+
+TASKS = {"pairs": _task_pairs, "sahifa": _task_sahifa, "prophets": _task_prophets, "catchup": _task_catchup, "takhrij": _task_takhrij, "learn": _task_learn,
          "meaning": _task_meaning}
 
 

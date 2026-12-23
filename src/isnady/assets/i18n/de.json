@@ -2770,5 +2770,8 @@
  "Find a book": "Buch suchen",
  "Rijal & Sira": "Rijal & Sira",
  "Rijal · {count}": "Rijal · {count}",
- "Translations: {languages}": "Übersetzungen: {languages}"
+ "Translations: {languages}": "Übersetzungen: {languages}",
+ "Searching…": "Suche läuft…",
+ "Weighing its roads…": "Seine Wege werden gewogen…",
+ "The roads could not be weighed: {error}": "Die Wege konnten nicht gewogen werden: {error}"
 }

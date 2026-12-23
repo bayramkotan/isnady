@@ -2770,5 +2770,8 @@
  "Find a book": "বই খুঁজুন",
  "Rijal & Sira": "রিজাল ও সিরাত",
  "Rijal · {count}": "রিজাল · {count}",
- "Translations: {languages}": "অনুবাদ: {languages}"
+ "Translations: {languages}": "অনুবাদ: {languages}",
+ "Searching…": "খোঁজা হচ্ছে…",
+ "Weighing its roads…": "এর সনদগুলো যাচাই করা হচ্ছে…",
+ "The roads could not be weighed: {error}": "সনদগুলো যাচাই করা গেল না: {error}"
 }

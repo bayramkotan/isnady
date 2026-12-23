@@ -2770,5 +2770,8 @@
  "Find a book": "Найти книгу",
  "Rijal & Sira": "Риджал и сира",
  "Rijal · {count}": "Риджал · {count}",
- "Translations: {languages}": "Переводы: {languages}"
+ "Translations: {languages}": "Переводы: {languages}",
+ "Searching…": "Идёт поиск…",
+ "Weighing its roads…": "Взвешиваются его пути…",
+ "The roads could not be weighed: {error}": "Не удалось взвесить пути: {error}"
 }

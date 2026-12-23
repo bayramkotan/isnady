@@ -39,7 +39,7 @@ from isnady.gui.widgets import FlowLayout
 
 LIST_LIMIT = 200
 ROWS_FIRST = 30        # rows built at once; the rest in batches right after (2026-10-12)
-ROWS_BATCH = 40
+ROWS_BATCH = 12         # rows per batch after the first: 40 held the window ~1 s while it warmed up (PERF5)
 SHIA_COLOR = {1: 2, 2: 4, 3: 5, 4: 9}   # the Shia categories drawn in the rank colours of like standing
 ROW_TEXT_WIDTH = 340        # the list is 420 wide; rows keep inside it
 

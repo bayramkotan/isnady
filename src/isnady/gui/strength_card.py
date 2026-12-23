@@ -276,12 +276,21 @@ def _method_html() -> str:
             f"<p><b>{html.escape(tr('Shia'))}</b></p><table cellspacing='0' cellpadding='3'>{head}{shia}</table>")
 
 
-def card(conn, hadith_id: int) -> QFrame | None:
-    """The card of the isnad page, or None when no road reaches the Prophet ﷺ."""
+def data(conn, hadith_id: int) -> tuple[dict, dict] | None:
+    """What the card shows (the weighing and the narrators' names), or None when no road reaches the Prophet ﷺ:
+    read on the reader beside the window (gui.background), the card drawn from it after."""
     found = strength.analyse(conn, hadith_id)
     if not found["reaches"]:
         return None
-    names = _names(conn, found)
+    return found, _names(conn, found)
+
+
+def card(conn, hadith_id: int, read: tuple[dict, dict] | None = None) -> QFrame | None:
+    """The card of the isnad page, or None when no road reaches the Prophet ﷺ; read: data() already read."""
+    read = read if read is not None else data(conn, hadith_id)
+    if read is None:
+        return None
+    found, names = read
     t = theme.current()
     frame = QFrame()
     frame.setObjectName("Card")

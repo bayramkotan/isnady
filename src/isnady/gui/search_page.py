@@ -1125,23 +1125,61 @@ class SearchPage(QWidget):
             self._search_people()
             return
         self._found = None
-        QGuiApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         from isnady.core import log
 
-        try:
-            # the words isolated (U+2068 … U+2069): Arabic does not turn the rest of the line around
-            with log.timed("search", "“\u2068" + self.query_edit.text().strip() + "\u2069”") as t:
+        # the words isolated (U+2068 … U+2069): Arabic does not turn the rest of the line around
+        timer = log.timed("search", "“\u2068" + self.query_edit.text().strip() + "\u2069”")
+        timer.__enter__()
+        query = self._query(0)
+        token = self._search_token = getattr(self, "_search_token", 0) + 1
+        if query.mode == "meaning":                     # YZ1: its own index and its own notices, read here
+            QGuiApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+            try:
                 self._scores = {}
-                page = self._fetch(0)
-                if page is None:
-                    t.note = "nothing"
-                    return
-                self._page = page
-                self._results = list(self._page.results)
-                t.note = f"{getattr(page, 'total', len(self._results))} hadith"
-                self._render()
-        finally:
-            QGuiApplication.restoreOverrideCursor()
+                self._took(timer, self._fetch(0))
+            finally:
+                QGuiApplication.restoreOverrideCursor()
+            return
+        # PERF5: the search reads on the reader beside the window (4.8 s on a cold disk held the window); "Searching…"
+        # stands in the summary meanwhile, and a search typed again before the answer drops the old one
+        from isnady.gui import background
+
+        self.summary.setText(tr("Searching…"))
+
+        def done(page, error) -> None:
+            if error is not None:
+                timer.__exit__(type(error), error, None)
+                self._show_error(error)
+                return
+            self._scores = {}
+            self._took(timer, page)
+
+        background.submit(lambda c: core.search(c, query), done, lambda: self._search_token == token)
+
+    def _took(self, timer, page) -> None:
+        """The first page of a search drawn (and its line in the log)."""
+        if page is None:
+            timer.note = "nothing"
+            timer.__exit__(None, None, None)
+            return
+        self._page = page
+        self._results = list(self._page.results)
+        timer.note = f"{getattr(page, 'total', len(self._results))} hadith"
+        timer.__exit__(None, None, None)
+        self._render()
+        self._read_ahead(page)
+
+    def _read_ahead(self, page) -> None:
+        """The cards after the first few read ahead on the reader (gui.background.read_ahead, PERF5)."""
+        hids = [r.hadith_id for r in page.results[FIRST_BATCH:]]
+        if not hids or page.query.mode == "meaning":
+            return
+        from isnady.gui import background
+
+        token = self._search_token
+        alive = (lambda: self._search_token == token)
+        background.submit(lambda c: background.read_ahead(c, hids, list(page.query.languages), alive),
+                          lambda _r, _e: None, alive)
 
     def load_more(self) -> None:
         if self._found is not None:
@@ -1151,17 +1189,34 @@ class SearchPage(QWidget):
             return
         if not self._page:
             return
-        QGuiApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        try:
-            page = self._fetch(len(self._results))
-            if page is None:
+        query = self._query(len(self._results))
+        if query.mode == "meaning":
+            QGuiApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+            try:
+                self._more_came(self._fetch(len(self._results)))
+            finally:
+                QGuiApplication.restoreOverrideCursor()
+            return
+        from isnady.gui import background
+
+        token = self._search_token
+
+        def done(page, error) -> None:
+            if error is not None:
+                self._show_error(error)
                 return
-            self._page = page
-            self._results.extend(page.results)
-            self._append_cards(page.results)
-            self._update_summary()
-        finally:
-            QGuiApplication.restoreOverrideCursor()
+            self._more_came(page)
+
+        background.submit(lambda c: core.search(c, query), done, lambda: self._search_token == token)
+
+    def _more_came(self, page) -> None:
+        if page is None:
+            return
+        self._page = page
+        self._results.extend(page.results)
+        self._append_cards(page.results)
+        self._update_summary()
+        self._read_ahead(page)
 
     # -------------------------------------------------------------- render
     def _clear_body(self) -> None:
@@ -1177,7 +1232,9 @@ class SearchPage(QWidget):
             if widget is self.more_button:
                 widget.setParent(None)
                 continue
-            widget.setParent(None)
+            # hidden and deleted when the event loop is free, as the Books page does (PERF1): taken out one by one
+            # (setParent(None)) twenty cards cost 0.2–0.3 s more on every new search (PERF5)
+            widget.hide()
             widget.deleteLater()
 
     def _show_start(self) -> None:

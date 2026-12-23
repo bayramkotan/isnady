@@ -2770,5 +2770,8 @@
  "Find a book": "Trouver un livre",
  "Rijal & Sira": "Rijal et Sira",
  "Rijal · {count}": "Rijal · {count}",
- "Translations: {languages}": "Traductions : {languages}"
+ "Translations: {languages}": "Traductions : {languages}",
+ "Searching…": "Recherche…",
+ "Weighing its roads…": "Pesée de ses voies…",
+ "The roads could not be weighed: {error}": "Les voies n’ont pas pu être pesées : {error}"
 }

@@ -46,13 +46,8 @@ def _label(text: str = "", name: str = "", wrap: bool = False) -> QLabel:
 
 
 def pair_count(conn, student: int | None, teacher: int | None) -> int:
-    """How many chains have `student` taking straight from `teacher` (the next link up)."""
-    if not student or not teacher:
-        return 0
-    row = conn.execute("SELECT COUNT(*) FROM isnad_links l JOIN isnad_links o ON o.isnad_id = l.isnad_id "
-                       "AND o.position = l.position + 1 WHERE l.person_id = ? AND o.person_id = ?",
-                       (student, teacher)).fetchone()
-    return int(row[0]) if row else 0
+    """How many chains have `student` taking straight from `teacher` (the next link up; core.isnad.pair_count)."""
+    return core_isnad.pair_count(conn, student, teacher)
 
 
 def meeting_words(meeting: dict, links: list, i: int) -> str:
@@ -525,26 +520,61 @@ def years_pane(conn, hid: int, on_person=None) -> QWidget:
     return pane
 
 
-def roads_pane(conn, hid: int, parent: QWidget | None = None) -> QWidget:
-    """The strength of its roads in full, the number of its roads and where the chains of its narrations meet."""
+def roads_read(conn, hid: int) -> dict:
+    """The weighing of a hadith's roads, the number of its roads and where its narrations meet: read on the reader
+    beside the window (gui.background), the cards drawn from it after (PERF5)."""
     from isnady.core import common_link, turuq
     from isnady.gui import strength_card
 
+    return {"strength": strength_card.data(conn, hid), "turuq": turuq.classify(conn, hid),
+            "common": common_link.analyse(conn, hid)}
+
+
+def roads_cards(conn, read: dict, parent: QWidget | None = None, strength_first: bool = True) -> list[QWidget]:
+    """The cards of roads_read, in the order of the card's Roads pane (strength first) or of the isnad page."""
+    from isnady.gui import strength_card
+
+    cards: list[QWidget] = []
+    weighed = strength_card.card(conn, 0, read["strength"]) if read["strength"] is not None else None
+    roads = read["turuq"]
+    counted = turuq_card(roads) if roads["mutawatir"] or roads["kind"] else None
+    found = read["common"]
+    met = common_link_card(conn, found, parent) if found["chains"] >= 2 else None
+    order = (weighed, counted, met) if strength_first else (met, counted, weighed)
+    cards += [c for c in order if c is not None]
+    return cards
+
+
+def roads_pane(conn, hid: int, parent: QWidget | None = None) -> QWidget:
+    """The strength of its roads in full, the number of its roads and where the chains of its narrations meet —
+    weighed on the reader; "Weighing its roads…" stands in the pane meanwhile."""
+    from isnady.gui import background
+
     pane, box = _pane()
-    shown = 0
-    card = strength_card.card(conn, hid)
-    if card is not None:
-        box.addWidget(card)
-        shown += 1
-    roads = turuq.classify(conn, hid)
-    if roads["mutawatir"] or roads["kind"]:
-        box.addWidget(turuq_card(roads))
-        shown += 1
-    found = common_link.analyse(conn, hid)
-    if found["chains"] >= 2:
-        box.addWidget(common_link_card(conn, found, parent))
-        shown += 1
-    if not shown:
-        box.addWidget(_label(tr("No road of this hadith reaches the Prophet ﷺ in the books here, so there is nothing "
-                                "to weigh."), "Lead", wrap=True))
+    waiting = _label(tr("Weighing its roads…"), "Caption")
+    box.addWidget(waiting)
+
+    def done(read, error) -> None:
+        waiting.deleteLater()
+        if error is not None:
+            box.addWidget(_label(tr("The roads could not be weighed: {error}", error=str(error)), "Lead", wrap=True))
+            return
+        cards = roads_cards(conn, read, parent)
+        for c in cards:
+            box.addWidget(c)
+        if not cards:
+            box.addWidget(_label(tr("No road of this hadith reaches the Prophet ﷺ in the books here, so there is "
+                                    "nothing to weigh."), "Lead", wrap=True))
+
+    background.submit(lambda c: roads_read(c, hid), done, lambda: _alive(pane))
     return pane
+
+
+def _alive(widget: QWidget) -> bool:
+    """The widget still stands (not deleted by Qt while its answer was being read)."""
+    try:
+        from shiboken6 import isValid
+
+        return isValid(widget)
+    except ImportError:
+        return True

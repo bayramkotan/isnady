@@ -2526,6 +2526,45 @@ def _ensure_isnads(conn: sqlite3.Connection, progress: Callable[[str], None] | N
     return stats
 
 
+# ---------------------------------------------------------------------- how often two narrators meet
+PAIRS = "chain-pairs-1"
+
+
+def _count_pairs(conn: sqlite3.Connection) -> dict[str, int]:
+    """Every pair of narrators that stand next to each other in a chain, "student,teacher" → how many chains: one
+    ordered read of the links (a few seconds once), instead of a search over the whole table for each link of a
+    tree drawn (PERF5, 2026-12-23: the isnad tree took 12 s on a cold disk)."""
+    rows = conn.execute(
+        """SELECT s, t, COUNT(*) FROM (
+               SELECT person_id AS s, LEAD(person_id) OVER w AS t, LEAD(position) OVER w - position AS d
+               FROM isnad_links WINDOW w AS (PARTITION BY isnad_id ORDER BY position))
+           WHERE s IS NOT NULL AND t IS NOT NULL AND d = 1 GROUP BY s, t""")
+    return {f"{s},{t}": n for s, t, n in rows}
+
+
+def pair_counts(conn: sqlite3.Connection) -> dict[str, int]:
+    """The pairs counted (_count_pairs), kept until the database changes (core.cache)."""
+    from isnady.core import cache
+
+    return cache.kept(conn, PAIRS, _count_pairs)
+
+
+def pair_count(conn: sqlite3.Connection, student: int | None, teacher: int | None) -> int:
+    """How many chains have `student` taking straight from `teacher` (the next link up): from the pairs kept, or,
+    while they are still being counted beside the window, from the links of these two alone."""
+    if not student or not teacher:
+        return 0
+    from isnady.core import cache
+
+    kept = cache.ready(conn, PAIRS)
+    if kept is not None:
+        return int(kept.get(f"{student},{teacher}", 0))
+    row = conn.execute("SELECT COUNT(*) FROM isnad_links l JOIN isnad_links o ON o.isnad_id = l.isnad_id "
+                       "AND o.position = l.position + 1 WHERE l.person_id = ? AND o.person_id = ?",
+                       (student, teacher)).fetchone()
+    return int(row[0]) if row else 0
+
+
 def chain(conn: sqlite3.Connection, hadith_id: int) -> list[dict]:
     """The stored chains of a hadith with their links, for display; each says the road of its book ("sunni" or
     "shia"), so that its words keep that road's manners (a Companion's "(r.a.)" on road A only)."""
