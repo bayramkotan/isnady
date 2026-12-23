@@ -30,7 +30,7 @@ const T = [
     'on_appstore' => ['tr' => 'App Store\'da', 'en' => 'on the App Store', 'ar' => 'على App Store'],
     'on_play' => ['tr' => 'Google Play\'de', 'en' => 'on Google Play', 'ar' => 'على Google Play'],
     'desktop_now' => ['tr' => 'Masaüstü sürümleri de ücretsiz ve açık kaynak', 'en' => 'The desktop editions are free and open source too', 'ar' => 'ونسخ سطح المكتب مجانية ومفتوحة المصدر أيضًا'],
-    'free_line' => ['tr' => 'Herkes için ücretsiz: abonelik, reklam ve kilit yok. Dilerseniz uygulamanın içinden tek seferlik destek olabilirsiniz.', 'en' => 'Free for everyone: no subscription, no ads, nothing locked. If you wish, you can give a one-time support from inside the app.', 'ar' => 'مجاني للجميع: لا اشتراك ولا إعلانات ولا شيء مقفل. وإن شئت فادعمه دعمًا لمرة واحدة من داخل التطبيق.'],
+    'free_line' => ['tr' => 'isnady herkes için ücretsiz. Karşılığında tek istediğim bir duanız. Destek olmak isterseniz bunu uygulamanın içinden yapabilirsiniz.', 'en' => 'isnady is free for everyone. All I ask in return is your prayer. If you would like to support it, you can do so from inside the app.', 'ar' => 'إسنادي مجاني للجميع، ولا أسألكم عليه إلا دعوةً صالحة. ومن أراد أن يدعمه فمن داخل التطبيق.'],
     'fig_hadith' => ['tr' => 'hadis', 'en' => 'hadith', 'ar' => 'حديث'],
     'fig_narrators' => ['tr' => 'râvi', 'en' => 'narrators', 'ar' => 'راوٍ'],
     'fig_books' => ['tr' => 'kitap', 'en' => 'books', 'ar' => 'كتابًا'],
