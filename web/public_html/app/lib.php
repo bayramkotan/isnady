@@ -26,6 +26,21 @@ function has_site_index(): bool
     return is_file(SITE_DB);
 }
 
+/** Whether site.db has a table (an older site.db, from before 0.0.61, has no book_prior or pair_n). */
+function site_table(string $name): bool
+{
+    static $have = null;
+    if ($have === null) {
+        $have = [];
+        if (has_site_index()) {
+            foreach (q("SELECT name FROM site.sqlite_master WHERE type = 'table'") as $r) {
+                $have[$r['name']] = true;
+            }
+        }
+    }
+    return isset($have[$name]);
+}
+
 function q(string $sql, array $params = []): array
 {
     $st = db()->prepare($sql);

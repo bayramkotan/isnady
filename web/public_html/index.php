@@ -11,6 +11,27 @@ if (PHP_SAPI === 'cli-server') {
 }
 
 require __DIR__ . '/app/config.php';
+
+// a page that takes more than 2 seconds is written down, with its address and the visitor's program (isnady.net 0.0.61,
+// 2026-12-23: Hostinger's warnings, and SSH shows no access log): isnady-db/slow.log, at most 2 MB, the one before
+// in slow.log.1; read it with  tail -n 50 ~/domains/isnady.net/isnady-db/slow.log
+$started = microtime(true);
+register_shutdown_function(function () use ($started): void {
+    $took = microtime(true) - $started;
+    if ($took < 2.0 || !is_dir(ISNADY_DATA)) {
+        return;
+    }
+    $use = getrusage();
+    $cpu = $use['ru_utime.tv_sec'] + $use['ru_utime.tv_usec'] / 1e6 + $use['ru_stime.tv_sec'] + $use['ru_stime.tv_usec'] / 1e6;
+    $log = ISNADY_DATA . '/slow.log';
+    if (@filesize($log) > 2 * 1048576) {
+        @rename($log, $log . '.1');
+    }
+    $agent = preg_replace('/\s+/', ' ', substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? '-'), 0, 160));
+    @file_put_contents($log, sprintf("%s %5.1fs cpu %5.1fs %s %s %s\n", gmdate('Y-m-d H:i:s'), $took, $cpu,
+                                     $_SERVER['REMOTE_ADDR'] ?? '-', substr((string) ($_SERVER['REQUEST_URI'] ?? ''), 0, 200), $agent),
+                       FILE_APPEND | LOCK_EX);
+});
 require __DIR__ . '/app/i18n.php';
 require __DIR__ . '/app/lib.php';
 require __DIR__ . '/app/layout.php';

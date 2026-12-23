@@ -14,6 +14,12 @@ function pair_count(?int $student, ?int $teacher): int
     if (!$student || !$teacher) {
         return 0;
     }
+    // counted once for the whole library in site.db (build_site_index.php, isnady.net 0.0.61): a page no longer counts
+    // all of a narrator's chains for each pair of its thread
+    if (site_table('pair_n')) {
+        $r = q1('SELECT n FROM site.pair_n WHERE s = ? AND t = ?', [$student, $teacher]);
+        return (int) ($r['n'] ?? 0);
+    }
     $r = q1('SELECT COUNT(*) AS n FROM isnad_links l JOIN isnad_links o ON o.isnad_id = l.isnad_id
              AND o.position = l.position + 1 WHERE l.person_id = ? AND o.person_id = ?', [$student, $teacher]);
     return (int) ($r['n'] ?? 0);

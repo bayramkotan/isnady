@@ -4,8 +4,9 @@
 //     php ~/public_html/app/build_site_index.php
 //
 // ~/isnady-db/site.db: the narrators' names normalised as isnady normalises them (for the name search), how often
-// each narrator stands in the chains, the books' counts and the totals of the home page. The ready database itself
-// is only read.
+// each narrator stands in the chains, the books' counts and the totals of the home page, and (0.0.61) what a hadith's
+// page used to count again on every visit: how often each teacher and student meet in the chains (pair_n) and each
+// book's prior for the strength of its roads (book_prior). The ready database itself is only read.
 declare(strict_types=1);
 
 if (PHP_SAPI !== 'cli') {
@@ -15,6 +16,7 @@ if (PHP_SAPI !== 'cli') {
 require __DIR__ . '/config.php';
 require __DIR__ . '/i18n.php';
 require __DIR__ . '/lib.php';
+require __DIR__ . '/strength.php';
 
 if (!is_file(ISNADY_DB)) {
     fwrite(STDERR, "No database at " . ISNADY_DB . "\n");
@@ -31,6 +33,10 @@ $out->exec('CREATE TABLE names (person_id INTEGER NOT NULL, norm TEXT NOT NULL, 
 $out->exec('CREATE TABLE person_stats (person_id INTEGER PRIMARY KEY, links INTEGER NOT NULL, hadith INTEGER NOT NULL)');
 $out->exec('CREATE TABLE book_stats (collection_id INTEGER PRIMARY KEY, hadith INTEGER NOT NULL, sections INTEGER NOT NULL)');
 $out->exec('CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
+$out->exec('CREATE TABLE pair_n (s INTEGER NOT NULL, t INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (s, t)) WITHOUT ROWID');
+$out->exec('CREATE TABLE person_books (person_id INTEGER NOT NULL, collection_id INTEGER NOT NULL, n INTEGER NOT NULL,
+                                       PRIMARY KEY (person_id, collection_id)) WITHOUT ROWID');
+$out->exec('CREATE TABLE book_prior (key TEXT PRIMARY KEY, r REAL NOT NULL, lo REAL NOT NULL, hi REAL NOT NULL, links INTEGER NOT NULL)');
 
 $out->beginTransaction();
 $ins = $out->prepare('INSERT INTO names VALUES (?, ?, ?)');
@@ -82,12 +88,46 @@ $meta = [
     'identified' => $src->query('SELECT count(*) FROM isnad_links WHERE person_id IS NOT NULL')->fetchColumn(),
     'built' => gmdate('Y-m-d H:i'),
 ];
+// the student at a place of a chain and the teacher right above him (panes.php pair_count), counted once
+$ins = $out->prepare('INSERT INTO pair_n VALUES (?, ?, ?)');
+$pairs = 0;
+foreach ($src->query('SELECT s, t, count(*) AS n FROM (SELECT person_id AS s, LEAD(person_id) OVER w AS t,
+                                                              LEAD(position) OVER w - position AS d
+                                                       FROM isnad_links WINDOW w AS (PARTITION BY isnad_id ORDER BY position))
+                      WHERE s IS NOT NULL AND t IS NOT NULL AND d = 1 GROUP BY s, t') as $r) {
+    $ins->execute([$r['s'], $r['t'], $r['n']]);
+    $pairs++;
+}
+echo $pairs, " teacher and student pairs\n";
+// in how many hadith of each book a narrator stands (the narrator's page)
+$ins = $out->prepare('INSERT INTO person_books VALUES (?, ?, ?)');
+foreach ($src->query('SELECT l.person_id, h.collection_id, count(DISTINCT i.hadith_id) AS n FROM isnad_links l
+                      JOIN isnads i ON i.id = l.isnad_id JOIN hadiths h ON h.id = i.hadith_id
+                      WHERE l.person_id IS NOT NULL GROUP BY l.person_id, h.collection_id') as $r) {
+    $ins->execute([$r['person_id'], $r['collection_id'], $r['n']]);
+}
+// each book's ranked links by the narrator's first verdict (strength.php st_prior), reckoned once for all the books
+$by_book = [];
+foreach ($src->query('WITH first AS (SELECT person_id, min(id) AS id FROM verdicts GROUP BY person_id)
+                      SELECT c.key, v.rank_scheme, v.rank, count(*) AS n FROM isnad_links l JOIN isnads i ON i.id = l.isnad_id
+                      JOIN hadiths h ON h.id = i.hadith_id JOIN collections c ON c.id = h.collection_id
+                      JOIN first f ON f.person_id = l.person_id JOIN verdicts v ON v.id = f.id
+                      WHERE l.person_id IS NOT NULL AND v.rank IS NOT NULL GROUP BY c.key, v.rank_scheme, v.rank') as $r) {
+    $by_book[$r['key']][] = $r;
+}
+$ins = $out->prepare('INSERT INTO book_prior VALUES (?, ?, ?, ?, ?)');
+foreach ($by_book as $key => $rows) {
+    [$r, $lo, $hi, $links] = st_prior_of($rows);
+    $ins->execute([$key, $r, $lo, $hi, $links]);
+}
+echo count($by_book), " books' priors\n";
 $ins = $out->prepare('INSERT INTO meta VALUES (?, ?)');
 foreach ($meta as $k => $v) {
     $ins->execute([$k, (string) $v]);
 }
 $out->commit();
 $out->exec('CREATE INDEX ix_names_norm ON names(norm)');
+$out->exec('CREATE INDEX ix_pair_n_t ON pair_n(t, n)');
 $out = null;
 rename($tmp, SITE_DB);
 echo "written ", SITE_DB, "\n";

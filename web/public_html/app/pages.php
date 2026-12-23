@@ -944,9 +944,13 @@ function page_narrator(string $id): array
     if ($stats) {
         $html .= '<section class="card"><h2>' . h(t('in_chains')) . '</h2><p class="big">' . n($stats['links']) . ' '
                . h(t('times_in_chains', ['h' => n($stats['hadith'])])) . '</p>';
-        $books = q('SELECT c.key, c.name, count(DISTINCT i.hadith_id) AS n FROM isnad_links l JOIN isnads i ON i.id = l.isnad_id
-                    JOIN hadiths h ON h.id = i.hadith_id JOIN collections c ON c.id = h.collection_id
-                    WHERE l.person_id = ? GROUP BY c.id ORDER BY ' . BOOK_ORDER, [$pid]);
+        // counted once in site.db (build_site_index.php, 0.0.61), else here
+        $books = site_table('person_books')
+            ? q('SELECT c.key, c.name, b.n FROM site.person_books b JOIN collections c ON c.id = b.collection_id
+                 WHERE b.person_id = ? ORDER BY ' . BOOK_ORDER, [$pid])
+            : q('SELECT c.key, c.name, count(DISTINCT i.hadith_id) AS n FROM isnad_links l JOIN isnads i ON i.id = l.isnad_id
+                 JOIN hadiths h ON h.id = i.hadith_id JOIN collections c ON c.id = h.collection_id
+                 WHERE l.person_id = ? GROUP BY c.id ORDER BY ' . BOOK_ORDER, [$pid]);
         if ($books) {
             $max = max(array_column($books, 'n'));
             $bars = '';
@@ -973,8 +977,11 @@ function page_narrator(string $id): array
 function neighbours(int $pid): string
 {
     $out = '<div class="two">';
+    $ready = site_table('pair_n');               // the pairs counted once in site.db (0.0.61)
     foreach (['teachers' => '+ 1', 'students' => '- 1'] as $label => $step) {
-        $rows = q("SELECT o.person_id AS id, p.name_ar, count(*) AS n FROM isnad_links l
+        [$me, $other] = $label === 'teachers' ? ['s', 't'] : ['t', 's'];
+        $rows = $ready ? q("SELECT x.$other AS id, p.name_ar, x.n FROM site.pair_n x JOIN persons p ON p.id = x.$other
+                            WHERE x.$me = ? AND x.$other <> ? ORDER BY x.n DESC, x.$other LIMIT 12", [$pid, $pid]) : q("SELECT o.person_id AS id, p.name_ar, count(*) AS n FROM isnad_links l
                    JOIN isnad_links o ON o.isnad_id = l.isnad_id AND o.position = l.position $step
                    JOIN persons p ON p.id = o.person_id WHERE l.person_id = ? AND o.person_id <> ?
                    GROUP BY o.person_id ORDER BY n DESC, o.person_id LIMIT 12", [$pid, $pid]);

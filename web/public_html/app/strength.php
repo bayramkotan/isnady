@@ -40,7 +40,11 @@ function st_table(?string $scheme): array
 /** The narrations of the same words (takhrij, kind "same"), in core.takhrij.related's order. */
 function st_same(int $hid): array
 {
-    return q("SELECT CASE WHEN r.hadith_a = ? THEN r.hadith_b ELSE r.hadith_a END AS other, c.key, c.name, h.number
+    static $cache = [];
+    if (isset($cache[$hid])) {
+        return $cache[$hid];
+    }
+    return $cache[$hid] = q("SELECT CASE WHEN r.hadith_a = ? THEN r.hadith_b ELSE r.hadith_a END AS other, c.key, c.name, h.number
               FROM hadith_relations r
               JOIN hadiths h ON h.id = CASE WHEN r.hadith_a = ? THEN r.hadith_b ELSE r.hadith_a END
               JOIN collections c ON c.id = h.collection_id
@@ -128,10 +132,25 @@ function st_prior(string $key): array
     if (isset($cache[$key])) {
         return $cache[$key];
     }
+    // reckoned once for every book in site.db (build_site_index.php, isnady.net 0.0.61): a page no longer reads all the
+    // chains of each book its roads pass through
+    if (site_table('book_prior')) {
+        $r = q1('SELECT r, lo, hi, links FROM site.book_prior WHERE key = ?', [$key]);
+        if ($r) {
+            return $cache[$key] = [(float) $r['r'], (float) $r['lo'], (float) $r['hi'], (int) $r['links']];
+        }
+        return $cache[$key] = [ST_UNKNOWN[0], ST_UNKNOWN[1], ST_UNKNOWN[2], 0];
+    }
     $rows = q('SELECT v.rank_scheme, v.rank, COUNT(*) AS n FROM isnad_links l JOIN isnads i ON i.id = l.isnad_id
                JOIN hadiths h ON h.id = i.hadith_id JOIN collections c ON c.id = h.collection_id
                JOIN verdicts v ON v.id = (SELECT MIN(id) FROM verdicts WHERE person_id = l.person_id)
                WHERE c.key = ? AND l.person_id IS NOT NULL AND v.rank IS NOT NULL GROUP BY v.rank_scheme, v.rank', [$key]);
+    return $cache[$key] = st_prior_of($rows);
+}
+
+/** st_prior from a book's ranked links counted by (rank_scheme, rank, n). */
+function st_prior_of(array $rows): array
+{
     $ranked = [];
     $total = 0;
     foreach ($rows as $r) {
@@ -144,7 +163,7 @@ function st_prior(string $key): array
         $total += (int) $r['n'];
     }
     if ($total < ST_PRIOR_MIN) {
-        return $cache[$key] = [ST_UNKNOWN[0], ST_UNKNOWN[1], ST_UNKNOWN[2], $total];
+        return [ST_UNKNOWN[0], ST_UNKNOWN[1], ST_UNKNOWN[2], $total];
     }
     $at = function (int $which, float $share) use ($ranked, $total): float {
         $values = array_map(fn($x) => [$x[0][$which], $x[1]], $ranked);
@@ -162,7 +181,7 @@ function st_prior(string $key): array
     foreach ($ranked as [$v, $n]) {
         $weight += $v[0] * $n;
     }
-    return $cache[$key] = [$weight / $total, $at(1, 0.10), $at(2, 0.90), $total];
+    return [$weight / $total, $at(1, 0.10), $at(2, 0.90), $total];
 }
 
 function st_reach(array $kids, array $value, int $n): float
