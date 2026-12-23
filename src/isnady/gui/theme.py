@@ -461,6 +461,17 @@ def _sheet(t: Tokens) -> str:
     QLineEdit {{ background: {t.surface}; color: {t.ink}; border: 1px solid {t.border}; border-radius: 7px;
                  padding: 5px 8px; }}
     QLineEdit:focus {{ border-color: {t.lapis}; }}
+    QLineEdit#Find {{ border-radius: 10px; padding: 8px 12px; }}
+
+    /* a table of books: the Chains' overview (PERF4) */
+    QTableWidget#BookTable {{ background: {t.surface}; alternate-background-color: {t.window}; color: {t.ink};
+                              border: 1px solid {t.border}; border-radius: 12px; padding: 4px; outline: 0;
+                              selection-background-color: {t.lapis_soft}; selection-color: {t.ink}; }}
+    QTableWidget#BookTable::item {{ padding: 0 12px; border: none; }}
+    QTableWidget#BookTable::item:hover {{ background: {t.lapis_soft}; }}
+    QTableWidget#BookTable QHeaderView::section {{ background: {t.surface}; color: {t.muted}; border: none;
+                                                   border-bottom: 1px solid {t.border}; padding: 9px 12px;
+                                                   font-weight: 600; }}
 
     /* chains */
     QLabel#ChainChip {{ background: {t.lapis_soft}; color: {t.ink}; border: 1px solid {t.lapis_soft};

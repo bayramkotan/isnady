@@ -569,28 +569,22 @@ def _ready(conn) -> bool:
 
 
 class _CatchUp(QThread):
-    """ensure_index → ensure_isnads → link_narrators on a connection of its own; the window stays usable."""
+    """ensure_index → ensure_isnads → link_narrators in a process of its own (core.stats_jobs, PERF4): minutes after
+    an update with 448 books, and in a thread of the window every click and scroll waited for it."""
 
     progress = Signal(str)
     ended = Signal(str)             # "" when done, else what went wrong
 
     def run(self) -> None:
-        from isnady.core import log
+        from isnady.core import log, stats_jobs
 
-        conn = None
         try:
-            conn = db.connect()
             with log.timed("window", "chains brought up to date"):
-                core.ensure_index(conn, progress=self.progress.emit)
-                core_isnad.ensure_isnads(conn, progress=self.progress.emit)
-                core_narrators.link_narrators(conn, progress=self.progress.emit)
+                stats_jobs.task("catchup", progress=self.progress.emit)
             self.ended.emit("")
         except Exception as exc:  # said in the status bar and kept in the log; never a crash of the window
             log.get("window").error("bringing the chains up to date", exc_info=exc)
             self.ended.emit(f"{type(exc).__name__}: {exc}")
-        finally:
-            if conn is not None:
-                conn.close()
 
 
 class SearchPage(QWidget):
@@ -991,21 +985,16 @@ class SearchPage(QWidget):
             done = Signal(bool, str)
 
             def run(self) -> None:
-                from isnady.data import db as _db
+                from isnady.core import stats_jobs
 
-                conn = _db.connect()
                 try:
-                    from isnady.core import takhrij
-
-                    meta = semantic.build(conn, progress=self.progress.emit)
-                    found = takhrij.build(conn, progress=self.progress.emit)
+                    # in a process of its own (PERF4): minutes of numbers beside the window
+                    found = stats_jobs.task("meaning", progress=self.progress.emit)
                     self.done.emit(True, tr("AI indexes ready: meaning ({documents:,} hadith, {concepts} concepts); "
-                                            "takhrij ({same:,} + {report:,} pairs)", documents=meta["documents"],
-                                            concepts=meta["dims"], same=found["same"], report=found["same_report"]))
+                                            "takhrij ({same:,} + {report:,} pairs)", documents=found["documents"],
+                                            concepts=found["dims"], same=found["same"], report=found["same_report"]))
                 except Exception as exc:  # shown to the user, never lost
                     self.done.emit(False, tr("Meaning index failed: {error}", error=exc))
-                finally:
-                    conn.close()
 
         worker = _Build()
         self._meaning_worker = worker                   # kept until Qt reports it finished

@@ -54,17 +54,19 @@ class _Count(QThread):
         self.kind, self.lang = kind, lang
 
     def run(self) -> None:
+        from isnady.core import stats_jobs
         from isnady.data import db
 
-        conn = None
         try:
             conn = db.connect()
-            rows = learn_history.block(conn, self.kind, self.lang)
+            try:
+                kept = learn_history.is_counted(conn, self.kind)
+            finally:
+                conn.close()
+            # the first count reads every Arabic text: in a process of its own (PERF4); a kept one here, at once
+            rows = stats_jobs.task("learn", self.kind, self.lang, in_thread=kept) or []
         except Exception:              # never a crash of the page: the block says there is nothing to show
             rows = []
-        finally:
-            if conn is not None:
-                conn.close()
         self.done.emit(self.kind, self.lang, [list(r) for r in rows])
 
 

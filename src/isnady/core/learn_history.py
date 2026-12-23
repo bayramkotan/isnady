@@ -349,6 +349,19 @@ def mutawatir(conn) -> dict:
 
 
 # ---------------------------------------------------------------------- the blocks as rows, for the page and the CLI
+_KEPT_AS = {"corpus": "learn-corpus", "writing": "learn-writing", "shelves": "learn-shelves", "words": "learn-shelves",
+            "mutawatir": "learn-mutawatir"}
+
+
+def is_counted(conn, kind: str) -> bool:
+    """Whether the numbers of this block are kept for the database as it is now (then block() is instant): a block
+    not counted yet is counted in a process of its own (core.stats_jobs, PERF4)."""
+    from isnady.core import cache
+
+    name = _KEPT_AS.get(kind)
+    return name is None or cache.ready(conn, name) is not None
+
+
 def block(conn, kind: str, lang: str) -> list[tuple[str, str, str]]:
     """A block of live numbers as rows (label, value, note) in a language; [] when nothing is imported."""
     L = lambda k: label(k, lang)  # noqa: E731

@@ -53,7 +53,24 @@ def _author_of(collection_key: str) -> str | None:
 
 def ensure_collection_works(conn: sqlite3.Connection) -> int:
     """Build (or rebuild, when the hadith or chapters changed) the tree of every imported hadith collection:
-    kitab → hadith, from `sections` and `hadiths.section_number`. Returns how many were rebuilt."""
+    kitab → hadith, from `sections` and `hadiths.section_number`. Returns how many were rebuilt.
+
+    Looked at once while the database stays as it is (PERF4): three counts per book, 1,344 reads with 448 books, at
+    every click of the Books page."""
+    from isnady.core import cache
+
+    # the tables of contents isnady keeps (core.chapters) are part of the program: the same for the whole run
+    if _ENSURED.get("at") == (cache._db(conn), tuple(cache.stamp(conn))):
+        return 0
+    rebuilt = _ensure_collection_works(conn)
+    _ENSURED["at"] = (cache._db(conn), tuple(cache.stamp(conn)))          # after its own writes
+    return rebuilt
+
+
+_ENSURED: dict = {}
+
+
+def _ensure_collection_works(conn: sqlite3.Connection) -> int:
     rebuilt = 0
     for cid, key, name in conn.execute("SELECT id, key, name FROM collections").fetchall():
         n, top = conn.execute("SELECT COUNT(*), COALESCE(MAX(id), 0) FROM hadiths WHERE collection_id = ?", (cid,)).fetchone()

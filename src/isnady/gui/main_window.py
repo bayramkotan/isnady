@@ -564,6 +564,7 @@ class MainWindow(QMainWindow):
             # the written sources are counted in the background a little later, so their page opens at once
             if hasattr(self.sahifa_page, "warm"):
                 QTimer.singleShot(4000, self.sahifa_page.warm)
+            QTimer.singleShot(6000, self._count_prophets)
             # Windows: shortcuts that start a broken pip launcher (pythonww.exe) written anew to start pythonw.exe
             # -m isnady, quietly, in the background (2026-12-16)
             import os
@@ -581,6 +582,28 @@ class MainWindow(QMainWindow):
                         pass
 
                 threading.Thread(target=mend, daemon=True).start()
+
+    def _count_prophets(self) -> None:
+        """The prophets' hadith of the Genealogies counted beside the window, in a process of its own, when they are
+        not kept yet (after an update): the page then opens at once (PERF4)."""
+        import threading
+
+        def run() -> None:
+            from isnady.core import genealogy, stats_jobs
+            from isnady.data import db
+
+            try:
+                conn = db.connect()
+                try:
+                    if genealogy.prophets_counted(conn):
+                        return
+                finally:
+                    conn.close()
+                stats_jobs.task("prophets")
+            except Exception:  # noqa: BLE001 — the page counts them itself when opened
+                pass
+
+        threading.Thread(target=run, name="prophets-count", daemon=True).start()
 
     def _warm_next(self) -> None:
         from PySide6.QtCore import QTimer
@@ -1316,22 +1339,22 @@ class MainWindow(QMainWindow):
             done = Signal(object)
 
             def run(self) -> None:
+                from isnady.core import stats_jobs
                 from isnady.data import db as _db
 
                 try:
                     conn = _db.connect()
-                except Exception:  # noqa: BLE001 — no database yet: nothing to do
-                    return
-                try:
-                    said: list[str] = []
-                    if packs.takhrij(conn, said.append, again=False):
-                        self.done.emit(said[-1])
-                    # the isnady IDs (0.8.41) of books installed before them, once per date of isnady-data
-                    packs.ids(conn, again=False)
+                    try:
+                        if not packs.due(conn):            # the packs of this date are in: nothing to start
+                            return
+                    finally:
+                        conn.close()
+                    # in a process of its own (PERF4): millions of pairs written beside the window
+                    message = stats_jobs.task("takhrij")
+                    if message:
+                        self.done.emit(message)
                 except Exception:  # noqa: BLE001 — a check that fails must never disturb the window
                     pass
-                finally:
-                    conn.close()
 
         worker = _Takhrij()
         self._takhrij_worker = worker           # kept until Qt reports it finished

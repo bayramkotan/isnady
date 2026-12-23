@@ -40,9 +40,10 @@ def _label(text: str, name: str = "", wrap: bool = True, rich: bool = False) -> 
 
 
 class _Count(QObject):
-    """The count (core.sahifa.counted, some seconds on a full database) in the background, with its own connection:
-    the window is never held while it runs (Bayram, 2026-11-02: "Yazılı Kaynaklara geçtiğimizde yavaşlama oluyor,
-    biraz takılıyor"). A daemon thread, not a QThread: closing isnady while it counts neither waits nor aborts."""
+    """The count (core.sahifa.counted) beside the window: a minute and more with 448 books, so in a process of its
+    own (core.stats_jobs, PERF4) — in a thread of the window it made every click and scroll wait while it ran
+    (Bayram, 2026-11-02: "Yazılı Kaynaklara geçtiğimizde yavaşlama oluyor, biraz takılıyor"; 2026-12-23: "sürekli
+    takılıyor"). The daemon thread only waits for the process: closing isnady neither waits nor aborts."""
     done = Signal()
 
     def start(self) -> None:
@@ -51,15 +52,13 @@ class _Count(QObject):
         threading.Thread(target=self._run, name="sahifa-count", daemon=True).start()
 
     def _run(self) -> None:
-        from isnady.data import db
+        from isnady.core import stats_jobs
 
-        conn = db.connect()
         try:
-            core.counted(conn)
+            stats_jobs.task("sahifa")
         except Exception:  # noqa: BLE001 — the page says nothing was found rather than freezing
             pass
         finally:
-            conn.close()
             self.done.emit()                      # queued to the window's thread
 
 

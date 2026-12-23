@@ -326,7 +326,18 @@ def _vocabulary(conn: sqlite3.Connection) -> tuple[str, dict]:
     from isnady.core import cache
 
     def load():
-        counts = dict(conn.execute("SELECT word, n FROM words"))
+        import time
+
+        # read a slice at a time with a breath between (PERF4): read in a thread beside the window, one long read
+        # kept Python's lock for seconds with 448 books, and the window waited
+        counts: dict = {}
+        cur = conn.execute("SELECT word, n FROM words")
+        while True:
+            rows = cur.fetchmany(20000)
+            if not rows:
+                break
+            counts.update(rows)
+            time.sleep(0.001)
         return "\n".join(counts), counts
     return cache.memo(conn, "vocabulary", "all", load)
 

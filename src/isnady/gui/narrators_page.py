@@ -431,7 +431,20 @@ class NarratorsPage(QWidget):
         self._add_rows(self._row_token, ROWS_FIRST)
         self._show_count()
         if self._current is None and rows:
-            self.show_person(rows[0]["id"])
+            if self.isVisible():
+                self.show_person(rows[0]["id"])
+            else:
+                # drawn ahead while nobody looks (the window's warm-up): the first narrator's card — his chains,
+                # teachers and hadith, seconds for Abu Hurayra with 448 books — waits until the page is shown (PERF4)
+                self._first_later = rows[0]["id"]
+
+    def showEvent(self, event) -> None:  # noqa: N802 (Qt's name)
+        super().showEvent(event)
+        first, self._first_later = getattr(self, "_first_later", None), None
+        if first is not None and self._current is None:
+            from PySide6.QtCore import QTimer
+
+            QTimer.singleShot(0, lambda: self._current is None and self.show_person(first))
 
     def _show_count(self) -> None:
         total, read = self._list_total, self._list_read

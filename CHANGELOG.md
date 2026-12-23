@@ -3,6 +3,34 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.45] — 2026-12-23
+
+- **A window that no longer stutters beside its own work (PERF4, 2026-12-23: "0.8.44 çok çok kötü. Sürekli
+  takılıyor … Yeni kitaplar mahvetti").** Measured on the published library of 448 books (4.7 GB): the window lost
+  56 seconds in freezes over two minutes of use after an update, and 69 seconds on a cold disk. The main cause
+  was Python's lock (the GIL). The work done beside the window ran in threads of the window's own process — the
+  written sources counted (every Arabic text read and folded again, a minute and more with 448 books), the chains
+  and narrators brought up to date after an update, isnady-data's takhrij, the Learn page's live numbers, the AI
+  indexes. While one ran, every read of the database the window made waited for the lock again after each row, and
+  every scroll and key waited too: a click on a prophet in Genealogies took 0.4 s alone and 57 s beside such a
+  thread; scrolling a search stuttered every 0.2–0.8 s for a minute. They now run in a process of their own
+  (`core.stats_jobs.task`, as the statistics did since PERF2), the packaged applications too (`isnady --isnady-job`);
+  the window only reads what they keep. Python hands the lock on every 1 ms, and the words of the texts are read a
+  slice at a time.
+- **What grew with the books, made small again.** The overview of Chains drew a card for each of the 448 books,
+  5,800 widgets laid out again at every visit (2.5 s to draw, 1.3 s to come back to): it is one table now, the Sunni
+  and the Shia books apart, sortable by any column, with a field to find a book (0.14 s, 0.01 s again). The books'
+  reading order was a CASE of 448 branches tried for every row of a search or a narrator's hadith: a small table of
+  the connection now (`books.order_sql`, three to four times faster). A prophet's hadith in Genealogies were read with
+  one more query per hadith (1,950 for Adam): one read now, and every prophet is counted beside the window after an
+  update and kept (40 s on a cold disk → 0.07 s). A narrator's teachers, students and hadith are kept (on disk for
+  one of more than 2,000 hadith: Abu Hurayra's took a second at every start), and the first narrator's card waits
+  until Narrators is opened instead of holding the window while it is drawn ahead. Books no longer counts the
+  hadith of 448 books again at every click to see whether a tree must be rebuilt; the start no longer counts 6.7
+  million takhrij pairs to know whether there are any. Measured after the update again: 56.5 s of freezes → 17.5 s
+  (the first counts after an update, once), and 10 s on the next start with a cold disk (69 s before).
+- The macOS line of the downloads names the one application for every Mac (`…-macos-x86_64.zip`).
+
 ## [0.8.44] — 2026-12-22
 
 - **A window that keeps up with the whole library (2026-12-22: "çok kasıyor, hem Python hem Rust" — while scrolling,

@@ -143,17 +143,54 @@ def shelves(conn: sqlite3.Connection, include_inactive: bool = False) -> list[tu
     return [(k, tr(KIND_LABELS[k]) if k in KIND_LABELS else k, [b for b in books if b["kind"] == k]) for k in kinds]
 
 
+_ORDER_FILLED: dict = {}        # id(connection) → the keys its temp.isnady_book_order holds, in order
+
+
 def order_sql(conn: sqlite3.Connection, column: str = "c.key") -> str:
     """An SQL expression that sorts by the reading order of the books (Sunni first, in their classical order; Shia
     after them) — for ORDER BY, so results come book by book as the book lists show them, never by title (a title
-    sorted alphabetically put al-Kafi and 'Uyun before Sahih al-Bukhari)."""
+    sorted alphabetically put al-Kafi and 'Uyun before Sahih al-Bukhari).
+
+    PERF4 (2026-12-23): the place of each book is looked up in a small table of this connection (temp, in memory),
+    not in a CASE of every book — with 448 books the CASE was tried branch by branch for every row, and a search or
+    a narrator's hadith sorted three to four times slower."""
     keys = [r["key"] for r in all_books(conn, include_inactive=True)]
     if not keys:
         # no book known yet (a new installation): by key. Never a bare number — "ORDER BY 0" is read as a column
         # number and fails ("1st ORDER BY term out of range"), which stopped isnady at start on a new computer
         return column
+    if _book_order_table(conn, tuple(keys)):
+        return f"COALESCE((SELECT o.ord FROM temp.isnady_book_order o WHERE o.key = {column}), {len(keys)})"
     whens = " ".join(f"WHEN '{k.replace(chr(39), chr(39) * 2)}' THEN {i}" for i, k in enumerate(keys))
     return f"CASE {column} {whens} ELSE {len(keys)} END"
+
+
+def _book_order_table(conn: sqlite3.Connection, keys: tuple) -> bool:
+    """temp.isnady_book_order holding these keys in this order on this connection; False when it cannot be written
+    now (the connection is inside a transaction of its own: nothing is committed for it)."""
+    try:
+        if _ORDER_FILLED.get(id(conn)) == keys and conn.execute(
+                "SELECT COUNT(*) FROM temp.isnady_book_order").fetchone()[0] == len(keys):
+            return True
+    except sqlite3.Error:
+        pass
+    if conn.in_transaction:
+        return False
+    try:
+        conn.execute("CREATE TEMP TABLE IF NOT EXISTS isnady_book_order (key TEXT PRIMARY KEY, ord INTEGER NOT NULL) "
+                     "WITHOUT ROWID")
+        conn.execute("DELETE FROM temp.isnady_book_order")
+        conn.executemany("INSERT INTO temp.isnady_book_order (key, ord) VALUES (?, ?)",
+                         [(k, i) for i, k in enumerate(keys)])
+        conn.commit()
+    except sqlite3.Error:
+        try:
+            conn.rollback()
+        except sqlite3.Error:
+            pass
+        return False
+    _ORDER_FILLED[id(conn)] = keys
+    return True
 
 
 def active_keys(conn: sqlite3.Connection) -> list[str] | None:

@@ -2765,5 +2765,7 @@
  "Search every language, or tick the ones to search": "প্রতিটি ভাষায় খুঁজুন, বা যেগুলোতে খুঁজবেন সেগুলোতে টিক দিন",
  "{n} languages": "{n}টি ভাষা",
  "More languages: {names} — import": "আরও ভাষা: {names} — আমদানি করুন",
- "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "এই বইগুলো ডেটা ভান্ডারে আরও ভাষায় আছে: {names}। ফাইল → ডেটা উৎস এগুলো আমদানি করে (বইয়ের পাশে ভাষাগুলোতে টিক দিন); তারপর এগুলো এই তালিকায় দেখা যায়।"
+ "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "এই বইগুলো ডেটা ভান্ডারে আরও ভাষায় আছে: {names}। ফাইল → ডেটা উৎস এগুলো আমদানি করে (বইয়ের পাশে ভাষাগুলোতে টিক দিন); তারপর এগুলো এই তালিকায় দেখা যায়।",
+ "kept whole": "অবিভক্ত রাখা",
+ "Find a book": "বই খুঁজুন"
 }

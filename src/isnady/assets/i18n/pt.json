@@ -2765,5 +2765,7 @@
  "Search every language, or tick the ones to search": "Pesquisar em todas as línguas, ou marcar aquelas onde pesquisar",
  "{n} languages": "{n} línguas",
  "More languages: {names} — import": "Mais línguas: {names} — importar",
- "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Estes livros estão no repositório de dados em mais línguas: {names}. Ficheiro → Fontes de dados importa-os (marque as línguas ao lado de um livro); depois aparecem nesta lista."
+ "These books are in the data repository in more languages: {names}. File → Data Sources imports them (tick the languages beside a book); they then appear in this list.": "Estes livros estão no repositório de dados em mais línguas: {names}. Ficheiro → Fontes de dados importa-os (marque as línguas ao lado de um livro); depois aparecem nesta lista.",
+ "kept whole": "deixadas inteiras",
+ "Find a book": "Encontrar um livro"
 }

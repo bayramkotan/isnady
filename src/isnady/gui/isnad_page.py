@@ -8,19 +8,26 @@ import html
 import sqlite3
 
 from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
+    QAbstractItemView,
     QComboBox,
     QFrame,
     QHBoxLayout,
+    QHeaderView,
     QLabel,
+    QLineEdit,
     QPushButton,
     QScrollArea,
+    QTableWidget,
+    QTableWidgetItem,
     QVBoxLayout,
     QWidget,
 )
 
 from isnady.core import isnad as core_isnad
 from isnady.core import narrators as core_narrators
+from isnady.core import i18n
 from isnady.core.i18n import n_, tr
 from isnady.gui import hadith_panes, theme
 from isnady.core import traditions
@@ -53,6 +60,21 @@ def _known_by_book(conn) -> dict:
 
     return cache.kept(conn, "chains-known-by-book", count)
 
+class _Cell(QTableWidgetItem):
+    """A cell shown as text and sorted by its number (a book's name by its place in the reading order)."""
+
+    def __init__(self, text: str, key) -> None:
+        super().__init__(text)
+        self.setData(Qt.ItemDataRole.UserRole + 1, key)
+
+    def __lt__(self, other) -> bool:
+        a, b = self.data(Qt.ItemDataRole.UserRole + 1), other.data(Qt.ItemDataRole.UserRole + 1)
+        try:
+            return a < b
+        except TypeError:
+            return str(a) < str(b)
+
+
 class IsnadPage(QWidget):
     open_narrator = Signal(int)      # person id → Narrators page
     open_in_book = Signal(int)       # the compiler's book at the top of a chain → this hadith in Books
@@ -65,6 +87,7 @@ class IsnadPage(QWidget):
         self.setObjectName("Page")
         self._conn_of = connection_getter          # the Search page owns the connection
         self._current: dict | None = None
+        self._overview_road = "sunni"            # the overview's road (SH1): the Sunni books first
 
         self.book_combo = QComboBox()
         self.book_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
@@ -278,62 +301,133 @@ class IsnadPage(QWidget):
         self.body_layout.addWidget(lead)
         self.body_layout.addSpacing(18)
         if self.conn is not None:
-            for b in core_isnad.book_stats(self.conn):
-                self.body_layout.addWidget(self._stats_card(b))
-                self.body_layout.addSpacing(12)
-        self.body_layout.addStretch(1)
+            books = core_isnad.book_stats(self.conn)
+            roads = [r for r in ("sunni", "shia") if any((b.get("tradition") or "sunni") == r for b in books)]
+            if self._overview_road not in roads:
+                self._overview_road = roads[0] if roads else "sunni"
+            bar = QHBoxLayout()
+            bar.setSpacing(6)
+            if len(roads) > 1:
+                # the two roads apart, as on every page (SH1): each with its own measures (Taqrib, al-Najashi)
+                for road, text in (("sunni", tr("Sunni books")), ("shia", tr("Shia books"))):
+                    n = sum(1 for b in books if (b.get("tradition") or "sunni") == road)
+                    button = QPushButton(f"{text} · {n:,}")
+                    button.setObjectName("Segment")
+                    button.setCheckable(True)
+                    button.setChecked(road == self._overview_road)
+                    button.setCursor(Qt.CursorShape.PointingHandCursor)
+                    button.clicked.connect(lambda _c=False, r=road: self._set_overview_road(r))
+                    bar.addWidget(button)
+                bar.addSpacing(12)
+            find = QLineEdit()
+            find.setObjectName("Find")
+            find.setClearButtonEnabled(True)
+            find.setPlaceholderText(tr("Find a book"))
+            find.setMaximumWidth(360)
+            bar.addWidget(find)
+            bar.addStretch(1)
+            table = self._stats_table([b for b in books if (b.get("tradition") or "sunni") == self._overview_road],
+                                      self._overview_road == "shia")
+            find.textChanged.connect(lambda text: self._filter_books(table, text))
+            self.body_layout.addLayout(bar)
+            self.body_layout.addSpacing(10)
+            self.body_layout.addWidget(table, 1)
+        else:
+            self.body_layout.addStretch(1)
 
-    def _stats_card(self, b: dict) -> QFrame:
-        card = QFrame()
-        card.setObjectName("Card")
-        box = QVBoxLayout(card)
-        box.setContentsMargins(24, 18, 24, 18)
-        box.setSpacing(8)
-        shia = b.get("tradition") == "shia"
-        if b.get("key"):
-            # a book of the overview opens its first chain (2026-10-18: everything named on a page opens)
-            card.setCursor(Qt.CursorShape.PointingHandCursor)
-            card.setToolTip(tr("Click to read the chains of this book, from its first hadith"))
-            card.mouseReleaseEvent = (lambda e, k=b["key"]: e.button() == Qt.MouseButton.LeftButton
-                                      and self._open_first(k))
-        top = QHBoxLayout()
-        name = _label(b["name"], "CardTitle")
-        name.setFont(theme.reading_font(16, bold=True))
-        top.addWidget(name)
-        if shia:
-            tag = QLabel(tr("Shia"))
-            tag.setObjectName("TagGold")
-            top.addSpacing(8)
-            top.addWidget(tag, 0, Qt.AlignmentFlag.AlignVCenter)
-        top.addStretch(1)
-        box.addLayout(top)
-        numbers = QHBoxLayout()
-        numbers.setSpacing(28)
-        split_pct = 100 * b["split"] / b["chains"] if b["chains"] else 0
-        marfu_pct = 100 * b["marfu"] / b["split"] if b["split"] else 0
-        avg = b["links"] / b["split"] if b["split"] else 0
-        cells = [(f"{b['chains']:,}", tr("chains read")), (f"{split_pct:.1f}%", tr("split into narrators")),
-                 (f"{marfu_pct:.1f}%", tr("of those reach a Ma'sum") if shia else tr("of those reach the Prophet")),
-                 (f"{avg:.1f}", tr("narrators per chain"))]
-        known = _known_by_book(self.conn).get(b["key"])
-        if known and known[2]:
-            cells.append((f"{100 * (known[1] or 0) / known[0]:.1f}%",
-                          tr("identified in al-Najashi") if shia else tr("identified in the Taqrib")))
-        for value, caption in cells:
-            cell = QVBoxLayout()
-            cell.setSpacing(0)
-            v = _label(value, "StatValue")
-            cell.addWidget(v)
-            cell.addWidget(_label(caption, "Caption"))
-            numbers.addLayout(cell)
-        numbers.addStretch(1)
-        box.addLayout(numbers)
-        if b["problems"]:
-            lines = "<br>".join(f"{n:,} &nbsp;{html.escape(tr(p))}" for p, n in b["problems"])
-            kept = _label(tr("<span style='font-weight:600'>Kept whole, not split:</span><br>{lines}", lines=lines), "Caption", wrap=True)
-            kept.setTextFormat(Qt.TextFormat.RichText)
-            box.addWidget(kept)
-        return card
+    def _set_overview_road(self, road: str) -> None:
+        self._overview_road = road
+        self._show_overview()
+
+    def _stats_table(self, books: list[dict], shia: bool) -> QTableWidget:
+        """Every book's chains of one road in one table, sortable by any column (PERF4, 2026-12-23: a card per book,
+        448 of them, was 5,800 widgets — the page took seconds to draw and every switch to it laid them all out
+        again)."""
+        def head(text: str) -> str:
+            first = text[:1]
+            if i18n.language() in ("tr", "az") and first == "i":
+                first = "İ"                       # the Turkish dotted capital
+            text = first.upper() + text[1:]
+            words = text.split(" ")
+            if len(words) < 2:
+                return text
+            # on two lines, broken at the space nearest the middle: the column as narrow as its numbers allow
+            cut = min(range(1, len(words)), key=lambda i: abs(len(" ".join(words[:i])) - len(text) / 2))
+            return " ".join(words[:cut]) + "\n" + " ".join(words[cut:])
+
+        heads = [tr("Book"), head(tr("chains read")), head(tr("split into narrators")),
+                 head(tr("of those reach a Ma'sum") if shia else tr("of those reach the Prophet")),
+                 head(tr("narrators per chain")),
+                 head(tr("identified in al-Najashi") if shia else tr("identified in the Taqrib")),
+                 head(tr("kept whole"))]
+        table = QTableWidget(len(books), len(heads))
+        table.setObjectName("BookTable")
+        table.setHorizontalHeaderLabels(heads)
+        table.verticalHeader().hide()
+        table.setShowGrid(False)
+        table.setAlternatingRowColors(True)
+        table.setWordWrap(False)
+        table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        table.setVerticalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
+        table.setTextElideMode(Qt.TextElideMode.ElideRight)
+        table.setCursor(Qt.CursorShape.PointingHandCursor)
+        table.verticalHeader().setDefaultSectionSize(36)
+        known_all = _known_by_book(self.conn)
+        name_font = theme.reading_font(13, bold=True)
+        right = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
+        tip = tr("Click to read the chains of this book, from its first hadith")
+        for row, b in enumerate(books):
+            split_pct = 100 * b["split"] / b["chains"] if b["chains"] else 0
+            marfu_pct = 100 * b["marfu"] / b["split"] if b["split"] else 0
+            avg = b["links"] / b["split"] if b["split"] else 0
+            known = known_all.get(b["key"])
+            ident = 100 * (known[1] or 0) / known[0] if known and known[2] and known[0] else None
+            kept = sum(n for _p, n in b["problems"]) if b["problems"] else 0
+            name = _Cell(b["name"], row)
+            name.setFont(name_font)
+            name.setData(Qt.ItemDataRole.UserRole, b.get("key"))
+            name.setToolTip(f"{b['name']}\n{tip}")
+            cells = [name,
+                     _Cell(f"{b['chains']:,}", b["chains"]),
+                     _Cell(f"{split_pct:.1f}%", split_pct),
+                     _Cell(f"{marfu_pct:.1f}%", marfu_pct),
+                     _Cell(f"{avg:.1f}", avg),
+                     _Cell(f"{ident:.1f}%" if ident is not None else "—", ident if ident is not None else -1.0),
+                     _Cell(f"{kept:,}" if kept else "—", kept)]
+            if b["problems"]:
+                cells[6].setToolTip("\n".join(f"{n:,}  {tr(p)}" for p, n in b["problems"]))
+            for col, cell in enumerate(cells):
+                if col:
+                    cell.setTextAlignment(right)
+                    if not cell.toolTip():
+                        cell.setToolTip(tip)
+                table.setItem(row, col, cell)
+        header = table.horizontalHeader()
+        header.setDefaultAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+        header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        header.setStretchLastSection(False)
+        table.resizeColumnsToContents()
+        for col in range(1, len(heads)):          # the numbers as wide as their heading needs, no wider
+            table.setColumnWidth(col, max(table.columnWidth(col) + 28, 104))   # + the heading's own padding
+        header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        table.setSortingEnabled(True)
+        table.sortItems(0, Qt.SortOrder.AscendingOrder)          # the books' reading order first
+        table.setMinimumHeight(560)
+        table.cellClicked.connect(
+            lambda r, _c: (table.item(r, 0) is not None and table.item(r, 0).data(Qt.ItemDataRole.UserRole)
+                           and self._open_first(table.item(r, 0).data(Qt.ItemDataRole.UserRole))))
+        return table
+
+    @staticmethod
+    def _filter_books(table: QTableWidget, text: str) -> None:
+        from isnady.core.normalize import normalize
+
+        wanted = normalize(text).strip()
+        for r in range(table.rowCount()):
+            item = table.item(r, 0)
+            table.setRowHidden(r, bool(wanted) and wanted not in normalize(item.text() if item else ""))
 
     def show_hadith(self, hid: int) -> None:
         if self.conn is None:

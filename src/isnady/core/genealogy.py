@@ -380,60 +380,92 @@ def prophet_phrases(node_id: str) -> list[str]:
     return phrases
 
 
-def _really_him(conn: sqlite3.Connection, hadith_id: int, phrases: list[str], name: str) -> bool:
+def _names_him(norm: str, phrases: list[str], name: str) -> bool:
     """A phrase beginning with his name counts only where no "أبي الحسن", "بن" … stands just before it."""
+    for p in phrases:
+        start = norm.find(p)
+        while start >= 0:
+            if not p.startswith(name) or not _NOT_HIM.search(norm[max(0, start - 12):start]):
+                return True
+            start = norm.find(p, start + 1)
+    return False
+
+
+def _really_him(conn: sqlite3.Connection, hadith_id: int, phrases: list[str], name: str) -> bool:
+    """Whether a text of this hadith names him (_names_him)."""
     if not phrases:
         return False
-    for (norm,) in conn.execute("SELECT n.norm FROM text_norm n JOIN texts t ON t.id = n.text_id WHERE t.hadith_id = ?",
-                                (hadith_id,)):
-        for p in phrases:
-            start = norm.find(p)
-            while start >= 0:
-                if not p.startswith(name) or not _NOT_HIM.search(norm[max(0, start - 12):start]):
-                    return True
-                start = norm.find(p, start + 1)
-    return False
+    return any(_names_him(norm, phrases, name) for (norm,) in conn.execute(
+        "SELECT n.norm FROM text_norm n JOIN texts t ON t.id = n.text_id WHERE t.hadith_id = ?", (hadith_id,)))
+
+
+def _prophet_found(conn: sqlite3.Connection, node_id: str) -> list[list]:
+    """[road, book key, number, number_sort, hadith id] of every hadith whose texts name this prophet, in no order.
+
+    PERF4 (2026-12-23): the texts the index finds come with their folded words in the same read, and each is looked
+    at here — not one more read per hadith (1,950 of them for Adam on 448 books: 0.4 s alone, 40 s on a cold disk or
+    beside the written sources' count). Kept per prophet until the database changes (core.cache)."""
+    phrases = prophet_phrases(node_id)
+    if not phrases:
+        return []
+    name = " ".join(normalize(PROPHET_WORDS[node_id][0]).split())
+    honoured = {" ".join(normalize(f"{PROPHET_WORDS[node_id][0]} {h}").split()) for h in _HONOURED}
+    road_b_own = [p for p in phrases if p not in honoured] if node_id in _ROAD_B_ONLY_OWN else phrases
+    has_fts = conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'texts_fts'").fetchone() is not None
+    if has_fts:
+        match = " OR ".join('"' + p.replace('"', "") + '"' for p in phrases)
+        rows = conn.execute(
+            """SELECT t.hadith_id, c.key, h.number, h.number_sort, COALESCE(c.tradition, 'sunni'), n.norm
+               FROM texts_fts f JOIN text_norm n ON n.text_id = f.rowid JOIN texts t ON t.id = f.rowid
+               JOIN hadiths h ON h.id = t.hadith_id JOIN collections c ON c.id = h.collection_id
+               WHERE texts_fts MATCH ?""", (match,))
+    else:                                   # an SQLite without FTS5: the normalized texts, read one by one
+        rows = conn.execute(
+            """SELECT h.id, c.key, h.number, h.number_sort, COALESCE(c.tradition, 'sunni'), n.norm
+               FROM text_norm n JOIN texts t ON t.id = n.text_id JOIN hadiths h ON h.id = t.hadith_id
+               JOIN collections c ON c.id = h.collection_id""")
+    found: dict[int, list] = {}
+    for hid, key, number, sort, trad, norm in rows:
+        if hid in found:
+            continue
+        own = road_b_own if trad == "shia" else phrases
+        # a text without any phrase cannot name him: the cheap test first, then where each phrase stands
+        if any(p in norm for p in own) and _names_him(norm, own, name):
+            found[hid] = ["shia" if trad == "shia" else "sunni", key, number, sort or 0, hid]
+    return list(found.values())
+
+
+def prophets_counted(conn: sqlite3.Connection) -> bool:
+    """Whether every prophet's hadith are kept for the database as it is now (core.cache)."""
+    from isnady.core import cache
+
+    return all(cache.ready(conn, f"prophet-hadith-{node}") is not None for node in PROPHET_WORDS)
+
+
+def count_prophets(conn: sqlite3.Connection) -> None:
+    """Every prophet's hadith counted and kept, so the Genealogies open at once (core.stats_jobs, PERF4)."""
+    from isnady.core import cache
+
+    for node in PROPHET_WORDS:
+        cache.kept(conn, f"prophet-hadith-{node}", lambda c, n=node: _prophet_found(c, n))
 
 
 def prophet_hadith(conn: sqlite3.Connection, node_id: str, limit: int = 60) -> dict:
     """The hadith whose texts name this prophet: {"total", "by_road": {"sunni": [...], "shia": [...]}}, each item
     {"hadith_id", "book", "number"} in the books' reading order — the two roads apart (SH1)."""
+    from isnady.core import books as core_books
+    from isnady.core import cache
+
     phrases = prophet_phrases(node_id)
-    out = {"total": 0, "by_road": {"sunni": [], "shia": []}, "phrases": phrases}
+    out = {"total": 0, "by_road": {"sunni": [], "shia": []}, "phrases": phrases, "counts": {"sunni": 0, "shia": 0}}
     if not phrases:
         return out
-    has_fts = conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'texts_fts'").fetchone() is not None
-    found: dict[int, tuple] = {}
-    if has_fts:
-        match = " OR ".join('"' + p.replace('"', "") + '"' for p in phrases)
-        rows = conn.execute(
-            """SELECT DISTINCT h.id, c.key, h.number, h.number_sort, COALESCE(c.tradition, 'sunni')
-               FROM texts_fts f JOIN texts t ON t.id = f.rowid JOIN hadiths h ON h.id = t.hadith_id
-               JOIN collections c ON c.id = h.collection_id WHERE texts_fts MATCH ?""", (match,)).fetchall()
-    else:                                   # an SQLite without FTS5: the normalized texts, read one by one
-        rows = []
-        for hid, key, number, sort, trad, norm in conn.execute(
-                """SELECT h.id, c.key, h.number, h.number_sort, COALESCE(c.tradition, 'sunni'), n.norm
-                   FROM text_norm n JOIN texts t ON t.id = n.text_id JOIN hadiths h ON h.id = t.hadith_id
-                   JOIN collections c ON c.id = h.collection_id"""):
-            if any(p in norm for p in phrases):
-                rows.append((hid, key, number, sort, trad))
-    name = " ".join(normalize(PROPHET_WORDS[node_id][0]).split())
-    for hid, key, number, sort, trad in rows:
-        if hid in found:
-            continue
-        own = phrases
-        if trad == "shia" and node_id in _ROAD_B_ONLY_OWN:
-            honoured = {" ".join(normalize(f"{PROPHET_WORDS[node_id][0]} {h}").split()) for h in _HONOURED}
-            own = [p for p in phrases if p not in honoured]
-        if not _really_him(conn, hid, own, name):
-            continue
-        found[hid] = (key, number, sort or 0, "shia" if trad == "shia" else "sunni")
-    from isnady.core import books as core_books
-
-    order = {b["key"]: i for i, b in enumerate(core_books.all_books(conn, include_inactive=True))}
-    off = {b["key"] for b in core_books.all_books(conn, include_inactive=True) if not b["active"]}
-    items = sorted(((v[3], order.get(v[0], 999), v[2], hid, v[0], v[1]) for hid, v in found.items() if v[0] not in off))
+    found = cache.kept(conn, f"prophet-hadith-{node_id}", lambda c: _prophet_found(c, node_id))
+    every = core_books.all_books(conn, include_inactive=True)
+    order = {b["key"]: i for i, b in enumerate(every)}
+    off = {b["key"] for b in every if not b["active"]}
+    items = sorted((road, order.get(key, 999), sort, hid, key, number)
+                   for road, key, number, sort, hid in found if key not in off)
     out["total"] = len(items)
     for road, _o, _s, hid, key, number in items:
         if len(out["by_road"][road]) < limit:

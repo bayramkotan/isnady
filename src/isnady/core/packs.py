@@ -510,7 +510,9 @@ def takhrij(conn: sqlite3.Connection, progress=None, again: bool = True) -> int 
     try:
         with conn:
             conn.execute("CREATE TABLE IF NOT EXISTS core_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
-        have = conn.execute("SELECT COUNT(*) FROM hadith_relations WHERE method LIKE 'isnady-takhrij%'").fetchone()[0]
+        # whether there is any, not how many: the count read 6.7 million rows at every start (PERF4)
+        have = conn.execute("SELECT EXISTS (SELECT 1 FROM hadith_relations WHERE method LIKE 'isnady-takhrij%')"
+                            ).fetchone()[0]
         mark = conn.execute("SELECT value FROM core_meta WHERE key = ?", (TAKHRIJ_MARK,)).fetchone()
         books = conn.execute("SELECT 1 FROM hadiths LIMIT 1").fetchone()
     except sqlite3.OperationalError:
@@ -543,6 +545,24 @@ def takhrij(conn: sqlite3.Connection, progress=None, again: bool = True) -> int 
 
 
 IDS_MARK = "ids_pack"
+
+
+def due(conn: sqlite3.Connection) -> bool:
+    """Whether takhrij() or ids() at the start (again=False) would bring something: a pack of another date than the
+    one in. Read from two marks and packs.json alone, so the start's check needs no process of its own (PERF4)."""
+    if mode() != "packs":
+        return False
+    try:
+        marks = dict(conn.execute("SELECT key, value FROM core_meta WHERE key IN (?, ?)",
+                                  (TAKHRIJ_MARK, IDS_MARK)).fetchall())
+    except sqlite3.OperationalError:
+        return True
+    data = info()
+    if not data:
+        return False
+    date = str(data.get("date"))
+    wanted = [m for m, k in ((TAKHRIJ_MARK, "takhrij"), (IDS_MARK, "ids")) if isinstance(data.get(k), dict)]
+    return any(marks.get(m) != date for m in wanted)
 
 
 def ids(conn: sqlite3.Connection, progress=None, again: bool = True) -> int | None:

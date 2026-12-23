@@ -43,6 +43,9 @@ def gui_main() -> int:
             ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("bayramkotan.isnady")
         except (AttributeError, OSError):
             pass
+    # PERF4: Python hands its lock from a busy thread to the window every 1 ms, not every 5 ms — the window's reads of
+    # the database wait at most that long after each row while anything else runs in this process
+    sys.setswitchinterval(0.001)
     app = QApplication(sys.argv[:1])
     from isnady.core import log
 

@@ -64,6 +64,7 @@ these rules change; links are then matched again.
 
 import re
 import sqlite3
+import zlib
 from collections import defaultdict
 from typing import Callable
 
@@ -1444,8 +1445,12 @@ def known_aliases(conn: sqlite3.Connection, person_id: int) -> list[str]:
     quick = (id(conn), conn.total_changes, conn.execute("PRAGMA data_version").fetchone()[0])
     if _alias_cache.get("quick") == quick and "allowed" in _alias_cache:
         return _alias_cache["allowed"].get(person_id, [])
+    from isnady.core import cache
+
+    # the database's stamp (core.cache: the chains' links and narrators among it, read once for every page) and the
+    # names' — not a count of the 3.8 million links of its own each time (PERF4)
     stamp = tuple(conn.execute("SELECT COUNT(*), COALESCE(MAX(id), 0) FROM person_names").fetchone()) + \
-        tuple(conn.execute("SELECT COUNT(*), SUM(person_id IS NOT NULL) FROM isnad_links").fetchone())
+        tuple(cache.stamp(conn))
     _alias_cache["quick"] = quick
     if _alias_cache.get("stamp") != stamp:
         uses = dict(conn.execute("SELECT person_id, COUNT(*) FROM isnad_links WHERE person_id IS NOT NULL "
@@ -2154,7 +2159,17 @@ def find_more(conn: sqlite3.Connection, text: str, tradition: str | None = None,
 
 def relations(conn: sqlite3.Connection, person_id: int, limit: int = 12) -> dict:
     """Teachers and students as the imported chains show them: the identified narrator one link closer
-    to the Prophet (he narrates FROM him) and one link further (he narrated TO him), with how often."""
+    to the Prophet (he narrates FROM him) and one link further (he narrated TO him), with how often. Kept in memory
+    per narrator until the database changes (core.cache): a narrator opened again is drawn at once (PERF4)."""
+    from isnady.core import cache
+
+    wide = max(limit, 12)                 # the narrator page's twelve: his life's five are the first of them
+    rel = cache.memo(conn, "relations", (person_id, wide), lambda: _heavy_kept(
+        conn, person_id, f"narrator-relations-{person_id}-{wide}", lambda c: _relations(c, person_id, wide)))
+    return {"teachers": rel["teachers"][:limit], "students": rel["students"][:limit], "compilers": rel["compilers"]}
+
+
+def _relations(conn: sqlite3.Connection, person_id: int, limit: int) -> dict:
     from isnady.core.rijal import display_name
 
     def side(offset: int) -> list[dict]:
@@ -2175,9 +2190,42 @@ def relations(conn: sqlite3.Connection, person_id: int, limit: int = 12) -> dict
 
 
 def hadiths_of(conn: sqlite3.Connection, person_id: int, limit: int = 60) -> tuple[list[dict], int]:
-    """The hadith whose chains include this narrator: (rows, total)."""
-    total = conn.execute("SELECT COUNT(DISTINCT i.hadith_id) FROM isnad_links l JOIN isnads i ON i.id = l.isnad_id "
-                         "WHERE l.person_id = ?", (person_id,)).fetchone()[0]
+    """The hadith whose chains include this narrator: (rows, total). Kept in memory per narrator (PERF4)."""
+    from isnady.core import cache
+
+    total = cache.memo(conn, "hadith-total", person_id, lambda: _hadith_total(conn, person_id))
+    from isnady.core import books
+    from isnady.core.i18n import language
+
+    # the books' names follow the interface language and their order the reader's choice: both in the key
+    key = (person_id, limit, language(), tuple(b["key"] for b in books.all_books(conn, include_inactive=True)))
+    order = zlib.crc32("|".join(key[3]).encode("utf-8"))
+    raw = cache.memo(conn, "hadiths-of", key, lambda: _heavy_kept(
+        conn, person_id, f"narrator-hadith-{person_id}-{limit}-{order}", lambda c: _hadiths_of(c, person_id, limit)))
+    # the books' names in the interface language, given here: the kept rows hold the keys
+    return [{"hadith_id": h, "book": books.title(k, name), "number": n} for h, k, name, n in raw], total
+
+
+HEAVY = 2000        # a narrator in the chains of more hadith than this has his figures kept on disk (PERF4)
+
+
+def _heavy_kept(conn: sqlite3.Connection, person_id: int, name: str, compute):
+    """compute(conn), kept on disk (core.cache) for a narrator of many hadith — Abu Hurayra's 37,696 took a second
+    on 448 books, at every start — and only in memory for the others."""
+    from isnady.core import cache
+
+    total = cache.memo(conn, "hadith-total", person_id, lambda: _hadith_total(conn, person_id))
+    if total >= HEAVY:
+        return cache.kept(conn, name, compute)
+    return compute(conn)
+
+
+def _hadith_total(conn: sqlite3.Connection, person_id: int) -> int:
+    return conn.execute("SELECT COUNT(DISTINCT i.hadith_id) FROM isnad_links l JOIN isnads i ON i.id = l.isnad_id "
+                        "WHERE l.person_id = ?", (person_id,)).fetchone()[0]
+
+
+def _hadiths_of(conn: sqlite3.Connection, person_id: int, limit: int) -> list[list]:
     from isnady.core import books
 
     rows = conn.execute(
@@ -2186,4 +2234,4 @@ def hadiths_of(conn: sqlite3.Connection, person_id: int, limit: int = 60) -> tup
            JOIN collections c ON c.id = h.collection_id
            WHERE l.person_id = ? ORDER BY {books.order_sql(conn)}, h.number_sort LIMIT ?""",
         (person_id, limit)).fetchall()
-    return [{"hadith_id": r[0], "book": books.title(r[4], r[1]), "number": r[2]} for r in rows], total
+    return [[r[0], r[4], r[1], r[2]] for r in rows]
