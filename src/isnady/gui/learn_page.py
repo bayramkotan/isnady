@@ -658,7 +658,10 @@ class LearnPage(QWidget):
         if i18n.language() in ("tr", "az"):          # i → İ: BASİTÇE, not BASITÇE
             text = text.replace("i", "İ")
         lab = QLabel(text.upper())
-        lab.setStyleSheet(f"color: {colour}; font-weight: 700; letter-spacing: 1px; font-size: 11px;"
+        # the letters spaced only where they stand apart: Arabic, Urdu and Persian join, Bengali builds its conjuncts
+        # (0.8.51: the Bengali headings of Learn fell apart into single letters)
+        spacing = "" if i18n.language() in ("ar", "ur", "fa", "bn") else " letter-spacing: 1px;"
+        lab.setStyleSheet(f"color: {colour}; font-weight: 700;{spacing} font-size: 11px;"
                           f" background: transparent; border: none;")
         return lab
 

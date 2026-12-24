@@ -3,6 +3,22 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.51] — 2026-12-24
+
+- **Learn → Basitçe in every language of the interface (Bayram, 2026-12-24: "diğer tüm dillerde de yapalım. detaylı
+  çalış").** The plain words of the 81 terms and the 9 articles, written in 0.8.50 in Turkish, English and Arabic, now in
+  German, French, Spanish, Portuguese, Russian, Indonesian, Malay, Urdu, Bengali, Persian, Azerbaijani Turkish and
+  Uzbek too: each written for a reader who knows nothing of the sciences of hadith, in everyday words, with the term's
+  own name as the glossary already gives it in that language (`simple` in assets/learn/terms.json and articles.json).
+  The pictures still speak Turkish, English and Arabic; the other languages take the English ones for now.
+- Learn's headings in Arabic, Urdu, Persian and Bengali without the spaced letters: Bengali's conjuncts fell apart into
+  single letters, Arabic script's joins were stretched.
+- isnady.net 0.0.61–0.0.64, between the releases: the hadith and narrator pages read what never changes from site.db,
+  prepared once (`pair_n`, `book_prior`, `person_books`), 5 to 50 times faster; all the crawlers together at most 40
+  pages a minute and one address 90, past that 429 (app/guard.php), every request in isnady-db/requests.log; the
+  reader's own address behind Cloudflare from CF-Connecting-IP, taken only from Cloudflare's ranges; DESKTOP_VERSION
+  0.8.51. Released together with isnady-rs 0.8.51 and isnady-mobile 0.4.34.
+
 ## [0.8.50] — 2026-12-23
 
 - **Learn → Basitçe (In simple words): every term and every article in plain words, with a picture (Bayram,
