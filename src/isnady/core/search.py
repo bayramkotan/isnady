@@ -103,8 +103,27 @@ def index_ready(conn: sqlite3.Connection) -> bool:
         return False
 
 
+def has_lookup(conn: sqlite3.Connection) -> bool:
+    """Whether texts_hadith_of is here (0.8.54): every text's hadith and edition in a small index of its own, so the
+    texts the search index finds are placed in their books without reading the texts (a common word: 0.37 GB → 18
+    MB)."""
+    return conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'index' AND name = 'texts_hadith_of'").fetchone() is not None
+
+
+def ensure_lookup(conn: sqlite3.Connection) -> None:
+    """Make texts_hadith_of once (a few seconds on a large database; kept up by SQLite from then on)."""
+    if not has_lookup(conn):
+        try:
+            conn.execute("CREATE INDEX IF NOT EXISTS texts_hadith_of ON texts(id, hadith_id, edition_id)")
+            conn.commit()
+        except sqlite3.OperationalError:        # a read-only database: searched without it
+            pass
+
+
 def ensure_index(conn: sqlite3.Connection, progress: Callable[[str], None] | None = None) -> int:
     """Index every text that is not indexed yet. Returns how many were added."""
+    ensure_lookup(conn)
     if index_ready(conn):
         return 0
     added = _ensure_index(conn, progress)
@@ -530,19 +549,42 @@ def _search_terms(conn: sqlite3.Connection, query: SearchQuery, terms: list[str]
     #    punctuation between them may differ), checked in order below
     joiner = " OR " if query.mode == "any" else " AND "
     groups = list(dict.fromkeys(terms[0].split())) if query.mode == "phrase" else terms
-    conditions, params = [], []
+    # 0.8.54: the words that need only the index (every spelling long enough) are asked of it at once, one MATCH
+    # "(a) AND (b)" the index answers from its own lists, instead of one list per word joined text by text (a common
+    # first word read hundreds of thousands of texts, 0.45 GB, before the rarer ones narrowed them); the others as
+    # before. When every word is of the first kind the index's answer is the exact one (the texts are normalised as
+    # the words are, and a trigram MATCH of a word is its being in the text), so the texts are not read to check it.
+    fts, others = [], []
+    exact = not use_index or query.mode == "phrase" or query.whole_words
     for group in groups:                         # a word, or its spellings "a|b|c": any of them
         alts = group.split("|")
         long_ = [a for a in alts if use_index and len(a) >= _MIN_TRIGRAM]
         short = [a for a in alts if a not in long_]
-        parts = []
+        literal = " OR ".join(_fts_literal(a) for a in long_)
+        if any('"' in a for a in long_):
+            exact = True
+        if long_ and not short:
+            fts.append(f"({literal})")
+            continue
+        exact = True
+        parts, values = [], []
         if long_:
-            parts.append("n.text_id IN (SELECT rowid FROM texts_fts WHERE texts_fts MATCH ?)")
-            params.append(" OR ".join(_fts_literal(a) for a in long_))
+            parts.append("t.id IN (SELECT rowid FROM texts_fts WHERE texts_fts MATCH ?)")
+            values.append(literal)
         for a in short:
             parts.append("instr(n.norm, ?) > 0")
-            params.append(a)
-        conditions.append("(" + " OR ".join(parts) + ")")
+            values.append(a)
+        others.append(("(" + " OR ".join(parts) + ")", values))
+    # the index's texts drive the search when they must all be among the found (every word wanted, or only index
+    # words): the books, editions and the normalised text are then read for those texts alone
+    driven = bool(fts) and (joiner == " AND " or not others)
+    conditions, params = [], []
+    if fts:
+        conditions.append("(t.id IN (SELECT rowid FROM texts_fts WHERE texts_fts MATCH ?))")
+        params.append(joiner.join(fts))
+    for cond, values in others:
+        conditions.append(cond)
+        params.extend(values)
     where = [f"({joiner.join(conditions)})"]
     from isnady.core import books as core_books
 
@@ -557,14 +599,25 @@ def _search_terms(conn: sqlite3.Connection, query: SearchQuery, terms: list[str]
     if shelf:
         where.append(shelf)
 
-    rows = conn.execute(
-        f"""SELECT t.hadith_id, n.norm
-            FROM text_norm n
+    if driven:
+        # in this order: the index's texts first (their hadith and edition from texts_hadith_of, the small index, not
+        # from the texts themselves), the normalised text last, only when the words must be checked in it
+        texts = "texts t INDEXED BY texts_hadith_of" if has_lookup(conn) else "texts t"
+        source = f"""{texts} CROSS JOIN hadiths h ON h.id = t.hadith_id
+            CROSS JOIN collections c ON c.id = h.collection_id
+            CROSS JOIN editions e ON e.id = t.edition_id
+            LEFT JOIN collection_groups g ON g.collection_id = c.id""" + (
+            "\n            CROSS JOIN text_norm n ON n.text_id = t.id" if exact else "")
+    else:
+        source = """text_norm n
             JOIN texts t ON t.id = n.text_id
             JOIN editions e ON e.id = t.edition_id
             JOIN hadiths h ON h.id = t.hadith_id
             JOIN collections c ON c.id = h.collection_id
-            LEFT JOIN collection_groups g ON g.collection_id = c.id
+            LEFT JOIN collection_groups g ON g.collection_id = c.id"""
+    rows = conn.execute(
+        f"""SELECT t.hadith_id, {'n.norm' if exact or not driven else 'NULL'}
+            FROM {source}
             WHERE {' AND '.join(where)}
             ORDER BY {core_books.order_sql(conn)}, h.number_sort, h.number""",
         params,
@@ -578,7 +631,7 @@ def _search_terms(conn: sqlite3.Connection, query: SearchQuery, terms: list[str]
     for hadith_id, norm in rows:
         if hadith_id in seen:
             continue
-        if _text_matches(norm, terms, query.mode, query.whole_words):
+        if norm is None or _text_matches(norm, terms, query.mode, query.whole_words):
             seen.add(hadith_id)
             before += 1
             if allowed is None or hadith_id in allowed:

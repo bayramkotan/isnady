@@ -131,12 +131,13 @@ def prior(conn: sqlite3.Connection, collection: str) -> tuple[float, float, floa
 
 
 def prior_kept(conn: sqlite3.Connection, collection: str) -> tuple[float, float, float, int]:
-    """prior(), kept in memory while the database is unchanged (0.8.53, cache.memo): it reads every link of a book
+    """prior(), kept while the database is unchanged (0.8.53, in memory; 0.8.54, cache.kept): it reads every link of a book
     (30–70 ms for Bukhari), and a hadith's roads run through a dozen books — the Roads pane spent nearly all its time
     here."""
     from isnady.core import cache
 
-    return cache.memo(conn, "strength-prior", collection, lambda: prior(conn, collection))
+    # 0.8.54: kept beside the books too (cache.kept), so a new start does not read every link of a book again
+    return tuple(cache.kept(conn, f"strength-prior-{collection}", lambda c: prior(c, collection)))
 
 
 def narrator(conn: sqlite3.Connection, person_id: int | None, book_prior: tuple | None = None) -> dict:
@@ -159,6 +160,44 @@ def _reach(nodes: list[dict], kids: dict[int, list[int]], value: dict[int, float
     for c in below:
         lost *= 1.0 - _reach(nodes, kids, value, c)
     return value[n] * (1.0 - lost)
+
+
+def _reach_all(kids: dict[int, list[int]], value: dict[int, float], n: int, out: dict[int, float]) -> float:
+    """Every knot's reach under `value`, each counted as _reach counts it (0.8.54)."""
+    below = kids.get(n, [])
+    if not below:
+        r = value[n]
+    else:
+        lost = 1.0
+        for c in below:
+            lost *= 1.0 - _reach_all(kids, value, c, out)
+        r = value[n] * (1.0 - lost)
+    out[n] = r
+    return r
+
+
+def _reach_with(kids: dict[int, list[int]], value: dict[int, float], every: dict[int, float],
+                parent: dict[int, int], root: int, k: int, v: float) -> float:
+    """The top's reach with one knot at another value: only the knots above it counted again, in the order and the
+    way _reach counts them, so the figure is _reach's to the digit (0.8.54: the sensitivity counted the whole tree
+    again for every narrator, twice — a road of 270 knots 145,000 times)."""
+    below = kids.get(k, [])
+    if not below:
+        cur = v
+    else:
+        lost = 1.0
+        for c in below:
+            lost *= 1.0 - every[c]
+        cur = v * (1.0 - lost)
+    n = k
+    while n != root:
+        p = parent[n]
+        lost = 1.0
+        for c in kids[p]:
+            lost *= 1.0 - (cur if c == n else every[c])
+        cur = value[p] * (1.0 - lost)
+        n = p
+    return cur
 
 
 def analyse(conn: sqlite3.Connection, hadith_id: int) -> dict:
@@ -246,14 +285,14 @@ def analyse(conn: sqlite3.Connection, hadith_id: int) -> dict:
                       "weakest": weakest, "cut": info[n["id"]]["gap"]})
     # sensitivity: each narrator at the foot and at the top of his range, the others in the middle
     swings = []
+    every: dict[int, float] = {}
+    _reach_all(kids, mid, root, every)
+    parent = {c: p for p, cs in kids.items() for c in cs}
     for k in sorted(inside):
         if nodes[k]["kind"] not in ("narrator", "unread"):
             continue
-        a = dict(mid)
-        a[k] = low[k]
-        b = dict(mid)
-        b[k] = high[k]
-        r_lo, r_hi = _reach(nodes, kids, a, root), _reach(nodes, kids, b, root)
+        r_lo = _reach_with(kids, mid, every, parent, root, k, low[k])
+        r_hi = _reach_with(kids, mid, every, parent, root, k, high[k])
         swings.append({"knot": k, "low": pct(r_lo), "high": pct(r_hi), "swing": pct(r_hi) - pct(r_lo)})
     swings.sort(key=lambda s: (-s["swing"], s["knot"]))
     p, pl, ph = pct(r), pct(lo), pct(hi)

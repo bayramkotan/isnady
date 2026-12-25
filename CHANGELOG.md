@@ -3,6 +3,24 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.54] — 2026-12-25
+
+- **Performance, measured and fixed (Bayram, 2026-12-25: "performansini artirabilir misin? Hem desktop hem de mobile …
+  su performansi max seviyeye getir, yavaslik gitsin").** Results are the same as before, checked search by search and
+  figure by figure.
+- **Search.** The words that need only the search index are asked of it at once, one MATCH "(a) AND (b)" the index
+  answers from its own lists, instead of one list per word joined text by text: a common first word made the search
+  read hundreds of thousands of texts (إنما الأعمال بالنيات: 24.6 s cold, 0.45 GB read → 0.9 s). When every word is
+  of that kind the index's answer is the exact one, so the texts are not read to check it. texts_hadith_of, a small
+  index of every text's hadith and edition (made once by ensure_index, a few seconds), places the texts found in their
+  books without reading the texts (صلاة: 0.37 GB → 18 MB). A set of 48 searches: 105 s → 30 s, the same hadith found
+  in the same order.
+- **The Roads pane.** The weighing's sensitivity counted the whole tree again for every narrator, twice (a road of 270
+  knots 145,000 times): now only the knots above the one changed, in the same order, the same figures to the digit
+  (strength._reach_with). The books' priors are kept on disk too (cache.kept): a new start does not read every link of
+  a book again (12 hadith: 3.4 s → 0.2 s).
+- isnady.net 0.0.67: DESKTOP_VERSION 0.8.54. Released together with isnady-rs 0.8.54 and isnady-mobile 0.4.37.
+
 ## [0.8.53] — 2026-12-24
 
 - **The Roads pane is fast (Bayram, 2026-12-24: "bu isnady hala yavas ozellikle yollar da").** Nearly all of its time
