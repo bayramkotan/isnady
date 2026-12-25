@@ -1,5 +1,6 @@
 # One release, everywhere at once (REL1). A tag v* → check → build everything → publish.
-# Nothing is published unless every build succeeds, so GitHub, PyPI and the applications never differ.
+# Nothing is published unless every build succeeds, so GitHub, PyPI and the applications never differ. The Mac
+# application is the exception (0.8.55): it is built after the release and added to it, and never turns the run red.
 # The file name (publish.yml) and the "pypi" environment are what PyPI's trusted publishing is tied to: keep them.
 # npm is published here too, by npm's trusted publishing (OIDC: no token, no login): npmjs.com → isnady → Settings →
 # Trusted Publisher → GitHub Actions, bayramkotan / isnady / publish.yml. "Run workflow" (or gh workflow run
@@ -56,11 +57,7 @@ jobs:
             kind: windows
           - os: ubuntu-22.04          # an older glibc: the AppImage then runs on older and newer Linux alike
             kind: linux
-          # Intel, for every Mac: the Apple silicon build left the release (0.8.44). Its runner was "not acquired" at
-          # 0.8.43 and again at 0.8.44, and such a job fails the run even with continue-on-error, so PyPI was never
-          # reached; the Intel application runs on Apple silicon too (Rosetta 2)
-          - os: macos-15-intel
-            kind: macos
+          # the Mac is built apart, after the release (desktop-macos below)
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -130,6 +127,55 @@ jobs:
             --title "isnady ${GITHUB_REF_NAME#v}" \
             --notes-file artifacts/release-notes/release-notes.md
 
+  # The Mac application, after the release and added to it (0.8.55; Bayram, 2026-12-25: "macos işlemcileri
+  # geçtiğimizde (meşgul olduklarında) lütfen actions altında kırmızı durmasın"). Nothing waits for it: PyPI, npm and
+  # the GitHub Release come out with Windows and Linux. Every step may fail without failing the job (a warning
+  # instead), so a busy or broken Mac never turns the run red. The repository variable SKIP_MACOS=1 leaves it out
+  # altogether (gh variable set SKIP_MACOS --body 1; gh variable delete SKIP_MACOS to build it again). Intel, for
+  # every Mac (0.8.44): the Apple silicon runners were "not acquired" again and again; it runs there with Rosetta 2.
+  desktop-macos:
+    needs: github-release
+    if: ${{ !cancelled() && github.event_name == 'push' && vars.SKIP_MACOS != '1' && needs.github-release.result == 'success' }}
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - id: deps
+        name: isnady with its AI extra, and PyInstaller
+        continue-on-error: true
+        run: python -m pip install ".[ai]" pyinstaller
+      - id: build
+        name: Build the application
+        if: steps.deps.outcome == 'success'
+        continue-on-error: true
+        run: python packaging/build_app.py macos ${{ github.ref_name }}
+      - id: add
+        name: Add it to the GitHub Release, with its checksum
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist-app
+          shasum -a 256 *-macos-*.zip | tee ../macos.sha256
+          gh release upload "${GITHUB_REF_NAME}" *-macos-*.zip --repo "${GITHUB_REPOSITORY}" --clobber
+          gh release download "${GITHUB_REF_NAME}" --pattern SHA256SUMS.txt --repo "${GITHUB_REPOSITORY}" --dir .. --clobber
+          cd .. && grep -v -- '-macos-' SHA256SUMS.txt > sums.txt || true
+          cat macos.sha256 >> sums.txt && mv sums.txt SHA256SUMS.txt && cat SHA256SUMS.txt
+          gh release upload "${GITHUB_REF_NAME}" SHA256SUMS.txt --repo "${GITHUB_REPOSITORY}" --clobber
+      - name: Say how it went
+        if: always()
+        run: |
+          if [ "${{ steps.add.outcome }}" = success ]; then
+            echo "The Mac application is in the release ${GITHUB_REF_NAME}."
+          else
+            echo "::warning title=Mac::The Mac application was not built or not added (deps ${{ steps.deps.outcome }}, build ${{ steps.build.outcome }}, add ${{ steps.add.outcome }}); the release has Windows and Linux. Run this job again later from the run's page."
+          fi
   npm:
     # after PyPI, so npm never carries a version PyPI does not; alone when the workflow is run by hand
     needs: publish

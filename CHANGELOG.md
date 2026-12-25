@@ -3,6 +3,16 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.55] — 2026-12-25
+
+- **isnady-rs: Learn could not open a term (Bayram, 2026-12-25: "isnady rs de Lean de soldaki konulardan hicbirini
+  secemiyorum").** The release of the Python isnady with it: no change in the Python window. isnady.net 0.0.68 carries
+  the desktop version 0.8.55.
+- **Actions: a busy or broken Mac no longer turns a release red (Bayram, 2026-12-25: "macos islemcileri gectigimiz
+  (mesgul olduklarinda) lutfen actions altinda kirmizi durmasin, sonra kafam karisiyor").** The Mac application is built after the
+  release and added to it: nothing waits for it, and each of its steps may fail with a warning instead of an error.
+  The repository variable SKIP_MACOS=1 leaves the Mac out altogether.
+
 ## [0.8.54] — 2026-12-25
 
 - **Performance, measured and fixed (Bayram, 2026-12-25: "performansini artirabilir misin? Hem desktop hem de mobile …
