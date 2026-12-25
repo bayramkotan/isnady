@@ -202,6 +202,30 @@ def _ensure_index(conn: sqlite3.Connection, progress: Callable[[str], None] | No
     return added
 
 
+def adopt_norm(conn: sqlite3.Connection, normalizer: str | None) -> int:
+    """The normalised texts a pack brought (its table _norm, the pack attached as p; 0.8.53), taken into the search
+    index as they are, so the texts are not normalised again here. Only a pack of this normaliser; the words of those
+    texts added to the word list. How many (isnady-rs search::adopt_norm)."""
+    if normalizer != str(NORMALIZER_VERSION) or not conn.execute(
+            "SELECT 1 FROM p.sqlite_master WHERE type = 'table' AND name = '_norm'").fetchone():
+        return 0
+    _create_index_tables(conn)
+    row = conn.execute("SELECT value FROM core_meta WHERE key = 'normalizer_version'").fetchone()
+    if row and row[0] != str(NORMALIZER_VERSION):
+        return 0                                         # the index is rebuilt anyway
+    if not row:
+        conn.execute("INSERT INTO core_meta (key, value) VALUES ('normalizer_version', ?)", (str(NORMALIZER_VERSION),))
+    ids = [r[0] for r in conn.execute(
+        "SELECT text_id FROM p._norm WHERE text_id IN (SELECT id FROM main.texts) "
+        "AND text_id NOT IN (SELECT text_id FROM main.text_norm) ORDER BY text_id")]
+    if ids:
+        conn.execute("INSERT OR IGNORE INTO main.text_norm (text_id, norm) SELECT text_id, norm FROM p._norm "
+                     "WHERE text_id IN (SELECT id FROM main.texts)")
+        _add_words(conn, ids)
+    conn.commit()
+    return len(ids)
+
+
 _WORD_RE = re.compile(r"\w+")
 
 

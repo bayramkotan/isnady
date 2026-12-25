@@ -53,7 +53,7 @@ CORE = ["sources", "persons", "person_names", "person_roles", "person_marks", "p
 BOOK = ["sources", "collections", "hadiths", "hadith_refs", "sections", "editions", "texts", "section_titles",
         "isnads", "isnad_links", "isnad_meetings", "grades", "works", "work_nodes"]
 LANG = ["editions", "texts", "section_titles"]
-# what the phone makes itself, from the texts: never in a pack
+# what the database makes itself, from the texts: never in a pack as such (the normalised texts come in _norm: 0.4.36)
 LEFT = {"text_norm", "words", "index_ready", "normalizer_version"}
 ARABIC = "Arabic"
 
@@ -79,6 +79,22 @@ def _create(pack: sqlite3.Connection, src: sqlite3.Connection, tables: list[str]
 def _fill(pack: sqlite3.Connection, table: str, where: str, args: tuple = ()) -> int:
     cur = pack.execute(f"INSERT OR IGNORE INTO main.{table} SELECT * FROM s.{table} WHERE {where}", args)
     return cur.rowcount
+
+
+def _norm(conn: sqlite3.Connection, src: sqlite3.Connection) -> dict:
+    """The search index's normalised texts of the pack's texts, in a table of the pack's own (_norm, not listed in its
+    tables: a phone before 0.4.36 leaves it), so the phone does not normalise them itself (0.4.36: the waiting for
+    "Preparing the search…" ends). Only when the database's index is of this normaliser; {"normalizer": n} for _pack."""
+    from isnady.core.normalize import NORMALIZER_VERSION
+
+    row = src.execute("SELECT value FROM core_meta WHERE key = 'normalizer_version'").fetchone() if src.execute(
+        "SELECT 1 FROM sqlite_master WHERE name = 'core_meta'").fetchone() else None
+    if not row or str(row[0]) != str(NORMALIZER_VERSION) or not src.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'text_norm'").fetchone():
+        return {}
+    conn.execute("CREATE TABLE _norm (text_id INTEGER PRIMARY KEY, norm TEXT NOT NULL)")
+    conn.execute("INSERT INTO _norm SELECT n.text_id, n.norm FROM s.text_norm n WHERE n.text_id IN (SELECT id FROM main.texts)")
+    return {"normalizer": str(NORMALIZER_VERSION)}
 
 
 def _finish(path: Path, out: Path, kind: str, key: str, tables: list[str], stamp: str, schema: int,
@@ -169,12 +185,13 @@ def build(db: Path, out: Path, stamp: str, base: str = "") -> dict:
         conn.execute("INSERT INTO _links SELECT n.id, n.hadith_id FROM s.work_nodes n JOIN s.works w ON w.id = n.work_id "
                      "JOIN s.hadiths h ON h.id = n.hadith_id WHERE w.collection_id IS NULL AND h.collection_id = ?",
                      (cid,))
+        norm = _norm(conn, src)
         conn.commit()
         n_hadith = conn.execute("SELECT COUNT(*) FROM hadiths").fetchone()[0]
         source = conn.execute("SELECT key FROM sources ORDER BY id LIMIT 1").fetchone()
         conn.close()
         entry = _finish(path, out / f"pack-{slug(key)}.zip", "book", key, BOOK + ["_links"], stamp, schema,
-                        {"name": name, "source": source[0] if source else "", "hadith": n_hadith})
+                        {"name": name, "source": source[0] if source else "", "hadith": n_hadith}, norm)
         langs = {}
         for (language,) in src.execute("SELECT DISTINCT language FROM editions WHERE collection_id = ? AND "
                                        "language IS NOT NULL AND language != ? ORDER BY language", (cid, ARABIC)):
@@ -184,11 +201,12 @@ def build(db: Path, out: Path, stamp: str, base: str = "") -> dict:
                   (cid, language))
             _fill(conn, "section_titles",
                   "edition_id IN (SELECT id FROM s.editions WHERE collection_id = ? AND language = ?)", (cid, language))
+            norm = _norm(conn, src)
             conn.commit()
             n_texts = conn.execute("SELECT COUNT(*) FROM texts").fetchone()[0]
             conn.close()
             langs[language] = _finish(path, out / f"pack-{slug(key)}-{slug(language)}.zip", "language",
-                                      f"{key}/{language}", LANG, stamp, schema, {"texts": n_texts})
+                                      f"{key}/{language}", LANG, stamp, schema, {"texts": n_texts}, norm)
         entry["languages"] = langs
         books[key] = entry
         size = entry["size"] + sum(x["size"] for x in langs.values())

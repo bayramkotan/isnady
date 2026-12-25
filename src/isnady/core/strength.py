@@ -130,6 +130,15 @@ def prior(conn: sqlite3.Connection, collection: str) -> tuple[float, float, floa
     return weight / total, at(1, 0.10), at(2, 0.90), total
 
 
+def prior_kept(conn: sqlite3.Connection, collection: str) -> tuple[float, float, float, int]:
+    """prior(), kept in memory while the database is unchanged (0.8.53, cache.memo): it reads every link of a book
+    (30–70 ms for Bukhari), and a hadith's roads run through a dozen books — the Roads pane spent nearly all its time
+    here."""
+    from isnady.core import cache
+
+    return cache.memo(conn, "strength-prior", collection, lambda: prior(conn, collection))
+
+
 def narrator(conn: sqlite3.Connection, person_id: int | None, book_prior: tuple | None = None) -> dict:
     """{r, lo, hi, scheme, rank, phrase, known} of one narrator (his first verdict, as stats_corpus counts him);
     known False: no verdict to read — the book's narrators stand for him (book_prior, else UNKNOWN)."""
@@ -202,7 +211,7 @@ def analyse(conn: sqlite3.Connection, hadith_id: int) -> dict:
                            (hid,)).fetchone()
         key = key[0] if key else ""
         if key not in priors:
-            priors[key] = prior(conn, key)
+            priors[key] = prior_kept(conn, key)
         info[n["id"]] = narrator(conn, n.get("person") if n["kind"] == "narrator" else None, priors[key])
     mid = {k: v["r"] for k, v in info.items()}
     low = {k: v["lo"] for k, v in info.items()}

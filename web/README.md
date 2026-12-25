@@ -20,7 +20,7 @@ isnady-db/              beside public_html, outside the web root
     site.db             the site's small index (names, counts), built by app/build_site_index.php
     seyyid/             the seyyid lineages sent from /seyyid/add: pending/, approved/, files/ (their documents'
                         pictures), admin.hash (the review password's hash)
-~/isnady-web/deploy/    update_site.sh, update_db.sh
+~/isnady-web/deploy/    update_site.sh, update_db.sh, mirror_data.sh
 ```
 
 The scripts find the site's folder themselves: Hostinger's `~/domains/isnady.net/public_html` when there is one,
@@ -107,7 +107,7 @@ test e-mail and shows what was sent.
 ## Updating
 
 - New site files: `bash ~/isnady-web/deploy/update_site.sh`
-- New ready database: `bash ~/isnady-web/deploy/update_db.sh` (does nothing when isnady.db is already the newest).
+- New ready database: `bash ~/isnady-web/deploy/update_db.sh` (does nothing when isnady.db is already the newest; it first runs mirror_data.sh, so public_html/data — the phones' isnady.net download server — has the newest zip and packs too).
   A weekly Cron Job (hPanel or cPanel) can run it: `bash $HOME/isnady-web/deploy/update_db.sh >/dev/null 2>&1`
 
 ## Running it locally

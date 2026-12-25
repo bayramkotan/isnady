@@ -16,6 +16,10 @@ DATA="${ISNADY_WEB_DATA:-$(dirname "$SITE")/isnady-db}"
 INFO_URL="${ISNADY_DB_INFO:-https://raw.githubusercontent.com/bayramkotan/isnady-data/main/database.json}"
 PHP="${PHP:-php}"
 
+# isnady.net as the second download server first (0.0.66): the newest ready database and its packs into public_html/data
+# (mirror_data.sh downloads only a newer date), so the phones' isnady.net server never lags behind isnady-data
+bash "$(dirname "$0")/mirror_data.sh" || echo "mirror_data.sh failed: isnady.net's data/ stays as it was"
+
 mkdir -p "$DATA"
 cd "$DATA"
 curl -fsSL "$INFO_URL" -o database.json.new

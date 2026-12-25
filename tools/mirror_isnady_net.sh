@@ -6,6 +6,7 @@
 #
 #     ssh -p 65002 u947586552@82.25.96.82 'bash -s' < tools/mirror_isnady_net.sh
 #
+# The site runs the same script by itself before every update_db.sh (web/deploy/mirror_data.sh, isnady.net 0.0.66).
 # Only a newer isnady-data date is downloaded again; the zip is checked against isnady-data's sha256 before it is
 # offered, and the older zips are removed. update_site.sh copies files into public_html without deleting, so data/ stays.
 set -euo pipefail

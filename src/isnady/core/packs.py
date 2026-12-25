@@ -247,6 +247,10 @@ def _apply(conn: sqlite3.Connection, pack_db: Path, build: str) -> None:
             conn.execute("UPDATE work_nodes SET hadith_id = (SELECT l.hadith_id FROM p._links l WHERE l.node_id = "
                          "work_nodes.id) WHERE id IN (SELECT node_id FROM p._links)")
         conn.execute("COMMIT")
+        # the pack's normalised texts into the search index as they are (0.8.53): no normalising them again here
+        from isnady.core import search
+
+        search.adopt_norm(conn, meta.get("normalizer"))
     except Exception:
         if conn.in_transaction:
             conn.execute("ROLLBACK")

@@ -3,6 +3,21 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.53] — 2026-12-24
+
+- **The Roads pane is fast (Bayram, 2026-12-24: "bu isnady hala yavas ozellikle yollar da").** Nearly all of its time
+  went to the books' priors of the weighing (strength.prior reads every link of a book, 30–70 ms for Bukhari, and a
+  hadith's roads run through a dozen books). They are kept in memory now while the database is unchanged
+  (strength.prior_kept, cache.memo): a hadith's weighing in 2–6 ms instead of 0.2–0.7 s, the figures to the digit.
+- **The search index comes ready with the packs.** tools/build_packs.py puts each book's and each translation's
+  normalised texts in its pack (table `_norm`, with the normaliser's version in `_pack`); packs._apply takes them into
+  the index as they are (search.adopt_norm: text_norm, the full-text index and the word list), so after Get updates
+  the texts are not normalised again. A pack of another normaliser, or an older app, leaves `_norm` alone. The packs
+  carry it from the next database publish on.
+- **isnady.net's mirror refreshed with the database (isnady.net 0.0.66):** web/deploy/mirror_data.sh (from
+  tools/mirror_isnady_net.sh) runs at the start of update_db.sh, so a weekly update_db.sh keeps the mirror on
+  isnady.net current. DESKTOP_VERSION 0.8.53. Released together with isnady-rs 0.8.53 and isnady-mobile 0.4.36.
+
 ## [0.8.52] — 2026-12-24
 
 - **Learn in all fifteen of its languages, with interactive plates on isnady.net, in isnady-rs and on the phone
