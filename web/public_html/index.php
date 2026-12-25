@@ -55,9 +55,11 @@ try {
     } elseif (in_array($parts, [['privacy'], ['terms'], ['privacy.html'], ['terms.html']], true)) {
         [$title, $body, $active] = page_legal(str_starts_with($parts[0], 'privacy') ? 'privacy' : 'terms');   // no database
     } elseif ($parts === ['learn']) {
-        [$title, $body, $active] = page_learn();          // the figures need no database (app/learn.php)
-    } elseif ($parts === ['learn', 'weighing']) {
-        [$title, $body, $active] = page_learn();
+        [$title, $body, $active] = page_learn();          // Learn needs no database (app/learn.php, 0.0.65)
+    } elseif (count($parts) === 3 && $parts[0] === 'learn' && $parts[1] === 'term') {
+        [$title, $body, $active] = page_learn_term($parts[2]) ?? page_404();
+    } elseif (count($parts) === 2 && $parts[0] === 'learn' && $parts[1] !== 'isnady-id') {
+        [$title, $body, $active] = page_learn_article($parts[1]) ?? page_404();
     } elseif ($parts === ['learn', 'isnady-id']) {
         [$title, $body, $active] = page_learn_ids();      // the isnady ID, at length, with its tables (0.0.44)
     } elseif ($parts === ['ids']) {

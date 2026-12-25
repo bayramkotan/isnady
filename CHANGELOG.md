@@ -3,6 +3,32 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.52] — 2026-12-24
+
+- **Learn in all fifteen of its languages, with interactive plates on isnady.net, in isnady-rs and on the phone
+  (Bayram, 2026-12-24: "çok çok çok güzel bir Öğren/Learn yapmanı istiyorum, hatta web'e de isnady'nin her Learn/Öğren
+  yerinde çok güzel grafiklerle desteklenmiş çalışmalar olsun").** The 9 articles — their sections, the diagrams, the
+  captions of the figures, the timeline and the labels — were in Turkish, English and Arabic; they are now in German,
+  French, Spanish, Portuguese, Russian, Indonesian, Malay, Urdu, Bengali, Persian, Azerbaijani Turkish and Uzbek too
+  (assets/learn/articles.json), the words of the hadith scholars kept as the books give them.
+- The figures of Learn (tools/build_learn_figures.py) and the 81 pictures of Basitçe (tools/learn_simple.py) are drawn
+  in the fifteen languages: their words in tools/learn_i18n.json; Persian and Urdu laid out from the right as Arabic,
+  Bengali in Noto Sans Bengali; the books named in Arabic in Persian and Urdu. 2,880 SVG files, light and dark.
+- The desktop's Learn reads Persian and Urdu articles from the right with the Arabic script (learn_page, learn_diagram).
+- **tools/learnviz/** (new): the interactive plates of Learn, one file for isnady.net, isnady-rs and the phone —
+  where the chain breaks (muttasil, mu'allaq, mursal, munqati', mu'dal, mudallas, by the Nukhba's rules), how many
+  carry it (gharib, 'aziz, mashhur, mutawatir at the narrowest place), the five conditions of sahih with li-dhatihi and
+  li-ghayrihi, whose words (marfu', mawquf, maqtu'), a road link by link and two roads together (isnady's own model),
+  the eight ways of receiving in Ibn al-Salah's order, and the timeline of writing and compiling. Each article carries
+  its plates at the sections they explain, each of 54 terms the plate set to show it. tools/build_learn_viz.py writes
+  them with their words in the fifteen languages (viz/<lang>.json) to the three windows, and isnady.net's pages.
+- **isnady.net 0.0.65: Learn, whole.** /learn is a hub — a few known roads drawn as they grow (Malik–Nafi'–Ibn 'Umar,
+  Ma'mar–Hammam–Abu Hurayra …), the reading path of the nine articles in three stages, the plates to try and the
+  glossary of the 81 terms with its search and categories; /learn/<article> each article with its contents beside it,
+  its plates, figures and diagrams; /learn/term/<id> each term with its picture and plate. Fifteen languages, written
+  on the server (app/learn.php, app/learn/<lang>.json), no database; /learn/isnady-id stays. "Learn" in the menu in
+  eleven more languages. DESKTOP_VERSION 0.8.52. Released together with isnady-rs 0.8.52 and isnady-mobile 0.4.35.
+
 ## [0.8.51] — 2026-12-24
 
 - **Learn → Basitçe in every language of the interface (Bayram, 2026-12-24: "diğer tüm dillerde de yapalım. detaylı

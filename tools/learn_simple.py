@@ -9,7 +9,13 @@ build_learn_figures.py into assets/learn/figures/<theme>/<lang>/simple/<term>.sv
 --mobile, the phone's.
 """
 
+import json
 import math
+from pathlib import Path
+
+RTL = ("ar", "fa", "ur")  # read from the right: the pictures are laid out mirrored
+# the words of the other languages of Learn (0.8.52): {"simple": {lang: {Turkish: word}}, "rank": …, "rank_fmt": …}
+I18N = json.loads((Path(__file__).resolve().parent / "learn_i18n.json").read_text(encoding="utf-8"))
 
 # the words in the pictures, Turkish → (English, Arabic)
 L = {
@@ -290,7 +296,7 @@ class S:
     def __init__(self, theme, lang="tr"):
         self.c = T[theme]
         self.lang = lang
-        self.mx = lang == "ar"  # Arabic reads from the right: the pictures are laid out mirrored
+        self.mx = lang in RTL  # Arabic, Persian and Urdu read from the right: the pictures are laid out mirrored
         self.o = [
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
             f'<rect width="{W}" height="{H}" rx="14" fill="{self.c["bg"]}"/>',
@@ -317,13 +323,17 @@ class S:
     def tr(self, s):
         if self.lang == "tr" or s not in L:
             return s
-        return L[s][0 if self.lang == "en" else 1]
+        if self.lang in ("en", "ar"):
+            return L[s][0 if self.lang == "en" else 1]
+        return I18N["simple"].get(self.lang, {}).get(s) or L[s][0]
 
     def text(self, x, y, s, size=13, fill=None, weight=400, anchor="middle", italic=False, family=FONT, op=None):
         s = self.tr(s)
-        if self.lang == "ar" and family == FONT:
+        if self.lang in RTL and family == FONT:
             family = "Noto Naskh Arabic"
             size = size * 1.08
+        elif self.lang == "bn" and family == FONT:
+            family = "Noto Sans Bengali"
         if self.mx:
             x = W - x
             anchor = {"start": "end", "end": "start"}.get(anchor, anchor)
@@ -797,7 +807,9 @@ def f_ladder(s, mark):
             f'<path d="M{x - 8:.1f} {y0 + h + 30} L{x + 8:.1f} {y0 + h + 30} L{x:.1f} {y0 + h + 22} Z" '
             f'fill="{c["lv"][LADDER[mark][0]]}"/>'
         )
-        s.caption(RANK_FMT[s.lang].format(n=mark + 1, x=RANK[s.lang][mark]))
+        fmt = RANK_FMT.get(s.lang) or I18N["rank_fmt"].get(s.lang) or RANK_FMT["en"]
+        names = RANK.get(s.lang) or I18N["rank"].get(s.lang) or RANK["en"]
+        s.caption(fmt.format(n=mark + 1, x=names[mark]))
     else:
         s.caption("İbn Hacer'in on iki basamağı")
 

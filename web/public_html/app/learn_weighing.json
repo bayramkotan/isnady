@@ -5,19 +5,55 @@
   "title": {
    "en": "How isnady weighs a hadith: the algorithms in pictures",
    "tr": "isnady bir hadisi nasıl tartar: algoritmalar resimlerle",
-   "ar": "كيف يزن isnady الحديث: الخوارزميات بالصور"
+   "ar": "كيف يزن isnady الحديث: الخوارزميات بالصور",
+   "de": "Wie isnady einen Hadith wiegt: die Algorithmen in Bildern",
+   "fr": "Comment isnady pèse un hadith : les algorithmes en images",
+   "es": "Cómo pesa isnady un hadiz: los algoritmos en imágenes",
+   "pt": "Como o isnady pesa um hadith: os algoritmos em imagens",
+   "ru": "Как isnady взвешивает хадис: алгоритмы в картинках",
+   "id": "Bagaimana isnady menimbang hadis: algoritmanya dalam gambar",
+   "ms": "Bagaimana isnady menimbang hadis: algoritmanya dalam gambar",
+   "ur": "isnady حدیث کو کیسے تولتا ہے: الگورتھم تصویروں میں",
+   "bn": "isnady কীভাবে একটি হাদিস মাপে: অ্যালগরিদম ছবিতে",
+   "fa": "isnady چگونه حدیث را می‌سنجد: الگوریتم‌ها در تصویر",
+   "az": "isnady hədisi necə çəkir: alqoritmlər şəkillərdə",
+   "uz": "isnady hadisni qanday tortadi: algoritmlar rasmlarda"
   },
   "lead": {
    "en": "Every number isnady gives about a chain is computed, and every step can be checked. This article draws the steps one by one on hadith of the imported books: how a name in a chain becomes a narrator, how often two narrators meet, how a narrator's rank becomes a reliability, how the roads of a hadith are weighed, and how they are counted as gharib, 'aziz or mashhur. It is a model of the chains, written out and shown — not a verdict on the hadith; the scholars' grades stay where they are.",
    "tr": "isnady'nin bir senet hakkında verdiği her sayı hesaplanır ve her adımı denetlenebilir. Bu yazı o adımları, yüklü kitaplardaki hadisler üzerinde tek tek çizer: senetteki bir isim nasıl bir râviye bağlanır, iki râvi kaç senette buluşur, râvinin mertebesi nasıl bir güvenilirliğe döner, bir hadisin yolları nasıl tartılır ve garîb, azîz, meşhûr diye nasıl sayılır. Bu, senetlerin açıkça yazılmış ve gösterilmiş bir modelidir; hadis hakkında hüküm değildir. Âlimlerin hükümleri yerinde durur.",
-   "ar": "كل رقم يعطيه isnady عن سند فهو محسوب، وكل خطوة منه يمكن التحقق منها. يرسم هذا المقال الخطوات واحدة واحدة على أحاديث من الكتب المستوردة: كيف يصير الاسم في السند راويًا معيّنًا، وكم مرة يلتقي الراويان، وكيف تصير مرتبة الراوي نسبةَ ثقة، وكيف تُوزن طرق الحديث، وكيف تُعدّ فيقال غريب أو عزيز أو مشهور. هو نموذج للأسانيد مكتوب ومعروض، لا حكم على الحديث؛ وأحكام العلماء باقية في مكانها."
+   "ar": "كل رقم يعطيه isnady عن سند فهو محسوب، وكل خطوة منه يمكن التحقق منها. يرسم هذا المقال الخطوات واحدة واحدة على أحاديث من الكتب المستوردة: كيف يصير الاسم في السند راويًا معيّنًا، وكم مرة يلتقي الراويان، وكيف تصير مرتبة الراوي نسبةَ ثقة، وكيف تُوزن طرق الحديث، وكيف تُعدّ فيقال غريب أو عزيز أو مشهور. هو نموذج للأسانيد مكتوب ومعروض، لا حكم على الحديث؛ وأحكام العلماء باقية في مكانها.",
+   "de": "Jede Zahl, die isnady über eine Kette angibt, ist berechnet, und jeder Schritt lässt sich prüfen. Dieser Artikel zeichnet die Schritte einzeln an Hadithen der importierten Bücher: wie ein Name in einer Kette zu einem Überlieferer wird, wie oft sich zwei Überlieferer treffen, wie der Rang eines Überlieferers zu einer Zuverlässigkeit wird, wie die Wege eines Hadith gewogen und wie sie als gharib, 'aziz oder mashhur gezählt werden. Es ist ein Modell der Ketten, ausgeschrieben und gezeigt — kein Urteil über den Hadith; die Grade der Gelehrten bleiben, wo sie sind.",
+   "fr": "Chaque nombre qu'isnady donne sur une chaîne est calculé, et chaque étape peut être vérifiée. Cet article dessine les étapes une à une sur des hadiths des livres importés : comment un nom dans une chaîne devient un transmetteur, combien de fois deux transmetteurs se rencontrent, comment le rang d'un transmetteur devient une fiabilité, comment les voies d'un hadith sont pesées et comment elles sont comptées comme gharib, 'aziz ou mashhur. C'est un modèle des chaînes, écrit et montré — non un verdict sur le hadith ; les degrés des savants restent à leur place.",
+   "es": "Cada número que isnady da sobre una cadena está calculado, y cada paso puede comprobarse. Este artículo dibuja los pasos uno a uno sobre hadices de los libros importados: cómo un nombre en una cadena se convierte en un transmisor, cuántas veces se encuentran dos transmisores, cómo el rango de un transmisor se convierte en una fiabilidad, cómo se pesan las vías de un hadiz y cómo se cuentan como gharib, 'aziz o mashhur. Es un modelo de las cadenas, escrito y mostrado — no un veredicto sobre el hadiz; los grados de los sabios quedan donde están.",
+   "pt": "Cada número que o isnady dá sobre uma cadeia é calculado, e cada passo pode ser verificado. Este artigo desenha os passos um a um em hadiths dos livros importados: como um nome numa cadeia se torna um transmissor, quantas vezes dois transmissores se encontram, como o grau de um transmissor se torna uma fiabilidade, como as vias de um hadith são pesadas e como são contadas como gharib, 'aziz ou mashhur. É um modelo das cadeias, escrito e mostrado — não um veredicto sobre o hadith; os graus dos sábios ficam onde estão.",
+   "ru": "Каждое число, которое isnady даёт о цепочке, вычислено, и каждый шаг можно проверить. Эта статья рисует шаги по одному на хадисах импортированных книг: как имя в цепочке становится передатчиком, как часто встречаются два передатчика, как ранг передатчика становится надёжностью, как взвешиваются пути хадиса и как они считаются гариб, азиз или машхур. Это модель цепочек, расписанная и показанная, — а не приговор хадису; степени учёных остаются на своих местах.",
+   "id": "Setiap angka yang diberikan isnady tentang sanad dihitung, dan setiap langkah dapat diperiksa. Artikel ini menggambar langkah-langkahnya satu per satu pada hadis dari kitab-kitab yang diimpor: bagaimana sebuah nama dalam sanad menjadi seorang perawi, seberapa sering dua perawi bertemu, bagaimana peringkat perawi menjadi keandalan, bagaimana jalur-jalur hadis ditimbang, dan bagaimana dihitung sebagai gharib, 'aziz, atau masyhur. Ini model sanad, ditulis dan ditunjukkan — bukan vonis atas hadis; derajat dari para ulama tetap di tempatnya.",
+   "ms": "Setiap angka yang diberikan isnady tentang sanad dikira, dan setiap langkah boleh diperiksa. Artikel ini melukis langkah-langkahnya satu demi satu pada hadis daripada kitab-kitab yang diimport: bagaimana sebuah nama dalam sanad menjadi seorang perawi, berapa kerap dua perawi bertemu, bagaimana peringkat perawi menjadi kebolehpercayaan, bagaimana jalan-jalan hadis ditimbang, dan bagaimana ia dikira sebagai gharib, 'aziz atau masyhur. Ini model sanad, ditulis dan ditunjukkan — bukan keputusan ke atas hadis; darjat para ulama kekal di tempatnya.",
+   "ur": "isnady کسی سند کے بارے میں جو بھی عدد دیتا ہے وہ حساب سے نکلتا ہے، اور ہر قدم جانچا جا سکتا ہے۔ یہ مضمون درآمد شدہ کتابوں کی حدیثوں پر قدم بہ قدم دکھاتا ہے: سند کا ایک نام راوی کیسے بنتا ہے، دو راوی کتنی بار ملتے ہیں، راوی کا درجہ اعتبار میں کیسے بدلتا ہے، حدیث کے طرق کیسے تولے جاتے ہیں، اور انہیں غریب، عزیز یا مشہور کیسے گنا جاتا ہے۔ یہ سندوں کا ایک ماڈل ہے، لکھا اور دکھایا ہوا — حدیث پر فیصلہ نہیں؛ علما کے احکام اپنی جگہ قائم ہیں۔",
+   "bn": "সনদ সম্পর্কে isnady যে সংখ্যাই দেয় তা হিসাব করে বের করা, আর প্রতিটি ধাপ যাচাই করা যায়। এই প্রবন্ধ আমদানি করা গ্রন্থের হাদিসের ওপর ধাপগুলো একে একে আঁকে: সনদের একটি নাম কীভাবে একজন বর্ণনাকারী হয়, দুজন বর্ণনাকারী কতবার মেলেন, বর্ণনাকারীর স্তর কীভাবে নির্ভরযোগ্যতায় রূপ নেয়, হাদিসের তুরুক কীভাবে মাপা হয়, আর কীভাবে সেগুলো গরিব, আযিয বা মাশহুর হিসেবে গোনা হয়। এটি সনদের একটি মডেল, লিখে ও দেখিয়ে দেওয়া — হাদিসের ওপর রায় নয়; আলেমদের হুকুম যেখানে আছে সেখানেই থাকে।",
+   "fa": "هر عددی که isnady دربارهٔ یک سند می‌دهد محاسبه شده است و هر گامش وارسی‌پذیر است. این مقاله گام‌ها را یکی‌یکی بر حدیث‌های کتاب‌های واردشده ترسیم می‌کند: یک نام در سند چگونه به یک راوی تبدیل می‌شود، دو راوی چند بار با هم دیدار می‌کنند، رتبهٔ راوی چگونه به اعتبار بدل می‌شود، طرق یک حدیث چگونه سنجیده می‌شوند و چگونه غریب، عزیز یا مشهور شمرده می‌شوند. این الگویی از سندهاست، نوشته و نمایان — نه حکمی بر حدیث؛ درجه‌های عالمان سر جای خود می‌مانند.",
+   "az": "isnady-nin sənəd haqqında verdiyi hər rəqəm hesablanıb və hər addım yoxlana bilər. Bu məqalə addımları idxal edilmiş kitabların hədisləri üzərində bir-bir çəkir: sənəddəki bir ad necə raviyə çevrilir, iki ravi neçə dəfə görüşür, ravinin dərəcəsi necə etibarlılığa çevrilir, hədisin yolları necə çəkilir və necə ğərib, əziz və ya məşhur sayılır. Bu, sənədlərin modelidir, yazılıb göstərilmiş — hədis haqqında hökm deyil; alimlərin dərəcələri yerində qalır.",
+   "uz": "isnady sanad haqida beradigan har bir raqam hisoblangan va har bir qadamni tekshirish mumkin. Bu maqola qadamlarni import qilingan kitoblar hadislarida birma-bir chizadi: sanaddagi ism qanday roviyga aylanadi, ikki roviy necha marta uchrashadi, roviyning darajasi qanday ishonchlilikka aylanadi, hadis yo'llari qanday tortiladi va qanday g'arib, aziz yoki mashhur deb sanaladi. Bu — sanadlar modeli, yozib ko'rsatilgan; hadis ustidan hukm emas; ulamolarning darajalari o'z joyida qoladi."
   },
   "sections": [
    {
     "heading": {
      "en": "Who is this narrator?",
      "tr": "Bu râvi kim?",
-     "ar": "من هذا الراوي؟"
+     "ar": "من هذا الراوي؟",
+     "de": "Wer ist dieser Überlieferer?",
+     "fr": "Qui est ce transmetteur ?",
+     "es": "¿Quién es este transmisor?",
+     "pt": "Quem é este transmissor?",
+     "ru": "Кто этот передатчик?",
+     "id": "Siapa perawi ini?",
+     "ms": "Siapakah perawi ini?",
+     "ur": "یہ راوی کون ہے؟",
+     "bn": "এই বর্ণনাকারী কে?",
+     "fa": "این راوی کیست؟",
+     "az": "Bu ravi kimdir?",
+     "uz": "Bu roviy kim?"
     },
     "text": {
      "en": [
@@ -31,6 +67,54 @@
      "ar": [
       "يذكر السند رواته كما تكتبهم الكتب: نافع، سفيان، ابن عمر. ويربط isnady كل اسم بترجمة في كتب الرجال — تقريب ابن حجر في طريق أهل السنة، والنجاشي والطوسي في طريق الشيعة — بقرائن مرتبة ترتيبًا ثابتًا، ولا يخمّن: كلمات الاسم على ترتيبها في أحد أسمائه؛ وروايته في هذا الكتاب برموز ابن حجر (خ للبخاري)؛ وترتيب الطبقات الذي لا يزيد نحو النبي ﷺ؛ و«عن أبيه» يُقرأ من الراوي قبله؛ والشيخ والتلميذ كما يُريان في الأسانيد المقروءة كاملة؛ ومولى الراوي التالي؛ وجدول قصير للأسماء المهملة والجيران الذين يبيّنون المقصود.",
       "إذا بقي أكثر من مرشح بقيت الحلقة غير معيّنة وحُفظ عدد المرشحين. وفي الصورة: من سبعة عشر رجلًا اسمه نافع في التقريب، لستة منهم رواية في البخاري؛ والستة كلهم يمكن بطبقاتهم أن يقعوا بين ابن عمر ومالك؛ ولا يُرى هناك في الأسانيد المعيّنة إلا واحد — 78 مرة، والباقون لم يُروا قط."
+     ],
+     "de": [
+      "Eine Kette nennt ihre Überlieferer so, wie die Bücher sie schreiben: Nafi', Sufyan, Ibn 'Umar. isnady verbindet jeden Namen mit einem Eintrag der Rijal-Bücher — Ibn Hadschars Taqrib auf dem sunnitischen Weg, al-Nadschaschi und al-Tusi auf dem schiitischen — anhand von Belegen in fester Reihenfolge und rät nichts: die Wörter des Namens, der Reihe nach, in einem seiner Namen; Hadithe in diesem Buch nach Ibn Hadschars Zeichen (خ für al-Buchari); die Reihenfolge der Generationen, die zum Propheten ﷺ hin nie jünger wird; „von seinem Vater“, gelesen vom vorigen Überlieferer; Lehrer und Schüler, die schon in den Ketten gesehen und vollständig gelesen wurden; der Klient des nächsten Überlieferers; eine kurze Tabelle bloßer Namen und der Nachbarn, die zeigen, welcher Mann gemeint ist.",
+      "Bleibt mehr als ein Kandidat, bleibt das Glied unbestimmt, und die Zahl der Kandidaten wird festgehalten. Im Bild: Von den siebzehn Männern namens Nafi' im Taqrib haben sechs Hadithe bei al-Buchari; alle sechs könnten nach ihren Generationen zwischen Ibn 'Umar und Malik stehen; nur einer ist dort in den bereits bestimmten Ketten zu sehen — 78-mal, die anderen nie."
+     ],
+     "fr": [
+      "Une chaîne nomme ses transmetteurs comme les livres les écrivent : Nafi', Sufyan, Ibn 'Umar. isnady relie chaque nom à une notice des livres de rijal — le Taqrib d'Ibn Hajar sur la voie sunnite, al-Najashi et al-Tusi sur la voie chiite — par des indices dans un ordre fixe, et ne devine rien : les mots du nom, dans l'ordre, dans l'un de ses noms ; des hadiths dans ce livre selon les sigles d'Ibn Hajar (خ pour al-Bukhari) ; l'ordre des générations, qui ne rajeunit jamais en remontant vers le Prophète ﷺ ; « de son père » lu à partir du transmetteur précédent ; le maître et l'élève déjà vus dans les chaînes lues en entier ; le client du transmetteur suivant ; une petite table de noms nus et des voisins qui montrent quel homme est visé.",
+      "Quand il reste plus d'un candidat, le maillon reste non identifié et le nombre de candidats est conservé. Dans l'image : des dix-sept hommes nommés Nafi' dans le Taqrib, six ont des hadiths chez al-Bukhari ; tous les six pourraient se placer entre Ibn 'Umar et Malik par leurs générations ; un seul y est vu dans les chaînes déjà identifiées — 78 fois, les autres jamais."
+     ],
+     "es": [
+      "Una cadena nombra a sus transmisores como los escriben los libros: Nafi', Sufyan, Ibn 'Umar. isnady une cada nombre a una entrada de los libros de rijal — el Taqrib de Ibn Hayar en la vía suní, al-Nayashi y al-Tusi en la chií — mediante pruebas en un orden fijo, y no adivina nada: las palabras del nombre, en orden, en uno de sus nombres; hadices en este libro según las siglas de Ibn Hayar (خ para al-Bujari); el orden de las generaciones, que nunca rejuvenece hacia el Profeta ﷺ; «de su padre» leído del transmisor anterior; el maestro y el discípulo ya vistos en las cadenas leídas por completo; el cliente del transmisor siguiente; una breve tabla de nombres sueltos y de los vecinos que muestran a qué hombre se refiere.",
+      "Cuando queda más de un candidato, el eslabón queda sin identificar y se guarda el número de candidatos. En la imagen: de los diecisiete hombres llamados Nafi' en el Taqrib, seis tienen hadices en al-Bujari; los seis podrían estar entre Ibn 'Umar y Malik por sus generaciones; solo uno se ve allí en las cadenas ya identificadas — 78 veces, los otros nunca."
+     ],
+     "pt": [
+      "Uma cadeia nomeia os seus transmissores como os livros os escrevem: Nafi', Sufyan, Ibn 'Umar. O isnady liga cada nome a uma entrada dos livros de rijal — o Taqrib de Ibn Hajar na via sunita, al-Najashi e al-Tusi na via xiita — por indícios numa ordem fixa, e não adivinha nada: as palavras do nome, por ordem, num dos seus nomes; hadiths neste livro pelas siglas de Ibn Hajar (خ para al-Bukhari); a ordem das gerações, que nunca rejuvenesce em direção ao Profeta ﷺ; \"do seu pai\" lido do transmissor anterior; o mestre e o discípulo já vistos nas cadeias lidas por inteiro; o cliente do transmissor seguinte; uma pequena tabela de nomes nus e dos vizinhos que mostram qual homem se quer dizer.",
+      "Quando resta mais de um candidato, o elo fica por identificar e o número de candidatos é guardado. Na imagem: dos dezassete homens chamados Nafi' no Taqrib, seis têm hadiths em al-Bukhari; todos os seis poderiam estar entre Ibn 'Umar e Malik pelas suas gerações; só um é visto ali nas cadeias já identificadas — 78 vezes, os outros nunca."
+     ],
+     "ru": [
+      "Цепочка называет своих передатчиков так, как их пишут книги: Нафи', Суфьян, Ибн Умар. isnady связывает каждое имя со статьёй книг о передатчиках — «Такриб» Ибн Хаджара на суннитском пути, ан-Наджаши и ат-Туси на шиитском — по признакам в строгом порядке и ничего не угадывает: слова имени по порядку в одном из его имён; хадисы в этой книге по знакам Ибн Хаджара (خ — аль-Бухари); порядок поколений, который никогда не молодеет к Пророку ﷺ; «от своего отца», прочитанное по предыдущему передатчику; учитель и ученик, уже встреченные в полностью прочитанных цепочках; клиент следующего передатчика; короткая таблица голых имён и соседей, показывающих, о ком речь.",
+      "Если остаётся больше одного кандидата, звено остаётся неопознанным, а число кандидатов сохраняется. На картинке: из семнадцати человек по имени Нафи' в «Такрибе» у шестерых есть хадисы у аль-Бухари; все шестеро по поколению могли бы стоять между Ибн Умаром и Маликом; лишь один виден там в уже опознанных цепочках — 78 раз, остальные ни разу."
+     ],
+     "id": [
+      "Sanad menyebut perawinya sebagaimana kitab menuliskannya: Nafi', Sufyan, Ibnu 'Umar. isnady mengaitkan setiap nama dengan satu entri kitab rijal — Taqrib Ibnu Hajar di jalur Sunni, an-Najasyi dan ath-Thusi di jalur Syiah — dengan bukti dalam urutan tetap, dan tidak menebak apa pun: kata-kata nama, berurutan, dalam salah satu namanya; hadis dalam kitab ini menurut kode Ibnu Hajar (خ untuk al-Bukhari); urutan generasi, yang tidak pernah makin muda ke arah Nabi ﷺ; \"dari ayahnya\" dibaca dari perawi sebelumnya; guru dan murid yang sudah terlihat dalam sanad yang dibaca lengkap; maula dari perawi berikutnya; tabel pendek nama tanpa keterangan dan tetangga yang menunjukkan siapa yang dimaksud.",
+      "Bila tersisa lebih dari satu kandidat, mata rantai itu tetap tak teridentifikasi dan jumlah kandidat disimpan. Dalam gambar: dari tujuh belas orang bernama Nafi' dalam Taqrib, enam memiliki hadis di al-Bukhari; keenamnya bisa berada di antara Ibnu 'Umar dan Malik menurut generasinya; hanya satu yang terlihat di sana dalam sanad yang sudah teridentifikasi — 78 kali, yang lain tidak pernah."
+     ],
+     "ms": [
+      "Sanad menyebut perawinya seperti yang ditulis oleh kitab: Nafi', Sufyan, Ibnu 'Umar. isnady mengaitkan setiap nama dengan satu entri kitab rijal — Taqrib Ibnu Hajar di jalan Sunni, an-Najasyi dan at-Tusi di jalan Syiah — dengan bukti dalam susunan tetap, dan tidak meneka apa-apa: perkataan nama, mengikut urutan, dalam salah satu namanya; hadis dalam kitab ini mengikut kod Ibnu Hajar (خ untuk al-Bukhari); susunan generasi, yang tidak pernah semakin muda ke arah Nabi ﷺ; \"daripada bapanya\" dibaca daripada perawi sebelumnya; guru dan murid yang sudah dilihat dalam sanad yang dibaca penuh; maula perawi seterusnya; jadual pendek nama tanpa keterangan dan jiran yang menunjukkan lelaki mana yang dimaksudkan.",
+      "Apabila tinggal lebih daripada seorang calon, mata rantai itu kekal tidak dikenal pasti dan bilangan calon disimpan. Dalam gambar: daripada tujuh belas lelaki bernama Nafi' dalam Taqrib, enam mempunyai hadis dalam al-Bukhari; keenam-enamnya boleh berada di antara Ibnu 'Umar dan Malik mengikut generasi mereka; hanya seorang yang dilihat di situ dalam sanad yang sudah dikenal pasti — 78 kali, yang lain tidak pernah."
+     ],
+     "ur": [
+      "سند اپنے راویوں کو ویسے ہی نام دیتی ہے جیسے کتابیں لکھتی ہیں: نافع، سفیان، ابن عمر۔ isnady ہر نام کو رجال کی کتابوں کے ایک اندراج سے جوڑتا ہے — سنی طریق پر ابن حجر کی تقریب، شیعی طریق پر نجاشی اور طوسی — ایک طے شدہ ترتیب کے شواہد سے، اور کچھ قیاس نہیں کرتا: نام کے الفاظ ترتیب سے اس کے کسی نام میں؛ ابن حجر کی علامتوں سے اس کتاب میں حدیثیں (خ بخاری کے لیے)؛ طبقات کی ترتیب جو نبی ﷺ کی طرف کبھی کم عمر نہیں ہوتی؛ پچھلے راوی سے پڑھا گیا \"عن ابیہ\"؛ پوری پڑھی گئی سندوں میں پہلے سے دیکھے گئے استاد اور شاگرد؛ اگلے راوی کا مولیٰ؛ خالی ناموں اور ان پڑوسیوں کی ایک مختصر جدول جو بتاتے ہیں کون مراد ہے۔",
+      "جب ایک سے زیادہ امیدوار بچیں تو کڑی نامعلوم رہتی ہے اور امیدواروں کی تعداد محفوظ کی جاتی ہے۔ تصویر میں: تقریب میں نافع نام کے سترہ آدمیوں میں سے چھ کی حدیثیں بخاری میں ہیں؛ اپنے طبقات کی رو سے چھ کے چھ ابن عمر اور مالک کے درمیان ہو سکتے ہیں؛ پہلے سے پہچانی گئی سندوں میں وہاں صرف ایک نظر آتا ہے — 78 بار، باقی کبھی نہیں۔"
+     ],
+     "bn": [
+      "সনদ তার বর্ণনাকারীদের সেভাবেই নাম দেয় যেভাবে গ্রন্থগুলো লেখে: নাফে, সুফিয়ান, ইবনে উমর। isnady প্রতিটি নামকে রিজালগ্রন্থের একটি ভুক্তির সঙ্গে জোড়ে — সুন্নি ধারায় ইবনে হাজারের তাকরিব, শিয়া ধারায় নাজাশি ও তুসি — নির্দিষ্ট ক্রমের প্রমাণ দিয়ে, এবং কিছুই আন্দাজ করে না: নামের শব্দগুলো ক্রমানুসারে তার কোনো নামে; ইবনে হাজারের সংকেত অনুযায়ী এই গ্রন্থে হাদিস (খ বুখারির জন্য); প্রজন্মের ক্রম, যা নবী ﷺ-এর দিকে কখনো ছোট হয় না; আগের বর্ণনাকারী থেকে পড়া \"তার পিতা থেকে\"; পুরো পড়া সনদে আগেই দেখা শিক্ষক ও শিষ্য; পরের বর্ণনাকারীর মাওলা; শুধু নামের একটি ছোট তালিকা ও সেই প্রতিবেশীরা যারা দেখায় কোন ব্যক্তি উদ্দেশ্য।",
+      "একাধিক প্রার্থী থেকে গেলে কড়িটি অচিহ্নিত থাকে এবং প্রার্থীর সংখ্যা রাখা হয়। ছবিতে: তাকরিবে নাফে নামের সতেরো জনের মধ্যে ছয়জনের হাদিস বুখারিতে আছে; প্রজন্ম অনুযায়ী ছয়জনই ইবনে উমর ও মালিকের মাঝে থাকতে পারেন; ইতিমধ্যে চিহ্নিত সনদে সেখানে কেবল একজনকে দেখা যায় — ৭৮ বার, বাকিদের কখনো না।"
+     ],
+     "fa": [
+      "سند راویانش را همان‌گونه نام می‌برد که کتاب‌ها می‌نویسند: نافع، سفیان، ابن عمر. isnady هر نام را به مدخلی از کتاب‌های رجال پیوند می‌دهد — تقریب ابن حجر در طریق سنی، نجاشی و طوسی در طریق شیعه — با شواهدی به ترتیبی ثابت، و چیزی را حدس نمی‌زند: واژه‌های نام، به ترتیب، در یکی از نام‌هایش؛ حدیث در این کتاب با نشانه‌های ابن حجر (خ برای بخاری)؛ ترتیب طبقات که به سوی پیامبر ﷺ هرگز جوان‌تر نمی‌شود؛ «عن أبیه» که از راوی پیشین خوانده می‌شود؛ استاد و شاگردی که پیش‌تر در سندهای کامل‌خوانده دیده شده‌اند؛ مولای راوی بعدی؛ جدولی کوتاه از نام‌های تنها و همسایگانی که نشان می‌دهند کدام مرد مقصود است.",
+      "وقتی بیش از یک نامزد بماند، حلقه ناشناخته می‌ماند و شمار نامزدها نگه داشته می‌شود. در تصویر: از هفده مرد به نام نافع در تقریب، شش تن در بخاری حدیث دارند؛ هر شش بنا بر طبقه‌شان می‌توانند میان ابن عمر و مالک باشند؛ تنها یکی در سندهای پیش‌تر شناخته‌شده آنجا دیده می‌شود — ۷۸ بار، دیگران هرگز."
+     ],
+     "az": [
+      "Sənəd ravilərini kitabların yazdığı kimi adlandırır: Nafe, Süfyan, İbn Ömər. isnady hər adı rical kitablarının bir maddəsinə bağlayır — sünni yolunda İbn Həcərin Təqribi, şiə yolunda Nəcaşi və Tusi — sabit sıralı dəlillərlə və heç nəyi təxmin etmir: adın sözləri sırası ilə onun adlarından birində; İbn Həcərin işarələrinə görə bu kitabda hədisləri (خ Buxari üçün); Peyğəmbərə ﷺ doğru heç vaxt cavanlaşmayan nəsillərin sırası; əvvəlki ravidən oxunan \"atasından\"; tam oxunmuş sənədlərdə artıq görünmüş müəllim və tələbə; növbəti ravinin məvlası; çılpaq adların və hansı adamın nəzərdə tutulduğunu göstərən qonşuların qısa cədvəli.",
+      "Birdən çox namizəd qalanda halqa müəyyənləşdirilməmiş qalır və namizədlərin sayı saxlanılır. Şəkildə: Təqribdə Nafe adlı on yeddi adamdan altısının Buxaridə hədisi var; altısı da nəsillərinə görə İbn Ömərlə Malik arasında dura bilər; artıq müəyyənləşdirilmiş sənədlərdə orada yalnız biri görünür — 78 dəfə, digərləri heç vaxt."
+     ],
+     "uz": [
+      "Sanad roviylarini kitoblar yozganidek nomlaydi: Nofe', Sufyon, Ibn Umar. isnady har bir ismni rijol kitoblarining bir maqolasiga bog'laydi — sunniy yo'lda Ibn Hajarning Taqribi, shia yo'lida Najoshiy va Tusiy — qat'iy tartibdagi dalillar bilan va hech narsani taxmin qilmaydi: ism so'zlari tartib bilan uning ismlaridan birida; Ibn Hajar belgilariga ko'ra shu kitobdagi hadislari (خ Buxoriy uchun); Payg'ambar ﷺ tomon hech qachon yoshlanmaydigan avlodlar tartibi; oldingi roviydan o'qilgan \"otasidan\"; to'liq o'qilgan sanadlarda allaqachon ko'ringan ustoz va shogird; keyingi roviyning mavlosi; yalang'och ismlar va qaysi kishi nazarda tutilganini ko'rsatadigan qo'shnilarning qisqa jadvali.",
+      "Bittadan ortiq nomzod qolsa, halqa aniqlanmagan holda qoladi va nomzodlar soni saqlanadi. Rasmda: Taqribdagi Nofe' ismli o'n yetti kishidan oltitasining Buxoriyda hadisi bor; oltovi ham avlodiga ko'ra Ibn Umar bilan Molik orasida tura oladi; allaqachon aniqlangan sanadlarda u yerda faqat bittasi ko'rinadi — 78 marta, qolganlari hech qachon."
      ]
     },
     "block": "figure:ident"
@@ -39,7 +123,19 @@
     "heading": {
      "en": "How often two narrators meet",
      "tr": "İki râvi kaç senette buluşur",
-     "ar": "كم مرة يلتقي الراويان"
+     "ar": "كم مرة يلتقي الراويان",
+     "de": "Wie oft sich zwei Überlieferer treffen",
+     "fr": "Combien de fois deux transmetteurs se rencontrent",
+     "es": "Cuántas veces se encuentran dos transmisores",
+     "pt": "Quantas vezes dois transmissores se encontram",
+     "ru": "Как часто встречаются два передатчика",
+     "id": "Seberapa sering dua perawi bertemu",
+     "ms": "Berapa kerap dua perawi bertemu",
+     "ur": "دو راوی کتنی بار ملتے ہیں",
+     "bn": "দুজন বর্ণনাকারী কতবার মেলেন",
+     "fa": "دو راوی چند بار دیدار می‌کنند",
+     "az": "İki ravi neçə dəfə görüşür",
+     "uz": "Ikki roviy necha marta uchrashadi"
     },
     "text": {
      "en": [
@@ -50,6 +146,42 @@
      ],
      "ar": [
       "كل حلقة في السند تقول إن راويًا أخذ عمّن فوقه. وإذا عُدّت في أسانيد الكتب المستوردة كلها صار الزوج مقياسًا: أخذ نافع عن ابن عمر في 4226 سندًا، ومالك عن نافع في 160. وفي بطاقة الحديث يكتبه جزء «السند» تحت كل حلقة («التقيا في N سندًا»): والزوج الذي يُرى مرة أو لا يُرى هو موضع النظر الثاني في السند. وهذه الأعداد نفسها هي قرينة الشيخ والتلميذ المذكورة آنفًا."
+     ],
+     "de": [
+      "Jedes Glied einer Kette sagt, dass ein Überlieferer von dem über ihm empfing. Über alle Ketten der importierten Bücher gezählt, wird das Paar zum Maß: Nafi' empfing von Ibn 'Umar in 4.226 Ketten, Malik von Nafi' in 160. Auf der Hadithkarte schreibt der Bereich Kette es unter jedes Glied („in N Ketten getroffen“): Ein Paar, das einmal oder nie gesehen wurde, ist die Stelle, an der eine Kette einen zweiten Blick verdient. Dieselben Zählungen sind die Lehrer-Schüler-Belege oben."
+     ],
+     "fr": [
+      "Chaque maillon d'une chaîne dit qu'un transmetteur a reçu de celui qui est au-dessus de lui. Compté sur toutes les chaînes des livres importés, le couple devient une mesure : Nafi' a reçu d'Ibn 'Umar dans 4 226 chaînes, Malik de Nafi' dans 160. Sur la fiche du hadith, le volet Chaîne l'écrit sous chaque maillon (« rencontrés dans N chaînes ») : un couple vu une fois ou jamais est l'endroit où une chaîne mérite un second regard. Ces mêmes comptes sont les indices maître-élève ci-dessus."
+     ],
+     "es": [
+      "Cada eslabón de una cadena dice que un transmisor recibió del que está sobre él. Contado en todas las cadenas de los libros importados, el par se vuelve una medida: Nafi' recibió de Ibn 'Umar en 4.226 cadenas, Malik de Nafi' en 160. En la ficha del hadiz, el panel Cadena lo escribe bajo cada eslabón («se encontraron en N cadenas»): un par visto una vez o nunca es donde una cadena merece una segunda mirada. Esos mismos recuentos son la prueba de maestro y discípulo de arriba."
+     ],
+     "pt": [
+      "Cada elo de uma cadeia diz que um transmissor recebeu do que está acima dele. Contado em todas as cadeias dos livros importados, o par torna-se uma medida: Nafi' recebeu de Ibn 'Umar em 4.226 cadeias, Malik de Nafi' em 160. No cartão do hadith, o painel Cadeia escreve-o sob cada elo (\"encontraram-se em N cadeias\"): um par visto uma vez ou nunca é onde uma cadeia merece um segundo olhar. As mesmas contagens são o indício de mestre e discípulo acima."
+     ],
+     "ru": [
+      "Каждое звено цепочки говорит, что один передатчик принял от стоящего над ним. Подсчитанная по всем цепочкам импортированных книг, пара становится мерой: Нафи' принял от Ибн Умара в 4 226 цепочках, Малик от Нафи' — в 160. На карточке хадиса панель «Цепочка» пишет это под каждым звеном («встречались в N цепочках»): пара, встреченная один раз или ни разу, — место, где цепочка заслуживает второго взгляда. Эти же подсчёты — признак «учитель и ученик» выше."
+     ],
+     "id": [
+      "Setiap mata rantai sanad menyatakan bahwa seorang perawi mengambil dari yang di atasnya. Dihitung atas semua sanad kitab-kitab yang diimpor, pasangan itu menjadi ukuran: Nafi' mengambil dari Ibnu 'Umar dalam 4.226 sanad, Malik dari Nafi' dalam 160. Di kartu hadis, panel Sanad menuliskannya di bawah setiap mata rantai (\"bertemu dalam N sanad\"): pasangan yang terlihat sekali atau tidak pernah adalah tempat sanad layak dilihat kedua kali. Hitungan yang sama adalah bukti guru dan murid di atas."
+     ],
+     "ms": [
+      "Setiap mata rantai sanad menyatakan bahawa seorang perawi mengambil daripada yang di atasnya. Dikira atas semua sanad kitab yang diimport, pasangan itu menjadi ukuran: Nafi' mengambil daripada Ibnu 'Umar dalam 4,226 sanad, Malik daripada Nafi' dalam 160. Pada kad hadis, panel Sanad menulisnya di bawah setiap mata rantai (\"bertemu dalam N sanad\"): pasangan yang dilihat sekali atau tidak pernah ialah tempat sanad wajar dilihat kali kedua. Kiraan yang sama ialah bukti guru dan murid di atas."
+     ],
+     "ur": [
+      "سند کی ہر کڑی بتاتی ہے کہ ایک راوی نے اپنے اوپر والے سے لیا۔ درآمد شدہ کتابوں کی تمام سندوں پر گننے سے یہ جوڑا ایک پیمانہ بن جاتا ہے: نافع نے ابن عمر سے 4,226 سندوں میں لیا، مالک نے نافع سے 160 میں۔ حدیث کے کارڈ پر سند کا خانہ ہر کڑی کے نیچے لکھتا ہے (\"N سندوں میں ملے\"): جو جوڑا ایک بار یا کبھی نہ دیکھا گیا ہو، وہاں سند دوبارہ دیکھنے کے لائق ہے۔ یہی گنتیاں اوپر کی استاد شاگرد والی شہادت ہیں۔"
+     ],
+     "bn": [
+      "সনদের প্রতিটি কড়ি বলে একজন বর্ণনাকারী তাঁর ওপরের জনের কাছ থেকে নিয়েছেন। আমদানি করা গ্রন্থের সব সনদে গুনলে জুটিটি একটি মাপকাঠি হয়: নাফে ইবনে উমর থেকে ৪,২২৬টি সনদে নিয়েছেন, মালিক নাফে থেকে ১৬০টিতে। হাদিস কার্ডে সনদ অংশ প্রতিটি কড়ির নিচে তা লেখে (\"N সনদে মিলেছেন\"): যে জুটি একবার বা কখনো দেখা যায়নি, সেখানেই সনদ দ্বিতীয়বার দেখার যোগ্য। এই গণনাগুলোই ওপরের শিক্ষক-শিষ্যের প্রমাণ।"
+     ],
+     "fa": [
+      "هر حلقهٔ سند می‌گوید که راوی‌ای از راوی بالای خود گرفته است. با شمردن در همهٔ سندهای کتاب‌های واردشده، این جفت به یک سنجه بدل می‌شود: نافع در ۴٬۲۲۶ سند از ابن عمر گرفته، مالک در ۱۶۰ سند از نافع. در کارت حدیث، بخش سند آن را زیر هر حلقه می‌نویسد («در N سند دیدار کرده‌اند»): جفتی که یک بار یا هرگز دیده نشده، جایی است که سند سزاوار نگاه دوباره است. همین شمارش‌ها همان گواه استاد و شاگرد بالاست."
+     ],
+     "az": [
+      "Sənədin hər halqası bir ravinin üstündəkindən aldığını deyir. İdxal edilmiş kitabların bütün sənədləri üzrə sayılanda cütlük ölçüyə çevrilir: Nafe İbn Ömərdən 4.226 sənəddə, Malik Nafedən 160 sənəddə alıb. Hədis kartında Sənəd paneli bunu hər halqanın altına yazır (\"N sənəddə görüşüblər\"): bir dəfə və ya heç vaxt görünməmiş cütlük sənədin ikinci baxışa layiq olduğu yerdir. Eyni saylar yuxarıdakı müəllim-tələbə dəlilidir."
+     ],
+     "uz": [
+      "Sanadning har bir halqasi bir roviy o'zidan yuqoridagidan olganini aytadi. Import qilingan kitoblarning barcha sanadlari bo'yicha sanalganda juftlik o'lchovga aylanadi: Nofe' Ibn Umardan 4 226 sanadda, Molik Nofe'dan 160 sanadda olgan. Hadis kartasida Sanad bo'limi buni har bir halqa ostiga yozadi (\"N sanadda uchrashgan\"): bir marta yoki hech ko'rinmagan juftlik — sanad ikkinchi nazarga loyiq joy. Shu sanoqlarning o'zi yuqoridagi ustoz-shogird dalilidir."
      ]
     },
     "block": "figure:meet"
@@ -58,7 +190,19 @@
     "heading": {
      "en": "A narrator's reliability",
      "tr": "Râvinin güvenilirliği",
-     "ar": "ثقة الراوي"
+     "ar": "ثقة الراوي",
+     "de": "Die Zuverlässigkeit eines Überlieferers",
+     "fr": "La fiabilité d'un transmetteur",
+     "es": "La fiabilidad de un transmisor",
+     "pt": "A fiabilidade de um transmissor",
+     "ru": "Надёжность передатчика",
+     "id": "Keandalan seorang perawi",
+     "ms": "Kebolehpercayaan seorang perawi",
+     "ur": "راوی کا اعتبار",
+     "bn": "বর্ণনাকারীর নির্ভরযোগ্যতা",
+     "fa": "اعتبار یک راوی",
+     "az": "Ravinin etibarlılığı",
+     "uz": "Roviyning ishonchliligi"
     },
     "text": {
      "en": [
@@ -69,6 +213,42 @@
      ],
      "ar": [
       "يحتاج النموذج لكل راوٍ احتمالًا واحدًا r: أن يكون أدّى ما سمع كما سمع. ويأخذه isnady من حكم ناقده — مراتب ابن حجر الاثنتي عشرة في التقريب، والأصناف الإمامية (ثقة، ممدوح، موثّق، ضعيف) في طريق الشيعة — بالجدول أدناه، مع مدى يبيّن قدر اليقين به. والجدول فرض مكتوب معروض، لا قياس: ضُبط بحيث يبقى السند المتصل بالثقات عند 90٪ فأكثر إلى سبع حلقات، ويُبقيه الصدوق قريبًا من درجة الحسن، وينزل به ضعيف واحد دونها."
+     ],
+     "de": [
+      "Das Modell braucht eine Wahrscheinlichkeit r für jeden Überlieferer: dass er weitergab, was er hörte, wie er es hörte. isnady nimmt sie aus der Kategorie seines Kritikers — Ibn Hadschars zwölf Ränge im Taqrib und die imamitischen Kategorien (thiqa, gelobt, muwaththaq, schwach) auf dem schiitischen Weg — über die Tabelle unten, mit einem Bereich, wie sicher das ist. Die Tabelle ist eine Annahme, ausgeschrieben und gezeigt, keine Messung: Sie ist so gesetzt, dass eine verbundene Kette von thiqat bis zu sieben Gliedern bei 90 % oder darüber bleibt, ein saduq sie nahe am Niveau einer hasan-Kette hält und ein da'if sie darunter bringt."
+     ],
+     "fr": [
+      "Le modèle a besoin d'une probabilité r pour chaque transmetteur : qu'il ait transmis ce qu'il a entendu tel qu'il l'a entendu. isnady la tire de la catégorie de son critique — les douze rangs d'Ibn Hajar dans le Taqrib, et les catégories imamites (thiqa, loué, muwaththaq, faible) sur la voie chiite — à travers la table ci-dessous, avec une fourchette de certitude. La table est une hypothèse, écrite et montrée, non une mesure : elle est réglée pour qu'une chaîne continue de thiqat reste à 90 % ou plus jusqu'à sept maillons, qu'un saduq la garde près du niveau d'une chaîne hasan, et qu'un da'if la fasse passer en dessous."
+     ],
+     "es": [
+      "El modelo necesita una probabilidad r para cada transmisor: que transmitió lo que oyó tal como lo oyó. isnady la toma de la categoría de su crítico — los doce rangos de Ibn Hayar en el Taqrib, y las categorías imamíes (thiqa, alabado, muwaththaq, débil) en la vía chií — mediante la tabla de abajo, con un margen de seguridad. La tabla es una suposición, escrita y mostrada, no una medición: está ajustada para que una cadena continua de thiqat se mantenga en el 90 % o más hasta siete eslabones, un saduq la mantenga cerca del nivel de una cadena hasan y un da'if la baje."
+     ],
+     "pt": [
+      "O modelo precisa de uma probabilidade r para cada transmissor: a de que transmitiu o que ouviu tal como ouviu. O isnady tira-a da categoria do seu crítico — os doze graus de Ibn Hajar no Taqrib, e as categorias imamitas (thiqa, louvado, muwaththaq, fraco) na via xiita — pela tabela abaixo, com uma margem de quão certo isso é. A tabela é uma suposição, escrita e mostrada, não uma medição: está ajustada para que uma cadeia contínua de thiqat fique em 90 % ou mais até sete elos, um saduq a mantenha perto do nível de uma cadeia hasan, e um da'if a leve abaixo."
+     ],
+     "ru": [
+      "Модели нужна одна вероятность r для каждого передатчика: что он передал услышанное так, как услышал. isnady берёт её из категории его критика — двенадцать рангов Ибн Хаджара в «Такрибе» и имамитские категории (сика, восхваляемый, мувассак, слабый) на шиитском пути — по таблице ниже, с диапазоном уверенности. Таблица — допущение, расписанное и показанное, а не измерение: она настроена так, чтобы непрерывная цепочка сика держалась на 90 % и выше до семи звеньев, садук держал её около уровня цепочки хасан, а один даиф опускал её ниже."
+     ],
+     "id": [
+      "Model ini memerlukan satu peluang r untuk setiap perawi: bahwa ia menyampaikan apa yang didengarnya sebagaimana ia mendengarnya. isnady mengambilnya dari kategori kritikusnya — dua belas peringkat Ibnu Hajar dalam Taqrib, dan kategori Imamiyah (tsiqah, terpuji, muwatstsaq, lemah) di jalur Syiah — melalui tabel di bawah, dengan rentang tingkat kepastiannya. Tabel ini asumsi, ditulis dan ditunjukkan, bukan pengukuran: diatur agar sanad bersambung para tsiqah tetap di 90% atau lebih sampai tujuh mata rantai, seorang shaduq menahannya dekat tingkat sanad hasan, dan seorang dha'if menurunkannya ke bawah."
+     ],
+     "ms": [
+      "Model ini memerlukan satu kebarangkalian r bagi setiap perawi: bahawa dia menyampaikan apa yang didengarnya sebagaimana dia mendengarnya. isnady mengambilnya daripada kategori pengkritiknya — dua belas peringkat Ibnu Hajar dalam Taqrib, dan kategori Imamiyyah (thiqah, dipuji, muwaththaq, lemah) di jalan Syiah — melalui jadual di bawah, dengan julat sejauh mana ia pasti. Jadual ini andaian, ditulis dan ditunjukkan, bukan pengukuran: ia ditetapkan supaya sanad bersambung para thiqah kekal pada 90% atau lebih hingga tujuh mata rantai, seorang saduq menahannya dekat tahap sanad hasan, dan seorang daif menurunkannya ke bawah."
+     ],
+     "ur": [
+      "ماڈل کو ہر راوی کے لیے ایک احتمال r چاہیے: کہ اس نے جو سنا ویسے ہی آگے پہنچایا۔ isnady اسے اس کے ناقد کے درجے سے لیتا ہے — تقریب میں ابن حجر کے بارہ مراتب، اور شیعی طریق پر امامی درجات (ثقہ، ممدوح، موثق، ضعیف) — نیچے کی جدول کے ذریعے، یقین کی ایک حد کے ساتھ۔ جدول ایک مفروضہ ہے، لکھا اور دکھایا ہوا، پیمائش نہیں: اسے یوں رکھا گیا ہے کہ ثقات کی متصل سند سات کڑیوں تک 90٪ یا اوپر رہے، صدوق اسے حسن سند کے قریب رکھے، اور ایک ضعیف اسے نیچے لے جائے۔"
+     ],
+     "bn": [
+      "মডেলের প্রতিটি বর্ণনাকারীর জন্য একটি সম্ভাবনা r দরকার: তিনি যা শুনেছেন তা যেমন শুনেছেন তেমন পৌঁছে দিয়েছেন। isnady তা নেয় তাঁর সমালোচকের শ্রেণি থেকে — তাকরিবে ইবনে হাজারের বারো স্তর, আর শিয়া ধারায় ইমামি শ্রেণি (সিকাহ, প্রশংসিত, মুওয়াসসাক, যঈফ) — নিচের তালিকার মাধ্যমে, কতটা নিশ্চিত তার একটি পরিসরসহ। তালিকাটি একটি অনুমান, লিখে ও দেখিয়ে দেওয়া, পরিমাপ নয়: এমনভাবে সাজানো যে সিকাহদের অবিচ্ছিন্ন সনদ সাত কড়ি পর্যন্ত ৯০% বা তার বেশি থাকে, একজন সাদুক তাকে হাসান সনদের কাছাকাছি রাখেন, আর একজন যঈফ তাকে নিচে নামান।"
+     ],
+     "fa": [
+      "الگو برای هر راوی یک احتمال r لازم دارد: اینکه آنچه شنیده همان‌گونه که شنیده رسانده است. isnady آن را از ردهٔ ناقدش می‌گیرد — دوازده مرتبهٔ ابن حجر در تقریب و رده‌های امامی (ثقه، ممدوح، موثق، ضعیف) در طریق شیعه — از راه جدول زیر، با بازه‌ای از میزان اطمینان. جدول یک فرض است، نوشته و نمایان، نه اندازه‌گیری: چنان تنظیم شده که سند پیوستهٔ ثقات تا هفت حلقه در ۹۰٪ یا بالاتر بماند، صدوق آن را نزدیک سطح سند حسن نگه دارد و یک ضعیف آن را پایین‌تر ببرد."
+     ],
+     "az": [
+      "Model hər ravi üçün bir ehtimal r tələb edir: eşitdiyini eşitdiyi kimi ötürməsi. isnady onu tənqidçisinin kateqoriyasından götürür — Təqribdə İbn Həcərin on iki dərəcəsi, şiə yolunda isə imami kateqoriyalar (siqə, tərifli, müvəssəq, zəif) — aşağıdakı cədvəl vasitəsilə, nə qədər əmin olduğunun aralığı ilə. Cədvəl fərziyyədir, yazılıb göstərilmiş, ölçü deyil: elə qurulub ki, siqələrin bitişik sənədi yeddi halqaya qədər 90% və ya yuxarıda qalsın, bir səduq onu həsən sənəd səviyyəsinə yaxın saxlasın, bir zəif isə aşağı salsın."
+     ],
+     "uz": [
+      "Model har bir roviy uchun bitta ehtimol r talab qiladi: eshitganini eshitganidek yetkazgani. isnady uni tanqidchisining toifasidan oladi — Taqribdagi Ibn Hajarning o'n ikki darajasi va shia yo'lidagi imomiy toifalar (siqa, maqtalgan, muvassaq, zaif) — quyidagi jadval orqali, qanchalik aniqlik oralig'i bilan. Jadval — taxmin, yozib ko'rsatilgan, o'lchov emas: u shunday sozlanganki, siqalarning uzluksiz sanadi yetti halqagacha 90% yoki undan yuqorida qoladi, saduq uni hasan sanad darajasiga yaqin ushlaydi, bitta zaif esa pastga tushiradi."
      ]
     },
     "block": "figure:ranks"
@@ -77,7 +257,19 @@
     "heading": {
      "en": "One road, link by link",
      "tr": "Tek yol, halka halka",
-     "ar": "طريق واحد، حلقة حلقة"
+     "ar": "طريق واحد، حلقة حلقة",
+     "de": "Ein Weg, Glied für Glied",
+     "fr": "Une voie, maillon par maillon",
+     "es": "Una vía, eslabón por eslabón",
+     "pt": "Uma via, elo a elo",
+     "ru": "Один путь, звено за звеном",
+     "id": "Satu jalur, mata rantai demi mata rantai",
+     "ms": "Satu jalan, mata rantai demi mata rantai",
+     "ur": "ایک طریق، کڑی بہ کڑی",
+     "bn": "একটি তরিক, কড়ি ধরে ধরে",
+     "fa": "یک طریق، حلقه به حلقه",
+     "az": "Bir yol, halqa-halqa",
+     "uz": "Bir yo'l, halqama-halqa"
     },
     "text": {
      "en": [
@@ -88,6 +280,42 @@
      ],
      "ar": [
       "لا يحمل الطريقُ الكلماتِ إلا إذا أدّاها كل راوٍ فيه: R = r₁ · r₂ · … · rₙ. والحلقة لا تزيد بل تنقص، فالسند الطويل من الرواة الجيدين ينزل ببطء، والراوي الضعيف الواحد يُسقط الطريق كله دفعة — وهي القاعدة القديمة: السند بقوة أضعف حلقاته، بالأرقام."
+     ],
+     "de": [
+      "Ein Weg trägt die Worte nur, wenn jeder Überlieferer auf ihm sie weitergab: R = r₁ · r₂ · … · rₙ. Ein Glied kann nur wegnehmen, also fällt eine lange Kette guter Überlieferer langsam, und ein schwacher Überlieferer bringt den ganzen Weg auf einmal herunter — die alte Regel, dass eine Kette so stark ist wie ihr schwächstes Glied, in Zahlen."
+     ],
+     "fr": [
+      "Une voie ne porte les paroles que si chaque transmetteur sur elle les a transmises : R = r₁ · r₂ · … · rₙ. Un maillon ne peut qu'ôter ; ainsi une longue chaîne de bons transmetteurs baisse lentement, et un seul transmetteur faible fait tomber toute la voie d'un coup — la vieille règle selon laquelle une chaîne vaut son maillon le plus faible, en chiffres."
+     ],
+     "es": [
+      "Una vía lleva las palabras solo si cada transmisor en ella las transmitió: R = r₁ · r₂ · … · rₙ. Un eslabón solo puede quitar, así que una cadena larga de buenos transmisores baja despacio, y un solo transmisor débil derriba toda la vía de golpe — la vieja regla de que una cadena es tan fuerte como su eslabón más débil, en números."
+     ],
+     "pt": [
+      "Uma via só leva as palavras se cada transmissor nela as transmitiu: R = r₁ · r₂ · … · rₙ. Um elo só pode tirar, por isso uma cadeia longa de bons transmissores desce devagar, e um só transmissor fraco derruba a via inteira de uma vez — a velha regra de que uma cadeia é tão forte como o seu elo mais fraco, em números."
+     ],
+     "ru": [
+      "Путь несёт слова, только если каждый передатчик на нём передал их: R = r₁ · r₂ · … · rₙ. Звено может только отнимать, поэтому длинная цепочка хороших передатчиков падает медленно, а один слабый передатчик сразу обрушивает весь путь — старое правило, что цепочка прочна настолько, насколько прочно её слабейшее звено, в числах."
+     ],
+     "id": [
+      "Sebuah jalur membawa lafaz hanya jika setiap perawi di dalamnya menyampaikannya: R = r₁ · r₂ · … · rₙ. Satu mata rantai hanya bisa mengurangi, sehingga sanad panjang dari perawi-perawi baik turun perlahan, dan satu perawi lemah menjatuhkan seluruh jalur sekaligus — kaidah lama bahwa kekuatan sanad sama dengan mata rantai terlemahnya, dalam angka."
+     ],
+     "ms": [
+      "Sesuatu jalan membawa lafaz hanya jika setiap perawi padanya menyampaikannya: R = r₁ · r₂ · … · rₙ. Satu mata rantai hanya boleh mengurangkan, maka sanad panjang perawi yang baik turun perlahan, dan seorang perawi lemah menjatuhkan seluruh jalan sekaligus — kaedah lama bahawa kekuatan sanad sama dengan mata rantainya yang paling lemah, dalam angka."
+     ],
+     "ur": [
+      "طریق الفاظ کو تبھی پہنچاتا ہے جب اس کا ہر راوی انہیں آگے پہنچائے: R = r₁ · r₂ · … · rₙ۔ کڑی صرف گھٹا سکتی ہے، اس لیے اچھے راویوں کی لمبی سند آہستہ گرتی ہے، اور ایک کمزور راوی پورا طریق ایک دم گرا دیتا ہے — پرانا اصول کہ سند اپنی کمزور ترین کڑی جتنی مضبوط ہے، اعداد میں۔"
+     ],
+     "bn": [
+      "একটি তরিক শব্দগুলো বহন করে কেবল যদি তার প্রত্যেক বর্ণনাকারী তা পৌঁছে দেন: R = r₁ · r₂ · … · rₙ। কড়ি কেবল কমাতে পারে, তাই ভালো বর্ণনাকারীদের লম্বা সনদ ধীরে নামে, আর একজন দুর্বল বর্ণনাকারী পুরো তরিককে একবারে নামিয়ে দেন — পুরোনো নিয়ম যে সনদ তার দুর্বলতম কড়ির মতোই শক্ত, সংখ্যায়।"
+     ],
+     "fa": [
+      "طریق تنها وقتی الفاظ را می‌رساند که هر راوی آن، آن را رسانده باشد: R = r₁ · r₂ · … · rₙ. حلقه تنها می‌تواند بکاهد، پس سند بلند راویان خوب آهسته پایین می‌آید و یک راوی ضعیف کل طریق را یکباره فرو می‌اندازد — قاعدهٔ کهن که سند به اندازهٔ ضعیف‌ترین حلقه‌اش قوی است، به زبان عدد."
+     ],
+     "az": [
+      "Yol sözləri yalnız onun hər ravisi ötürdükdə daşıyır: R = r₁ · r₂ · … · rₙ. Halqa yalnız azalda bilər, ona görə yaxşı ravilərin uzun sənədi yavaş düşür, bir zəif ravi isə bütün yolu birdən yıxır — sənədin ən zəif halqası qədər güclü olması haqqında köhnə qayda, rəqəmlərlə."
+     ],
+     "uz": [
+      "Yo'l so'zlarni faqat undagi har bir roviy yetkazgan bo'lsagina olib boradi: R = r₁ · r₂ · … · rₙ. Halqa faqat kamaytira oladi, shuning uchun yaxshi roviylarning uzun sanadi sekin tushadi, bitta zaif roviy esa butun yo'lni birdaniga yiqitadi — sanad eng zaif halqasi qadar kuchli ekani haqidagi eski qoida, raqamlarda."
      ]
     },
     "block": "figure:serial"
@@ -96,7 +324,19 @@
     "heading": {
      "en": "Roads that hold each other up",
      "tr": "Birbirini destekleyen yollar",
-     "ar": "طرق يقوّي بعضها بعضًا"
+     "ar": "طرق يقوّي بعضها بعضًا",
+     "de": "Wege, die einander stützen",
+     "fr": "Des voies qui se soutiennent",
+     "es": "Vías que se sostienen unas a otras",
+     "pt": "Vias que se sustentam umas às outras",
+     "ru": "Пути, которые поддерживают друг друга",
+     "id": "Jalur-jalur yang saling menguatkan",
+     "ms": "Jalan-jalan yang saling menguatkan",
+     "ur": "طرق جو ایک دوسرے کو سہارا دیتے ہیں",
+     "bn": "যে তুরুক একে অপরকে ধরে রাখে",
+     "fa": "طرقی که یکدیگر را نگه می‌دارند",
+     "az": "Bir-birini saxlayan yollar",
+     "uz": "Bir-birini ushlab turadigan yo'llar"
     },
     "text": {
      "en": [
@@ -110,6 +350,54 @@
      "ar": [
       "إذا افترقت أسانيد المتن الواحد وصلت الكلمات إلى الكتب إن حملها طريق واحد على الأقل مما تحت. وعلى شجرة الروايات — النبي ﷺ في أعلاها والكتب في أسفلها — تُحسب كل عقدة مما تحتها: R(العقدة) = r · (1 − Π (1 − R(الطريق تحتها)))، والكتاب يُعدّ 1. وهو دقيق على الشجرة، وهو الاعتبار عند المحدثين — المتابعة والشاهد — بالأرقام: طريق ثانٍ بـ60٪ يرفع طريقًا بـ60٪ إلى 84٪، والثالث إلى 94٪.",
       "ولا يصح هذا إلا إذا كان خطأ الطرق مستقلًا: الراويان اللذان يخطئان معًا يُعدّان واحدًا، والطرق التي تشترك في راوٍ ضعيف لا تكسب فوقه شيئًا — والشجرة تُظهر موضع اشتراكها فيه."
+     ],
+     "de": [
+      "Wo sich die Ketten eines Textes teilen, erreichen die Worte die Bücher, wenn wenigstens ein Weg darunter sie trägt. Auf dem Baum der Überlieferungen — der Prophet ﷺ oben, die Bücher unten — wird jeder Knoten aus denen darunter berechnet: R(Knoten) = r · (1 − Π (1 − R(Weg darunter))), und ein Buch zählt 1. Auf einem Baum ist das exakt, und es ist das klassische I'tibar — Mutaba'a und Schahid — in Zahlen: Ein zweiter Weg von 60 % hebt einen von 60 % auf 84 %, ein dritter auf 94 %.",
+      "Das gilt nur, wo die Wege unabhängig irren: Zwei Überlieferer, die gemeinsam irren, zählen als einer, und Wege, die einen schwachen Überlieferer teilen, gewinnen über ihm nichts — der Baum zeigt, wo sie ihn teilen."
+     ],
+     "fr": [
+      "Là où les chaînes d'un même texte se séparent, les paroles atteignent les livres si au moins une voie en dessous les porte. Sur l'arbre des narrations — le Prophète ﷺ en haut, les livres en bas — chaque nœud est calculé à partir de ceux d'en dessous : R(nœud) = r · (1 − Π (1 − R(voie inférieure))), et un livre compte 1. C'est exact sur un arbre, et c'est le classique i'tibar — mutaba'a et shahid — en chiffres : une deuxième voie de 60 % porte une de 60 % à 84 %, une troisième à 94 %.",
+      "Cela ne vaut que là où les voies se trompent indépendamment : deux transmetteurs qui se trompent ensemble comptent pour un, et des voies qui partagent un transmetteur faible ne gagnent rien au-dessus de lui — l'arbre montre où elles le partagent."
+     ],
+     "es": [
+      "Donde las cadenas de un mismo texto se separan, las palabras llegan a los libros si al menos una vía de abajo las lleva. En el árbol de las narraciones — el Profeta ﷺ arriba, los libros abajo — cada nudo se calcula a partir de los de abajo: R(nudo) = r · (1 − Π (1 − R(vía de abajo))), y un libro cuenta 1. En un árbol es exacto, y es el clásico i'tibar — mutaba'a y shahid — en números: una segunda vía del 60 % sube otra del 60 % al 84 %, una tercera al 94 %.",
+      "Solo vale donde las vías yerran de forma independiente: dos transmisores que yerran juntos cuentan como uno, y las vías que comparten un transmisor débil no ganan nada por encima de él — el árbol muestra dónde lo comparten."
+     ],
+     "pt": [
+      "Onde as cadeias de um texto se separam, as palavras chegam aos livros se pelo menos uma via abaixo as levar. Na árvore das narrações — o Profeta ﷺ em cima, os livros em baixo — cada nó é calculado a partir dos de baixo: R(nó) = r · (1 − Π (1 − R(via abaixo))), e um livro conta 1. Numa árvore é exato, e é o clássico i'tibar — mutaba'a e shahid — em números: uma segunda via de 60 % eleva uma de 60 % a 84 %, uma terceira a 94 %.",
+      "Só vale onde as vias erram de forma independente: dois transmissores que erram juntos contam como um, e vias que partilham um transmissor fraco nada ganham acima dele — a árvore mostra onde o partilham."
+     ],
+     "ru": [
+      "Там, где цепочки одного текста расходятся, слова доходят до книг, если их несёт хотя бы один путь ниже. На дереве преданий — Пророк ﷺ наверху, книги внизу — каждый узел вычисляется по нижним: R(узел) = r · (1 − Π (1 − R(путь ниже))), а книга считается за 1. На дереве это точно, и это классический и'тибар — мутаба'а и шахид — в числах: второй путь в 60 % поднимает путь в 60 % до 84 %, третий — до 94 %.",
+      "Это верно лишь там, где пути ошибаются независимо: два передатчика, ошибающиеся вместе, считаются за одного, а пути, делящие слабого передатчика, ничего не выигрывают выше него — дерево показывает, где они его делят."
+     ],
+     "id": [
+      "Di mana sanad-sanad satu teks bercabang, lafaz sampai ke kitab jika setidaknya satu jalur di bawahnya membawanya. Pada pohon riwayat — Nabi ﷺ di puncak, kitab-kitab di dasar — setiap simpul dihitung dari yang di bawahnya: R(simpul) = r · (1 − Π (1 − R(jalur di bawah))), dan sebuah kitab bernilai 1. Pada pohon ini tepat, dan inilah i'tibar klasik — mutaba'ah dan syahid — dalam angka: jalur kedua bernilai 60% mengangkat jalur 60% menjadi 84%, jalur ketiga menjadi 94%.",
+      "Ini hanya berlaku bila jalur-jalur keliru secara independen: dua perawi yang keliru bersama dihitung satu, dan jalur yang berbagi satu perawi lemah tidak memperoleh apa pun di atasnya — pohon menunjukkan di mana mereka berbagi."
+     ],
+     "ms": [
+      "Di mana sanad-sanad satu teks bercabang, lafaz sampai ke kitab jika sekurang-kurangnya satu jalan di bawahnya membawanya. Pada pokok riwayat — Nabi ﷺ di puncak, kitab-kitab di dasar — setiap simpulan dikira daripada yang di bawahnya: R(simpulan) = r · (1 − Π (1 − R(jalan di bawah))), dan sebuah kitab bernilai 1. Pada pokok ia tepat, dan inilah i'tibar klasik — mutaba'ah dan syahid — dalam angka: jalan kedua bernilai 60% menaikkan jalan 60% kepada 84%, jalan ketiga kepada 94%.",
+      "Ia hanya terpakai apabila jalan-jalan tersilap secara bebas: dua perawi yang tersilap bersama dikira satu, dan jalan yang berkongsi seorang perawi lemah tidak mendapat apa-apa di atasnya — pokok menunjukkan di mana mereka berkongsi."
+     ],
+     "ur": [
+      "جہاں ایک متن کی سندیں الگ ہوتی ہیں، الفاظ کتابوں تک پہنچتے ہیں اگر نیچے کا کم از کم ایک طریق انہیں پہنچائے۔ روایات کے درخت پر — اوپر نبی ﷺ، نیچے کتابیں — ہر گرہ نیچے والوں سے نکالی جاتی ہے: R(گرہ) = r · (1 − Π (1 − R(نیچے کا طریق)))، اور کتاب 1 گنی جاتی ہے۔ درخت پر یہ بالکل درست ہے، اور یہ کلاسیکی اعتبار — متابعت اور شاہد — اعداد میں ہے: 60٪ کا دوسرا طریق 60٪ والے کو 84٪ تک اٹھاتا ہے، تیسرا 94٪ تک۔",
+      "یہ صرف وہاں درست ہے جہاں طرق آزادانہ غلطی کریں: جو دو راوی اکٹھے غلطی کریں وہ ایک گنے جاتے ہیں، اور جو طرق ایک کمزور راوی میں شریک ہوں انہیں اس کے اوپر کچھ فائدہ نہیں — درخت دکھاتا ہے کہ وہ کہاں شریک ہیں۔"
+     ],
+     "bn": [
+      "যেখানে এক মতনের সনদগুলো আলাদা হয়, সেখানে শব্দগুলো গ্রন্থে পৌঁছায় যদি নিচের অন্তত একটি তরিক তা বহন করে। বর্ণনার গাছে — ওপরে নবী ﷺ, নিচে গ্রন্থগুলো — প্রতিটি গিঁট নিচেরগুলো থেকে হিসাব হয়: R(গিঁট) = r · (1 − Π (1 − R(নিচের তরিক))), আর একটি গ্রন্থ ১ ধরা হয়। গাছে এটি নিখুঁত, আর এটিই ধ্রুপদী ইতিবার — মুতাবাআ ও শাহিদ — সংখ্যায়: ৬০%-এর দ্বিতীয় একটি তরিক ৬০%-এরটিকে ৮৪%-এ তোলে, তৃতীয়টি ৯৪%-এ।",
+      "এটি কেবল সেখানে খাটে যেখানে তুরুক স্বাধীনভাবে ভুল করে: যে দুজন বর্ণনাকারী একসঙ্গে ভুল করেন তাঁরা একজন গণ্য হন, আর যে তুরুক একজন দুর্বল বর্ণনাকারীকে ভাগ করে তারা তাঁর ওপরে কিছুই পায় না — গাছ দেখায় কোথায় তারা তাঁকে ভাগ করে।"
+     ],
+     "fa": [
+      "جایی که سندهای یک متن از هم جدا می‌شوند، الفاظ به کتاب‌ها می‌رسد اگر دست‌کم یک طریق زیرین آن را برساند. بر درخت روایت‌ها — پیامبر ﷺ در بالا، کتاب‌ها در پایین — هر گره از گره‌های زیرینش محاسبه می‌شود: R(گره) = r · (1 − Π (1 − R(طریق زیرین)))، و کتاب ۱ شمرده می‌شود. بر درخت دقیق است، و همان اعتبار کلاسیک — متابعه و شاهد — به زبان عدد است: طریق دومی با ۶۰٪، طریق ۶۰٪ را به ۸۴٪ و سومی به ۹۴٪ می‌رساند.",
+      "این تنها جایی درست است که طرق مستقل از هم خطا کنند: دو راوی که با هم خطا می‌کنند یکی شمرده می‌شوند، و طرقی که در یک راوی ضعیف شریک‌اند، بالاتر از او چیزی به دست نمی‌آورند — درخت نشان می‌دهد کجا شریک‌اند."
+     ],
+     "az": [
+      "Bir mətnin sənədləri ayrıldığı yerdə sözlər kitablara çatır, əgər aşağıdakı ən azı bir yol onları daşıyırsa. Rəvayətlər ağacında — yuxarıda Peyğəmbər ﷺ, aşağıda kitablar — hər düyün aşağıdakılardan hesablanır: R(düyün) = r · (1 − Π (1 − R(aşağıdakı yol))), kitab isə 1 sayılır. Ağacda bu dəqiqdir və klassik etibardır — mütabəə və şahid — rəqəmlərlə: 60%-lik ikinci yol 60%-lik yolu 84%-ə, üçüncüsü 94%-ə qaldırır.",
+      "Bu yalnız yolların bir-birindən asılı olmadan səhv etdiyi yerdə keçərlidir: birlikdə səhv edən iki ravi bir sayılır, bir zəif ravini paylaşan yollar isə ondan yuxarıda heç nə qazanmır — ağac onu harada paylaşdıqlarını göstərir."
+     ],
+     "uz": [
+      "Bir matnning sanadlari ajraladigan joyda so'zlar kitoblarga yetadi, agar pastdagi kamida bitta yo'l ularni olib borsa. Rivoyatlar daraxtida — tepada Payg'ambar ﷺ, pastda kitoblar — har bir tugun pastdagilardan hisoblanadi: R(tugun) = r · (1 − Π (1 − R(pastdagi yo'l))), kitob esa 1 deb sanaladi. Daraxtda bu aniq va bu klassik e'tibor — mutoba'a va shohid — raqamlarda: 60% lik ikkinchi yo'l 60% likni 84% ga, uchinchisi 94% ga ko'taradi.",
+      "Bu faqat yo'llar bir-biridan mustaqil xato qiladigan joyda to'g'ri: birga xato qiladigan ikki roviy bitta sanaladi, bitta zaif roviyni bo'lishadigan yo'llar esa undan yuqorida hech narsa yutmaydi — daraxt uni qayerda bo'lishishlarini ko'rsatadi."
      ]
     },
     "block": "figure:roads"
@@ -118,7 +406,19 @@
     "heading": {
      "en": "A narrator no verdict covers",
      "tr": "Hakkında hüküm bulunmayan râvi",
-     "ar": "راوٍ لا حكم عليه"
+     "ar": "راوٍ لا حكم عليه",
+     "de": "Ein Überlieferer ohne Urteil",
+     "fr": "Un transmetteur sans verdict",
+     "es": "Un transmisor sin veredicto",
+     "pt": "Um transmissor sem veredicto",
+     "ru": "Передатчик без оценки",
+     "id": "Perawi tanpa vonis",
+     "ms": "Perawi tanpa keputusan",
+     "ur": "وہ راوی جس پر کوئی حکم نہیں",
+     "bn": "যে বর্ণনাকারীর ওপর কোনো রায় নেই",
+     "fa": "راوی‌ای که هیچ حکمی دربارهٔ او نیست",
+     "az": "Hökm verilməmiş ravi",
+     "uz": "Hukm berilmagan roviy"
     },
     "text": {
      "en": [
@@ -129,6 +429,42 @@
      ],
      "ar": [
       "الراوي الذي لم يُعيَّن، أو عُيّن بلا حكم عليه، لا يُعدّ كاملًا ولا ساقطًا: يمثله رواة كتابه (بايز التجريبي). فيأخذ isnady لكل كتاب رواة أسانيده المعيّنين ذوي المراتب، دون الصحابة — متوسط r لهم، ومن العُشير الأدنى لأطرافهم الدنيا إلى التسعين لأطرافهم العليا. فالرجل في أسانيد البخاري أرجح ما يكون من جنس من أخذ عنهم البخاري؛ والكتاب الذي له أقل من ثلاثين حلقة ذات مرتبة يعطي المدى الواسع لكل أحد من الكذاب إلى الحافظ. والطريق المقطوع — إذا قُرئ فيه أقل من راويين — يُعدّ الساقطون منه مجهولًا واحدًا."
+     ],
+     "de": [
+      "Ein Mann, der unbestimmt bleibt oder ohne Urteil bestimmt ist, gilt weder als vollkommen noch als wertlos: Die Überlieferer seines Buches stehen für ihn (empirisches Bayes). Für jedes Buch nimmt isnady die bestimmten, eingestuften Überlieferer seiner Ketten, ohne die Gefährten — den Mittelwert ihrer r, und vom 10. Perzentil ihrer unteren Enden bis zum 90. ihrer oberen. Ein Mann in al-Bucharis Ketten gehört am wahrscheinlichsten zu der Art, von der al-Buchari empfing; ein Buch mit weniger als dreißig eingestuften Gliedern gibt den weiten Bereich eines jeden vom Lügner bis zum Hafiz. Ein abgekürzter Weg — weniger als zwei gelesene Überlieferer — zählt die aus ihm gefallenen Männer als einen Madschhul."
+     ],
+     "fr": [
+      "Un homme resté non identifié, ou identifié sans verdict, n'est compté ni parfait ni sans valeur : les transmetteurs de son livre le représentent (Bayes empirique). Pour chaque livre, isnady prend les transmetteurs identifiés et classés de ses chaînes, sans les Compagnons — la moyenne de leurs r, et du 10e centile de leurs bornes basses au 90e de leurs bornes hautes. Un homme dans les chaînes d'al-Bukhari est très probablement du genre dont al-Bukhari recevait ; un livre de moins de trente maillons classés donne la large fourchette de n'importe qui, du menteur au hafiz. Une voie écourtée — moins de deux transmetteurs lus — compte les hommes qui en sont tombés comme un seul majhul."
+     ],
+     "es": [
+      "Un hombre que queda sin identificar, o identificado sin veredicto, no se cuenta ni perfecto ni sin valor: los transmisores de su libro lo representan (Bayes empírico). Para cada libro isnady toma los transmisores identificados y clasificados de sus cadenas, sin los Compañeros — la media de sus r, y del percentil 10 de sus extremos bajos al 90 de los altos. Un hombre en las cadenas de al-Bujari es muy probablemente del tipo del que al-Bujari recibía; un libro con menos de treinta eslabones clasificados da el amplio margen de cualquiera, del mentiroso al hafiz. Una vía recortada — menos de dos transmisores leídos — cuenta a los hombres caídos de ella como un solo majhul."
+     ],
+     "pt": [
+      "Um homem que fica por identificar, ou identificado sem veredicto, não é contado nem perfeito nem sem valor: os transmissores do seu livro respondem por ele (Bayes empírico). Para cada livro o isnady toma os transmissores identificados e classificados das suas cadeias, sem os Companheiros — a média dos seus r, e do percentil 10 dos seus limites baixos ao 90 dos altos. Um homem nas cadeias de al-Bukhari é muito provavelmente do tipo de quem al-Bukhari recebia; um livro com menos de trinta elos classificados dá a margem larga de qualquer um, do mentiroso ao hafiz. Uma via encurtada — menos de dois transmissores lidos — conta os homens que dela caíram como um só majhul."
+     ],
+     "ru": [
+      "Человек, оставшийся неопознанным или опознанным без оценки, не считается ни совершенным, ни никчёмным: за него стоят передатчики его книги (эмпирический Байес). Для каждой книги isnady берёт опознанных и оценённых передатчиков её цепочек, без сподвижников, — среднее их r и от 10-го перцентиля их нижних границ до 90-го верхних. Человек в цепочках аль-Бухари скорее всего того рода, от которого принимал аль-Бухари; книга, где меньше тридцати оценённых звеньев, даёт широкий диапазон любого — от лжеца до хафиза. Укороченный путь — прочитано меньше двух передатчиков — считает выпавших из него за одного маджхуля."
+     ],
+     "id": [
+      "Orang yang tetap tak teridentifikasi, atau teridentifikasi tanpa vonis, tidak dihitung sempurna dan tidak pula tak berharga: para perawi kitabnya mewakilinya (Bayes empiris). Untuk setiap kitab isnady mengambil perawi teridentifikasi dan berperingkat dari sanad-sanadnya, tanpa para sahabat — rata-rata r mereka, dan dari persentil ke-10 batas bawah mereka hingga persentil ke-90 batas atas. Orang dalam sanad al-Bukhari kemungkinan besar dari jenis yang diambil al-Bukhari; kitab dengan kurang dari tiga puluh mata rantai berperingkat memberi rentang lebar siapa saja, dari pendusta sampai hafizh. Jalur yang terpotong — kurang dari dua perawi terbaca — menghitung orang-orang yang gugur darinya sebagai satu majhul."
+     ],
+     "ms": [
+      "Lelaki yang kekal tidak dikenal pasti, atau dikenal pasti tanpa keputusan, tidak dikira sempurna dan tidak pula tidak bernilai: para perawi kitabnya mewakilinya (Bayes empirik). Bagi setiap kitab isnady mengambil perawi yang dikenal pasti dan berperingkat dalam sanad-sanadnya, tanpa para sahabat — purata r mereka, dan daripada persentil ke-10 hujung bawah mereka hingga persentil ke-90 hujung atas. Lelaki dalam sanad al-Bukhari besar kemungkinan daripada jenis yang diambil al-Bukhari; kitab dengan kurang daripada tiga puluh mata rantai berperingkat memberi julat luas sesiapa sahaja, daripada pendusta hingga hafiz. Jalan yang terpotong — kurang daripada dua perawi dibaca — mengira lelaki yang gugur daripadanya sebagai seorang majhul."
+     ],
+     "ur": [
+      "جو آدمی نامعلوم رہے، یا معلوم ہو مگر حکم کے بغیر، نہ کامل گنا جاتا ہے نہ بے قیمت: اس کی کتاب کے راوی اس کی جگہ کھڑے ہوتے ہیں (تجرباتی بیز)۔ ہر کتاب کے لیے isnady اس کی سندوں کے معلوم اور درجہ بند راوی لیتا ہے، صحابہ کو چھوڑ کر — ان کے r کا اوسط، اور ان کی نچلی حدوں کے دسویں صدیہ سے اوپری حدوں کے نوےویں صدیہ تک۔ بخاری کی سندوں کا آدمی غالباً اسی قسم کا ہے جن سے بخاری لیتے تھے؛ جس کتاب میں تیس سے کم درجہ بند کڑیاں ہوں وہ کسی کی بھی وسیع حد دیتی ہے، جھوٹے سے حافظ تک۔ کٹا ہوا طریق — دو سے کم راوی پڑھے گئے — اس سے گرنے والوں کو ایک مجہول گنتا ہے۔"
+     ],
+     "bn": [
+      "যে ব্যক্তি অচিহ্নিত থাকেন, বা চিহ্নিত কিন্তু রায় ছাড়া, তাঁকে নিখুঁতও ধরা হয় না, মূল্যহীনও না: তাঁর গ্রন্থের বর্ণনাকারীরা তাঁর প্রতিনিধি হন (এম্পিরিক্যাল বেইজ)। প্রতিটি গ্রন্থের জন্য isnady তার সনদের চিহ্নিত ও স্তরযুক্ত বর্ণনাকারীদের নেয়, সাহাবিদের বাদ দিয়ে — তাঁদের r-এর গড়, আর তাঁদের নিম্নপ্রান্তের দশম শতাংশক থেকে উচ্চপ্রান্তের নব্বইতম পর্যন্ত। বুখারির সনদের কোনো ব্যক্তি খুব সম্ভবত সেই ধরনের যাঁদের কাছ থেকে বুখারি নিতেন; ত্রিশটির কম স্তরযুক্ত কড়ির গ্রন্থ যে কারও বিস্তৃত পরিসর দেয়, মিথ্যাবাদী থেকে হাফেজ পর্যন্ত। ছেঁটে ফেলা তরিক — দুজনের কম বর্ণনাকারী পড়া গেছে — তা থেকে পড়ে যাওয়াদের একজন মাজহুল গোনে।"
+     ],
+     "fa": [
+      "مردی که ناشناخته مانده، یا شناخته شده ولی بی‌حکم، نه کامل شمرده می‌شود نه بی‌ارزش: راویان کتابش به جای او می‌ایستند (بیز تجربی). برای هر کتاب isnady راویان شناخته‌شده و رتبه‌دار سندهایش را، بی صحابه، می‌گیرد — میانگین r آن‌ها، و از صدک دهم کرانه‌های پایین تا صدک نودم کرانه‌های بالا. مردی در سندهای بخاری به احتمال زیاد از گونه‌ای است که بخاری از آنان می‌گرفت؛ کتابی با کمتر از سی حلقهٔ رتبه‌دار، بازهٔ گستردهٔ هر کسی را از دروغگو تا حافظ می‌دهد. طریق کوتاه‌شده — کمتر از دو راوی خوانده‌شده — افتادگان از آن را یک مجهول می‌شمارد."
+     ],
+     "az": [
+      "Müəyyənləşdirilməmiş və ya hökmsüz müəyyənləşdirilmiş adam nə kamil, nə də dəyərsiz sayılır: onun kitabının raviləri onun yerinə dayanır (empirik Bayes). Hər kitab üçün isnady onun sənədlərindəki müəyyənləşdirilmiş və dərəcələnmiş raviləri, səhabələr xaric, götürür — onların r-lərinin ortası, aşağı uclarının 10-cu faizindən yuxarı uclarının 90-cı faizinə qədər. Buxarinin sənədlərindəki adam çox güman ki, Buxarinin aldığı növdəndir; otuzdan az dərəcələnmiş halqası olan kitab yalançıdan hafizə qədər hər kəsin geniş aralığını verir. Qısaldılmış yol — ikidən az ravi oxunub — ondan düşənləri bir məchul sayır."
+     ],
+     "uz": [
+      "Aniqlanmay qolgan yoki hukmsiz aniqlangan kishi na komil, na qadrsiz sanaladi: uning kitobi roviylari uning o'rnida turadi (empirik Bayes). Har bir kitob uchun isnady uning sanadlaridagi aniqlangan va darajalangan roviylarni, sahobalarsiz, oladi — ularning r o'rtachasi, quyi chegaralarining 10-persentilidan yuqori chegaralarining 90-persentiligacha. Buxoriy sanadlaridagi kishi katta ehtimol bilan Buxoriy oladigan toifadan; o'ttizdan kam darajalangan halqasi bor kitob yolg'onchidan hofizgacha har kimning keng oralig'ini beradi. Qisqargan yo'l — ikkitadan kam roviy o'qilgan — undan tushganlarni bitta majhul deb sanaydi."
      ]
     },
     "block": "figure:priors"
@@ -137,7 +473,19 @@
     "heading": {
      "en": "How sure, and who decides it",
      "tr": "Ne kadar emin ve sonucu kim belirliyor",
-     "ar": "ما قدر اليقين، ومن يحسمه"
+     "ar": "ما قدر اليقين، ومن يحسمه",
+     "de": "Wie sicher, und wer es entscheidet",
+     "fr": "Quelle certitude, et qui en décide",
+     "es": "Cuánta seguridad, y quién la decide",
+     "pt": "Quão certo, e quem o decide",
+     "ru": "Насколько уверенно, и кто это решает",
+     "id": "Seberapa pasti, dan siapa yang menentukannya",
+     "ms": "Sejauh mana pasti, dan siapa yang menentukannya",
+     "ur": "کتنا یقین، اور کون طے کرتا ہے",
+     "bn": "কতটা নিশ্চিত, আর কে তা ঠিক করে",
+     "fa": "چقدر مطمئن، و چه کسی تعیینش می‌کند",
+     "az": "Nə qədər əmin və bunu kim həll edir",
+     "uz": "Qanchalik aniq va buni kim hal qiladi"
     },
     "text": {
      "en": [
@@ -148,6 +496,42 @@
      ],
      "ar": [
       "لكل r مدى، فلـR مدى: إذا كان الرواة كلهم في أدنى مداهم كان أدنى R، وإذا كانوا في أعلاه كان أعلاه — حدود دقيقة لا عيّنات، فالرقم واحد على كل حاسوب وفي كل برنامج. ويقال للمدى الذي يبلغ أربعين نقطة فأكثر: غير مؤكد. ثم يُنقل كل راوٍ وحده من أدنى مداه إلى أعلاه والباقون في الوسط: فكلما طال شريطه زاد اعتماد النتيجة عليه، وزاد تغيّرها بمعرفته أكثر. وفي الترمذي 4 هو أبو يحيى القتات، وهو مقبول، والثلاثة الذين لا حكم عليهم."
+     ],
+     "de": [
+      "Jedes r hat einen Bereich, also hat R einen: alle Überlieferer am unteren Ende ihres Bereichs ergeben das niedrigste R, alle am oberen das höchste — exakte Grenzen, keine Stichproben, also dieselbe Zahl auf jedem Computer und in jedem Programm. Ein Bereich von vierzig Punkten oder mehr heißt unsicher. Dann wird jeder Überlieferer allein vom unteren zum oberen Ende seines Bereichs bewegt, die anderen in der Mitte: Je länger sein Balken, desto mehr hängt das Ergebnis an ihm und desto mehr würde es sich ändern, ihn besser zu kennen. Bei al-Tirmidhi 4 sind es Abu Yahya al-Qattat, ein maqbul, und die drei Männer ohne Urteil."
+     ],
+     "fr": [
+      "Chaque r a une fourchette, donc R en a une : tous les transmetteurs au bas de leur fourchette donnent le R le plus bas, tous en haut le plus haut — des bornes exactes, non un échantillonnage, donc le même chiffre sur tout ordinateur et dans tout programme. Une fourchette de quarante points ou plus est dite incertaine. Puis chaque transmetteur est déplacé seul du bas au haut de sa fourchette, les autres au milieu : plus sa barre est longue, plus le résultat repose sur lui, et plus mieux le connaître le changerait. Dans al-Tirmidhi 4, ce sont Abu Yahya al-Qattat, un maqbul, et les trois hommes sans verdict."
+     ],
+     "es": [
+      "Cada r tiene un margen, así que R tiene uno: todos los transmisores en el extremo bajo de su margen dan el R más bajo, todos en el alto el más alto — límites exactos, no muestreo, así que la misma cifra en cada ordenador y en cada programa. Un margen de cuarenta puntos o más se llama incierto. Luego cada transmisor se mueve solo del extremo bajo al alto de su margen, los demás en el medio: cuanto más larga su barra, más descansa el resultado en él, y más lo cambiaría conocerlo mejor. En al-Tirmidhi 4 son Abu Yahya al-Qattat, un maqbul, y los tres hombres sin veredicto."
+     ],
+     "pt": [
+      "Cada r tem uma margem, logo R tem uma: todos os transmissores no fundo da sua margem dão o R mais baixo, todos no topo o mais alto — limites exatos, não amostragem, logo o mesmo número em qualquer computador e programa. Uma margem de quarenta pontos ou mais diz-se incerta. Depois cada transmissor é movido sozinho do fundo ao topo da sua margem, os outros a meio: quanto mais longa a sua barra, mais o resultado assenta nele, e mais conhecê-lo melhor o mudaria. Em al-Tirmidhi 4 são Abu Yahya al-Qattat, um maqbul, e os três homens sem veredicto."
+     ],
+     "ru": [
+      "У каждого r есть диапазон, значит, он есть и у R: все передатчики у нижней границы дают наименьшее R, все у верхней — наибольшее; это точные границы, а не выборка, поэтому число одно и то же на любом компьютере и в любой программе. Диапазон в сорок пунктов и больше называется неопределённым. Затем каждого передатчика по отдельности двигают от нижней границы к верхней, остальные — посередине: чем длиннее его полоса, тем больше результат зависит от него и тем сильнее его изменило бы лучшее знание о нём. В ат-Тирмизи 4 это Абу Яхья аль-Каттат, макбуль, и трое без оценки."
+     ],
+     "id": [
+      "Setiap r memiliki rentang, maka R juga: semua perawi di batas bawah rentangnya memberi R terendah, semua di batas atas yang tertinggi — batas tepat, bukan sampel, sehingga angkanya sama di setiap komputer dan program. Rentang empat puluh poin atau lebih disebut tidak pasti. Lalu setiap perawi digeser sendirian dari batas bawah ke batas atas rentangnya, yang lain di tengah: makin panjang batangnya, makin besar hasil bergantung padanya, dan makin besar perubahan bila ia dikenal lebih baik. Pada at-Tirmidzi 4 itu adalah Abu Yahya al-Qattat, seorang maqbul, dan tiga orang tanpa vonis."
+     ],
+     "ms": [
+      "Setiap r ada julat, maka R juga: semua perawi di hujung bawah julatnya memberi R terendah, semua di hujung atas yang tertinggi — had tepat, bukan sampel, maka angka yang sama pada setiap komputer dan program. Julat empat puluh mata atau lebih disebut tidak pasti. Kemudian setiap perawi digerakkan bersendirian dari hujung bawah ke hujung atas julatnya, yang lain di tengah: semakin panjang palangnya, semakin banyak hasil bergantung padanya, dan semakin banyak perubahan jika dia lebih dikenali. Dalam at-Tirmizi 4 ia ialah Abu Yahya al-Qattat, seorang maqbul, dan tiga lelaki tanpa keputusan."
+     ],
+     "ur": [
+      "ہر r کی ایک حد ہے، اس لیے R کی بھی: سب راوی اپنی حد کے نچلے سرے پر ہوں تو سب سے کم R، سب اوپر ہوں تو سب سے زیادہ — درست حدیں، نمونہ گیری نہیں، اس لیے ہر کمپیوٹر اور ہر پروگرام میں ایک ہی عدد۔ چالیس پوائنٹ یا زیادہ کی حد غیر یقینی کہلاتی ہے۔ پھر ہر راوی کو اکیلے اس کی حد کے نیچے سے اوپر لے جایا جاتا ہے، باقی درمیان میں: اس کی پٹی جتنی لمبی، نتیجہ اتنا ہی اس پر منحصر، اور اسے بہتر جاننا اتنا ہی بدلے گا۔ ترمذی 4 میں یہ ابو یحییٰ القتات، ایک مقبول، اور حکم کے بغیر تین آدمی ہیں۔"
+     ],
+     "bn": [
+      "প্রতিটি r-এর একটি পরিসর আছে, তাই R-এরও: সব বর্ণনাকারী তাঁদের পরিসরের নিচে থাকলে সর্বনিম্ন R, সবাই ওপরে থাকলে সর্বোচ্চ — নিখুঁত সীমা, নমুনা নয়, তাই প্রতিটি কম্পিউটারে ও প্রোগ্রামে একই সংখ্যা। চল্লিশ পয়েন্ট বা বেশি পরিসরকে অনিশ্চিত বলা হয়। তারপর প্রত্যেক বর্ণনাকারীকে একা তাঁর পরিসরের নিচ থেকে ওপরে সরানো হয়, বাকিরা মাঝখানে: তাঁর দণ্ড যত লম্বা, ফল তত বেশি তাঁর ওপর নির্ভর করে, আর তাঁকে ভালো জানলে তত বেশি বদলাবে। তিরমিযি ৪-এ তাঁরা হলেন আবু ইয়াহইয়া আল-কাত্তাত, একজন মাকবুল, এবং রায়হীন তিনজন।"
+     ],
+     "fa": [
+      "هر r بازه‌ای دارد، پس R نیز: همهٔ راویان در پایین بازه‌شان کمترین R را می‌دهند، همه در بالا بیشترین را — کرانه‌های دقیق، نه نمونه‌گیری، پس همان عدد در هر رایانه و هر برنامه. بازهٔ چهل واحد یا بیشتر نامطمئن خوانده می‌شود. سپس هر راوی به تنهایی از پایین تا بالای بازه‌اش جابه‌جا می‌شود و دیگران در میانه: هرچه نوارش بلندتر، نتیجه بیشتر به او وابسته است و شناخت بهتر او بیشتر تغییرش می‌دهد. در ترمذی ۴ این ابویحیی القتات، یک مقبول، و سه مرد بی‌حکم‌اند."
+     ],
+     "az": [
+      "Hər r-in aralığı var, deməli R-in də: bütün ravilər aralığının aşağı ucunda olsa ən aşağı R, hamısı yuxarıda olsa ən yüksək R — dəqiq sərhədlər, seçmə yox, ona görə hər kompüterdə və hər proqramda eyni rəqəm. Qırx bal və daha geniş aralıq qeyri-müəyyən adlanır. Sonra hər ravi tək-tək aralığının aşağısından yuxarısına çəkilir, digərləri ortada: zolağı nə qədər uzundursa, nəticə bir o qədər ona bağlıdır və onu daha yaxşı tanımaq bir o qədər dəyişdirər. Tirmizi 4-də bu Əbu Yəhya əl-Qəttat, bir məqbul, və hökmsüz üç adamdır."
+     ],
+     "uz": [
+      "Har bir r ning oralig'i bor, demak R ning ham: barcha roviylar oralig'ining pastida bo'lsa eng past R, hammasi tepada bo'lsa eng yuqori — aniq chegaralar, tanlov emas, shuning uchun har bir kompyuterda va har bir dasturda bir xil raqam. Qirq ball yoki undan keng oraliq noaniq deyiladi. So'ng har bir roviy yolg'iz o'zi oralig'ining pastidan tepasiga suriladi, qolganlar o'rtada: chizig'i qancha uzun bo'lsa, natija shuncha unga bog'liq va uni yaxshiroq bilish shuncha o'zgartiradi. Termiziy 4 da bular Abu Yahyo al-Qattot, bir maqbul, va hukmsiz uch kishi."
      ]
     },
     "block": "figure:range"
@@ -156,7 +540,19 @@
     "heading": {
      "en": "Four hadith, four words",
      "tr": "Dört hadis, dört kelime",
-     "ar": "أربعة أحاديث، أربع كلمات"
+     "ar": "أربعة أحاديث، أربع كلمات",
+     "de": "Vier Hadithe, vier Wörter",
+     "fr": "Quatre hadiths, quatre mots",
+     "es": "Cuatro hadices, cuatro palabras",
+     "pt": "Quatro hadiths, quatro palavras",
+     "ru": "Четыре хадиса, четыре слова",
+     "id": "Empat hadis, empat kata",
+     "ms": "Empat hadis, empat perkataan",
+     "ur": "چار حدیثیں، چار لفظ",
+     "bn": "চারটি হাদিস, চারটি শব্দ",
+     "fa": "چهار حدیث، چهار واژه",
+     "az": "Dörd hədis, dörd söz",
+     "uz": "To'rt hadis, to'rt so'z"
     },
     "text": {
      "en": [
@@ -167,6 +563,42 @@
      ],
      "ar": [
       "يقال R بأربع كلمات: 90٪ فأكثر قوي، و75٪ جيد، و50٪ ضعيف، وما دونه ضعيف جدًا. وهذه أربعة أحاديث من الكتب المستوردة، كل منها بمداه؛ والصور بعدها تبيّن السبب."
+     ],
+     "de": [
+      "R wird in vier Wörtern gesagt: ab 90 % Stark, ab 75 % Gut, ab 50 % Schwach, darunter Sehr schwach. Hier sind vier Hadithe der importierten Bücher, jeder mit seinem Bereich; die Bilder danach zeigen, warum."
+     ],
+     "fr": [
+      "R se dit en quatre mots : 90 % et plus Fort, 75 % Bon, 50 % Faible, et en dessous Très faible. Voici quatre hadiths des livres importés, chacun avec sa fourchette ; les images qui suivent montrent pourquoi."
+     ],
+     "es": [
+      "R se dice con cuatro palabras: del 90 % en adelante Fuerte, del 75 % Bueno, del 50 % Débil, y por debajo Muy débil. Aquí hay cuatro hadices de los libros importados, cada uno con su margen; las imágenes que siguen muestran por qué."
+     ],
+     "pt": [
+      "R diz-se em quatro palavras: 90 % ou mais Forte, 75 % Bom, 50 % Fraco, e abaixo disso Muito fraco. Eis quatro hadiths dos livros importados, cada um com a sua margem; as imagens a seguir mostram porquê."
+     ],
+     "ru": [
+      "R выражается четырьмя словами: от 90 % — Сильный, от 75 % — Хороший, от 50 % — Слабый, ниже — Очень слабый. Вот четыре хадиса импортированных книг, каждый со своим диапазоном; картинки после показывают почему."
+     ],
+     "id": [
+      "R dinyatakan dengan empat kata: 90% ke atas Kuat, 75% Baik, 50% Lemah, dan di bawahnya Sangat lemah. Berikut empat hadis dari kitab-kitab yang diimpor, masing-masing dengan rentangnya; gambar sesudahnya menunjukkan sebabnya."
+     ],
+     "ms": [
+      "R disebut dengan empat perkataan: 90% ke atas Kuat, 75% Baik, 50% Lemah, dan di bawahnya Sangat lemah. Berikut empat hadis daripada kitab-kitab yang diimport, masing-masing dengan julatnya; gambar selepasnya menunjukkan sebabnya."
+     ],
+     "ur": [
+      "R چار لفظوں میں کہا جاتا ہے: 90٪ اور اوپر مضبوط، 75٪ اچھا، 50٪ کمزور، اور اس سے نیچے بہت کمزور۔ یہ درآمد شدہ کتابوں کی چار حدیثیں ہیں، ہر ایک اپنی حد کے ساتھ؛ بعد کی تصویریں وجہ دکھاتی ہیں۔"
+     ],
+     "bn": [
+      "R চারটি শব্দে বলা হয়: ৯০% ও বেশি শক্তিশালী, ৭৫% ভালো, ৫০% দুর্বল, তার নিচে খুব দুর্বল। এখানে আমদানি করা গ্রন্থের চারটি হাদিস, প্রত্যেকটি তার পরিসরসহ; পরের ছবিগুলো কারণ দেখায়।"
+     ],
+     "fa": [
+      "R با چهار واژه گفته می‌شود: ۹۰٪ و بالاتر قوی، ۷۵٪ خوب، ۵۰٪ ضعیف، و پایین‌تر از آن بسیار ضعیف. این چهار حدیث از کتاب‌های واردشده‌اند، هر کدام با بازه‌اش؛ تصویرهای پس از آن نشان می‌دهند چرا."
+     ],
+     "az": [
+      "R dörd sözlə deyilir: 90% və yuxarı Güclü, 75% Yaxşı, 50% Zəif, ondan aşağı Çox zəif. Budur idxal edilmiş kitablardan dörd hədis, hər biri öz aralığı ilə; sonrakı şəkillər səbəbini göstərir."
+     ],
+     "uz": [
+      "R to'rt so'z bilan aytiladi: 90% va undan yuqori Kuchli, 75% Yaxshi, 50% Zaif, undan past Juda zaif. Mana import qilingan kitoblardan to'rt hadis, har biri o'z oralig'i bilan; keyingi rasmlar sababini ko'rsatadi."
      ]
     },
     "block": "figure:scale"
@@ -175,7 +607,19 @@
     "heading": {
      "en": "Strong: two roads of thiqat",
      "tr": "Güçlü: sikalardan iki yol",
-     "ar": "قوي: طريقان من الثقات"
+     "ar": "قوي: طريقان من الثقات",
+     "de": "Stark: zwei Wege von thiqat",
+     "fr": "Fort : deux voies de thiqat",
+     "es": "Fuerte: dos vías de thiqat",
+     "pt": "Forte: duas vias de thiqat",
+     "ru": "Сильный: два пути сика",
+     "id": "Kuat: dua jalur tsiqah",
+     "ms": "Kuat: dua jalan thiqah",
+     "ur": "مضبوط: ثقات کے دو طرق",
+     "bn": "শক্তিশালী: সিকাহদের দুটি তরিক",
+     "fa": "قوی: دو طریق از ثقات",
+     "az": "Güclü: siqələrin iki yolu",
+     "uz": "Kuchli: siqalarning ikki yo'li"
     },
     "text": {
      "en": [
@@ -186,6 +630,42 @@
      ],
      "ar": [
       "البخاري 2333، حديث الثلاثة أصحاب الغار: ابن عمر، ونافع، ثم تلميذان لنافع، وكل طريق يصل إلى البخاري (2333 و5974). الطريقان منفردين 92٪ و96٪، ومجتمعين 98٪."
+     ],
+     "de": [
+      "Al-Buchari 2333, die drei Männer in der Höhle: Ibn 'Umar, Nafi' und dann zwei Schüler Nafi's, jeder Weg erreicht al-Buchari (2333 und 5974). Allein sind die Wege 92 % und 96 %; zusammen 98 %."
+     ],
+     "fr": [
+      "Al-Bukhari 2333, les trois hommes dans la grotte : Ibn 'Umar, Nafi', puis deux élèves de Nafi', chaque voie atteignant al-Bukhari (2333 et 5974). Seules, les voies valent 92 % et 96 % ; ensemble, 98 %."
+     ],
+     "es": [
+      "Al-Bujari 2333, los tres hombres de la cueva: Ibn 'Umar, Nafi' y luego dos discípulos de Nafi', cada vía llegando a al-Bujari (2333 y 5974). Solas, las vías valen 92 % y 96 %; juntas, 98 %."
+     ],
+     "pt": [
+      "Al-Bukhari 2333, os três homens na gruta: Ibn 'Umar, Nafi', e depois dois discípulos de Nafi', cada via chegando a al-Bukhari (2333 e 5974). Sozinhas, as vias valem 92 % e 96 %; juntas, 98 %."
+     ],
+     "ru": [
+      "Аль-Бухари 2333, трое в пещере: Ибн Умар, Нафи', затем двое учеников Нафи', каждый путь доходит до аль-Бухари (2333 и 5974). По отдельности пути — 92 % и 96 %; вместе — 98 %."
+     ],
+     "id": [
+      "Al-Bukhari 2333, tiga orang di dalam gua: Ibnu 'Umar, Nafi', lalu dua murid Nafi', tiap jalur sampai ke al-Bukhari (2333 dan 5974). Sendiri-sendiri jalurnya 92% dan 96%; bersama, 98%."
+     ],
+     "ms": [
+      "Al-Bukhari 2333, tiga lelaki dalam gua: Ibnu 'Umar, Nafi', kemudian dua murid Nafi', setiap jalan sampai kepada al-Bukhari (2333 dan 5974). Bersendirian jalan itu 92% dan 96%; bersama, 98%."
+     ],
+     "ur": [
+      "بخاری 2333، غار والے تین آدمی: ابن عمر، نافع، پھر نافع کے دو شاگرد، ہر طریق بخاری تک پہنچتا ہے (2333 اور 5974)۔ الگ الگ طرق 92٪ اور 96٪ ہیں؛ مل کر 98٪۔"
+     ],
+     "bn": [
+      "বুখারি ২৩৩৩, গুহার তিনজন: ইবনে উমর, নাফে, তারপর নাফের দুজন শিষ্য, প্রতিটি তরিক বুখারি পর্যন্ত পৌঁছায় (২৩৩৩ ও ৫৯৭৪)। আলাদাভাবে তুরুক ৯২% ও ৯৬%; একসঙ্গে ৯৮%।"
+     ],
+     "fa": [
+      "بخاری ۲۳۳۳، سه مرد در غار: ابن عمر، نافع، سپس دو شاگرد نافع، هر طریق به بخاری می‌رسد (۲۳۳۳ و ۵۹۷۴). طرق به تنهایی ۹۲٪ و ۹۶٪اند؛ با هم ۹۸٪."
+     ],
+     "az": [
+      "Buxari 2333, mağaradakı üç nəfər: İbn Ömər, Nafe, sonra Nafenin iki tələbəsi, hər yol Buxariyə çatır (2333 və 5974). Tək-tək yollar 92% və 96%-dir; birlikdə 98%."
+     ],
+     "uz": [
+      "Buxoriy 2333, g'ordagi uch kishi: Ibn Umar, Nofe', so'ng Nofe'ning ikki shogirdi, har bir yo'l Buxoriyga yetadi (2333 va 5974). Alohida yo'llar 92% va 96%; birgalikda 98%."
      ]
     },
     "block": "figure:tree_strong"
@@ -194,7 +674,19 @@
     "heading": {
      "en": "Good: one road with two saduq",
      "tr": "İyi: iki sadûklu tek yol",
-     "ar": "جيد: طريق واحد فيه صدوقان"
+     "ar": "جيد: طريق واحد فيه صدوقان",
+     "de": "Gut: ein Weg mit zwei saduq",
+     "fr": "Bon : une voie avec deux saduq",
+     "es": "Bueno: una vía con dos saduq",
+     "pt": "Bom: uma via com dois saduq",
+     "ru": "Хороший: один путь с двумя садук",
+     "id": "Baik: satu jalur dengan dua shaduq",
+     "ms": "Baik: satu jalan dengan dua saduq",
+     "ur": "اچھا: دو صدوق والا ایک طریق",
+     "bn": "ভালো: দুজন সাদুকসহ একটি তরিক",
+     "fa": "خوب: یک طریق با دو صدوق",
+     "az": "Yaxşı: iki səduqlu bir yol",
+     "uz": "Yaxshi: ikki saduqli bir yo'l"
     },
     "text": {
      "en": [
@@ -205,6 +697,42 @@
      ],
      "ar": [
       "الترمذي 85، حديث طلق بن علي في مسّ الذكر: طريق واحد من خمسة رجال كلهم معروف؛ وقيس بن طلق وملازم بن عمرو صدوقان (96٪ لكل منهما). وحلقة بعد حلقة ينزل الطريق إلى 89٪: جيد، في درجة السند الحسن."
+     ],
+     "de": [
+      "Al-Tirmidhi 85, Talq b. 'Ali über das Berühren der Scham: ein Weg von fünf Männern, alle bekannt; Qais b. Talq und Mulazim b. 'Amr sind saduq (je 96 %). Glied für Glied fällt der Weg auf 89 %: Gut, das Niveau einer hasan-Kette."
+     ],
+     "fr": [
+      "Al-Tirmidhi 85, Talq b. 'Ali sur le fait de toucher le sexe : une voie de cinq hommes, tous connus ; Qays b. Talq et Mulazim b. 'Amr sont saduq (96 % chacun). Maillon par maillon, la voie descend à 89 % : Bon, le niveau d'une chaîne hasan."
+     ],
+     "es": [
+      "Al-Tirmidhi 85, Talq b. 'Ali sobre tocarse las partes: una vía de cinco hombres, todos conocidos; Qays b. Talq y Mulazim b. 'Amr son saduq (96 % cada uno). Eslabón por eslabón la vía baja al 89 %: Bueno, el nivel de una cadena hasan."
+     ],
+     "pt": [
+      "Al-Tirmidhi 85, Talq b. 'Ali sobre tocar as partes íntimas: uma via de cinco homens, todos conhecidos; Qays b. Talq e Mulazim b. 'Amr são saduq (96 % cada). Elo a elo a via desce a 89 %: Bom, o nível de uma cadeia hasan."
+     ],
+     "ru": [
+      "Ат-Тирмизи 85, Талк ибн Али о прикосновении к срамному месту: один путь из пяти человек, все известны; Кайс ибн Талк и Мулазим ибн Амр — садук (по 96 %). Звено за звеном путь падает до 89 %: Хороший, уровень цепочки хасан."
+     ],
+     "id": [
+      "At-Tirmidzi 85, Thalq bin 'Ali tentang menyentuh kemaluan: satu jalur lima orang, semuanya dikenal; Qais bin Thalq dan Mulazim bin 'Amr adalah shaduq (masing-masing 96%). Mata rantai demi mata rantai jalurnya turun ke 89%: Baik, setingkat sanad hasan."
+     ],
+     "ms": [
+      "At-Tirmizi 85, Talq bin 'Ali tentang menyentuh kemaluan: satu jalan lima lelaki, semuanya dikenali; Qais bin Talq dan Mulazim bin 'Amr ialah saduq (masing-masing 96%). Mata rantai demi mata rantai jalan itu turun ke 89%: Baik, setahap sanad hasan."
+     ],
+     "ur": [
+      "ترمذی 85، طلق بن علی شرمگاہ چھونے کے بارے میں: پانچ آدمیوں کا ایک طریق، سب معلوم؛ قیس بن طلق اور ملازم بن عمرو صدوق ہیں (ہر ایک 96٪)۔ کڑی بہ کڑی طریق 89٪ تک گرتا ہے: اچھا، حسن سند کی سطح۔"
+     ],
+     "bn": [
+      "তিরমিযি ৮৫, লজ্জাস্থান স্পর্শ সম্পর্কে তালক ইবনে আলি: পাঁচজনের একটি তরিক, সবাই পরিচিত; কায়স ইবনে তালক ও মুলাযিম ইবনে আমর সাদুক (প্রত্যেকে ৯৬%)। কড়ি ধরে ধরে তরিক ৮৯%-এ নামে: ভালো, হাসান সনদের স্তর।"
+     ],
+     "fa": [
+      "ترمذی ۸۵، طلق بن علی دربارهٔ لمس عورت: یک طریق پنج‌نفره، همه شناخته؛ قیس بن طلق و ملازم بن عمرو صدوق‌اند (هر یک ۹۶٪). حلقه به حلقه طریق به ۸۹٪ می‌رسد: خوب، در سطح سند حسن."
+     ],
+     "az": [
+      "Tirmizi 85, Talq ibn Əlinin övrətə toxunmaq haqqında rəvayəti: beş nəfərlik bir yol, hamısı tanınır; Qeys ibn Talq və Mülazim ibn Əmr səduqdur (hər biri 96%). Halqa-halqa yol 89%-ə düşür: Yaxşı, həsən sənəd səviyyəsi."
+     ],
+     "uz": [
+      "Termiziy 85, Talq ibn Alining avratga tegish haqidagi rivoyati: besh kishilik bir yo'l, hammasi ma'lum; Qays ibn Talq va Mulozim ibn Amr saduq (har biri 96%). Halqama-halqa yo'l 89% ga tushadi: Yaxshi, hasan sanad darajasi."
      ]
     },
     "block": "figure:tree_good"
@@ -213,7 +741,19 @@
     "heading": {
      "en": "Weak: a maqbul and three men unknown",
      "tr": "Zayıf: bir makbûl ve tanınmayan üç kişi",
-     "ar": "ضعيف: مقبول وثلاثة لا يُعرف حالهم"
+     "ar": "ضعيف: مقبول وثلاثة لا يُعرف حالهم",
+     "de": "Schwach: ein maqbul und drei Unbekannte",
+     "fr": "Faible : un maqbul et trois inconnus",
+     "es": "Débil: un maqbul y tres desconocidos",
+     "pt": "Fraco: um maqbul e três desconhecidos",
+     "ru": "Слабый: макбуль и трое неизвестных",
+     "id": "Lemah: seorang maqbul dan tiga orang tak dikenal",
+     "ms": "Lemah: seorang maqbul dan tiga lelaki tidak dikenali",
+     "ur": "کمزور: ایک مقبول اور تین نامعلوم",
+     "bn": "দুর্বল: একজন মাকবুল ও তিনজন অজ্ঞাত",
+     "fa": "ضعیف: یک مقبول و سه ناشناس",
+     "az": "Zəif: bir məqbul və üç naməlum",
+     "uz": "Zaif: bir maqbul va uch noma'lum"
     },
     "text": {
      "en": [
@@ -224,6 +764,42 @@
      ],
      "ar": [
       "الترمذي 4، «مفتاح الجنة الصلاة»: جابر، ومجاهد، ثم أبو يحيى القتات الذي قال فيه ابن حجر مقبول (85٪)، وثلاثة لا حكم عليهم هنا يمثلهم رواة الترمذي. R هو 74٪: ضعيف — وغير مؤكد (46–91): فمعرفة هؤلاء الثلاثة أكثر قد تحرّكه في أيّ الجهتين."
+     ],
+     "de": [
+      "Al-Tirmidhi 4, „der Schlüssel zum Paradies ist das Gebet“: Dschabir, Mudschahid, dann Abu Yahya al-Qattat, den Ibn Hadschar maqbul nennt (85 %), und drei Männer ohne Urteil hier, für die al-Tirmidhis Überlieferer stehen. R ist 74 %: Schwach — und unsicher (46–91): Diese drei Männer besser zu kennen, könnte es in beide Richtungen bewegen."
+     ],
+     "fr": [
+      "Al-Tirmidhi 4, « la clé du Paradis est la prière » : Jabir, Mujahid, puis Abu Yahya al-Qattat, qu'Ibn Hajar dit maqbul (85 %), et trois hommes sans verdict ici, pour lesquels les transmetteurs d'al-Tirmidhi tiennent lieu. R vaut 74 % : Faible — et incertain (46–91) : mieux connaître ces trois hommes pourrait le faire bouger dans un sens ou dans l'autre."
+     ],
+     "es": [
+      "Al-Tirmidhi 4, «la llave del Paraíso es la oración»: Yabir, Muyahid, luego Abu Yahya al-Qattat, a quien Ibn Hayar llama maqbul (85 %), y tres hombres sin veredicto aquí, por quienes responden los transmisores de al-Tirmidhi. R es 74 %: Débil — e incierto (46–91): conocer mejor a esos tres hombres podría moverlo en cualquier sentido."
+     ],
+     "pt": [
+      "Al-Tirmidhi 4, \"a chave do Paraíso é a oração\": Jabir, Mujahid, depois Abu Yahya al-Qattat, a quem Ibn Hajar chama maqbul (85 %), e três homens sem veredicto aqui, pelos quais respondem os transmissores de al-Tirmidhi. R é 74 %: Fraco — e incerto (46–91): conhecer melhor esses três homens poderia movê-lo para qualquer lado."
+     ],
+     "ru": [
+      "Ат-Тирмизи 4, «ключ к Раю — молитва»: Джабир, Муджахид, затем Абу Яхья аль-Каттат, которого Ибн Хаджар называет макбуль (85 %), и трое без оценки здесь, за которых стоят передатчики ат-Тирмизи. R — 74 %: Слабый, и неопределённый (46–91): лучшее знание об этих троих могло бы сдвинуть его в любую сторону."
+     ],
+     "id": [
+      "At-Tirmidzi 4, \"kunci surga adalah salat\": Jabir, Mujahid, lalu Abu Yahya al-Qattat, yang disebut Ibnu Hajar maqbul (85%), dan tiga orang tanpa vonis di sini, yang diwakili para perawi at-Tirmidzi. R adalah 74%: Lemah — dan tidak pasti (46–91): mengenal ketiga orang itu lebih baik bisa menggesernya ke arah mana pun."
+     ],
+     "ms": [
+      "At-Tirmizi 4, \"kunci syurga ialah solat\": Jabir, Mujahid, kemudian Abu Yahya al-Qattat, yang disebut Ibnu Hajar maqbul (85%), dan tiga lelaki tanpa keputusan di sini, yang diwakili oleh perawi at-Tirmizi. R ialah 74%: Lemah — dan tidak pasti (46–91): mengenali tiga lelaki itu dengan lebih baik boleh menggerakkannya ke mana-mana arah."
+     ],
+     "ur": [
+      "ترمذی 4، \"جنت کی کنجی نماز ہے\": جابر، مجاہد، پھر ابو یحییٰ القتات جنہیں ابن حجر مقبول کہتے ہیں (85٪)، اور یہاں حکم کے بغیر تین آدمی جن کی جگہ ترمذی کے راوی کھڑے ہیں۔ R ہے 74٪: کمزور — اور غیر یقینی (46–91): ان تین آدمیوں کو بہتر جاننا اسے کسی بھی طرف لے جا سکتا ہے۔"
+     ],
+     "bn": [
+      "তিরমিযি ৪, \"জান্নাতের চাবি নামাজ\": জাবির, মুজাহিদ, তারপর আবু ইয়াহইয়া আল-কাত্তাত, যাঁকে ইবনে হাজার মাকবুল বলেন (৮৫%), এবং এখানে রায়হীন তিনজন, যাঁদের প্রতিনিধি তিরমিযির বর্ণনাকারীরা। R ৭৪%: দুর্বল — এবং অনিশ্চিত (৪৬–৯১): ওই তিনজনকে ভালো জানলে এটি যেকোনো দিকে সরতে পারে।"
+     ],
+     "fa": [
+      "ترمذی ۴، «کلید بهشت نماز است»: جابر، مجاهد، سپس ابویحیی القتات که ابن حجر او را مقبول می‌خواند (۸۵٪)، و سه مرد بی‌حکم در اینجا که راویان ترمذی به جای آنان می‌ایستند. R برابر ۷۴٪ است: ضعیف — و نامطمئن (۴۶–۹۱): شناخت بهتر این سه مرد می‌تواند آن را به هر سو ببرد."
+     ],
+     "az": [
+      "Tirmizi 4, \"cənnətin açarı namazdır\": Cabir, Mücahid, sonra İbn Həcərin məqbul dediyi Əbu Yəhya əl-Qəttat (85%) və burada hökmsüz üç adam, onların yerinə Tirmizinin raviləri dayanır. R 74%-dir: Zəif — və qeyri-müəyyən (46–91): o üç adamı daha yaxşı tanımaq onu istənilən tərəfə apara bilər."
+     ],
+     "uz": [
+      "Termiziy 4, \"jannat kaliti namozdir\": Jobir, Mujohid, so'ng Ibn Hajar maqbul degan Abu Yahyo al-Qattot (85%) va bu yerda hukmsiz uch kishi, ularning o'rnida Termiziy roviylari turadi. R 74%: Zaif — va noaniq (46–91): o'sha uch kishini yaxshiroq bilish uni har tomonga surishi mumkin."
      ]
     },
     "block": "figure:tree_weak"
@@ -232,7 +808,19 @@
     "heading": {
      "en": "Very weak: one matruk",
      "tr": "Çok zayıf: bir metrûk",
-     "ar": "ضعيف جدًا: متروك واحد"
+     "ar": "ضعيف جدًا: متروك واحد",
+     "de": "Sehr schwach: ein matruk",
+     "fr": "Très faible : un matruk",
+     "es": "Muy débil: un matruk",
+     "pt": "Muito fraco: um matruk",
+     "ru": "Очень слабый: один матрук",
+     "id": "Sangat lemah: seorang matruk",
+     "ms": "Sangat lemah: seorang matruk",
+     "ur": "بہت کمزور: ایک متروک",
+     "bn": "খুব দুর্বল: একজন মাতরুক",
+     "fa": "بسیار ضعیف: یک متروک",
+     "az": "Çox zəif: bir mətruk",
+     "uz": "Juda zaif: bitta matruk"
     },
     "text": {
      "en": [
@@ -243,6 +831,42 @@
      ],
      "ar": [
       "الترمذي 347، السند الثاني لحديث المواطن السبعة التي لا يُصلّى فيها: ثقات إلى نافع، ثم زيد بن جبيرة، متروك (30٪)، وسويد بن عبد العزيز، ضعيف (60٪). رجل واحد من المرتبة العاشرة ينزل بالطريق من 95٪ إلى 29٪، فينتهي ضعيفًا جدًا عند 17٪."
+     ],
+     "de": [
+      "Al-Tirmidhi 347, die zweite Kette der sieben Orte, an denen man nicht betet: thiqat bis zu Nafi', dann Zaid b. Dschabira, matruk (30 %), und Suwaid b. 'Abd al-'Aziz, da'if (60 %). Ein Mann des zehnten Ranges bringt den Weg von 95 % auf 29 %; er endet Sehr schwach, bei 17 %."
+     ],
+     "fr": [
+      "Al-Tirmidhi 347, la seconde chaîne des sept lieux où l'on ne prie pas : des thiqat jusqu'à Nafi', puis Zayd b. Jabira, matruk (30 %), et Suwayd b. 'Abd al-'Aziz, da'if (60 %). Un homme du dixième rang fait passer la voie de 95 % à 29 % ; elle finit Très faible, à 17 %."
+     ],
+     "es": [
+      "Al-Tirmidhi 347, la segunda cadena de los siete lugares donde no se reza: thiqat hasta Nafi', luego Zayd b. Yabira, matruk (30 %), y Suwayd b. 'Abd al-'Aziz, da'if (60 %). Un hombre del décimo rango lleva la vía del 95 % al 29 %; termina Muy débil, en 17 %."
+     ],
+     "pt": [
+      "Al-Tirmidhi 347, a segunda cadeia dos sete lugares onde não se reza: thiqat até Nafi', depois Zayd b. Jabira, matruk (30 %), e Suwayd b. 'Abd al-'Aziz, da'if (60 %). Um homem do décimo grau leva a via de 95 % a 29 %; ela termina Muito fraca, em 17 %."
+     ],
+     "ru": [
+      "Ат-Тирмизи 347, вторая цепочка о семи местах, где не молятся: сика до Нафи', затем Зайд ибн Джабира, матрук (30 %), и Сувайд ибн Абд аль-Азиз, даиф (60 %). Один человек десятого ранга сбрасывает путь с 95 % до 29 %; он заканчивается Очень слабым, на 17 %."
+     ],
+     "id": [
+      "At-Tirmidzi 347, sanad kedua tentang tujuh tempat yang tidak boleh untuk salat: para tsiqah hingga Nafi', lalu Zaid bin Jabirah, matruk (30%), dan Suwaid bin 'Abdul 'Aziz, dha'if (60%). Satu orang dari peringkat kesepuluh menurunkan jalur dari 95% ke 29%; ia berakhir Sangat lemah, pada 17%."
+     ],
+     "ms": [
+      "At-Tirmizi 347, sanad kedua tentang tujuh tempat yang tidak boleh bersolat: para thiqah hingga Nafi', kemudian Zaid bin Jabirah, matruk (30%), dan Suwaid bin 'Abdul 'Aziz, daif (60%). Seorang lelaki peringkat kesepuluh menurunkan jalan daripada 95% kepada 29%; ia berakhir Sangat lemah, pada 17%."
+     ],
+     "ur": [
+      "ترمذی 347، ان سات جگہوں کی دوسری سند جہاں نماز نہیں پڑھی جاتی: نافع تک ثقات، پھر زید بن جبیرہ، متروک (30٪)، اور سوید بن عبدالعزیز، ضعیف (60٪)۔ دسویں درجے کا ایک آدمی طریق کو 95٪ سے 29٪ پر لے آتا ہے؛ یہ 17٪ پر بہت کمزور ختم ہوتا ہے۔"
+     ],
+     "bn": [
+      "তিরমিযি ৩৪৭, যে সাত জায়গায় নামাজ পড়া হয় না তার দ্বিতীয় সনদ: নাফে পর্যন্ত সিকাহ, তারপর যায়দ ইবনে জাবিরা, মাতরুক (৩০%), এবং সুওয়াইদ ইবনে আবদুল আযিয, যঈফ (৬০%)। দশম স্তরের একজন ব্যক্তি তরিককে ৯৫% থেকে ২৯%-এ নামান; এটি ১৭%-এ খুব দুর্বল হয়ে শেষ হয়।"
+     ],
+     "fa": [
+      "ترمذی ۳۴۷، سند دوم هفت جایی که در آن نماز نمی‌خوانند: ثقات تا نافع، سپس زید بن جبیره، متروک (۳۰٪)، و سوید بن عبدالعزیز، ضعیف (۶۰٪). یک مرد از مرتبهٔ دهم طریق را از ۹۵٪ به ۲۹٪ می‌رساند؛ در ۱۷٪ بسیار ضعیف پایان می‌یابد."
+     ],
+     "az": [
+      "Tirmizi 347, namaz qılınmayan yeddi yerin ikinci sənədi: Nafeyə qədər siqələr, sonra Zeyd ibn Cəbirə, mətruk (30%), və Süveyd ibn Əbdüləziz, zəif (60%). Onuncu dərəcədən bir adam yolu 95%-dən 29%-ə endirir; o, 17%-də Çox zəif bitir."
+     ],
+     "uz": [
+      "Termiziy 347, namoz o'qilmaydigan yetti joyning ikkinchi sanadi: Nofe'gacha siqalar, so'ng Zayd ibn Jabira, matruk (30%), va Suvayd ibn Abdulaziz, zaif (60%). O'ninchi darajadagi bir kishi yo'lni 95% dan 29% ga tushiradi; u 17% da Juda zaif bilan tugaydi."
      ]
     },
     "block": "figure:tree_very_weak"
@@ -251,7 +875,19 @@
     "heading": {
      "en": "Gharib, 'aziz, mashhur: counting the roads",
      "tr": "Garîb, azîz, meşhûr: yolları saymak",
-     "ar": "الغريب والعزيز والمشهور: عدّ الطرق"
+     "ar": "الغريب والعزيز والمشهور: عدّ الطرق",
+     "de": "Gharib, 'aziz, mashhur: die Wege zählen",
+     "fr": "Gharib, 'aziz, mashhur : compter les voies",
+     "es": "Gharib, 'aziz, mashhur: contar las vías",
+     "pt": "Gharib, 'aziz, mashhur: contar as vias",
+     "ru": "Гариб, азиз, машхур: счёт путей",
+     "id": "Gharib, 'aziz, masyhur: menghitung jalur",
+     "ms": "Gharib, 'aziz, masyhur: mengira jalan",
+     "ur": "غریب، عزیز، مشہور: طرق کی گنتی",
+     "bn": "গরিব, আযিয, মাশহুর: তুরুক গোনা",
+     "fa": "غریب، عزیز، مشهور: شمردن طرق",
+     "az": "Ğərib, əziz, məşhur: yolları saymaq",
+     "uz": "G'arib, aziz, mashhur: yo'llarni sanash"
     },
     "text": {
      "en": [
@@ -265,6 +901,54 @@
      "ar": [
       "قسّم ابن حجر الخبر بعدد طرقه (نخبة الفكر): المشهور ما له أكثر من اثنين في كل موضع من السند، والعزيز ألا يرويه أقل من اثنين عن اثنين، والغريب ما ينفرد به واحد في موضع ما. ويعدّ isnady أسانيد الحديث ورواياته الأخرى في الكتب المستوردة، كلٌّ منها يُقرأ من أعلاه نزولًا إلى حيث عُيّن رواته. والموضع k هو الراوي k من الأعلى، ولا يُعدّ إلا ما تبلغه الأسانيد كلها؛ وفي كل موضع يُعدّ الرواة المختلفون، وأقلهم يعطي القسم.",
       "البخاري 1، «إنما الأعمال بالنيات»: تسعة أسانيد، وفي كل موضع من المواضع الثلاثة الأولى رجل واحد — عمر، وعلقمة، ومحمد بن إبراهيم التيمي — وهو أشهر غريب في الصحيح. والغرابة عدد لا ضعف: طرقه تُوزن 98٪."
+     ],
+     "de": [
+      "Ibn Hadschar teilt einen Bericht nach der Zahl seiner Wege (Nuchbat al-Fikar): mashhur, mehr als zwei an jeder Stelle der Kette; 'aziz, nie weniger als zwei; gharib, einer allein an irgendeiner Stelle. isnady zählt die Ketten des Hadith und seiner anderen Überlieferungen in den importierten Büchern, jede von oben gelesen, soweit ihre Überlieferer bestimmt sind. Stelle k ist der k-te Überlieferer von oben, und nur die Stellen, die jede Kette erreicht, werden gezählt; an jeder werden die verschiedenen Überlieferer gezählt, und die kleinste Zahl gibt die Einteilung.",
+      "Al-Buchari 1, „Die Taten sind nach den Absichten“: neun Ketten, ein Mann an jeder der ersten drei Stellen — 'Umar, 'Alqama, Muhammad b. Ibrahim al-Taimi — das bekannteste gharib des Sahih. Gharib ist eine Zählung, keine Schwäche: Seine Wege wiegen 98 %."
+     ],
+     "fr": [
+      "Ibn Hajar divise un récit selon le nombre de ses voies (Nukhbat al-Fikar) : mashhur, plus de deux à chaque endroit de la chaîne ; 'aziz, jamais moins de deux ; gharib, un seul à quelque endroit. isnady compte les chaînes du hadith et de ses autres narrations dans les livres importés, chacune lue de haut en bas aussi loin que ses transmetteurs sont identifiés. L'endroit k est le k-ième transmetteur depuis le haut, et seuls les endroits que chaque chaîne atteint sont comptés ; à chacun on compte les transmetteurs différents, et le plus petit nombre donne la division.",
+      "Al-Bukhari 1, « Les actes ne valent que par les intentions » : neuf chaînes, un seul homme à chacun des trois premiers endroits — 'Umar, 'Alqama, Muhammad b. Ibrahim al-Taymi — le gharib le plus connu du Sahih. Gharib est un compte, non une faiblesse : ses voies pèsent 98 %."
+     ],
+     "es": [
+      "Ibn Hayar divide un relato según el número de sus vías (Nujbat al-Fikar): mashhur, más de dos en cada lugar de la cadena; 'aziz, nunca menos de dos; gharib, uno solo en algún lugar. isnady cuenta las cadenas del hadiz y de sus otras narraciones en los libros importados, cada una leída de arriba abajo hasta donde sus transmisores están identificados. El lugar k es el k-ésimo transmisor desde arriba, y solo se cuentan los lugares a los que llega cada cadena; en cada uno se cuentan los transmisores distintos, y el menor número da la división.",
+      "Al-Bujari 1, «Las acciones valen por las intenciones»: nueve cadenas, un solo hombre en cada uno de los tres primeros lugares — 'Umar, 'Alqama, Muhammad b. Ibrahim al-Taymi — el gharib más conocido del Sahih. Gharib es un recuento, no una debilidad: sus vías pesan 98 %."
+     ],
+     "pt": [
+      "Ibn Hajar divide um relato pelo número das suas vias (Nukhbat al-Fikar): mashhur, mais de dois em cada lugar da cadeia; 'aziz, nunca menos de dois; gharib, um só em algum lugar. O isnady conta as cadeias do hadith e das suas outras narrações nos livros importados, cada uma lida de cima para baixo até onde os seus transmissores estão identificados. O lugar k é o k-ésimo transmissor a partir de cima, e só se contam os lugares que todas as cadeias alcançam; em cada um contam-se os transmissores diferentes, e o menor número dá a divisão.",
+      "Al-Bukhari 1, \"As ações valem pelas intenções\": nove cadeias, um só homem em cada um dos três primeiros lugares — 'Umar, 'Alqama, Muhammad b. Ibrahim al-Taymi — o gharib mais conhecido do Sahih. Gharib é uma contagem, não uma fraqueza: as suas vias pesam 98 %."
+     ],
+     "ru": [
+      "Ибн Хаджар делит сообщение по числу его путей («Нухбат аль-фикар»): машхур — больше двух в каждом месте цепочки; азиз — никогда не меньше двух; гариб — один-единственный в каком-то месте. isnady считает цепочки хадиса и других его преданий в импортированных книгах, каждую сверху вниз, насколько опознаны её передатчики. Место k — k-й передатчик сверху, и считаются только места, до которых доходит каждая цепочка; в каждом считаются разные передатчики, и наименьшее число даёт разряд.",
+      "Аль-Бухари 1, «Дела — по намерениям»: девять цепочек, один человек в каждом из трёх первых мест — Умар, Алкама, Мухаммад ибн Ибрахим ат-Тайми — самый известный гариб «Сахиха». Гариб — это счёт, а не слабость: его пути весят 98 %."
+     ],
+     "id": [
+      "Ibnu Hajar membagi kabar menurut jumlah jalurnya (Nukhbat al-Fikar): masyhur, lebih dari dua di setiap tempat sanad; 'aziz, tidak pernah kurang dari dua; gharib, satu saja di suatu tempat. isnady menghitung sanad hadis itu dan riwayat-riwayat lainnya dalam kitab-kitab yang diimpor, masing-masing dibaca dari atas ke bawah sejauh perawinya teridentifikasi. Tempat k adalah perawi ke-k dari atas, dan hanya tempat yang dicapai setiap sanad yang dihitung; di setiap tempat dihitung perawi yang berbeda, dan jumlah terkecil menentukan pembagiannya.",
+      "Al-Bukhari 1, \"Amal itu tergantung niatnya\": sembilan sanad, satu orang di masing-masing tiga tempat pertama — 'Umar, 'Alqamah, Muhammad bin Ibrahim at-Taimi — gharib paling terkenal dalam Shahih. Gharib adalah hitungan, bukan kelemahan: jalur-jalurnya berbobot 98%."
+     ],
+     "ms": [
+      "Ibnu Hajar membahagikan khabar mengikut bilangan jalannya (Nukhbat al-Fikar): masyhur, lebih daripada dua di setiap tempat sanad; 'aziz, tidak pernah kurang daripada dua; gharib, seorang sahaja di sesuatu tempat. isnady mengira sanad hadis itu dan riwayat-riwayatnya yang lain dalam kitab yang diimport, masing-masing dibaca dari atas ke bawah sejauh perawinya dikenal pasti. Tempat k ialah perawi ke-k dari atas, dan hanya tempat yang dicapai oleh setiap sanad dikira; di setiap tempat dikira perawi yang berbeza, dan bilangan terkecil menentukan pembahagian.",
+      "Al-Bukhari 1, \"Amalan itu bergantung pada niat\": sembilan sanad, seorang lelaki di setiap tiga tempat pertama — 'Umar, 'Alqamah, Muhammad bin Ibrahim at-Taimi — gharib paling terkenal dalam Sahih. Gharib ialah kiraan, bukan kelemahan: jalan-jalannya berbobot 98%."
+     ],
+     "ur": [
+      "ابن حجر خبر کو اس کے طرق کی تعداد سے تقسیم کرتے ہیں (نخبۃ الفکر): مشہور، سند کی ہر جگہ دو سے زیادہ؛ عزیز، کبھی دو سے کم نہیں؛ غریب، کسی جگہ اکیلا ایک۔ isnady درآمد شدہ کتابوں میں حدیث اور اس کی دوسری روایات کی سندیں گنتا ہے، ہر ایک اوپر سے نیچے تک جہاں تک اس کے راوی پہچانے گئے ہوں۔ جگہ k اوپر سے k-واں راوی ہے، اور صرف وہ جگہیں گنی جاتی ہیں جہاں ہر سند پہنچتی ہے؛ ہر جگہ مختلف راوی گنے جاتے ہیں، اور سب سے کم تعداد تقسیم طے کرتی ہے۔",
+      "بخاری 1، \"اعمال کا دار و مدار نیتوں پر ہے\": نو سندیں، پہلی تین جگہوں میں ہر جگہ ایک آدمی — عمر، علقمہ، محمد بن ابراہیم التیمی — صحیح کی سب سے مشہور غریب۔ غریب گنتی ہے، کمزوری نہیں: اس کے طرق کا وزن 98٪ ہے۔"
+     ],
+     "bn": [
+      "ইবনে হাজার একটি খবরকে তার তুরুকের সংখ্যা দিয়ে ভাগ করেন (নুখবাতুল ফিকার): মাশহুর, সনদের প্রতিটি স্থানে দুজনের বেশি; আযিয, কখনো দুজনের কম নয়; গরিব, কোনো স্থানে একজন মাত্র। isnady আমদানি করা গ্রন্থে হাদিসটির ও তার অন্য বর্ণনাগুলোর সনদ গোনে, প্রতিটি ওপর থেকে নিচে যতদূর বর্ণনাকারী চিহ্নিত। স্থান k হলো ওপর থেকে k-তম বর্ণনাকারী, আর কেবল সেই স্থানগুলো গোনা হয় যেখানে প্রতিটি সনদ পৌঁছায়; প্রতিটিতে ভিন্ন বর্ণনাকারী গোনা হয়, আর সবচেয়ে কম সংখ্যাটি বিভাগ ঠিক করে।",
+      "বুখারি ১, \"আমল নিয়তের ওপর নির্ভরশীল\": নয়টি সনদ, প্রথম তিন স্থানের প্রতিটিতে একজন — উমর, আলকামা, মুহাম্মাদ ইবনে ইবরাহিম আত-তাইমি — সহিহের সবচেয়ে পরিচিত গরিব। গরিব একটি গণনা, দুর্বলতা নয়: এর তুরুকের ওজন ৯৮%।"
+     ],
+     "fa": [
+      "ابن حجر خبر را بر پایهٔ شمار طرقش تقسیم می‌کند (نخبة الفکر): مشهور، بیش از دو در هر جای سند؛ عزیز، هرگز کمتر از دو؛ غریب، یکی به تنهایی در جایی. isnady سندهای حدیث و روایت‌های دیگرش را در کتاب‌های واردشده می‌شمارد، هر کدام از بالا به پایین تا جایی که راویانش شناخته شده‌اند. جای k راوی kام از بالاست و تنها جاهایی شمرده می‌شوند که همهٔ سندها بدان می‌رسند؛ در هر جا راویان متفاوت شمرده می‌شوند و کمترین شمار تقسیم را تعیین می‌کند.",
+      "بخاری ۱، «اعمال به نیت‌هاست»: نُه سند، یک مرد در هر یک از سه جای نخست — عمر، علقمه، محمد بن ابراهیم التیمی — مشهورترین غریب صحیح. غریب یک شمارش است، نه ضعف: طرقش ۹۸٪ وزن دارند."
+     ],
+     "az": [
+      "İbn Həcər xəbəri yollarının sayına görə bölür (Nuxbətul-Fikər): məşhur, sənədin hər yerində ikidən çox; əziz, heç vaxt ikidən az deyil; ğərib, hansısa yerdə tək biri. isnady idxal edilmiş kitablarda hədisin və onun digər rəvayətlərinin sənədlərini sayır, hər birini ravilərinin müəyyənləşdirildiyi qədər yuxarıdan aşağı oxuyur. k yeri yuxarıdan k-cı ravidir və yalnız hər sənədin çatdığı yerlər sayılır; hər birində fərqli ravilər sayılır və ən az say bölgünü verir.",
+      "Buxari 1, \"Əməllər niyyətlərə görədir\": doqquz sənəd, ilk üç yerin hər birində bir adam — Ömər, Əlqamə, Məhəmməd ibn İbrahim ət-Teymi — Səhihin ən məşhur ğəribi. Ğərib saydır, zəiflik deyil: yolları 98% çəkir."
+     ],
+     "uz": [
+      "Ibn Hajar xabarni yo'llari soniga qarab bo'ladi (Nuxbatul-fikar): mashhur, sanadning har bir o'rnida ikkitadan ko'p; aziz, hech qachon ikkitadan kam emas; g'arib, biror o'rinda yolg'iz bitta. isnady import qilingan kitoblarda hadis va uning boshqa rivoyatlari sanadlarini sanaydi, har birini roviylari aniqlangan qadar tepadan pastga o'qiydi. k o'rni tepadan k-roviy, va faqat har bir sanad yetadigan o'rinlar sanaladi; har birida turli roviylar sanaladi va eng kam son bo'linishni beradi.",
+      "Buxoriy 1, \"Amallar niyatlarga qarab\": to'qqiz sanad, dastlabki uch o'rinning har birida bir kishi — Umar, Alqama, Muhammad ibn Ibrohim at-Taymiy — Sahihning eng mashhur g'aribi. G'arib — sanoq, zaiflik emas: uning yo'llari 98% tortadi."
      ]
     },
     "block": "figure:gharib"
@@ -273,7 +957,19 @@
     "heading": {
      "en": "'Aziz: never fewer than two",
      "tr": "Azîz: hiçbir yerde ikiden az değil",
-     "ar": "العزيز: لا أقل من اثنين"
+     "ar": "العزيز: لا أقل من اثنين",
+     "de": "'Aziz: nie weniger als zwei",
+     "fr": "'Aziz : jamais moins de deux",
+     "es": "'Aziz: nunca menos de dos",
+     "pt": "'Aziz: nunca menos de dois",
+     "ru": "Азиз: никогда не меньше двух",
+     "id": "'Aziz: tidak pernah kurang dari dua",
+     "ms": "'Aziz: tidak pernah kurang daripada dua",
+     "ur": "عزیز: کبھی دو سے کم نہیں",
+     "bn": "আযিয: কখনো দুজনের কম নয়",
+     "fa": "عزیز: هرگز کمتر از دو",
+     "az": "Əziz: heç vaxt ikidən az deyil",
+     "uz": "Aziz: hech qachon ikkitadan kam emas"
     },
     "text": {
      "en": [
@@ -284,6 +980,42 @@
      ],
      "ar": [
       "البخاري 388، المسح على الخفين: صحابيان في الموضع الأول، المغيرة بن شعبة وجرير بن عبد الله، وتحتهما أربعة من التابعين."
+     ],
+     "de": [
+      "Al-Buchari 388, das Streichen über die Lederstrümpfe: zwei Gefährten an der ersten Stelle, al-Mughira b. Schu'ba und Dscharir b. 'Abd Allah, und vier Nachfolger darunter."
+     ],
+     "fr": [
+      "Al-Bukhari 388, l'essuyage des khuffs : deux Compagnons au premier endroit, al-Mughira b. Shu'ba et Jarir b. 'Abd Allah, et quatre Successeurs en dessous."
+     ],
+     "es": [
+      "Al-Bujari 388, pasar la mano sobre los juffs: dos Compañeros en el primer lugar, al-Mughira b. Shu'ba y Yarir b. 'Abd Allah, y cuatro Sucesores debajo."
+     ],
+     "pt": [
+      "Al-Bukhari 388, passar a mão sobre os khuffs: dois Companheiros no primeiro lugar, al-Mughira b. Shu'ba e Jarir b. 'Abd Allah, e quatro Sucessores abaixo deles."
+     ],
+     "ru": [
+      "Аль-Бухари 388, протирание хуфов: два сподвижника в первом месте, аль-Мугира ибн Шу'ба и Джарир ибн Абдуллах, и четыре табиина ниже."
+     ],
+     "id": [
+      "Al-Bukhari 388, mengusap khuff: dua sahabat di tempat pertama, al-Mughirah bin Syu'bah dan Jarir bin 'Abdullah, dan empat tabi'in di bawah mereka."
+     ],
+     "ms": [
+      "Al-Bukhari 388, menyapu khuf: dua sahabat di tempat pertama, al-Mughirah bin Syu'bah dan Jarir bin 'Abdullah, dan empat tabi'in di bawah mereka."
+     ],
+     "ur": [
+      "بخاری 388، موزوں پر مسح: پہلی جگہ دو صحابی، مغیرہ بن شعبہ اور جریر بن عبداللہ، اور ان کے نیچے چار تابعی۔"
+     ],
+     "bn": [
+      "বুখারি ৩৮৮, মোজার ওপর মাসেহ: প্রথম স্থানে দুজন সাহাবি, মুগিরা ইবনে শু'বা ও জারির ইবনে আবদুল্লাহ, এবং তাঁদের নিচে চারজন তাবেয়ি।"
+     ],
+     "fa": [
+      "بخاری ۳۸۸، مسح بر خفین: دو صحابی در جای نخست، مغیرة بن شعبه و جریر بن عبدالله، و چهار تابعی زیر آنان."
+     ],
+     "az": [
+      "Buxari 388, məstlər üzərinə məsh: birinci yerdə iki səhabə, Muğirə ibn Şubə və Cərir ibn Abdullah, və onların altında dörd tabei."
+     ],
+     "uz": [
+      "Buxoriy 388, mahsiga mash tortish: birinchi o'rinda ikki sahoba, Mug'iyra ibn Shu'ba va Jarir ibn Abdulloh, va ularning ostida to'rt tobein."
      ]
     },
     "block": "figure:aziz"
@@ -292,7 +1024,19 @@
     "heading": {
      "en": "Mashhur: more than two at every place",
      "tr": "Meşhûr: her yerde ikiden fazla",
-     "ar": "المشهور: أكثر من اثنين في كل موضع"
+     "ar": "المشهور: أكثر من اثنين في كل موضع",
+     "de": "Mashhur: mehr als zwei an jeder Stelle",
+     "fr": "Mashhur : plus de deux à chaque endroit",
+     "es": "Mashhur: más de dos en cada lugar",
+     "pt": "Mashhur: mais de dois em cada lugar",
+     "ru": "Машхур: больше двух в каждом месте",
+     "id": "Masyhur: lebih dari dua di setiap tempat",
+     "ms": "Masyhur: lebih daripada dua di setiap tempat",
+     "ur": "مشہور: ہر جگہ دو سے زیادہ",
+     "bn": "মাশহুর: প্রতিটি স্থানে দুজনের বেশি",
+     "fa": "مشهور: بیش از دو در هر جا",
+     "az": "Məşhur: hər yerdə ikidən çox",
+     "uz": "Mashhur: har o'rinda ikkitadan ko'p"
     },
     "text": {
      "en": [
@@ -303,6 +1047,42 @@
      ],
      "ar": [
       "البخاري 1843، من لم يجد إزارًا فليلبس السراويل: ثلاثة من الصحابة — ابن عباس وابن عمر وجابر بن عبد الله — وتحتهم ثلاثة من التابعين. والمتواتر لا يثبت بالعدّ: لا يسمي isnady حديثًا متواترًا إلا حيث ذكره الكتاني في نظم المتناثر."
+     ],
+     "de": [
+      "Al-Buchari 1843, der Pilger ohne Izar darf Hosen tragen: drei Gefährten — Ibn 'Abbas, Ibn 'Umar, Dschabir b. 'Abd Allah — und drei Nachfolger darunter. Mutawatir ergibt sich nicht durch Zählen: isnady nennt einen Hadith nur dann mutawatir, wenn al-Kattanis Nazm al-Mutanathir ihn nennt."
+     ],
+     "fr": [
+      "Al-Bukhari 1843, le pèlerin sans izar peut porter un pantalon : trois Compagnons — Ibn 'Abbas, Ibn 'Umar, Jabir b. 'Abd Allah — et trois Successeurs en dessous. Le mutawatir ne s'obtient pas en comptant : isnady ne dit mutawatir un hadith que là où le Nazm al-Mutanathir d'al-Kattani le nomme."
+     ],
+     "es": [
+      "Al-Bujari 1843, el peregrino sin izar puede llevar pantalones: tres Compañeros — Ibn 'Abbas, Ibn 'Umar, Yabir b. 'Abd Allah — y tres Sucesores debajo. El mutawatir no se obtiene contando: isnady llama mutawatir a un hadiz solo donde el Nazm al-Mutanathir de al-Kattani lo nombra."
+     ],
+     "pt": [
+      "Al-Bukhari 1843, o peregrino sem izar pode usar calças: três Companheiros — Ibn 'Abbas, Ibn 'Umar, Jabir b. 'Abd Allah — e três Sucessores abaixo deles. O mutawatir não se obtém contando: o isnady só chama mutawatir a um hadith onde o Nazm al-Mutanathir de al-Kattani o nomeia."
+     ],
+     "ru": [
+      "Аль-Бухари 1843, паломник без изара может надеть шаровары: три сподвижника — Ибн Аббас, Ибн Умар, Джабир ибн Абдуллах — и три табиина ниже. Мутаватир не получают подсчётом: isnady называет хадис мутаватир только там, где его называет «Назм аль-мутанасир» аль-Каттани."
+     ],
+     "id": [
+      "Al-Bukhari 1843, orang ihram yang tidak punya izar boleh memakai celana: tiga sahabat — Ibnu 'Abbas, Ibnu 'Umar, Jabir bin 'Abdullah — dan tiga tabi'in di bawah mereka. Mutawatir tidak lahir dari hitungan: isnady menyebut hadis mutawatir hanya bila Nazhm al-Mutanatsir karya al-Kattani menyebutnya."
+     ],
+     "ms": [
+      "Al-Bukhari 1843, jemaah haji yang tiada izar boleh memakai seluar: tiga sahabat — Ibnu 'Abbas, Ibnu 'Umar, Jabir bin 'Abdullah — dan tiga tabi'in di bawah mereka. Mutawatir tidak terhasil daripada kiraan: isnady menyebut hadis mutawatir hanya apabila Nazm al-Mutanathir karya al-Kattani menyebutnya."
+     ],
+     "ur": [
+      "بخاری 1843، جس محرم کے پاس ازار نہ ہو وہ پاجامہ پہن سکتا ہے: تین صحابی — ابن عباس، ابن عمر، جابر بن عبداللہ — اور ان کے نیچے تین تابعی۔ متواتر گنتی سے نہیں بنتی: isnady کسی حدیث کو متواتر صرف وہاں کہتا ہے جہاں کتانی کی نظم المتناثر اس کا نام لیتی ہے۔"
+     ],
+     "bn": [
+      "বুখারি ১৮৪৩, ইযার নেই এমন হাজি পায়জামা পরতে পারেন: তিনজন সাহাবি — ইবনে আব্বাস, ইবনে উমর, জাবির ইবনে আবদুল্লাহ — এবং তাঁদের নিচে তিনজন তাবেয়ি। মুতাওয়াতির গুনে তৈরি হয় না: isnady কোনো হাদিসকে মুতাওয়াতির বলে কেবল সেখানে যেখানে কাত্তানির নাযমুল মুতানাসির তার নাম নেয়।"
+     ],
+     "fa": [
+      "بخاری ۱۸۴۳، حاجی‌ای که ازار ندارد می‌تواند شلوار بپوشد: سه صحابی — ابن عباس، ابن عمر، جابر بن عبدالله — و سه تابعی زیر آنان. متواتر با شمردن پدید نمی‌آید: isnady حدیثی را تنها جایی متواتر می‌خواند که نظم المتناثر کتانی آن را نام برده باشد."
+     ],
+     "az": [
+      "Buxari 1843, izarı olmayan hacı şalvar geyə bilər: üç səhabə — İbn Abbas, İbn Ömər, Cabir ibn Abdullah — və onların altında üç tabei. Mütəvatir saymaqla yaranmır: isnady hədisi yalnız Kəttaninin \"Nəzmül-Mütənasir\"i onu adlandırdığı yerdə mütəvatir adlandırır."
+     ],
+     "uz": [
+      "Buxoriy 1843, izori yo'q hoji shalvar kiyishi mumkin: uch sahoba — Ibn Abbos, Ibn Umar, Jobir ibn Abdulloh — va ularning ostida uch tobein. Mutavotir sanash bilan paydo bo'lmaydi: isnady hadisni faqat Kattoniyning \"Nazmul-mutanosir\"i uni nomlagan joyda mutavotir deydi."
      ]
     },
     "block": "figure:mashhur"
@@ -311,7 +1091,19 @@
     "heading": {
      "en": "What the model does not say",
      "tr": "Modelin söylemedikleri",
-     "ar": "ما لا يقوله النموذج"
+     "ar": "ما لا يقوله النموذج",
+     "de": "Was das Modell nicht sagt",
+     "fr": "Ce que le modèle ne dit pas",
+     "es": "Lo que el modelo no dice",
+     "pt": "O que o modelo não diz",
+     "ru": "Чего модель не говорит",
+     "id": "Apa yang tidak dikatakan model ini",
+     "ms": "Apa yang tidak dikatakan oleh model ini",
+     "ur": "ماڈل کیا نہیں کہتا",
+     "bn": "মডেল যা বলে না",
+     "fa": "آنچه الگو نمی‌گوید",
+     "az": "Modelin demədiyi",
+     "uz": "Model nimani aytmaydi"
     },
     "text": {
      "en": [
@@ -322,6 +1114,42 @@
      ],
      "ar": [
       "هذه الأرقام تزن الأسانيد كما قُرئت وعُيّنت هنا. لا تنظر في المتن (الشذوذ والعلة)، ولا تعرف طرق الكتب غير المستوردة، وترث كل خطأ في التعيين — فالتعيين الخاطئ r خاطئ. وجدول المراتب اختيار وُضع ظاهرًا ليخالفه من شاء. ولذلك يعرض isnady كل رقم بجانب أحكام العلماء أنفسهم، لا مكانها أبدًا."
+     ],
+     "de": [
+      "Diese Zahlen wiegen die Ketten so, wie sie hier gelesen und bestimmt sind. Sie betrachten den Text nicht (Schudhudh, 'Illa), kennen die Wege nicht importierter Bücher nicht und erben jeden Fehler der Bestimmung — eine falsche Zuordnung ist ein falsches r. Die Tabelle der Ränge ist eine Wahl, so dargelegt, dass jeder ihr widersprechen kann. Darum zeigt isnady jede Zahl neben den Graden der Gelehrten, nie an ihrer Stelle."
+     ],
+     "fr": [
+      "Ces chiffres pèsent les chaînes telles qu'elles sont lues et identifiées ici. Ils ne regardent pas le texte (shudhudh, 'illa), ne connaissent pas les voies des livres non importés, et héritent de chaque erreur d'identification — une mauvaise correspondance est un mauvais r. La table des rangs est un choix, exposé pour que chacun puisse la contester. C'est pourquoi isnady montre chaque chiffre à côté des degrés des savants, jamais à leur place."
+     ],
+     "es": [
+      "Estas cifras pesan las cadenas tal como se leen e identifican aquí. No miran el texto (shudhudh, 'illa), no conocen las vías de los libros no importados y heredan cada error de la identificación — una correspondencia equivocada es un r equivocado. La tabla de rangos es una elección, expuesta para que cualquiera pueda discrepar. Por eso isnady muestra cada cifra junto a los grados de los sabios, nunca en su lugar."
+     ],
+     "pt": [
+      "Estes números pesam as cadeias tal como são lidas e identificadas aqui. Não olham para o texto (shudhudh, 'illa), não conhecem as vias de livros não importados e herdam cada erro da identificação — uma correspondência errada é um r errado. A tabela dos graus é uma escolha, exposta para que qualquer pessoa possa discordar dela. Por isso o isnady mostra cada número ao lado dos graus dos sábios, nunca no seu lugar."
+     ],
+     "ru": [
+      "Эти числа взвешивают цепочки такими, какими они прочитаны и опознаны здесь. Они не смотрят на текст (шузуз, илля), не знают путей неимпортированных книг и наследуют каждую ошибку опознания — неверное сопоставление есть неверное r. Таблица рангов — это выбор, изложенный так, чтобы любой мог с ним не согласиться. Поэтому isnady показывает каждое число рядом со степенями учёных, но никогда вместо них."
+     ],
+     "id": [
+      "Angka-angka ini menimbang sanad sebagaimana dibaca dan diidentifikasi di sini. Ia tidak melihat matan (syudzudz, 'illah), tidak mengenal jalur kitab yang tidak diimpor, dan mewarisi setiap kesalahan identifikasi — pencocokan yang salah adalah r yang salah. Tabel peringkat adalah pilihan, dipaparkan agar siapa pun dapat tidak setuju dengannya. Karena itu isnady menampilkan setiap angka di samping derajat dari para ulama, tidak pernah menggantikannya."
+     ],
+     "ms": [
+      "Angka-angka ini menimbang sanad seperti yang dibaca dan dikenal pasti di sini. Ia tidak melihat matan (syuzuz, 'illah), tidak mengenali jalan kitab yang tidak diimport, dan mewarisi setiap kesilapan pengenalpastian — padanan yang salah ialah r yang salah. Jadual peringkat ialah pilihan, dibentangkan supaya sesiapa boleh tidak bersetuju dengannya. Kerana itu isnady memaparkan setiap angka di sebelah darjat para ulama, tidak pernah menggantikannya."
+     ],
+     "ur": [
+      "یہ اعداد سندوں کو ویسے تولتے ہیں جیسے وہ یہاں پڑھی اور پہچانی گئیں۔ یہ متن کو نہیں دیکھتے (شذوذ، علت)، غیر درآمد شدہ کتابوں کے طرق نہیں جانتے، اور پہچان کی ہر غلطی ورثے میں لیتے ہیں — غلط مطابقت غلط r ہے۔ مراتب کی جدول ایک انتخاب ہے، ایسے پیش کی گئی کہ کوئی بھی اس سے اختلاف کر سکے۔ اسی لیے isnady ہر عدد علما کے احکام کے ساتھ دکھاتا ہے، کبھی ان کی جگہ نہیں۔"
+     ],
+     "bn": [
+      "এই সংখ্যাগুলো সনদকে এখানে যেভাবে পড়া ও চিহ্নিত হয়েছে সেভাবেই মাপে। এগুলো মতন দেখে না (শুযুয, ইল্লত), অনামদানি গ্রন্থের তুরুক জানে না, এবং চিহ্নিতকরণের প্রতিটি ভুল উত্তরাধিকারে পায় — ভুল মিল মানে ভুল r। স্তরের তালিকাটি একটি পছন্দ, এমনভাবে উপস্থাপিত যাতে যে কেউ দ্বিমত করতে পারে। তাই isnady প্রতিটি সংখ্যা আলেমদের হুকুমের পাশে দেখায়, কখনো তার জায়গায় নয়।"
+     ],
+     "fa": [
+      "این عددها سندها را همان‌گونه که اینجا خوانده و شناخته شده‌اند می‌سنجند. به متن نمی‌نگرند (شذوذ، علت)، طرق کتاب‌های واردنشده را نمی‌شناسند و هر خطای شناسایی را به ارث می‌برند — تطبیق نادرست یعنی r نادرست. جدول مراتب یک انتخاب است، چنان عرضه شده که هر کس بتواند با آن مخالفت کند. از این رو isnady هر عدد را کنار درجه‌های عالمان نشان می‌دهد، هرگز به جای آن‌ها."
+     ],
+     "az": [
+      "Bu rəqəmlər sənədləri burada oxunduğu və müəyyənləşdirildiyi kimi çəkir. Onlar mətnə baxmır (şüzuz, illət), idxal edilməmiş kitabların yollarını bilmir və müəyyənləşdirmənin hər səhvini miras alır — yanlış uyğunlaşma yanlış r-dir. Dərəcələr cədvəli seçimdir, hər kəsin onunla razılaşmaya bilməsi üçün ortaya qoyulub. Buna görə isnady hər rəqəmi alimlərin dərəcələrinin yanında göstərir, heç vaxt onların yerinə yox."
+     ],
+     "uz": [
+      "Bu raqamlar sanadlarni shu yerda o'qilgan va aniqlanganidek tortadi. Ular matnga qaramaydi (shuzuz, illat), import qilinmagan kitoblar yo'llarini bilmaydi va aniqlashning har bir xatosini meros qilib oladi — noto'g'ri moslik noto'g'ri r demakdir. Darajalar jadvali — tanlov, har kim u bilan rozi bo'lmasligi mumkin bo'lishi uchun ochiq bayon qilingan. Shuning uchun isnady har bir raqamni ulamolar darajalari yonida ko'rsatadi, hech qachon ularning o'rnida emas."
      ]
     }
    }
@@ -329,91 +1157,295 @@
   "sources": {
    "en": "Ibn Hajar, Nukhbat al-Fikar and the introduction of Taqrib al-Tahdhib (the twelve ranks); Ibn al-Salah, Muqaddima; al-Kattani, Nazm al-Mutanathir. isnady: core/narrators.py, core/strength.py (isnady-strength-1), core/turuq.py (isnady-turuq-1); the figures: tools/build_learn_figures.py.",
    "tr": "İbn Hacer, Nuhbetü'l-fiker ve Takrîbü't-Tehzîb'in mukaddimesi (on iki mertebe); İbnü's-Salâh, Mukaddime; Kettânî, Nazmü'l-mütenâsir. isnady: core/narrators.py, core/strength.py (isnady-strength-1), core/turuq.py (isnady-turuq-1); resimler: tools/build_learn_figures.py.",
-   "ar": "ابن حجر، نخبة الفكر ومقدمة تقريب التهذيب (المراتب الاثنتا عشرة)؛ ابن الصلاح، المقدمة؛ الكتاني، نظم المتناثر. isnady: core/narrators.py، core/strength.py (isnady-strength-1)، core/turuq.py (isnady-turuq-1)؛ الصور: tools/build_learn_figures.py."
+   "ar": "ابن حجر، نخبة الفكر ومقدمة تقريب التهذيب (المراتب الاثنتا عشرة)؛ ابن الصلاح، المقدمة؛ الكتاني، نظم المتناثر. isnady: core/narrators.py، core/strength.py (isnady-strength-1)، core/turuq.py (isnady-turuq-1)؛ الصور: tools/build_learn_figures.py.",
+   "de": "Ibn Hadschar, Nuchbat al-Fikar und die Einleitung von Taqrib al-Tahdhib (die zwölf Ränge); Ibn al-Salah, Muqaddima; al-Kattani, Nazm al-Mutanathir. isnady: core/narrators.py, core/strength.py (isnady-strength-1), core/turuq.py (isnady-turuq-1); die Bilder: tools/build_learn_figures.py.",
+   "fr": "Ibn Hajar, Nukhbat al-Fikar et l'introduction du Taqrib al-Tahdhib (les douze rangs) ; Ibn al-Salah, Muqaddima ; al-Kattani, Nazm al-Mutanathir. isnady : core/narrators.py, core/strength.py (isnady-strength-1), core/turuq.py (isnady-turuq-1) ; les images : tools/build_learn_figures.py.",
+   "es": "Ibn Hayar, Nujbat al-Fikar y la introducción de Taqrib al-Tahdhib (los doce rangos); Ibn al-Salah, Muqaddima; al-Kattani, Nazm al-Mutanathir. isnady: core/narrators.py, core/strength.py (isnady-strength-1), core/turuq.py (isnady-turuq-1); las imágenes: tools/build_learn_figures.py.",
+   "pt": "Ibn Hajar, Nukhbat al-Fikar e a introdução do Taqrib al-Tahdhib (os doze graus); Ibn al-Salah, Muqaddima; al-Kattani, Nazm al-Mutanathir. isnady: core/narrators.py, core/strength.py (isnady-strength-1), core/turuq.py (isnady-turuq-1); as imagens: tools/build_learn_figures.py.",
+   "ru": "Ибн Хаджар, Нухбат аль-фикар и введение к «Такриб ат-тахзиб» (двенадцать рангов); Ибн ас-Салах, Мукаддима; аль-Каттани, Назм аль-мутанасир. isnady: core/narrators.py, core/strength.py (isnady-strength-1), core/turuq.py (isnady-turuq-1); картинки: tools/build_learn_figures.py.",
+   "id": "Ibnu Hajar, Nukhbat al-Fikar dan mukadimah Taqrib at-Tahdzib (dua belas peringkat); Ibnu ash-Shalah, Muqaddimah; al-Kattani, Nazhm al-Mutanatsir. isnady: core/narrators.py, core/strength.py (isnady-strength-1), core/turuq.py (isnady-turuq-1); gambar: tools/build_learn_figures.py.",
+   "ms": "Ibnu Hajar, Nukhbat al-Fikar dan mukadimah Taqrib at-Tahzib (dua belas peringkat); Ibnu as-Salah, Muqaddimah; al-Kattani, Nazm al-Mutanathir. isnady: core/narrators.py, core/strength.py (isnady-strength-1), core/turuq.py (isnady-turuq-1); gambar: tools/build_learn_figures.py.",
+   "ur": "ابن حجر، نخبۃ الفکر اور تقریب التہذیب کا مقدمہ (بارہ مراتب)؛ ابن الصلاح، مقدمہ؛ کتانی، نظم المتناثر۔ isnady: core/narrators.py، core/strength.py (isnady-strength-1)، core/turuq.py (isnady-turuq-1)؛ تصویریں: tools/build_learn_figures.py۔",
+   "bn": "ইবনে হাজার, নুখবাতুল ফিকার ও তাকরিবুত তাহযিবের ভূমিকা (বারো স্তর); ইবনুস সালাহ, মুকাদ্দিমা; কাত্তানি, নাযমুল মুতানাসির। isnady: core/narrators.py, core/strength.py (isnady-strength-1), core/turuq.py (isnady-turuq-1); ছবি: tools/build_learn_figures.py।",
+   "fa": "ابن حجر، نخبة الفکر و مقدمهٔ تقریب التهذیب (دوازده مرتبه)؛ ابن صلاح، مقدمه؛ کتانی، نظم المتناثر. isnady: core/narrators.py، core/strength.py (isnady-strength-1)، core/turuq.py (isnady-turuq-1)؛ تصویرها: tools/build_learn_figures.py.",
+   "az": "İbn Həcər, Nuxbətul-Fikər və Təqribüt-Təhzibin müqəddiməsi (on iki dərəcə); İbnüs-Səlah, Müqəddimə; Kəttani, Nəzmül-Mütənasir. isnady: core/narrators.py, core/strength.py (isnady-strength-1), core/turuq.py (isnady-turuq-1); şəkillər: tools/build_learn_figures.py.",
+   "uz": "Ibn Hajar, Nuxbatul-fikar va Taqribut-tahzib muqaddimasi (o'n ikki daraja); Ibn as-Saloh, Muqaddima; Kattoniy, Nazmul-mutanosir. isnady: core/narrators.py, core/strength.py (isnady-strength-1), core/turuq.py (isnady-turuq-1); rasmlar: tools/build_learn_figures.py."
   }
  },
  "figures": {
   "ident": {
    "en": "Who is Nafi' in this chain: 17 → 6 → 6 → 1",
    "tr": "Bu senetteki Nâfi' kim: 17 → 6 → 6 → 1",
-   "ar": "من نافع في هذا السند: 17 ← 6 ← 6 ← 1"
+   "ar": "من نافع في هذا السند: 17 ← 6 ← 6 ← 1",
+   "de": "Wer ist Nafi' in dieser Kette: 17 → 6 → 6 → 1",
+   "fr": "Qui est Nafi' dans cette chaîne : 17 → 6 → 6 → 1",
+   "es": "Quién es Nafi' en esta cadena: 17 → 6 → 6 → 1",
+   "pt": "Quem é Nafi' nesta cadeia: 17 → 6 → 6 → 1",
+   "ru": "Кто такой Нафи' в этой цепочке: 17 → 6 → 6 → 1",
+   "id": "Siapa Nafi' dalam sanad ini: 17 → 6 → 6 → 1",
+   "ms": "Siapakah Nafi' dalam sanad ini: 17 → 6 → 6 → 1",
+   "ur": "اس سند میں نافع کون ہیں: 17 ← 6 ← 6 ← 1",
+   "bn": "এই সনদে নাফে কে: ১৭ → ৬ → ৬ → ১",
+   "fa": "نافع در این سند کیست: ۱۷ ← ۶ ← ۶ ← ۱",
+   "az": "Bu sənəddə Nafe kimdir: 17 → 6 → 6 → 1",
+   "uz": "Bu sanadda Nofe' kim: 17 → 6 → 6 → 1"
   },
   "meet": {
    "en": "Nafi' and the narrators he meets, by the number of chains",
    "tr": "Nâfi' ve buluştuğu râviler, senet sayısıyla",
-   "ar": "نافع والرواة الذين يلقاهم، بعدد الأسانيد"
+   "ar": "نافع والرواة الذين يلقاهم، بعدد الأسانيد",
+   "de": "Nafi' und die Überlieferer, die er trifft, nach Zahl der Ketten",
+   "fr": "Nafi' et les transmetteurs qu'il rencontre, par nombre de chaînes",
+   "es": "Nafi' y los transmisores con quienes se encuentra, por número de cadenas",
+   "pt": "Nafi' e os transmissores com quem se encontra, pelo número de cadeias",
+   "ru": "Нафи' и передатчики, с которыми он встречается, по числу цепочек",
+   "id": "Nafi' dan para perawi yang ditemuinya, menurut jumlah sanad",
+   "ms": "Nafi' dan perawi yang ditemuinya, mengikut bilangan sanad",
+   "ur": "نافع اور وہ راوی جن سے وہ ملتے ہیں، سندوں کی تعداد کے لحاظ سے",
+   "bn": "নাফে ও যাঁদের সঙ্গে তিনি মেলেন, সনদের সংখ্যা অনুযায়ী",
+   "fa": "نافع و راویانی که با آنان دیدار می‌کند، بر پایهٔ شمار سندها",
+   "az": "Nafe və görüşdüyü ravilər, sənəd sayına görə",
+   "uz": "Nofe' va u uchrashadigan roviylar, sanadlar soni bo'yicha"
   },
   "ranks": {
    "en": "Ibn Hajar's twelve ranks and their r",
    "tr": "İbn Hacer'in on iki mertebesi ve r'leri",
-   "ar": "مراتب ابن حجر الاثنتا عشرة وr لكل منها"
+   "ar": "مراتب ابن حجر الاثنتا عشرة وr لكل منها",
+   "de": "Ibn Hadschars zwölf Ränge und ihr r",
+   "fr": "Les douze rangs d'Ibn Hajar et leur r",
+   "es": "Los doce rangos de Ibn Hayar y su r",
+   "pt": "Os doze graus de Ibn Hajar e o seu r",
+   "ru": "Двенадцать рангов Ибн Хаджара и их r",
+   "id": "Dua belas peringkat Ibnu Hajar dan r-nya",
+   "ms": "Dua belas peringkat Ibnu Hajar dan r-nya",
+   "ur": "ابن حجر کے بارہ مراتب اور ان کا r",
+   "bn": "ইবনে হাজারের বারো স্তর ও তাদের r",
+   "fa": "دوازده مرتبهٔ ابن حجر و r آن‌ها",
+   "az": "İbn Həcərin on iki dərəcəsi və onların r-i",
+   "uz": "Ibn Hajarning o'n ikki darajasi va ularning r qiymati"
   },
   "serial": {
    "en": "One road: R falls link by link",
    "tr": "Tek yol: R halka halka düşer",
-   "ar": "طريق واحد: ينزل R حلقة بعد حلقة"
+   "ar": "طريق واحد: ينزل R حلقة بعد حلقة",
+   "de": "Ein Weg: R fällt Glied für Glied",
+   "fr": "Une voie : R baisse maillon par maillon",
+   "es": "Una vía: R baja eslabón por eslabón",
+   "pt": "Uma via: R desce elo a elo",
+   "ru": "Один путь: R падает звено за звеном",
+   "id": "Satu jalur: R turun mata rantai demi mata rantai",
+   "ms": "Satu jalan: R turun mata rantai demi mata rantai",
+   "ur": "ایک طریق: R کڑی بہ کڑی گرتا ہے",
+   "bn": "একটি তরিক: R কড়ি ধরে ধরে নামে",
+   "fa": "یک طریق: R حلقه به حلقه پایین می‌آید",
+   "az": "Bir yol: R halqa-halqa düşür",
+   "uz": "Bir yo'l: R halqama-halqa tushadi"
   },
   "roads": {
    "en": "Roads that hold each other up: R = r · (1 − Π (1 − R))",
    "tr": "Birbirini destekleyen yollar: R = r · (1 − Π (1 − R))",
-   "ar": "طرق يقوّي بعضها بعضًا: R = r · (1 − Π (1 − R))"
+   "ar": "طرق يقوّي بعضها بعضًا: R = r · (1 − Π (1 − R))",
+   "de": "Wege, die einander stützen: R = r · (1 − Π (1 − R))",
+   "fr": "Des voies qui se soutiennent : R = r · (1 − Π (1 − R))",
+   "es": "Vías que se sostienen: R = r · (1 − Π (1 − R))",
+   "pt": "Vias que se sustentam: R = r · (1 − Π (1 − R))",
+   "ru": "Пути, поддерживающие друг друга: R = r · (1 − Π (1 − R))",
+   "id": "Jalur-jalur yang saling menguatkan: R = r · (1 − Π (1 − R))",
+   "ms": "Jalan-jalan yang saling menguatkan: R = r · (1 − Π (1 − R))",
+   "ur": "طرق جو ایک دوسرے کو سہارا دیتے ہیں: R = r · (1 − Π (1 − R))",
+   "bn": "যে তুরুক একে অপরকে ধরে রাখে: R = r · (1 − Π (1 − R))",
+   "fa": "طرقی که یکدیگر را نگه می‌دارند: R = r · (1 − Π (1 − R))",
+   "az": "Bir-birini saxlayan yollar: R = r · (1 − Π (1 − R))",
+   "uz": "Bir-birini ushlab turadigan yo'llar: R = r · (1 − Π (1 − R))"
   },
   "priors": {
    "en": "The narrators of each book, standing for its unknown men",
    "tr": "Her kitabın râvileri, tanınmayanların yerine",
-   "ar": "رواة كل كتاب، يمثلون من لم يُعرف"
+   "ar": "رواة كل كتاب، يمثلون من لم يُعرف",
+   "de": "Die Überlieferer jedes Buches, stellvertretend für seine Unbekannten",
+   "fr": "Les transmetteurs de chaque livre, tenant lieu de ses inconnus",
+   "es": "Los transmisores de cada libro, en lugar de sus desconocidos",
+   "pt": "Os transmissores de cada livro, no lugar dos seus desconhecidos",
+   "ru": "Передатчики каждой книги — вместо её неизвестных",
+   "id": "Para perawi setiap kitab, mewakili orang-orang tak dikenalnya",
+   "ms": "Perawi setiap kitab, mewakili lelaki tidak dikenalinya",
+   "ur": "ہر کتاب کے راوی، اس کے نامعلوم راویوں کی جگہ",
+   "bn": "প্রতিটি গ্রন্থের বর্ণনাকারীরা, তার অজ্ঞাতদের প্রতিনিধি",
+   "fa": "راویان هر کتاب، به جای ناشناسانش",
+   "az": "Hər kitabın raviləri, onun naməlumlarının yerinə",
+   "uz": "Har bir kitob roviylari, uning noma'lumlari o'rnida"
   },
   "range": {
    "en": "Al-Tirmidhi 4: the range and the narrators who decide it",
    "tr": "Tirmizî 4: aralık ve onu belirleyen râviler",
-   "ar": "الترمذي 4: المدى والرواة الذين يحسمونه"
+   "ar": "الترمذي 4: المدى والرواة الذين يحسمونه",
+   "de": "Al-Tirmidhi 4: der Bereich und die Überlieferer, die ihn entscheiden",
+   "fr": "Al-Tirmidhi 4 : la fourchette et les transmetteurs qui en décident",
+   "es": "Al-Tirmidhi 4: el margen y los transmisores que lo deciden",
+   "pt": "Al-Tirmidhi 4: a margem e os transmissores que a decidem",
+   "ru": "Ат-Тирмизи 4: диапазон и передатчики, от которых он зависит",
+   "id": "At-Tirmidzi 4: rentang dan para perawi yang menentukannya",
+   "ms": "At-Tirmizi 4: julat dan perawi yang menentukannya",
+   "ur": "ترمذی 4: حد اور وہ راوی جو اسے طے کرتے ہیں",
+   "bn": "তিরমিযি ৪: পরিসর ও যে বর্ণনাকারীরা তা ঠিক করেন",
+   "fa": "ترمذی ۴: بازه و راویانی که آن را تعیین می‌کنند",
+   "az": "Tirmizi 4: aralıq və onu həll edən ravilər",
+   "uz": "Termiziy 4: oraliq va uni hal qiladigan roviylar"
   },
   "scale": {
    "en": "Four hadith: Strong, Good, Weak, Very weak",
    "tr": "Dört hadis: Güçlü, İyi, Zayıf, Çok zayıf",
-   "ar": "أربعة أحاديث: قوي، جيد، ضعيف، ضعيف جدًا"
+   "ar": "أربعة أحاديث: قوي، جيد، ضعيف، ضعيف جدًا",
+   "de": "Vier Hadithe: Stark, Gut, Schwach, Sehr schwach",
+   "fr": "Quatre hadiths : Fort, Bon, Faible, Très faible",
+   "es": "Cuatro hadices: Fuerte, Bueno, Débil, Muy débil",
+   "pt": "Quatro hadiths: Forte, Bom, Fraco, Muito fraco",
+   "ru": "Четыре хадиса: Сильный, Хороший, Слабый, Очень слабый",
+   "id": "Empat hadis: Kuat, Baik, Lemah, Sangat lemah",
+   "ms": "Empat hadis: Kuat, Baik, Lemah, Sangat lemah",
+   "ur": "چار حدیثیں: مضبوط، اچھا، کمزور، بہت کمزور",
+   "bn": "চারটি হাদিস: শক্তিশালী, ভালো, দুর্বল, খুব দুর্বল",
+   "fa": "چهار حدیث: قوی، خوب، ضعیف، بسیار ضعیف",
+   "az": "Dörd hədis: Güclü, Yaxşı, Zəif, Çox zəif",
+   "uz": "To'rt hadis: Kuchli, Yaxshi, Zaif, Juda zaif"
   },
   "tree_strong": {
    "en": "Al-Bukhari 2333: Strong, 98%",
    "tr": "Buhârî 2333: Güçlü, %98",
-   "ar": "البخاري 2333: قوي، 98٪"
+   "ar": "البخاري 2333: قوي، 98٪",
+   "de": "Al-Buchari 2333: Stark, 98 %",
+   "fr": "Al-Bukhari 2333 : Fort, 98 %",
+   "es": "Al-Bujari 2333: Fuerte, 98 %",
+   "pt": "Al-Bukhari 2333: Forte, 98 %",
+   "ru": "Аль-Бухари 2333: Сильный, 98 %",
+   "id": "Al-Bukhari 2333: Kuat, 98%",
+   "ms": "Al-Bukhari 2333: Kuat, 98%",
+   "ur": "بخاری 2333: مضبوط، 98٪",
+   "bn": "বুখারি ২৩৩৩: শক্তিশালী, ৯৮%",
+   "fa": "بخاری ۲۳۳۳: قوی، ۹۸٪",
+   "az": "Buxari 2333: Güclü, 98%",
+   "uz": "Buxoriy 2333: Kuchli, 98%"
   },
   "tree_good": {
    "en": "Al-Tirmidhi 85: Good, 89%",
    "tr": "Tirmizî 85: İyi, %89",
-   "ar": "الترمذي 85: جيد، 89٪"
+   "ar": "الترمذي 85: جيد، 89٪",
+   "de": "Al-Tirmidhi 85: Gut, 89 %",
+   "fr": "Al-Tirmidhi 85 : Bon, 89 %",
+   "es": "Al-Tirmidhi 85: Bueno, 89 %",
+   "pt": "Al-Tirmidhi 85: Bom, 89 %",
+   "ru": "Ат-Тирмизи 85: Хороший, 89 %",
+   "id": "At-Tirmidzi 85: Baik, 89%",
+   "ms": "At-Tirmizi 85: Baik, 89%",
+   "ur": "ترمذی 85: اچھا، 89٪",
+   "bn": "তিরমিযি ৮৫: ভালো, ৮৯%",
+   "fa": "ترمذی ۸۵: خوب، ۸۹٪",
+   "az": "Tirmizi 85: Yaxşı, 89%",
+   "uz": "Termiziy 85: Yaxshi, 89%"
   },
   "tree_weak": {
    "en": "Al-Tirmidhi 4: Weak, 74%",
    "tr": "Tirmizî 4: Zayıf, %74",
-   "ar": "الترمذي 4: ضعيف، 74٪"
+   "ar": "الترمذي 4: ضعيف، 74٪",
+   "de": "Al-Tirmidhi 4: Schwach, 74 %",
+   "fr": "Al-Tirmidhi 4 : Faible, 74 %",
+   "es": "Al-Tirmidhi 4: Débil, 74 %",
+   "pt": "Al-Tirmidhi 4: Fraco, 74 %",
+   "ru": "Ат-Тирмизи 4: Слабый, 74 %",
+   "id": "At-Tirmidzi 4: Lemah, 74%",
+   "ms": "At-Tirmizi 4: Lemah, 74%",
+   "ur": "ترمذی 4: کمزور، 74٪",
+   "bn": "তিরমিযি ৪: দুর্বল, ৭৪%",
+   "fa": "ترمذی ۴: ضعیف، ۷۴٪",
+   "az": "Tirmizi 4: Zəif, 74%",
+   "uz": "Termiziy 4: Zaif, 74%"
   },
   "tree_very_weak": {
    "en": "Al-Tirmidhi 347: Very weak, 17%",
    "tr": "Tirmizî 347: Çok zayıf, %17",
-   "ar": "الترمذي 347: ضعيف جدًا، 17٪"
+   "ar": "الترمذي 347: ضعيف جدًا، 17٪",
+   "de": "Al-Tirmidhi 347: Sehr schwach, 17 %",
+   "fr": "Al-Tirmidhi 347 : Très faible, 17 %",
+   "es": "Al-Tirmidhi 347: Muy débil, 17 %",
+   "pt": "Al-Tirmidhi 347: Muito fraco, 17 %",
+   "ru": "Ат-Тирмизи 347: Очень слабый, 17 %",
+   "id": "At-Tirmidzi 347: Sangat lemah, 17%",
+   "ms": "At-Tirmizi 347: Sangat lemah, 17%",
+   "ur": "ترمذی 347: بہت کمزور، 17٪",
+   "bn": "তিরমিযি ৩৪৭: খুব দুর্বল, ১৭%",
+   "fa": "ترمذی ۳۴۷: بسیار ضعیف، ۱۷٪",
+   "az": "Tirmizi 347: Çox zəif, 17%",
+   "uz": "Termiziy 347: Juda zaif, 17%"
   },
   "gharib": {
    "en": "Al-Bukhari 1: gharib — one man at each of three places",
    "tr": "Buhârî 1: garîb — üç yerde tek kişi",
-   "ar": "البخاري 1: غريب — رجل واحد في ثلاثة مواضع"
+   "ar": "البخاري 1: غريب — رجل واحد في ثلاثة مواضع",
+   "de": "Al-Buchari 1: gharib — ein Mann an jeder von drei Stellen",
+   "fr": "Al-Bukhari 1 : gharib — un seul homme à chacun de trois endroits",
+   "es": "Al-Bujari 1: gharib — un solo hombre en cada uno de tres lugares",
+   "pt": "Al-Bukhari 1: gharib — um só homem em cada um de três lugares",
+   "ru": "Аль-Бухари 1: гариб — по одному человеку в каждом из трёх мест",
+   "id": "Al-Bukhari 1: gharib — satu orang di masing-masing tiga tempat",
+   "ms": "Al-Bukhari 1: gharib — seorang lelaki di setiap tiga tempat",
+   "ur": "بخاری 1: غریب — تین جگہوں میں ہر جگہ ایک آدمی",
+   "bn": "বুখারি ১: গরিব — তিন স্থানের প্রতিটিতে একজন",
+   "fa": "بخاری ۱: غریب — یک مرد در هر یک از سه جا",
+   "az": "Buxari 1: ğərib — üç yerin hər birində bir adam",
+   "uz": "Buxoriy 1: g'arib — uch o'rinning har birida bir kishi"
   },
   "aziz": {
    "en": "Al-Bukhari 388: 'aziz — two, then four",
    "tr": "Buhârî 388: azîz — iki, sonra dört",
-   "ar": "البخاري 388: عزيز — اثنان ثم أربعة"
+   "ar": "البخاري 388: عزيز — اثنان ثم أربعة",
+   "de": "Al-Buchari 388: 'aziz — zwei, dann vier",
+   "fr": "Al-Bukhari 388 : 'aziz — deux, puis quatre",
+   "es": "Al-Bujari 388: 'aziz — dos, luego cuatro",
+   "pt": "Al-Bukhari 388: 'aziz — dois, depois quatro",
+   "ru": "Аль-Бухари 388: азиз — два, затем четыре",
+   "id": "Al-Bukhari 388: 'aziz — dua, lalu empat",
+   "ms": "Al-Bukhari 388: 'aziz — dua, kemudian empat",
+   "ur": "بخاری 388: عزیز — دو، پھر چار",
+   "bn": "বুখারি ৩৮৮: আযিয — দুই, তারপর চার",
+   "fa": "بخاری ۳۸۸: عزیز — دو، سپس چهار",
+   "az": "Buxari 388: əziz — iki, sonra dörd",
+   "uz": "Buxoriy 388: aziz — ikki, keyin to'rt"
   },
   "mashhur": {
    "en": "Al-Bukhari 1843: mashhur — three and three",
    "tr": "Buhârî 1843: meşhûr — üç ve üç",
-   "ar": "البخاري 1843: مشهور — ثلاثة وثلاثة"
+   "ar": "البخاري 1843: مشهور — ثلاثة وثلاثة",
+   "de": "Al-Buchari 1843: mashhur — drei und drei",
+   "fr": "Al-Bukhari 1843 : mashhur — trois et trois",
+   "es": "Al-Bujari 1843: mashhur — tres y tres",
+   "pt": "Al-Bukhari 1843: mashhur — três e três",
+   "ru": "Аль-Бухари 1843: машхур — три и три",
+   "id": "Al-Bukhari 1843: masyhur — tiga dan tiga",
+   "ms": "Al-Bukhari 1843: masyhur — tiga dan tiga",
+   "ur": "بخاری 1843: مشہور — تین اور تین",
+   "bn": "বুখারি ১৮৪৩: মাশহুর — তিন ও তিন",
+   "fa": "بخاری ۱۸۴۳: مشهور — سه و سه",
+   "az": "Buxari 1843: məşhur — üç və üç",
+   "uz": "Buxoriy 1843: mashhur — uch va uch"
   }
  },
  "labels": {
   "sources": {
    "en": "Sources",
    "tr": "Kaynaklar",
-   "ar": "المصادر"
+   "ar": "المصادر",
+   "de": "Quellen",
+   "fr": "Sources",
+   "es": "Fuentes",
+   "pt": "Fontes",
+   "ru": "Источники",
+   "id": "Sumber",
+   "ms": "Sumber",
+   "ur": "مآخذ",
+   "bn": "উৎস",
+   "fa": "منابع",
+   "az": "Mənbələr",
+   "uz": "Manbalar"
   }
  }
 }

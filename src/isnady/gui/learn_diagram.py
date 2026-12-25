@@ -54,7 +54,7 @@ class DiagramView(QWidget):
         self.d = learn_history.diagram(diagram_id) or {}
         self.lang = lang
         self.colour = colour
-        self.rtl = lang == "ar"
+        self.rtl = lang in ("ar", "fa", "ur")
         self._ops: list = []
         self._for_width = -1
         self._height = 120

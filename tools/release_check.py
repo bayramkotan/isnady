@@ -69,6 +69,10 @@ def main() -> None:
     if figures.returncode != 0:
         fail("the figures of Learn are not in step — run  python tools/build_learn_figures.py  and commit\n" + figures.stdout)
     print(figures.stdout.strip().splitlines()[-1])
+    viz = subprocess.run([sys.executable, str(ROOT / "tools/build_learn_viz.py"), "--check"], capture_output=True, text=True)
+    if viz.returncode != 0:
+        fail("Learn's plates and pages are not in step — run  python tools/build_learn_viz.py  and commit\n" + viz.stdout)
+    print(viz.stdout.strip().splitlines()[-1])
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     m = re.search(rf"^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## \[|\Z)", changelog, re.S | re.M)
     if not m or not m.group(1).strip():

@@ -437,7 +437,7 @@ class LearnPage(QWidget):
         th = theme.current()
         colour, sign = _style("history")
         bright = colour if not th.dark else QColor(colour).lighter(150).name()
-        arabic = self.lang == "ar"
+        arabic = self.lang in ("ar", "fa", "ur")    # Persian and Urdu: the Arabic script, right to left (0.8.52)
         say = lambda v: learn_history.say(v, self.lang)  # noqa: E731
 
         card = QFrame()
@@ -579,7 +579,7 @@ class LearnPage(QWidget):
                 w.setParent(None)
                 w.deleteLater()
         th = theme.current()
-        arabic = self.lang == "ar"
+        arabic = self.lang in ("ar", "fa", "ur")    # Persian and Urdu: the Arabic script, right to left (0.8.52)
         if not rows:
             lay.addWidget(_label(learn_history.label("no_data", self.lang), "Caption"))
             return

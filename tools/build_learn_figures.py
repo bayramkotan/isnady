@@ -1,5 +1,6 @@
 """Learn → "How isnady weighs a hadith": the figures of the algorithms, drawn as SVG — the same files in isnady,
-isnady-rs and isnady.net, in Arabic, Turkish and English, light and dark (0.8.35).
+isnady-rs and isnady.net, in every language of Learn, light and dark (0.8.35; fifteen languages since 0.8.52: the
+words beyond Arabic, Turkish and English are in tools/learn_i18n.json).
 
 Bayram (2026-12-18): "Eşleştirmenin çizimini, râvilerin istatistiğinin bir formülü ve algoritmasını detaylıca sunabilir
 miyiz? … Grafik ağırlıklı gösterimler olacak daha çok. Learn kısmında garîb, güçlü,… bunların örnekleri grafiklerle
@@ -27,7 +28,9 @@ FIG = ROOT / "src" / "isnady" / "assets" / "learn" / "figures"
 DATA = FIG / "data.json"
 OUTS = [FIG, ROOT.parent / "isnady-rs" / "crates" / "isnady-gui" / "ui" / "img" / "learn",
         ROOT / "web" / "public_html" / "assets" / "learn"]
-LANGS = ("ar", "tr", "en")
+LANGS = ("ar", "tr", "en", "de", "fr", "es", "pt", "ru", "id", "ms", "ur", "bn", "fa", "az", "uz")
+RTL = ("ar", "fa", "ur")                 # read from the right: the titles stand at the right edge
+I18N = json.loads((Path(__file__).resolve().parent / "learn_i18n.json").read_text(encoding="utf-8"))
 W = 760
 
 THEMES = {
@@ -153,18 +156,36 @@ KIND_WORD = {"Strong": "strong", "Good": "good", "Weak": "weak", "Very weak": "v
 
 
 def tx(key: str, lang: str, **kw) -> str:
-    s = T[key][lang]
+    s = T[key].get(lang) or I18N["fig"].get(lang, {}).get(key) or T[key]["en"]
     return s.format(**kw) if kw else s
 
 
 def num(n, lang: str) -> str:
     s = f"{n:,}"
-    return s.replace(",", "." if lang == "tr" else "" if lang == "ar" else ",")   # Arabic: no separator, it breaks the
-    #                                                                          number in a right-to-left line
+    sep = ("." if lang in ("tr", "de", "es", "pt", "id", "az") else "\u202f" if lang in ("fr", "ru", "uz")
+           else "" if lang in RTL else ",")     # right to left: no separator, it breaks the number in the line
+    return s.replace(",", sep)
 
 
 def pc(p: int, lang: str) -> str:
-    return f"%{p}" if lang == "tr" else f"{p}٪" if lang == "ar" else f"{p}%"
+    if lang == "tr":
+        return f"%{p}"
+    if lang in RTL:
+        return f"{p}٪"
+    return f"{p}\u202f%" if lang in ("fr", "de", "ru", "es", "pt") else f"{p}%"
+
+
+def bk(names: dict, lang: str) -> str:
+    """A book's name in the language, or in English (data.json names them in Arabic, Turkish and English)."""
+    return names.get(lang) or names["ar" if lang in RTL else "en"]   # Persian and Urdu: the Arabic name
+
+
+def rank_name(rank: int, lang: str) -> str:
+    return RANK_NAMES[rank].get(lang) or I18N["rank_names"].get(lang, [None] * 12)[rank - 1] or RANK_NAMES[rank]["en"]
+
+
+def font_ui(lang: str) -> str:
+    return "Noto Sans Bengali" if lang == "bn" else UI
 
 
 def esc(s: str) -> str:
@@ -297,9 +318,9 @@ class Svg:
         self.th, self.lang, self.out = th, lang, []
 
     def text(self, x, y, s, size=13, fill=None, anchor="start", weight=400, arabic=False, opacity=None):
-        font = AR if arabic or self.lang == "ar" else UI
+        font = AR if arabic or self.lang in RTL else font_ui(self.lang)
         s = str(s)
-        if any("\u0600" <= ch <= "\u06ff" for ch in s) and (self.lang == "ar" or arabic):
+        if any("\u0600" <= ch <= "\u06ff" for ch in s) and (self.lang in RTL or arabic):
             s = "\u202b" + s + "\u202c"         # read right to left (Qt and the browsers alike)
         extra = f' fill-opacity="{opacity}"' if opacity is not None else ""
         self.out.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="{font}" font-size="{size}" '
@@ -343,7 +364,7 @@ class Svg:
                    (x2 - s * math.cos(a + 0.45), y2 - s * math.sin(a + 0.45))], colour)
 
     def head(self, title, note=None) -> float:
-        x, anchor = (W - 28, "end") if self.lang == "ar" else (28, "start")
+        x, anchor = (W - 28, "end") if self.lang in RTL else (28, "start")
         if narrow():                          # the phone (isnady-mobile): smaller, and wrapped
             y = 34
             for line in wrap(title, int((W - 56) / 8.6)):
@@ -494,7 +515,7 @@ def fig_ranks(_d: dict, th: dict, lang: str) -> str:
         yy = y + (rank - 1) * 30 + 14
         col = th["lv"][level(int(r * 100 + 0.5))]
         g.text(28, yy + 5, f"{rank}", 12, th["muted"], weight=700)
-        g.text(50, yy + 5, RANK_NAMES[rank][lang], 13)
+        g.text(50, yy + 5, rank_name(rank, lang), 13)
         g.rect(x0 + (x1 - x0) * lo, yy - 4, (x1 - x0) * (hi - lo), 8, col, rx=4, opacity=0.35)
         g.circle(x0 + (x1 - x0) * r, yy, 6, col)
         g.text(W - 28, yy + 4, f"{r:g} ({lo:g}–{hi:g})", 11, col, "end", 700)
@@ -606,7 +627,7 @@ def fig_priors(d: dict, th: dict, lang: str) -> str:
     for i, p in enumerate(rows):
         yy = y + i * 28 + 14
         col = th["gold"] if p["shia"] else th["brand"]
-        g.text(28, yy + 5, p["book"][lang], 13)
+        g.text(28, yy + 5, bk(p['book'], lang), 13)
         g.rect(span(p["low"]), yy - 4, span(p["high"]) - span(p["low"]), 8, col, rx=4, opacity=0.3)
         g.circle(span(p["r"]), yy, 6, col)
         g.text(x1 + 12, yy + 4, f"{pc(p['r'], lang)} · {num(p['links'], lang)}", 11, th["muted"])
@@ -617,7 +638,7 @@ def fig_priors(d: dict, th: dict, lang: str) -> str:
 
 
 def book_label(n: dict, lang: str) -> str:
-    title = n["book"][lang]
+    title = bk(n['book'], lang)
     if len(title) > 22:
         title = " ".join(title.split()[:2])
     return f"{title} {n['number']}"
@@ -626,7 +647,7 @@ def book_label(n: dict, lang: str) -> str:
 def fig_range(d: dict, th: dict, lang: str) -> str:
     g = Svg(th, lang)
     h = d["weighed"][2]
-    y = g.head(f"{tx('ra_title', lang)} — {h['book'][lang]} {h['number']}", tx("ra_note", lang))
+    y = g.head(f"{tx('ra_title', lang)} — {bk(h['book'], lang)} {h['number']}", tx("ra_note", lang))
     x0, x1 = 300, W - 50
     sp = lambda v: x0 + (x1 - x0) * v / 100  # noqa: E731
     rows = [{"name": tx("ra_all", lang), "low": h["low"], "high": h["high"], "all": True}] + h["decisive"]
@@ -656,7 +677,7 @@ def fig_scale(d: dict, th: dict, lang: str) -> str:
     for i, h in enumerate(rows):
         yy = y + 40 + i * 46
         col = th["lv"][word_level(h["percent"])]
-        g.text(28, yy - 2, f"{h['book'][lang]} {h['number']}", 13, weight=700)
+        g.text(28, yy - 2, f"{bk(h['book'], lang)} {h['number']}", 13, weight=700)
         g.text(28, yy + 15, f"{tx(KIND_WORD[h['word']], lang)} · {pc(h['percent'], lang)} "
                             f"({h['low']}–{h['high']})", 11.5, col, weight=700)
         g.rect(sp(h["low"]), yy - 3, sp(h["high"]) - sp(h["low"]), 8, col, rx=4, opacity=0.45)
@@ -669,7 +690,7 @@ def fig_chain(h: dict, th: dict, lang: str) -> str:
     """One road: the chain down the left, and beside each narrator what reaches below him (R so far)."""
     g = Svg(th, lang)
     word = tx(KIND_WORD[h["word"]], lang)
-    y = g.head(f"{h['book'][lang]} {h['number']}: {word} {pc(h['percent'], lang)} ({h['low']}–{h['high']})",
+    y = g.head(f"{bk(h['book'], lang)} {h['number']}: {word} {pc(h['percent'], lang)} ({h['low']}–{h['high']})",
                tx("ch_note", lang))
     nodes = {n["id"]: n for n in h["nodes"]}
     kids = {n["parent"]: n["id"] for n in h["nodes"]}
@@ -729,7 +750,7 @@ def scale_narrow(g: Svg, d: dict, y: float) -> str:
     for i, h in enumerate(rows):
         yy = y + 30 + i * 62
         col = th["lv"][word_level(h["percent"])]
-        g.text(x0 + 4, yy, f"{h['book'][lang]} {h['number']}", 12.5, weight=700)
+        g.text(x0 + 4, yy, f"{bk(h['book'], lang)} {h['number']}", 12.5, weight=700)
         g.text(x0 + 4, yy + 16, f"{tx(KIND_WORD[h['word']], lang)} · {pc(h['percent'], lang)} ({h['low']}–{h['high']})",
                11.5, col, weight=700)
         g.rect(sp(h["low"]), yy + 26, sp(h["high"]) - sp(h["low"]), 7, col, rx=3.5, opacity=0.45)
@@ -741,7 +762,7 @@ def scale_narrow(g: Svg, d: dict, y: float) -> str:
 def chain_narrow(g: Svg, h: dict, chain: list) -> str:
     """One road on the phone: each narrator full width, under him what reaches below him (R so far)."""
     th, lang = g.th, g.lang
-    y = g.head(f"{h['book'][lang]} {h['number']}: {tx(KIND_WORD[h['word']], lang)} {pc(h['percent'], lang)} "
+    y = g.head(f"{bk(h['book'], lang)} {h['number']}: {tx(KIND_WORD[h['word']], lang)} {pc(h['percent'], lang)} "
                f"({h['low']}–{h['high']})", tx("ch_r", lang))
     x0, x1, lh = 28, W - 28, 62
     run = 1.0
@@ -787,7 +808,7 @@ def fig_tree(h: dict, th: dict, lang: str) -> str:
         return fig_chain(h, th, lang)
     g = Svg(th, lang)
     word = tx(KIND_WORD[h["word"]], lang)
-    y = g.head(f"{h['book'][lang]} {h['number']}: {word} {pc(h['percent'], lang)} ({h['low']}–{h['high']})",
+    y = g.head(f"{bk(h['book'], lang)} {h['number']}: {word} {pc(h['percent'], lang)} ({h['low']}–{h['high']})",
                f"{tx('tr_road', lang)}: " + " · ".join(pc(r, lang) for r in h["roads"]))
     nodes = {n["id"]: dict(n) for n in h["nodes"]}
     kids: dict = {}
@@ -857,7 +878,7 @@ def fig_tree(h: dict, th: dict, lang: str) -> str:
 def fig_counted(c: dict, th: dict, lang: str) -> str:
     g = Svg(th, lang)
     kind = c["kind"]
-    y = g.head(f"{tx(kind, lang)} — {c['book'][lang]} {c['number']}", tx("tq_rule_" + kind, lang))
+    y = g.head(f"{tx(kind, lang)} — {bk(c['book'], lang)} {c['number']}", tx("tq_rule_" + kind, lang))
     depth = len(c["places"])
     rows: list[list[str]] = []
     for k in range(depth + 1):                 # the places counted, and the one below them (not counted)
@@ -1030,8 +1051,7 @@ def main() -> int:
     for base in OUTS:
         if base != FIG and not base.parent.parent.exists():
             continue
-        site = base == OUTS[2]
-        for rel, text in (files if site else files | simple).items():
+        for rel, text in (files | simple).items():          # the site shows the terms' pictures too (0.0.65)
             p = base / rel
             if "--check" in args:
                 if not p.exists() or p.read_text(encoding="utf-8") != text:

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 const T_MORE = [
     'fr' => [
+        'nav_learn' => 'Apprendre',
         'fig_works' => 'ouvrages de tafsir, fiqh, zuhd …',
         'zaydi' => 'Livres zaydites',
         'ibadi' => 'Livres ibadites',
@@ -262,6 +263,7 @@ const T_MORE = [
         'sh_cards' => 'Cartes faites avec isnady',
     ],
     'de' => [
+        'nav_learn' => 'Lernen',
         'fig_works' => 'Werke über Tafsir, Fiqh, Zuhd …',
         'zaydi' => 'Zaiditische Bücher',
         'ibadi' => 'Ibaditische Bücher',
@@ -520,6 +522,7 @@ const T_MORE = [
         'sh_cards' => 'Mit isnady gemachte Karten',
     ],
     'es' => [
+        'nav_learn' => 'Aprender',
         'fig_works' => 'obras de tafsir, fiqh, zuhd …',
         'zaydi' => 'Libros zaydíes',
         'ibadi' => 'Libros ibadíes',
@@ -778,6 +781,7 @@ const T_MORE = [
         'sh_cards' => 'Tarjetas hechas con isnady',
     ],
     'id' => [
+        'nav_learn' => 'Belajar',
         'fig_works' => 'karya tafsir, fikih, zuhud …',
         'zaydi' => 'Kitab Zaidiyah',
         'ibadi' => 'Kitab Ibadiyah',
@@ -1036,6 +1040,7 @@ const T_MORE = [
         'sh_cards' => 'Kartu yang dibuat dengan isnady',
     ],
     'ms' => [
+        'nav_learn' => 'Belajar',
         'fig_works' => 'karya tafsir, fiqh, zuhud …',
         'zaydi' => 'Kitab Zaidiyah',
         'ibadi' => 'Kitab Ibadiyah',
@@ -1294,6 +1299,7 @@ const T_MORE = [
         'sh_cards' => 'Kad yang dibuat dengan isnady',
     ],
     'ru' => [
+        'nav_learn' => 'Обучение',
         'fig_works' => 'трудов по тафсиру, фикху, зухду …',
         'zaydi' => 'Зейдитские книги',
         'ibadi' => 'Ибадитские книги',
@@ -2018,6 +2024,7 @@ const T_MORE = [
         'sh_cards' => 'isnady белән ясалган карталар',
     ],
     'az' => [
+        'nav_learn' => 'Öyrən',
         'fig_works' => 'təfsir, fiqh, zöhd … əsəri',
         'zaydi' => 'Zeydi kitablar',
         'ibadi' => 'İbadi kitablar',
@@ -2276,6 +2283,7 @@ const T_MORE = [
         'sh_cards' => 'isnady ilə hazırlanan kartlar',
     ],
     'uz' => [
+        'nav_learn' => 'O‘rganish',
         'fig_works' => 'tafsir, fiqh, zuhd … asari',
         'zaydi' => 'Zaydiy kitoblar',
         'ibadi' => 'Ibodiy kitoblar',
@@ -3000,6 +3008,7 @@ const T_MORE = [
         'sh_cards' => 'Karta të bëra me isnady',
     ],
     'fa' => [
+        'nav_learn' => 'آموختن',
         'fig_works' => 'اثر تفسیر، فقه، زهد …',
         'zaydi' => 'کتاب‌های زیدی',
         'ibadi' => 'کتاب‌های اباضی',
@@ -3258,6 +3267,7 @@ const T_MORE = [
         'sh_cards' => 'کارت‌هایی که با isnady ساخته شده‌اند',
     ],
     'ur' => [
+        'nav_learn' => 'سیکھیں',
         'fig_works' => 'تفسیر، فقہ، زہد … کی کتب',
         'zaydi' => 'زیدی کتابیں',
         'ibadi' => 'اباضی کتابیں',
@@ -3516,6 +3526,7 @@ const T_MORE = [
         'sh_cards' => 'isnady سے بنے کارڈ',
     ],
     'bn' => [
+        'nav_learn' => 'শিখুন',
         'fig_works' => 'তাফসির, ফিকহ, যুহদ … গ্রন্থ',
         'zaydi' => 'যায়দি গ্রন্থ',
         'ibadi' => 'ইবাদি গ্রন্থ',
