@@ -4,6 +4,12 @@ DirectoryIndex index.php
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^app(/|$) - [F,L]
+  # only through Cloudflare (0.0.69; 2026-12-25: 1.1 million requests in a week on Hostinger, 671.8k visitors, while
+  # Cloudflare's own figures stayed far lower): whatever comes to the server's address without passing Cloudflare has no
+  # CF-Connecting-IP and is turned away here, before PHP starts. Every reader comes through Cloudflare, whose DNS points
+  # isnady.net and www to it; only crawlers that found the bare address skip it.
+  RewriteCond %{HTTP:CF-Connecting-IP} ^$
+  RewriteRule ^ - [F,L]
   # the crawlers that do not keep to robots.txt, and the SEO crawlers that bring no readers, turned away before PHP
   # runs (2026-12-23: Hostinger restricted isnady.net for using too much CPU)
   RewriteCond %{HTTP_USER_AGENT} (Bytespider|meta-externalagent|AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|DataForSeoBot|BLEXBot|Barkrowler|SeekportBot|ImagesiftBot|Timpibot) [NC]

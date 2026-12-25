@@ -101,6 +101,16 @@ function guard_is_bot(): bool
 /** 429 and stop, before anything is read, when a crawler or an address asks too often. */
 function guard_request(): void
 {
+    // the same as the .htaccess of 0.0.69, for a server that does not read it: nothing past Cloudflare's back (but a
+    // local test server, php -S on this machine)
+    $from = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+    if ((string) ($_SERVER['HTTP_CF_CONNECTING_IP'] ?? '') === '' && $from !== '127.0.0.1' && $from !== '::1') {
+        http_response_code(403);
+        header('Cache-Control: no-store');
+        header('Content-Type: text/plain; charset=utf-8');
+        echo "Forbidden\n";
+        exit;
+    }
     guard_real_ip();
     $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
     $over = ($ip !== '' && !guard_count('ip-' . md5($ip), GUARD_IP)) || (guard_is_bot() && !guard_count('bots', GUARD_BOTS));
