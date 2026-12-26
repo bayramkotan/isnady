@@ -13,7 +13,7 @@ const CLI_T = [
                'ar' => 'كل ما في النافذة موجود في سطر الأوامر أيضًا، بلا نافذة: البحث والأسانيد والرواة وقوة الطرق والكتب والإحصاءات. يعمل على خادم أو عبر SSH أو في سكربت. اكتب iy للنسخة بلغة بايثون وiy-rs لنسخة رست؛ الأوامر والأجوبة واحدة.'],
     'install' => ['tr' => 'Kurulum', 'en' => 'Install', 'ar' => 'التثبيت'],
     'portable' => ['tr' => 'Kurmadan çalışan sürümler: masaüstü sayfası', 'en' => 'Editions that run without installing: the desktop page', 'ar' => 'نسخ تعمل بلا تثبيت: صفحة سطح المكتب'],
-    'term_note' => ['tr' => 'Gerçek çıktı, kısaltılmış: Sahîh-i Buhârî 1 ve yollarının gücü.', 'en' => 'Real output, shortened: Sahih al-Bukhari 1 and the strength of its roads.', 'ar' => 'مخرجات حقيقية مختصرة: صحيح البخاري 1 وقوة طرقه.'],
+    'count' => ['tr' => '{n} komut · isnady {v}', 'en' => '{n} commands · isnady {v}', 'ar' => '{n} أمرًا · isnady {v}'],
     'start' => ['tr' => 'Başlarken', 'en' => 'Getting started', 'ar' => 'البداية'],
     's1' => ['tr' => 'Kurun', 'en' => 'Install', 'ar' => 'ثبّت'],
     's1_t' => ['tr' => 'pip, pipx ya da cargo ile; iy ve iy-rs komutları gelir.', 'en' => 'With pip, pipx or cargo; the iy and iy-rs commands come with it.', 'ar' => 'عبر pip أو pipx أو cargo؛ يأتي معه الأمران iy وiy-rs.'],
@@ -89,43 +89,29 @@ function page_cli(): array
     $l = lang();
     $word = $l === 'tr' ? 'niyet' : ($l === 'ar' ? 'النية' : 'intention');
     $who = $l === 'tr' ? 'Ebu Hureyre' : 'Abu Hurayra';
-    // the install box: pip, pipx and cargo, a tab each (site.js switches .pkg tabs)
-    $tabs = $panes = '';
-    foreach ([['pip', 'pip install isnady'], ['pipx', 'pipx install isnady'], ['cargo', 'cargo install isnady']] as $i => [$tool, $code]) {
-        $tabs .= '<button type="button" role="tab" aria-selected="' . ($i ? 'false' : 'true') . '" data-pkg="' . $i . '">' . $tool . '</button>';
-        $panes .= '<div class="code" data-pkg-pane="' . $i . '"' . ($i ? ' hidden' : '') . '><code>' . h($code) . '</code>'
-                . '<button type="button" class="copy" data-copy="' . h($code) . '" data-done="' . h(t('copied')) . '">' . h(t('copy')) . '</button></div>';
+    // the install lines, as on fiqhboard.com/cli.html: each a line to copy
+    $install = '';
+    foreach (['pip install isnady', 'pipx install isnady', 'cargo install isnady'] as $code) {
+        $install .= '<div class="install-line"><code>' . h($code) . '</code><button type="button" class="copy" data-copy="' . h($code)
+                  . '" data-done="' . h(t('copied')) . '">' . h(t('copy')) . '</button></div>';
     }
-    $pkg = '<div class="pkg"><div class="pkg-tabs" role="tablist" aria-label="' . h(cl('install')) . '">' . $tabs . '</div>' . $panes . '</div>';
 
-    // the terminal: what iy answers, shortened (isnady 0.8.56 on isnady-data of 2026-12-21)
-    $p = '<span class="t-p">$</span> ';
-    $dim = fn(string $s) => '<span class="t-dim">' . h($s) . '</span>';
-    $ar = fn(string $s) => '<bdi class="t-ar" lang="ar" dir="rtl">' . h($s) . '</bdi>';
-    $words = $l === 'tr'
-        ? '[tr] El-Humeydî Abdullah b. ez-Zübeyr bize rivayet etti, Süfyân bize rivayet etti, … Ömer b. el-Hattâb\'ı (r.a.) işittim, Hz. Peygamber\'den (s.a.v.).'
-        : '[en] Al-Humaydi Abdullah b. al-Zubayr narrated to us, Sufyan narrated to us, … I heard Umar b. al-Khattab (RA), from the Prophet ﷺ.';
-    $term = '<figure class="term" aria-label="' . h(cl('term_note')) . '"><div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>iy</span></div><pre dir="ltr">'
-          . $p . '<b>iy chain bukhari 1</b>' . "\n"
-          . '<span class="t-h">Sahih al-Bukhari 1</span>' . "\n"
-          . '   1. ' . $ar('حدثنا') . ' ' . $dim('(narrated to us)') . '  ' . $ar('الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ') . "\n"
-          . '      ' . $dim('tabaqa 10; d. 219 AH; Ibn Hajar: ') . $ar('ثقة حافظ فقيه') . ' <span class="t-good">(rank 2)</span>' . "\n"
-          . '   2. ' . $ar('حدثنا') . ' ' . $dim('(narrated to us)') . '  ' . $ar('سُفْيَانُ') . "\n"
-          . '      ' . $dim('= not identified (5 possible narrators)') . "\n"
-          . '   ' . $dim('…') . "\n"
-          . '   6. ' . $ar('سمعت') . ' ' . $dim('(I heard)') . '  ' . $ar('عُمَرَ بْنَ الْخَطَّابِ') . "\n"
-          . '      ' . $dim('tabaqa 1; d. 23 AH') . ' <span class="t-good">(rank 1)</span>' . "\n"
-          . '      <span class="t-g">-&gt; the Prophet ﷺ</span>' . "\n"
-          . '  ' . h($words) . "\n\n"
-          . $p . '<b>iy strength bukhari 1</b>' . "\n"
-          . $dim('19 narration(s); a model of the chains, not a verdict') . "\n"
-          . 'Estimate: <span class="t-g">100%</span> (range 99%–100%) — <span class="t-good">Strong</span>' . "\n"
-          . '  Sahih al-Bukhari 1: 94%   Musnad al-Humaydi 30: 88%   ' . $dim('…')
-          . '</pre><figcaption>' . h(cl('term_note')) . '</figcaption></figure>';
+    // the terminal, as fiqhboard.com/cli.html's (Bayram, 2026-12-27: "ayni davranmiyor! fiqhboard daki cli icin olan
+    // sayfada en ustte fqb komutunun kucuk bir animasyon/gosterimi var!"): real sessions of iy (isnady 0.8.56 on
+    // isnady-data of 2026-12-21, app/cli_sessions.json), a tab each; the command typed, its answer line by line, the
+    // next after a while; a tab clicked or the wheel turned stops the play. Without script the first stands still.
+    $sessions = json_decode((string) @file_get_contents(__DIR__ . '/cli_sessions.json'), true) ?: [];
+    $first = $sessions[0] ?? ['command' => 'iy --help', 'html' => ''];
+    $term = '<figure class="term" aria-label="iy"><div class="term-bar"><i></i><i></i><i></i><span class="term-title">iy</span>'
+          . '<div class="term-tabs" role="tablist"></div></div>'
+          . '<pre class="term-body" tabindex="0" dir="ltr"><span class="cmd">' . h($first['command']) . '</span>' . "\n" . $first['html'] . '</pre>'
+          . '<script type="application/json" id="term-data">' . str_replace('</', '<\/', (string) json_encode($sessions, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) . '</script>'
+          . '</figure>';
 
     $hero = '<section class="cli-hero"><div class="wrap cli-hero-in"><div class="cli-hero-text">'
           . '<h1><span class="cli-cmd" dir="ltr"><span class="t-p">$</span> iy</span> <span class="cli-h1">' . h(cl('h1')) . '</span></h1>'
-          . '<p class="lead">' . h(cl('lead')) . '</p>' . $pkg
+          . '<p class="lead">' . h(cl('lead')) . '</p><div class="cli-install">' . $install . '</div>'
+          . '<p class="cli-facts">{COUNT}</p>'
           . '<p class="cli-port">' . oss_badge() . ' <a href="/desktop#editions">' . h(cl('portable')) . '</a></p></div>'
           . $term . '</div></section>';
 
@@ -217,5 +203,7 @@ function page_cli(): array
            . '<a href="https://pypi.org/project/isnady/">PyPI</a><a href="https://crates.io/crates/isnady">crates.io</a>'
            . '<a href="/download">' . h(t('data_ready')) . '</a></p></div></section>';
 
+    $n = array_sum(array_map('count', $groups));
+    $hero = str_replace('{COUNT}', h(str_replace(['{n}', '{v}'], [(string) $n, DESKTOP_VERSION], cl('count'))), $hero);
     return [cl('title'), $hero . $start . $cmds . $every, 'cli'];
 }

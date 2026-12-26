@@ -36,6 +36,9 @@ function layout(string $title, string $body, string $active = ''): string
     $full = $title === '' ? 'isnady — ' . t('hero_title') : $title . ' — isnady';
     $year = date('Y');
     $version = SITE_VERSION;
+    // the asset's own fingerprint in its address: a changed file gets a new address, so no browser or Cloudflare keeps the old one
+    $cssv = substr((string) @md5_file(__DIR__ . '/../assets/site.css'), 0, 10) ?: $version;
+    $jsv = substr((string) @md5_file(__DIR__ . '/../assets/site.js'), 0, 10) ?: $version;
     $desc = h(t('hero_text') . ' ' . t('free_line'));
     $skip = h(t('skip'));
     $theme = h(t('theme'));
@@ -73,7 +76,7 @@ function layout(string $title, string $body, string $active = ''): string
 {$alternates}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v={$version}">
+<link rel="stylesheet" href="/assets/site.css?v={$cssv}">
 <script>try{var m=localStorage.getItem('theme');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
 </head>
 <body>
@@ -127,7 +130,7 @@ function layout(string $title, string $body, string $active = ''): string
   </div>
   <div class="wrap foot-base"><span>© {$year} <a href="https://kotan.tech">Kotan Tech</a></span><span class="legal-links"><a href="/privacy">{$c('privacy')}</a><a href="/terms">{$c('terms_of_service')}</a></span><span>isnady.net {$version}</span></div>
 </footer>
-<script src="/assets/site.js?v={$version}"></script>
+<script src="/assets/site.js?v={$jsv}"></script>
 </body>
 </html>
 HTML;

@@ -89,3 +89,58 @@ else window.addEventListener('load', function () { setTimeout(eagerShots, 300); 
   const r = document.getElementById('pane-' + m[1]);
   if (r) { r.checked = true; const t = document.querySelector('.pane-tabs'); if (t) t.scrollIntoView({ block: 'start' }); }
 })();
+
+// /cli: the terminal plays real sessions of iy, as fiqhboard.com/cli.html (0.0.72): a tab each; the command typed,
+// its answer line by line, the next after a while; a tab clicked, the wheel turned or the page hidden stops the play.
+(function () {
+  var data = document.getElementById('term-data');
+  var body = document.querySelector('.term-body');
+  var tabs = document.querySelector('.term-tabs');
+  if (!data || !body || !tabs) return;
+  var sessions;
+  try { sessions = JSON.parse(data.textContent); } catch (e) { return; }
+  if (!sessions || !sessions.length) return;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var playing = true, timer = null;
+  function label(command) {
+    return command.split(/\s+/)[1] || command;
+  }
+  function show(index, animate) {
+    clearTimeout(timer);
+    var s = sessions[index];
+    tabs.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-selected', String(i === index)); });
+    body.scrollTop = 0;
+    body.classList.remove('done');
+    var cmd = document.createElement('span'); cmd.className = 'cmd';
+    var out = document.createElement('span'); out.className = 'out';
+    body.replaceChildren(cmd, document.createTextNode('\n'), out);
+    var lines = s.html.split('\n');
+    var next = function (ms) { if (playing && !reduced) timer = setTimeout(function () { show((index + 1) % sessions.length, true); }, ms); };
+    if (!animate || reduced) { cmd.textContent = s.command; out.innerHTML = lines.join('\n'); next(7000); return; }
+    var caret = document.createElement('span'); caret.className = 'caret';
+    var i = 0;
+    cmd.after(caret);
+    var start = function () { timer = setTimeout(type, 650); };   // the prompt and its caret a moment first
+    var type = function () {
+      cmd.textContent = s.command.slice(0, ++i);
+      if (i < s.command.length) { timer = setTimeout(type, 28 + Math.random() * 40); return; }
+      timer = setTimeout(function () { caret.remove(); reveal(0); }, 420);
+    };
+    var reveal = function (n) {
+      out.innerHTML = lines.slice(0, n + 1).join('\n');
+      body.scrollTop = body.scrollHeight;   // the newest line in sight, as in a terminal
+      if (n + 1 < lines.length) { timer = setTimeout(function () { reveal(n + 1); }, 45); return; }
+      next(6500);
+    };
+    start();
+  }
+  sessions.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = label(s.command);
+    b.addEventListener('click', function () { playing = false; show(i, false); });
+    tabs.appendChild(b);
+  });
+  body.addEventListener('wheel', function () { playing = false; clearTimeout(timer); }, { passive: true });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { playing = false; clearTimeout(timer); } });
+  show(0, true);
+})();
