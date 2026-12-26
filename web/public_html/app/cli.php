@@ -96,12 +96,12 @@ function page_cli(): array
                   . '" data-done="' . h(t('copied')) . '">' . h(t('copy')) . '</button></div>';
     }
 
-    // where the packages live (Bayram, 2026-12-27 02:04: "projelerin pypi/crates/npmjs.com daki linklerini koymamissin")
+    // where the packages live, each in a new tab (Bayram, 02:12: "keski ayri bir sayfada acsa linkleri") (Bayram, 2026-12-27 02:04: "projelerin pypi/crates/npmjs.com daki linklerini koymamissin")
     $pkgs = '<ul class="cli-pkgs" dir="ltr">';
     foreach ([['PyPI', 'isnady', 'https://pypi.org/project/isnady/'], ['crates.io', 'isnady', 'https://crates.io/crates/isnady'],
               ['npm', 'isnady', 'https://www.npmjs.com/package/isnady'], ['GitHub', 'kotan-tech/isnady', 'https://github.com/kotan-tech/isnady'],
               ['GitHub', 'kotan-tech/isnady-rs', 'https://github.com/kotan-tech/isnady-rs']] as [$where, $name, $url]) {
-        $pkgs .= '<li><a href="' . h($url) . '"><span class="pk-where">' . h($where) . '</span><span class="pk-name">' . h($name) . '</span></a></li>';
+        $pkgs .= '<li><a href="' . h($url) . '" target="_blank" rel="noopener"><span class="pk-where">' . h($where) . '</span><span class="pk-name">' . h($name) . '</span></a></li>';
     }
     $pkgs .= '</ul>';
 
@@ -208,9 +208,9 @@ function page_cli(): array
         $ev .= '<li><code dir="ltr">' . h($code) . '</code><span>' . h(cl($k)) . '</span></li>';
     }
     $every = '<section class="cli-sec"><div class="wrap"><h2>' . h(cl('every')) . '</h2><ul class="cli-every">' . $ev . '</ul>'
-           . '<p class="cli-links"><a class="gh" href="https://github.com/kotan-tech/isnady">' . GITHUB_MARK . 'GitHub</a>'
-           . '<a href="https://github.com/kotan-tech/isnady-rs">GitHub isnady-rs</a>'
-           . '<a href="https://pypi.org/project/isnady/">PyPI</a><a href="https://crates.io/crates/isnady">crates.io</a><a href="https://www.npmjs.com/package/isnady">npm</a>'
+           . '<p class="cli-links"><a class="gh" href="https://github.com/kotan-tech/isnady" target="_blank" rel="noopener">' . GITHUB_MARK . 'GitHub</a>'
+           . '<a href="https://github.com/kotan-tech/isnady-rs" target="_blank" rel="noopener">GitHub isnady-rs</a>'
+           . '<a href="https://pypi.org/project/isnady/" target="_blank" rel="noopener">PyPI</a><a href="https://crates.io/crates/isnady" target="_blank" rel="noopener">crates.io</a><a href="https://www.npmjs.com/package/isnady" target="_blank" rel="noopener">npm</a>'
            . '<a href="/download">' . h(t('data_ready')) . '</a></p></div></section>';
 
     $n = array_sum(array_map('count', $groups));
