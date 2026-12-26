@@ -17,9 +17,16 @@ _W, _H, _PAD = 170, 74, 24             # a leaf's width, a level's height, the m
 _PROPHET = "النبي ﷺ"
 
 
-def _chain(conn: sqlite3.Connection, hadith_id: int) -> tuple[list[tuple[int | None, str]], bool]:
+def _chain(conn: sqlite3.Connection, hadith_id: int, kept: bool = False) -> tuple[list[tuple[int | None, str]], bool]:
     """The first chain of a hadith from the top down: [(person id or None, the name as the book writes it)], and
-    whether it reaches the Prophet ﷺ."""
+    whether it reaches the Prophet ﷺ. kept: from the roads index (core.turuq, 0.8.56), the same chain in one small
+    read (the written name only where the tree shows it)."""
+    if kept:
+        from isnady.core import turuq
+
+        found = turuq.first_chain(conn, hadith_id)
+        if found is not None:
+            return found[2], found[0]
     row = conn.execute("SELECT id, reaches_prophet FROM isnads WHERE hadith_id = ? AND ordinal = 1",
                        (hadith_id,)).fetchone()
     if row is None:
@@ -60,8 +67,11 @@ def build(conn: sqlite3.Connection, hadith_id: int) -> dict:
 
     names: dict[int, str] = {}
     used = 0
+    from isnady.core import turuq
+
+    kept = turuq.index_ready(conn)
     for k, (hid, book_name, number) in enumerate(narrations):
-        chain, reaches = _chain(conn, hid)
+        chain, reaches = _chain(conn, hid, kept)
         if not chain:
             continue
         used += 1

@@ -20,9 +20,24 @@ import sqlite3
 METHOD_ID = "isnady-common-link-1"
 
 
-def _path(conn: sqlite3.Connection, hadith_id: int) -> list[int]:
+def _path(conn: sqlite3.Connection, hadith_id: int, kept: bool = False) -> list[int]:
     """The identified narrators of a hadith's first chain, from the top (the Companion or the Imam) down, as far as
-    the first one not identified."""
+    the first one not identified. kept: from the roads index (core.turuq, 0.8.56), the same chain in one small read."""
+    if kept:
+        from isnady.core import turuq
+
+        found = turuq.first_chain(conn, hadith_id)
+        if found is not None:
+            _reaches, clean, links = found
+            if not clean:
+                return []
+            path: list[int] = []
+            for pid, _raw in links:
+                if pid is None:
+                    break
+                if not path or path[-1] != pid:
+                    path.append(pid)
+            return path
     rows = conn.execute(
         """SELECT l.person_id FROM isnads i JOIN isnad_links l ON l.isnad_id = i.id
            WHERE i.hadith_id = ? AND i.ordinal = 1 AND i.problem IS NULL ORDER BY l.position DESC""",
@@ -61,8 +76,11 @@ def analyse(conn: sqlite3.Connection, hadith_id: int) -> dict:
     narrations += [{"hadith_id": r["hadith_id"], "book": r["book"], "book_name": r["book_name"], "number": r["number"]}
                    for r in others]
     paths = []
+    from isnady.core import turuq
+
+    kept = turuq.index_ready(conn)
     for n in narrations:
-        n["chain"] = _path(conn, n["hadith_id"])
+        n["chain"] = _path(conn, n["hadith_id"], kept)
         if len(n["chain"]) >= 2:
             paths.append(n["chain"])
     out = {"method": METHOD_ID, "narrations": narrations, "chains": len(paths), "common_link": None, "strand": [],

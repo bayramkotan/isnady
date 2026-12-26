@@ -561,9 +561,12 @@ def _grades_words(query) -> str:
 
 
 def _ready(conn) -> bool:
-    """The search index, the chains and the narrators all up to date (only small index reads)."""
+    """The search index, the chains, the narrators and the roads index (0.8.56) all up to date (only small reads)."""
+    from isnady.core import turuq
+
     try:
-        return core.index_ready(conn) and core_isnad.isnads_ready(conn) and core_narrators.links_ready(conn)
+        return (core.index_ready(conn) and core_isnad.isnads_ready(conn) and core_narrators.links_ready(conn)
+                and turuq.index_ready(conn))
     except sqlite3.Error:
         return False
 

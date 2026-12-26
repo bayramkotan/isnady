@@ -3,6 +3,20 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.56] — 2026-12-26
+
+- **The Roads open at once (Bayram, 2026-12-26: "acil olanlari halledelim ve yollar gibi sikintilari da bitirelim").**
+  Counting a hadith's roads read every chain of every narration of it, link by link, and the Arabic text of each for
+  al-Kattani's list: hundreds of small reads over a database of gigabytes, 0.5–4 s for a hadith not yet in the disk
+  cache (10.7 s for the hadith of intentions). Now they are made once, in the background after the window opens
+  (the "catchup" job, about 45 s, "Preparing the roads…"), and kept in the database: each hadith's counted chains,
+  its first chain and the first of al-Kattani's entries its Arabic text has. The Roads card, the common link, the
+  isnad tree and the strength of the roads read them in one small read each (223 hadith, with their narrations: 13.1 s
+  → 0.7 s). They are made again when the chains, the texts or the identification of the narrators change; until then
+  everything is read as before. The results are the same either way, checked hadith by hadith, and the tables are
+  byte for byte those of isnady-rs and of the phone (isnady-mobile 0.4.38): one database, either program.
+- isnady.net 0.0.71 carries the desktop version 0.8.56.
+
 ## [0.8.55] — 2026-12-25
 
 - **isnady-rs: Learn could not open a term (Bayram, 2026-12-25: "isnady rs de Lean de soldaki konulardan hicbirini

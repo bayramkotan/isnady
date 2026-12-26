@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import json
 import os
+import sqlite3
 import subprocess
 import sys
 import threading
@@ -71,14 +72,22 @@ def _task_sahifa(conn, progress, *args):
 
 
 def _task_catchup(conn, progress, *args):
-    """The search index, the chains and the narrators brought up to date (after an import or an update)."""
+    """The search index, the chains, the narrators and the roads index (0.8.56) brought up to date (after an import
+    or an update)."""
     from isnady.core import isnad as core_isnad
     from isnady.core import narrators as core_narrators
     from isnady.core import search as core_search
+    from isnady.core import turuq
 
     core_search.ensure_index(conn, progress=progress)
     core_isnad.ensure_isnads(conn, progress=progress)
     core_narrators.link_narrators(conn, progress=progress)
+    try:
+        turuq.ensure_index(conn, progress=progress)
+    except sqlite3.Error as e:          # the roads are read as before meanwhile: nothing else is held up by it
+        from isnady.core import log
+
+        log.get("roads").error("the roads index could not be made: %s", e)
 
 
 def _task_takhrij(conn, progress, *args):
