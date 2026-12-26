@@ -393,6 +393,64 @@ html[dir="ltr"] .mark { text-align: left; }
 @media (max-width: 760px) { .cli-list { grid-template-columns: minmax(0, 1fr); } .cli summary { padding: 18px; } .cli-body { padding: 0 18px 20px; } }
 @media (prefers-reduced-motion: reduce) { .cli .chev { transition: none; } }
 
+/* /cli: the command line on a page of its own (0.0.72). The terminal is the one bold thing; the rest stays in columns. */
+.cli-hero { padding: 64px 0 56px; background: linear-gradient(180deg, var(--sunk), var(--bg)); border-bottom: 1px solid var(--line); }
+.cli-hero-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
+.cli-hero h1 { margin: 0 0 16px; font-size: 3rem; line-height: 1.08; }
+.cli-cmd { display: block; font-family: var(--mono); font-weight: 600; font-size: .62em; color: var(--brand); margin-bottom: 8px; }
+.cli-cmd .t-p { color: var(--gold); }
+[dir="rtl"] .cli-cmd { text-align: right; }
+.cli-h1 { display: block; }
+[dir="rtl"] .cli-h1 { font-family: var(--ar); font-weight: 700; }
+.cli-hero .lead { font-size: 1.08rem; }
+.cli-hero .pkg { margin: 24px 0 16px; }
+.cli-port { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0; font-size: .92rem; }
+.term { margin: 0; border-radius: 16px; overflow: hidden; color: var(--on-deep); border: 1px solid rgba(216, 178, 91, .25); box-shadow: var(--lift);
+        background-image: var(--lattice), linear-gradient(180deg, #0b3d35, #062520); background-size: 96px 96px, auto; background-blend-mode: soft-light, normal; }
+.term-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: rgba(0, 0, 0, .28); border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.term-bar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
+.term-bar span { margin-inline-start: 8px; font: 600 .78rem/1 var(--mono); color: var(--gold-l); }
+.term pre { background: transparent; border: 0; border-radius: 0; color: var(--on-deep); margin: 0; padding: 18px 20px 20px; font: .82rem/1.62 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; direction: ltr; }
+.term pre b { color: #fff; font-weight: 600; }
+.term .t-p { color: var(--gold-l); }
+.term .t-h { color: #fff; font-weight: 600; }
+.term .t-dim { color: var(--on-deep2); }
+.term .t-ar { font-family: var(--ar); font-size: 1.08em; color: #f6e7bd; unicode-bidi: isolate; }
+.term .t-g { color: var(--gold-l); }
+.term .t-good { color: #7fd8a4; }
+.term figcaption { padding: 0 20px 14px; font-size: .78rem; color: var(--on-deep2); }
+.cli-sec { padding: 56px 0 8px; }
+.cli-sec h2 { font-size: 2rem; margin: 0 0 8px; }
+.cli-steps { list-style: none; counter-reset: step; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.cli-steps li { counter-increment: step; position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 18px; }
+.cli-steps li::before { content: counter(step); position: absolute; top: -13px; inset-inline-start: 18px; width: 26px; height: 26px; border-radius: 50%;
+                        display: grid; place-items: center; font: 700 .82rem/1 var(--ui); color: #1d1405; background: var(--gilt); }
+.cli-steps h3 { margin: 4px 0 4px; font-size: 1.1rem; }
+.cli-steps p { margin: 0 0 12px; color: var(--muted); font-size: .92rem; }
+.cli-steps .code, .cli-ref .code { background: var(--deeper); border-color: rgba(255, 255, 255, .08); }
+.cli-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+.cli-jump a { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 600; }
+.cli-jump a:hover, .cli-jump a:focus-visible { border-color: var(--brand); color: var(--brand); }
+.cli-group { padding-top: 26px; }
+.cli-group h3 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; margin: 0 0 6px; color: var(--gold); }
+[dir="rtl"] .cli-group h3 { font-family: var(--ar); font-weight: 700; }
+.cli-ref { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.cli-ref li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 8px 24px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.cli-name code { font: 600 .95rem var(--mono); color: var(--brand); }
+.cli-name p { margin: 3px 0 0; color: var(--muted); font-size: .92rem; }
+.cli-ref .code code { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; font-size: .85rem; }
+.cli-every { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+.cli-every li { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+.cli-every code { font: 600 .9rem var(--mono); color: var(--brand); direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .cli-every code { text-align: right; }
+.cli-every span { color: var(--muted); font-size: .92rem; }
+.cli-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 64px; font-weight: 600; }
+.cli-links .gh { display: inline-flex; align-items: center; gap: 6px; }
+.cli-more { margin: 20px 0 0; }
+@media (max-width: 960px) { .cli-hero-in { grid-template-columns: minmax(0, 1fr); gap: 32px; } .cli-hero h1 { font-size: 2.4rem; } }
+@media (max-width: 760px) { .cli-steps, .cli-every { grid-template-columns: minmax(0, 1fr); } .cli-steps { gap: 24px; }
+  .cli-ref li { grid-template-columns: minmax(0, 1fr); } .term pre { font-size: .76rem; padding: 14px; } }
+
 /* pip · cargo · npm, a tab each (as on kotan.tech) */
 .pkg { max-width: 440px; margin: 20px 0 28px; padding: 5px; border-radius: 15px; background: var(--deeper);
        border: 1px solid rgba(216, 178, 91, .22); box-shadow: var(--shadow); }

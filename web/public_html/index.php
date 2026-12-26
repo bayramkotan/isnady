@@ -30,6 +30,7 @@ require __DIR__ . '/app/panes.php';
 require __DIR__ . '/app/seyyid.php';
 require __DIR__ . '/app/legal.php';
 require __DIR__ . '/app/learn.php';
+require __DIR__ . '/app/cli.php';
 require __DIR__ . '/app/accounts.php';
 require __DIR__ . '/app/admin.php';
 
@@ -68,6 +69,8 @@ try {
         exit;
     } elseif ($parts === ['desktop']) {
         [$title, $body, $active] = page_desktop();        // the desktop editions need no database
+    } elseif ($parts === ['cli'] || $parts === ['cli.html']) {
+        [$title, $body, $active] = page_cli();            // the command line needs no database (app/cli.php, 0.0.72)
     } elseif (!db() && ($parts[0] ?? '') !== 'download') {
         [$title, $body, $active] = $parts ? page_not_ready() : page_home();
     } else {
@@ -93,7 +96,7 @@ header('Content-Type: text/html; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 // the phone app's page and the desktop page run edge to edge; every other page sits in the column
-if (!in_array($active, ['home', 'desktop'], true)) {
+if (!in_array($active, ['home', 'desktop', 'cli'], true)) {
     $body = '<div class="wrap page">' . $body . '</div>';
 }
 echo layout($title, $body, $active);

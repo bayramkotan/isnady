@@ -24,7 +24,7 @@ function layout(string $title, string $body, string $active = ''): string
     $lang = lang();
     $dir = LANGS[$lang][2];
     $tabs = '';
-    $menu = ['/' => ['home', 'nav_app'], '/desktop' => ['desktop', 'nav_desktop'], '/books' => ['books', 'nav_library'],
+    $menu = ['/' => ['home', 'nav_app'], '/desktop' => ['desktop', 'nav_desktop'], '/cli' => ['cli', 'nav_cli'], '/books' => ['books', 'nav_library'],
              '/search' => ['search', 'search'], '/learn' => ['learn', 'nav_learn'], '/seyyid' => ['seyyid', 'seyyid'], '/download' => ['download', 'data']];
     if (!seyyid_open()) {
         unset($menu['/seyyid']);                    // closed until opened (app/seyyid.php)
@@ -114,6 +114,7 @@ function layout(string $title, string $body, string $active = ''): string
     </ul></div>
     <div><h2>{$c('nav_desktop')}</h2><ul>
       <li><a href="/desktop">{$c('desk_title')}</a></li>
+      <li><a href="/cli">{$c('nav_cli')}</a></li>
       <li><a href="https://github.com/kotan-tech/isnady">isnady · Python</a></li>
       <li><a href="https://github.com/kotan-tech/isnady-rs">isnady-rs · Rust</a></li>
     </ul></div>

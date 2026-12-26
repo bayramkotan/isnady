@@ -16,6 +16,8 @@ const T = [
     // 0.0.6: the site of the phone app (home), the desktop editions (/desktop), the language bar on top
     'nav_app' => ['tr' => 'Mobil uygulama', 'en' => 'Mobile app', 'ar' => 'تطبيق الجوال'],
     'nav_desktop' => ['tr' => 'Masaüstü', 'en' => 'Desktop', 'ar' => 'سطح المكتب'],
+    'nav_cli' => ['tr' => 'Komut satırı', 'en' => 'Command line', 'ar' => 'سطر الأوامر'],
+    'cli_all' => ['tr' => 'Bütün komutlar: komut satırı sayfası', 'en' => 'Every command: the command line page', 'ar' => 'كل الأوامر: صفحة سطر الأوامر'],
     'nav_library' => ['tr' => 'Kütüphane', 'en' => 'Library', 'ar' => 'المكتبة'],
     'nav_learn' => ['tr' => 'Öğren', 'en' => 'Learn', 'ar' => 'تعلّم'],
     'learn_how' => ['tr' => 'Bu sayılar nasıl hesaplanıyor: algoritmalar resimlerle', 'en' => 'How these numbers are computed: the algorithms in pictures', 'ar' => 'كيف تُحسب هذه الأرقام: الخوارزميات بالصور'],

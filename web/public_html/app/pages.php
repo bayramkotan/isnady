@@ -426,6 +426,7 @@ function cli_help(): string
          . $list($data)
          . '<h3 class="cli-step">' . h(t('cli_step2')) . '</h3>' . $list($use)
          . '<div class="cli-fmt"><h3>' . h(t('cli_fmt_h')) . '</h3><p>' . h(t('cli_fmt_t')) . '</p></div>'
+         . '<p class="cli-lead cli-more"><a href="/cli">' . h(t('cli_all')) . '</a></p>'
          . '</div></details></div></section>';
 }
 
