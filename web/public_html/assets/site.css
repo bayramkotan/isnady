@@ -412,6 +412,11 @@ html[dir="ltr"] .mark { text-align: left; }
 .install-line .copy { color: var(--brand); background: transparent; border: 1px solid var(--line); min-width: 64px; }
 .install-line .copy:hover { background: var(--sunk); }
 .cli-facts { color: var(--muted); font-size: .95rem; margin: 18px 0 14px; }
+.cli-pkgs { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cli-pkgs a { display: inline-flex; align-items: baseline; gap: 7px; padding: 5px 11px 6px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; color: var(--ink); font-size: .9rem; background: var(--panel); }
+.cli-pkgs a:hover { border-color: var(--gold-l); }
+.cli-pkgs .pk-where { color: var(--muted); font-size: .8rem; }
+.cli-pkgs .pk-name { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; }
 /* the terminal: night green, as the app icon; it plays real sessions of iy (site.js) */
 .term { margin: 0; border-radius: 14px; overflow: hidden; direction: ltr; box-shadow: var(--lift); border: 1px solid rgba(216, 178, 91, .22); background: #061d19; }
 .term-bar { display: flex; align-items: center; gap: 7px; padding: 10px 12px; background: #0b2a24; border-bottom: 1px solid rgba(255, 255, 255, .06); }

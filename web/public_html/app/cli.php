@@ -96,6 +96,15 @@ function page_cli(): array
                   . '" data-done="' . h(t('copied')) . '">' . h(t('copy')) . '</button></div>';
     }
 
+    // where the packages live (Bayram, 2026-12-27 02:04: "projelerin pypi/crates/npmjs.com daki linklerini koymamissin")
+    $pkgs = '<ul class="cli-pkgs" dir="ltr">';
+    foreach ([['PyPI', 'isnady', 'https://pypi.org/project/isnady/'], ['crates.io', 'isnady', 'https://crates.io/crates/isnady'],
+              ['npm', 'isnady', 'https://www.npmjs.com/package/isnady'], ['GitHub', 'kotan-tech/isnady', 'https://github.com/kotan-tech/isnady'],
+              ['GitHub', 'kotan-tech/isnady-rs', 'https://github.com/kotan-tech/isnady-rs']] as [$where, $name, $url]) {
+        $pkgs .= '<li><a href="' . h($url) . '"><span class="pk-where">' . h($where) . '</span><span class="pk-name">' . h($name) . '</span></a></li>';
+    }
+    $pkgs .= '</ul>';
+
     // the terminal, as fiqhboard.com/cli.html's (Bayram, 2026-12-27: "ayni davranmiyor! fiqhboard daki cli icin olan
     // sayfada en ustte fqb komutunun kucuk bir animasyon/gosterimi var!"): real sessions of iy (isnady 0.8.56 on
     // isnady-data of 2026-12-21, app/cli_sessions.json), a tab each; the command typed, its answer line by line, the
@@ -111,7 +120,7 @@ function page_cli(): array
     $hero = '<section class="cli-hero"><div class="wrap cli-hero-in"><div class="cli-hero-text">'
           . '<h1><span class="cli-cmd" dir="ltr"><span class="t-p">$</span> iy</span> <span class="cli-h1">' . h(cl('h1')) . '</span></h1>'
           . '<p class="lead">' . h(cl('lead')) . '</p><div class="cli-install">' . $install . '</div>'
-          . '<p class="cli-facts">{COUNT}</p>'
+          . '<p class="cli-facts">{COUNT}</p>' . $pkgs
           . '<p class="cli-port">' . oss_badge() . ' <a href="/desktop#editions">' . h(cl('portable')) . '</a></p></div>'
           . $term . '</div></section>';
 
@@ -200,7 +209,8 @@ function page_cli(): array
     }
     $every = '<section class="cli-sec"><div class="wrap"><h2>' . h(cl('every')) . '</h2><ul class="cli-every">' . $ev . '</ul>'
            . '<p class="cli-links"><a class="gh" href="https://github.com/kotan-tech/isnady">' . GITHUB_MARK . 'GitHub</a>'
-           . '<a href="https://pypi.org/project/isnady/">PyPI</a><a href="https://crates.io/crates/isnady">crates.io</a>'
+           . '<a href="https://github.com/kotan-tech/isnady-rs">GitHub isnady-rs</a>'
+           . '<a href="https://pypi.org/project/isnady/">PyPI</a><a href="https://crates.io/crates/isnady">crates.io</a><a href="https://www.npmjs.com/package/isnady">npm</a>'
            . '<a href="/download">' . h(t('data_ready')) . '</a></p></div></section>';
 
     $n = array_sum(array_map('count', $groups));
