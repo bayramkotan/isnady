@@ -772,6 +772,18 @@ form.inline { display: inline; }
 .foot .kt-made { color: #e2c06e; font-size: .88rem; }
 .foot .kt-site { color: var(--on-deep2); font-size: .8rem; }
 .foot .kt:hover .kt-site, .foot .kt:focus-visible .kt-site { color: #fff; }
+/* the Kotan Tech family under the footer columns, as on openislamicrepo.com */
+.foot .foot-family { list-style: none; display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px 18px; margin-top: 28px; padding: 22px 0 4px; border-top: 1px solid rgba(255, 255, 255, .1); }
+.foot .foot-family a { display: flex; align-items: center; gap: 13px; padding: 9px 16px 9px 10px; border-radius: 14px; text-decoration: none; color: var(--on-deep); }
+.foot .foot-family .fam-kt a { background: rgba(255, 255, 255, .07); }
+.foot .foot-family img { width: 48px; height: 48px; border-radius: 12px; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
+.foot .foot-family span { display: flex; flex-direction: column; line-height: 1.25; }
+.foot .foot-family b { font-size: 1.02rem; font-weight: 700; color: #fff; }
+.foot .foot-family small { font-size: .84rem; color: var(--on-deep2); }
+.foot .foot-family a:hover, .foot .foot-family a:focus-visible { background: rgba(255, 255, 255, .1); }
+.foot .foot-family a:hover small, .foot .foot-family a:focus-visible small { color: #e2c06e; }
+.foot .foot-family a:focus-visible { outline: 2px solid #e2c06e; outline-offset: 2px; }
+@media (max-width: 640px) { .foot .foot-family { display: grid; grid-template-columns: 1fr; gap: 4px; } .foot .foot-family a { padding: 8px; gap: 12px; } .foot .foot-family img { width: 40px; height: 40px; } }
 .foot .legal-links { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; }
 
 /* narrower screens */

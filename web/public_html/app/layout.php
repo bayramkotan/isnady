@@ -108,7 +108,6 @@ function layout(string $title, string $body, string $active = ''): string
     <div class="foot-about">
       <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="36" height="36"><span class="wm">isnady</span><span class="wm-ar" lang="ar">إسنادي</span></a>
       <p>{$note}</p>
-      <a class="kt" href="https://kotan.tech"><img src="/assets/kotan-tech.png?v={$version}" alt="Kotan Tech" width="32" height="32"><span class="kt-text"><span class="kt-made">{$made}</span><span class="kt-site">kotan.tech</span></span></a>
     </div>
     <div><h2>{$c('nav_app')}</h2><ul>
       <li><a href="/#screens">{$c('screens_title')}</a></li>
@@ -128,6 +127,12 @@ function layout(string $title, string $body, string $active = ''): string
       <li><a href="https://github.com/kotan-tech/isnady-data">isnady-data</a></li>
     </ul></div>
   </div>
+  <div class="wrap"><ul class="foot-family" aria-label="Kotan Tech">
+    <li class="fam-kt"><a href="https://kotan.tech" target="_blank" rel="noopener"><img src="/assets/fam/kotan-tech.webp?v={$version}" alt="" width="48" height="48"><span><b>Kotan Tech</b><small>kotan.tech</small></span></a></li>
+    <li><a href="https://openislamicrepo.com" target="_blank" rel="noopener"><img src="/assets/fam/openislamicrepo.webp?v={$version}" alt="" width="48" height="48"><span><b>openislamicrepo</b><small>openislamicrepo.com</small></span></a></li>
+    <li><a href="https://qurany.dev" target="_blank" rel="noopener"><img src="/assets/fam/qurany.webp?v={$version}" alt="" width="48" height="48"><span><b>qurany</b><small>qurany.dev</small></span></a></li>
+    <li><a href="https://fiqhboard.com" target="_blank" rel="noopener"><img src="/assets/fam/fiqhboard.webp?v={$version}" alt="" width="48" height="48"><span><b>fiqhboard</b><small>fiqhboard.com</small></span></a></li>
+  </ul></div>
   <div class="wrap foot-base"><span>© {$year} <a href="https://kotan.tech">Kotan Tech</a></span><span class="legal-links"><a href="/privacy">{$c('privacy')}</a><a href="/terms">{$c('terms_of_service')}</a></span><span>isnady.net {$version}</span></div>
 </footer>
 <script src="/assets/site.js?v={$jsv}"></script>
