@@ -3,6 +3,12 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.57] — 2026-12-27
+
+- **isnady-rs: the libraries GitHub warned about brought up to date (Bayram, 2026-12-27: Dependabot, "bu nedir?
+  isnady-rs icin" ... "duzelt").** The release of the Python isnady with it: no change in the Python window, whose
+  libraries GitHub raised no warning for. isnady.net 0.0.75 carries the desktop version 0.8.57.
+
 ## [0.8.56] — 2026-12-26
 
 - **The Roads open at once (Bayram, 2026-12-26: "acil olanlari halledelim ve yollar gibi sikintilari da bitirelim").**
