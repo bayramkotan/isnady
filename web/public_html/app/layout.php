@@ -36,6 +36,18 @@ function layout(string $title, string $body, string $active = ''): string
     $full = $title === '' ? 'isnady — ' . t('hero_title') : $title . ' — isnady';
     $year = date('Y');
     $version = SITE_VERSION;
+    // the Kotan Tech family at the foot of every page (0.0.76), each with its stores as they come out (0.0.78, Bayram,
+    // 2026-12-31: "zamanla hepsini de bu sekilde yapalim, google play ve apple store ... ciktikca"): add a 'play' or
+    // 'apple' address to a row and its pill appears. Kotan Tech's own Google Play pill is its developer page; isnady's
+    // store page is on top of the home page, so isnady is not in the row (as fiqhboard leaves itself out of its own)
+    $family = foot_family([
+        ['Kotan Tech', 'kotan.tech', 'kotan-tech', ['play' => PLAY_DEV_URL], 'fam-kt'],
+        ['qurany', 'qurany.dev', 'qurany', []],
+        ['openislamicrepo', 'openislamicrepo.com', 'openislamicrepo', [], 'fam-shape'],
+        ['fiqhboard', 'fiqhboard.com', 'fiqhboard', []],
+        ['lugaty', 'lugaty.app', 'lugaty', []],
+        ['dictz', 'dictz.net', 'dictz', []],
+    ]);
     // the asset's own fingerprint in its address: a changed file gets a new address, so no browser or Cloudflare keeps the old one
     $cssv = substr((string) @md5_file(__DIR__ . '/../assets/site.css'), 0, 10) ?: $version;
     $jsv = substr((string) @md5_file(__DIR__ . '/../assets/site.js'), 0, 10) ?: $version;
@@ -127,16 +139,35 @@ function layout(string $title, string $body, string $active = ''): string
       <li><a href="https://github.com/kotan-tech/isnady-data">isnady-data</a></li>
     </ul></div>
   </div>
-  <div class="wrap"><ul class="foot-family" aria-label="Kotan Tech">
-    <li class="fam-kt"><a href="https://kotan.tech" target="_blank" rel="noopener"><img src="/assets/fam/kotan-tech.webp?v={$version}" alt="" width="48" height="48"><span><b>Kotan Tech</b><small>kotan.tech</small></span></a></li>
-    <li><a href="https://openislamicrepo.com" target="_blank" rel="noopener"><img src="/assets/fam/openislamicrepo.webp?v={$version}" alt="" width="48" height="48"><span><b>openislamicrepo</b><small>openislamicrepo.com</small></span></a></li>
-    <li><a href="https://qurany.dev" target="_blank" rel="noopener"><img src="/assets/fam/qurany.webp?v={$version}" alt="" width="48" height="48"><span><b>qurany</b><small>qurany.dev</small></span></a></li>
-    <li><a href="https://fiqhboard.com" target="_blank" rel="noopener"><img src="/assets/fam/fiqhboard.webp?v={$version}" alt="" width="48" height="48"><span><b>fiqhboard</b><small>fiqhboard.com</small></span></a></li>
-  </ul></div>
+  <div class="wrap">{$family}</div>
   <div class="wrap foot-base"><span>© {$year} <a href="https://kotan.tech">Kotan Tech</a></span><span class="legal-links"><a href="/privacy">{$c('privacy')}</a><a href="/terms">{$c('terms_of_service')}</a></span><span>isnady.net {$version}</span></div>
 </footer>
 <script src="/assets/site.js?v={$jsv}"></script>
 </body>
 </html>
 HTML;
+}
+
+/** The family row of the footer: a card (logo, name, address) and, beside it, a pill for each store it is in. */
+function foot_family(array $rows): string
+{
+    $play = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>';
+    $apple = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.3z" fill="currentColor"/></svg>';
+    $v = SITE_VERSION;
+    $out = '';
+    foreach ($rows as $r) {
+        [$name, $host, $logo, $stores] = $r;
+        $cls = $r[4] ?? '';
+        $pills = '';
+        if (!empty($stores['play'])) {
+            $pills .= '<a class="fam-store" href="' . h($stores['play']) . '" target="_blank" rel="noopener" aria-label="' . h($name . ' — Google Play') . '">' . $play . '<span>Google Play</span></a>';
+        }
+        if (!empty($stores['apple'])) {
+            $pills .= '<a class="fam-store" href="' . h($stores['apple']) . '" target="_blank" rel="noopener" aria-label="' . h($name . ' — App Store') . '">' . $apple . '<span>App Store</span></a>';
+        }
+        $out .= '<li' . ($cls ? ' class="' . $cls . '"' : '') . '><a class="fam-card" href="https://' . h($host) . '" target="_blank" rel="noopener">'
+              . '<img src="/assets/fam/' . h($logo) . '.webp?v=' . $v . '" alt="" width="48" height="48"><span><b>' . h($name) . '</b><small>' . h($host) . '</small></span></a>'
+              . $pills . '</li>';
+    }
+    return '<ul class="foot-family" aria-label="Kotan Tech">' . $out . '</ul>';
 }

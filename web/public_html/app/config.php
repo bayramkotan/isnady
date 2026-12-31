@@ -9,7 +9,7 @@ define('ISNADY_DATA', getenv('ISNADY_WEB_DATA') ?: dirname(__DIR__, 2) . '/isnad
 define('ISNADY_DB', ISNADY_DATA . '/isnady.db');
 define('SITE_DB', ISNADY_DATA . '/site.db');
 define('DATABASE_JSON', ISNADY_DATA . '/database.json');
-define('SITE_VERSION', '0.0.77');
+define('SITE_VERSION', '0.0.78');
 // isnady in Google Play (tech.kotan.isnady, production since 2026-12-31) and Kotan Tech's developer page there (0.0.77)
 define('PLAY_URL', 'https://play.google.com/store/apps/details?id=tech.kotan.isnady');
 define('PLAY_DEV_URL', 'https://play.google.com/store/apps/dev?id=8066040586028920085');
