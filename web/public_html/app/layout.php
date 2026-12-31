@@ -111,7 +111,7 @@ function layout(string $title, string $body, string $active = ''): string
     </div>
     <div><h2>{$c('nav_app')}</h2><ul>
       <li><a href="/#screens">{$c('screens_title')}</a></li>
-      <li><a href="/#store">{$c('store_title')}</a></li>
+      <li><a href="/#store">{$c('store_title_live')}</a></li>
       <li><a href="/#faq">{$c('faq_title')}</a></li>
     </ul></div>
     <div><h2>{$c('nav_desktop')}</h2><ul>

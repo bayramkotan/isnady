@@ -151,6 +151,22 @@ html[dir="ltr"] .mark { text-align: left; }
 .store span { display: flex; flex-direction: column; line-height: 1.15; }
 .store small { font-size: .74rem; color: var(--on-deep2); }
 .store b { font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; }
+.store.live { background: linear-gradient(180deg, rgba(226, 192, 110, .22), rgba(226, 192, 110, .1)); border-color: #e2c06e; text-decoration: none;
+              transition: background .15s, transform .15s; }
+.store.live:hover { background: rgba(226, 192, 110, .3); transform: translateY(-1px); }
+.store.live:focus-visible { outline: 2px solid #f3e3b6; outline-offset: 3px; }
+.store.live small { color: #f3e3b6; }
+.store:not(.live) { opacity: .72; }
+.store-dev { margin: 10px 0 0; font-size: .9rem; }
+.store b { white-space: nowrap; }
+@media (max-width: 440px) {
+  .store { flex: 1 1 0; min-width: 0; gap: 9px; padding: 10px 12px; }
+  [dir="rtl"] .store { padding: 10px 12px; }
+  .store b { font-size: 1.04rem; }
+}
+.store-dev a { color: #e2c06e; text-decoration: underline; text-underline-offset: 3px; }
+.store-dev a:hover { color: #f3e3b6; }
+@media (prefers-reduced-motion: reduce) { .store.live { transition: none; } .store.live:hover { transform: none; } }
 .hero-free { display: inline-flex; align-items: center; gap: 10px; margin: 16px 0 0; padding: 10px 16px 10px 14px; border-radius: 14px;
   background: rgba(226, 192, 110, .14); border: 1px solid rgba(226, 192, 110, .38); color: #f3e3b6; font-size: .93rem; line-height: 1.45; max-width: 36rem; }
 .hero-free::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #e2c06e; box-shadow: 0 0 0 4px rgba(226, 192, 110, .2); }

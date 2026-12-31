@@ -164,14 +164,18 @@ function share_card(int $n, string $cls = '', bool $story = false): string
          . '" height="' . $hgt . '" loading="lazy" decoding="async">';
 }
 
-/** The two stores, both "coming soon": our own buttons (the stores' badges are theirs to give once the app is in). */
+/** The two stores: Google Play a link to isnady's page there (0.0.77, in Google Play since 2026-12-31), the App Store
+ * still "coming soon"; under them Kotan Tech's developer page in Google Play. Our own buttons, not the stores' badges. */
 function store_buttons(): string
 {
     $phone = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
     $tablet = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 3.5h10l3 3v14H4v-17z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m10 9.5 5 3-5 3z" fill="currentColor"/></svg>';
     $one = fn (string $icon, string $where, string $store) => '<span class="store" role="img" aria-label="' . h($store . ' — ' . t('soon')) . '">' . $icon
          . '<span><small>' . h(t('soon')) . '</small><b>' . h($store) . '</b></span></span>';
-    return '<div class="stores">' . $one($phone, 'on_appstore', 'App Store') . $one($tablet, 'on_play', 'Google Play') . '</div>';
+    $play = '<a class="store live" href="' . h(PLAY_URL) . '" target="_blank" rel="noopener" aria-label="' . h(t('play_get') . ' Google Play') . '">' . $tablet
+          . '<span><small>' . h(t('play_get')) . '</small><b>Google Play</b></span></a>';
+    return '<div class="stores">' . $play . $one($phone, 'on_appstore', 'App Store') . '</div>'
+         . '<p class="store-dev"><a href="' . h(PLAY_DEV_URL) . '" target="_blank" rel="noopener">' . h(t('dev_play')) . '</a></p>';
 }
 
 function page_home(): array
@@ -287,7 +291,7 @@ function page_home(): array
           . '<p><a class="btn" href="/desktop">' . h(t('dt_go')) . '</a></p></div>' . window_shot('stats') . '</div></section>'
           . $share
           . '<section class="store-sec" id="store"><div class="wrap store-in"><img src="/assets/icon-192.png" alt="" width="96" height="96" class="app-icon" loading="lazy">'
-          . '<h2>' . h(t('store_title')) . '</h2><p>' . h(t('store_text')) . '</p>' . store_buttons() . '</div></section>'
+          . '<h2>' . h(t('store_title_live')) . '</h2><p>' . h(t('store_text_live')) . '</p>' . store_buttons() . '</div></section>'
           . '<section class="faq" id="faq"><div class="wrap faq-in"><h2>' . h(t('faq_title')) . '</h2><div class="qa">' . $faq . '</div></div></section>';
     return ['', $html, 'home'];
 }
