@@ -2775,5 +2775,8 @@
  "Weighing its roads…": "در حال سنجش طرق آن…",
  "The roads could not be weighed: {error}": "طرق سنجیده نشد: {error}",
  "In simple words": "به زبان ساده",
- "Preparing the roads…": "آماده‌سازی طرق…"
+ "Preparing the roads…": "آماده‌سازی طرق…",
+ "Not in openislamicrepo yet": "هنوز در openislamicrepo نیست",
+ "Open in openislamicrepo ({id})": "باز کردن در openislamicrepo ({id})",
+ "Copy the openislamicrepo ID and link": "کپی شناسه و پیوند openislamicrepo"
 }

@@ -1619,6 +1619,34 @@ def _book_marks(conn, args) -> int | None:
     return None
 
 
+def cmd_oir(args) -> int:
+    """Each book and its work in openislamicrepo (0.8.58): the ID, the page, the record on GitHub."""
+    import json
+
+    from isnady.core import books as core_books, oir
+
+    rows = oir.all_books()
+    if args.key:
+        key = core_books.resolve(args.key)
+        rows = [(k, v) for k, v in rows if k in (key, args.key, key.replace("-", "_"))]
+        if not rows:
+            print(f"No book '{args.key}'. See: iy oir", file=sys.stderr)
+            return 1
+    if args.missing:
+        rows = [(k, v) for k, v in rows if not v]
+    if args.json:
+        print(json.dumps([{"key": k, "oir": v, "oir_url": oir.url(v), "record": oir.record(v) if v else None} for k, v in rows],
+                         ensure_ascii=False, indent=2))
+        return 0
+    have = sum(1 for _k, v in oir.all_books() if v)
+    for k, v in rows:
+        print(f"  {k:40} {v + '  ' + oir.url(v) if v else '—  (not in openislamicrepo yet)'}")
+    if not args.key:
+        print(f"\n{have} of {len(oir.all_books())} books have their work in openislamicrepo "
+              f"(catalog {oir.table().get('oir_version', '')}).")
+    return 0
+
+
 def cmd_book(args) -> int:
     from isnady.core import readmarks, works
 
@@ -1629,15 +1657,29 @@ def cmd_book(args) -> int:
     if done is not None:
         conn.close()
         return done
+    import json
+
+    from isnady.core import oir
+
     if not args.key:
-        # the Sunni books unless the other road, or both, are asked for (NR-DEF1), as the Books page opens
+        # the Sunni books unless the other road, or both, are asked for (NR-DEF1), as the Books page opens; each with
+        # its work in openislamicrepo (0.8.58)
         road = None if args.tradition == "all" else args.tradition
+        rows = []
         for w in works.list_works(conn):
             if road and w["tradition"] != road and w["kind"] not in ("sira", "tabaqat"):
                 continue
             short = next((a for a, k in works.ALIASES.items() if k == w["key"]), w["key"])
-            print(f"  {short:12} {w['title']:36} {w['kind']:8} {w['leaves']:6,} items, {w['chapters']} chapters")
+            rows.append((short, w))
         conn.close()
+        if args.json:
+            print(json.dumps([{"key": w["key"], "short": short, "title": w["title"], "kind": w["kind"], "tradition": w["tradition"],
+                               "items": w["leaves"], "chapters": w["chapters"], **oir.pair(w["key"])} for short, w in rows],
+                             ensure_ascii=False, indent=2))
+            return 0
+        for short, w in rows:
+            print(f"  {short:12} {w['title']:36} {w['kind']:8} {w['leaves']:6,} items, {w['chapters']} chapters"
+                  f"  {oir.of(w['key']) or ''}")
         return 0
     from isnady.core import books as core_books
 
@@ -1647,6 +1689,13 @@ def cmd_book(args) -> int:
         conn.close()
         return 1
     order = works.reading_order(conn, work["id"])
+    if args.json and args.chapter is None and not (args.resume or args.resume_mark):
+        out = {"key": work["key"], "title": work["title"], "kind": work["kind"], **oir.pair(work["key"]),
+               "chapters": [{"n": i, "title": " › ".join((p["title"] or "") for p in works.path(conn, cid)),
+                             "items": works.leaves(conn, cid, 0, 0)[1]} for i, cid in enumerate(order, 1)]}
+        conn.close()
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return 0
     focus = None
     if args.resume or args.resume_mark:
         # where this book was left, or a marker (BM3): its chapter, from the hadith it was at
@@ -1660,6 +1709,8 @@ def cmd_book(args) -> int:
             args.chapter = order.index(at) + 1
             print("Continuing at: " + readmarks.describe(kept, work["title"]))
     if args.chapter is None:
+        oid = oir.of(work["key"])
+        print(f"{work['title']}   OIR {oid} · {oir.url(oid)}" if oid else f"{work['title']}   (not in openislamicrepo yet)")
         for i, cid in enumerate(order, 1):
             trail = " › ".join((p["title"] or "") for p in works.path(conn, cid))
             print(f"  {i:4}  {trail}  ({works.leaves(conn, cid, 0, 0)[1]})")
@@ -3047,7 +3098,15 @@ def build_parser() -> argparse.ArgumentParser:
     bk.add_argument("--go", metavar="NAME", help="open a marker (by its name or the start of it)")
     bk.add_argument("--unmark", metavar="NAME", help="remove a marker (all: every marker)")
     bk.add_argument("--forget", metavar="KEY", help="forget where you left a book (all: every book); markers are kept")
+    bk.add_argument("--json", action="store_true", help="the list, or a book and its chapters, as JSON, with the OIR "
+                                                        "ID and link of each book")
     bk.set_defaults(func=cmd_book)
+    oi = sub.add_parser("oir", help="each book's work in openislamicrepo (OIR): its ID and its link; --missing: the "
+                                    "books OIR does not have yet")
+    oi.add_argument("key", nargs="?", help="one book (e.g. bukhari); none = every book")
+    oi.add_argument("--missing", action="store_true", help="only the books with no OIR work yet")
+    oi.add_argument("--json", action="store_true", help="as JSON")
+    oi.set_defaults(func=cmd_oir)
     qu = sub.add_parser("quran", help="the Qur'an with its translations, and the hadith that name each verse "
                                       "(downloaded once on request)")
     qu.add_argument("what", nargs="*", help="none: the suras; 2 / 2:255 / 2:255-257: verses; search WORDS; download "

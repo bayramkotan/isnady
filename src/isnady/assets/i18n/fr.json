@@ -2775,5 +2775,8 @@
  "Weighing its roads…": "Pesée de ses voies…",
  "The roads could not be weighed: {error}": "Les voies n’ont pas pu être pesées : {error}",
  "In simple words": "En termes simples",
- "Preparing the roads…": "Préparation des voies…"
+ "Preparing the roads…": "Préparation des voies…",
+ "Not in openislamicrepo yet": "Pas encore dans openislamicrepo",
+ "Open in openislamicrepo ({id})": "Ouvrir dans openislamicrepo ({id})",
+ "Copy the openislamicrepo ID and link": "Copier l'identifiant et le lien openislamicrepo"
 }

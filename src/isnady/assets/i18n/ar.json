@@ -2775,5 +2775,8 @@
  "Weighing its roads…": "جارٍ وزن طرقه…",
  "The roads could not be weighed: {error}": "تعذّر وزن الطرق: {error}",
  "In simple words": "ببساطة",
- "Preparing the roads…": "جارٍ تجهيز الطرق…"
+ "Preparing the roads…": "جارٍ تجهيز الطرق…",
+ "Not in openislamicrepo yet": "ليس في openislamicrepo بعد",
+ "Open in openislamicrepo ({id})": "افتح في openislamicrepo ({id})",
+ "Copy the openislamicrepo ID and link": "انسخ معرّف openislamicrepo ورابطه"
 }

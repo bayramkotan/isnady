@@ -2775,5 +2775,8 @@
  "Weighing its roads…": "Взвешиваются его пути…",
  "The roads could not be weighed: {error}": "Не удалось взвесить пути: {error}",
  "In simple words": "Простыми словами",
- "Preparing the roads…": "Подготовка путей…"
+ "Preparing the roads…": "Подготовка путей…",
+ "Not in openislamicrepo yet": "Пока нет в openislamicrepo",
+ "Open in openislamicrepo ({id})": "Открыть в openislamicrepo ({id})",
+ "Copy the openislamicrepo ID and link": "Скопировать ID и ссылку openislamicrepo"
 }

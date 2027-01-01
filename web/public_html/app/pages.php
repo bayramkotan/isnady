@@ -574,6 +574,25 @@ function section_titles(int $collection): array
     return $titles;
 }
 
+/** A book's work in openislamicrepo (0.0.79, isnady 0.8.58): its OIR ID and its page (app/oir.json, the same table as
+ * isnady's assets/oir.json). */
+function oir_of(string $key): ?string
+{
+    static $books = null;
+    if ($books === null) {
+        $j = json_decode((string) @file_get_contents(__DIR__ . '/oir.json'), true);
+        $books = is_array($j['books'] ?? null) ? $j['books'] : [];
+    }
+    return $books[$key] ?? $books[str_replace('_', '-', $key)] ?? $books[str_replace('-', '_', $key)] ?? null;
+}
+
+function oir_chip(string $key): string
+{
+    $id = oir_of($key);
+    return $id ? '<p class="oir-chip"><a href="https://openislamicrepo.com/' . h($id) . '" target="_blank" rel="noopener" title="openislamicrepo">'
+               . '<span class="oir-mark" aria-hidden="true">OIR</span><span>' . h($id) . '</span></a></p>' : '';
+}
+
 function page_book(string $key): array
 {
     $b = book_row($key);
@@ -584,7 +603,8 @@ function page_book(string $key): array
     $rows = q('SELECT section_number AS s, count(*) AS n, min(number_sort) AS first FROM hadiths WHERE collection_id = ?
                GROUP BY section_number ORDER BY first', [$b['id']]);
     $html = '<header class="page-head"><p class="crumbs"><a href="/books">' . h(t('books')) . '</a></p><h1>' . h($b['name']) . '</h1>'
-          . '<p class="lead">' . h(($b['kind'] !== 'hadith' ? t('k_' . $b['kind']) . ' · ' : '') . t($b['road'] . '_short')) . '</p></header>';
+          . '<p class="lead">' . h(($b['kind'] !== 'hadith' ? t('k_' . $b['kind']) . ' · ' : '') . t($b['road'] . '_short')) . '</p>'
+          . oir_chip($key) . '</header>';
     if (count($rows) <= 1) {
         return [$b['name'], $html . hadith_list((int) $b['id'], $key, null), 'books'];
     }

@@ -2775,5 +2775,8 @@
  "Weighing its roads…": "এর সনদগুলো যাচাই করা হচ্ছে…",
  "The roads could not be weighed: {error}": "সনদগুলো যাচাই করা গেল না: {error}",
  "In simple words": "সহজ কথায়",
- "Preparing the roads…": "তুরুক প্রস্তুত হচ্ছে…"
+ "Preparing the roads…": "তুরুক প্রস্তুত হচ্ছে…",
+ "Not in openislamicrepo yet": "এখনও openislamicrepo-তে নেই",
+ "Open in openislamicrepo ({id})": "openislamicrepo-তে খুলুন ({id})",
+ "Copy the openislamicrepo ID and link": "openislamicrepo আইডি ও লিংক কপি করুন"
 }

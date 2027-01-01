@@ -1006,8 +1006,22 @@ class BooksPage(QWidget):
             (tr("From the first chapter"), (lambda: self._open_at(key, root)) if root else None),
             None,
             (tr("Copy the name of the book"), lambda: cm.copy(work["title"])),
+            # its work in openislamicrepo (0.8.58): the page opened, or its ID and link copied
+            *self._oir_items(key, cm),
             *([("✕  " + tr("Forget where I left this book"), lambda: self._forget_place(key))] if left_at else []),
         ])
+
+    def _oir_items(self, key: str, cm) -> list:
+        from PySide6.QtCore import QUrl
+        from PySide6.QtGui import QDesktopServices
+
+        from isnady.core import oir
+
+        oid = oir.of(key)
+        if not oid:
+            return [(tr("Not in openislamicrepo yet"), None)]
+        return [(tr("Open in openislamicrepo ({id})", id=oid), lambda: QDesktopServices.openUrl(QUrl(oir.url(oid)))),
+                (tr("Copy the openislamicrepo ID and link"), lambda: cm.copy(f"{oid} {oir.url(oid)}"))]
 
     def _first_chapter_of(self, work: dict) -> int | None:
         order = core_works.reading_order(self.conn, work["id"])

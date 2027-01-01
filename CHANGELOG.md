@@ -3,6 +3,22 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.58] — 2027-01-01
+
+- **Every book with its work in openislamicrepo (Bayram, 2026-12-27: "tum kitaplari/datalari OIR ID ile beraber
+  (hatta linki ile beraber) ver").** assets/oir.json gives each of isnady's books its permanent OIR ID (oir-000023)
+  and page (https://openislamicrepo.com/oir-000023): 427 of the 473 books and works, matched on the Arabic title and
+  the author's year of death against OIR's catalog 0.0.7, the uncertain ones checked by hand; the rest are not in
+  OIR yet. `iy book` shows each book's ID, `iy book KEY` its ID and link, `iy book --json` both; the new `iy oir`
+  lists every book with its ID, link and record on GitHub (`--missing`: the books OIR does not have yet, `--json`).
+  In the window, a book's right-click menu opens its OIR page or copies its ID and link. isnady.net 0.0.79 shows it
+  on each book's page. The IDs of single hadith and of narrators wait until OIR defines their form.
+- **The narrator's name card: a long lineage no longer squeezed (in the TODO since 0.8.56).** The readings and the
+  Arabic now share the width equally and each wraps, every part (بن إسماعيل, Ibn Isma'il) kept whole on its line;
+  the Arabic name at the top wraps on its own side too.
+- isnady.net 0.0.79: the site's clock in Istanbul's time, so the year at the foot of the page turns at midnight
+  there (it turned at 03:00, the server keeping UTC); DESKTOP_VERSION 0.8.58.
+
 ## [0.8.57] — 2026-12-27
 
 - **isnady-rs: the libraries GitHub warned about brought up to date (Bayram, 2026-12-27: Dependabot, "bu nedir?

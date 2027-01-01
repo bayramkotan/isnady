@@ -2775,5 +2775,8 @@
  "Weighing its roads…": "Menimbang jalur-jalurnya…",
  "The roads could not be weighed: {error}": "Jalur-jalurnya tidak dapat ditimbang: {error}",
  "In simple words": "Secara mudah",
- "Preparing the roads…": "Menyediakan jalur…"
+ "Preparing the roads…": "Menyediakan jalur…",
+ "Not in openislamicrepo yet": "Belum ada dalam openislamicrepo",
+ "Open in openislamicrepo ({id})": "Buka dalam openislamicrepo ({id})",
+ "Copy the openislamicrepo ID and link": "Salin ID dan pautan openislamicrepo"
 }

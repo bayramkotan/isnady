@@ -48,7 +48,10 @@ class NameCard(QFrame):
         if view.get("spelled"):
             reading.setToolTip(tr(SPELLED))
         top.addWidget(reading, 1, Qt.AlignmentFlag.AlignVCenter)
-        top.addWidget(_arabic(view["arabic"], 1.25, bold=True), 0, Qt.AlignmentFlag.AlignVCenter)
+        # the Arabic name wraps on its own side rather than pushing the reading into a narrow strip (0.8.58)
+        big = _arabic(view["arabic"], 1.25, bold=True)
+        big.setWordWrap(True)
+        top.addWidget(big, 1, Qt.AlignmentFlag.AlignVCenter)
         if star is not None:                          # ☆: bookmark (BM1)
             top.addWidget(star, 0, Qt.AlignmentFlag.AlignTop)
         box.addLayout(top)
@@ -82,7 +85,10 @@ class NameCard(QFrame):
             grid = QGridLayout()
             grid.setHorizontalSpacing(18)
             grid.setVerticalSpacing(7)
+            # the readings and the Arabic share the width equally, and each wraps: a long lineage (nasab) in Arabic
+            # squeezed the readings into a narrow column and was cut off (0.8.58, in the TODO since 0.8.56)
             grid.setColumnStretch(1, 1)
+            grid.setColumnStretch(2, 1)
             for row, (key, values, star) in enumerate(view["rows"]):
                 title, term, arabic_term, meaning = PART_LABELS[key]
                 head = QLabel(f"<span style='color:{t.gold}'>{'★' if star else '&nbsp;&nbsp;'}</span> <b>{tr(title)}</b>"
@@ -91,15 +97,18 @@ class NameCard(QFrame):
                 head.setTextFormat(Qt.TextFormat.RichText)
                 head.setToolTip(tr(meaning))
                 head.setMinimumWidth(130)
-                readings = QLabel(" &nbsp;·&nbsp; ".join(html.escape(r) if r else "<span style='color:gray'>—</span>"
-                                                         for _a, r in values))
+                readings = QLabel(" &nbsp;·&nbsp; ".join(html.escape(r).replace(" ", "&nbsp;") if r
+                                                         else "<span style='color:gray'>—</span>" for _a, r in values))
                 readings.setTextFormat(Qt.TextFormat.RichText)
                 readings.setWordWrap(True)
                 readings.setStyleSheet(f"color: {t.ink};" + ("font-weight: 600;" if star else ""))
                 readings.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
                 grid.addWidget(head, row, 0, Qt.AlignmentFlag.AlignTop)
                 grid.addWidget(readings, row, 1, Qt.AlignmentFlag.AlignVCenter)
-                grid.addWidget(_arabic("  ·  ".join(a for a, _r in values), 0.72), row, 2, Qt.AlignmentFlag.AlignVCenter)
+                # each part kept whole on its line ("بن إسماعيل"), the lines broken only between the parts
+                parts = _arabic("  ·  ".join(a.replace(" ", "\u00a0") for a, _r in values), 0.72)
+                parts.setWordWrap(True)
+                grid.addWidget(parts, row, 2, Qt.AlignmentFlag.AlignVCenter)
             box.addLayout(grid)
             note = QLabel(tr(EXPLAIN))
             note.setObjectName("Caption")

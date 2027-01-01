@@ -2775,5 +2775,8 @@
  "Weighing its roads…": "Yo‘llari tortilmoqda…",
  "The roads could not be weighed: {error}": "Yo‘llarni tortib bo‘lmadi: {error}",
  "In simple words": "Oddiy qilib aytganda",
- "Preparing the roads…": "Yoʻllar tayyorlanmoqda…"
+ "Preparing the roads…": "Yoʻllar tayyorlanmoqda…",
+ "Not in openislamicrepo yet": "Hali openislamicrepo'da yoʻq",
+ "Open in openislamicrepo ({id})": "openislamicrepo'da ochish ({id})",
+ "Copy the openislamicrepo ID and link": "openislamicrepo ID va havolasini nusxalash"
 }

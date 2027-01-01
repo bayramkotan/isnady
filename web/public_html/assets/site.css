@@ -1485,3 +1485,10 @@ code.adm-act-announce, code.adm-act-mfa { background: var(--gold-soft); }
 .lrules { padding-inline-start: 1.2rem; max-width: 70ch; }
 .lrules li { margin: .45rem 0; }
 @media (max-width: 600px) { .lt-ex th:nth-child(3), .lt-ex td:nth-child(3) { display: none; } }
+
+/* a book's work in openislamicrepo (0.0.79) */
+.oir-chip { margin: 10px 0 0; }
+.oir-chip a { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; text-decoration: none;
+  border: 1px solid var(--line, rgba(0,0,0,.12)); color: inherit; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.oir-chip .oir-mark { font-size: .68rem; font-weight: 700; letter-spacing: .04em; padding: 3px 7px; border-radius: 999px; background: #1C3A6B; color: #E9C46A; }
+.oir-chip a:hover { border-color: currentColor; }
