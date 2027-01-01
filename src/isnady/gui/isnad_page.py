@@ -48,17 +48,10 @@ def _label(text: str = "", name: str = "", wrap: bool = False) -> QLabel:
 
 
 def _known_by_book(conn) -> dict:
-    """{book key: (links, identified, looked up)} of the whole chains — counted once per change of the database and
-    kept on disk (PERF-START, 2026-10-26: counted again book by book at every start, 80 MB read)."""
-    from isnady.core import cache
+    """{book key: (links, identified, looked up)} of the whole chains (core.ready, counted beside the window)."""
+    from isnady.core import ready
 
-    def count(c):
-        return {r[0]: (r[1], r[2], r[3]) for r in c.execute(
-            """SELECT c.key, COUNT(*), SUM(l.person_id IS NOT NULL), SUM(l.candidates IS NOT NULL) FROM isnad_links l
-               JOIN isnads i ON i.id = l.isnad_id JOIN hadiths h ON h.id = i.hadith_id
-               JOIN collections c ON c.id = h.collection_id WHERE i.problem IS NULL GROUP BY c.key""")}
-
-    return cache.kept(conn, "chains-known-by-book", count)
+    return ready.known_by_book(conn)
 
 class _Cell(QTableWidgetItem):
     """A cell shown as text and sorted by its number (a book's name by its place in the reading order)."""

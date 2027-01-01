@@ -293,7 +293,7 @@ def _ids(src: sqlite3.Connection, db: Path, tmp: Path, out: Path, stamp: str, sc
     return entry
 
 
-COUNTS = ["books", "sahifa", "parallels", "sira", "figures", "roads"]
+COUNTS = ["books", "sahifa", "parallels", "sira", "figures", "roads", "desktop"]
 
 
 def _counts(src: sqlite3.Connection, tmp: Path, out: Path, stamp: str, schema: int) -> dict:
@@ -315,7 +315,8 @@ def _counts(src: sqlite3.Connection, tmp: Path, out: Path, stamp: str, schema: i
                                 pnumber TEXT NOT NULL);
         CREATE TABLE sira (event TEXT NOT NULL, book INTEGER NOT NULL, number TEXT NOT NULL);
         CREATE TABLE figures (book INTEGER PRIMARY KEY, value TEXT NOT NULL);
-        CREATE TABLE roads (book INTEGER PRIMARY KEY, value TEXT NOT NULL);""")
+        CREATE TABLE roads (book INTEGER PRIMARY KEY, value TEXT NOT NULL);
+        CREATE TABLE desktop (name TEXT PRIMARY KEY, stamp TEXT NOT NULL, value TEXT NOT NULL);""")
     books = src.execute("SELECT id, key FROM collections ORDER BY id").fetchall()
     conn.executemany("INSERT INTO books VALUES (?, ?)", books)
     ref = {hid: (cid, num) for hid, cid, num in src.execute("SELECT id, collection_id, number FROM hadiths")}
@@ -349,13 +350,40 @@ def _counts(src: sqlite3.Connection, tmp: Path, out: Path, stamp: str, schema: i
                      (cid, json.dumps({k: v for k, v in f.items() if k not in ("key", "title")})))
         conn.execute("INSERT INTO roads VALUES (?, ?)", (cid, json.dumps(turuq.book_summary(src, key))))
     n_roads = conn.execute("SELECT COUNT(*) FROM roads").fetchone()[0]
+
+    # the desktop's kept counts of this very database (core.ready, 0.8.59): a desktop whose database is this one
+    # (its stamp, core.cache) takes them into cache/ and counts nothing (core.packs.ready_counts)
+    conn.executemany("INSERT INTO desktop VALUES (?, ?, ?)", _desktop_counts(src))
+    n_desktop = conn.execute("SELECT COUNT(*) FROM desktop").fetchone()[0]
     conn.commit()
     conn.close()
     entry = _finish(path, out / "pack-counts.zip", "counts", "counts", COUNTS, stamp, schema,
-                    {"sahifa": len(rows), "parallels": len(pairs), "sira": len(named), "books": n_roads})
+                    {"sahifa": len(rows), "parallels": len(pairs), "sira": len(named), "books": n_roads,
+                     "desktop": n_desktop})
     print(f"  counts: {len(rows):,} hadith of the written sources, {len(pairs):,} parallels, {len(named):,} texts "
-          f"naming an event of the Sira, {n_roads} books' figures and roads, {entry['size'] / 1e6:,.1f} MB")
+          f"naming an event of the Sira, {n_roads} books' figures and roads, {n_desktop} of the desktop's counts, "
+          f"{entry['size'] / 1e6:,.1f} MB")
     return entry
+
+
+def _desktop_counts(src: sqlite3.Connection) -> list[tuple[str, str, str]]:
+    """(name, stamp, value) of each of core.ready's counts over src, as core.cache keeps them in cache/<name>.json —
+    counted in memory here (nothing is written to this computer's cache/)."""
+    from isnady.core import cache, ready
+
+    keep_file = cache._file
+    cache._file = lambda _name: None
+    try:
+        ready.make(src, lambda name: print(f"    desktop: {name}"))
+    finally:
+        cache._file = keep_file
+    db = cache._db(src)
+    out = []
+    # every value kept on the way (each prophet's hadith, the books' languages …), not only ready.names()
+    for (where, name), (stamp, value) in list(cache._MEMORY.items()):
+        if where == db:
+            out.append((name, json.dumps(stamp), json.dumps(cache._pack(value), ensure_ascii=False)))
+    return out
 
 
 def add_counts(data: Path) -> dict:

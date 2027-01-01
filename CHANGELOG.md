@@ -3,6 +3,31 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [0.8.59] — 2027-01-01
+
+- **Ready counts: the window no longer counts while the reader waits (Bayram, 2027-01-01, after the measurement of
+  0.8.58 — the window 4.8 s, Books 5.6 s, Chains 2.4 s at their first opening: "islenmis bilgiye yogunlasalim: hem
+  telefonda hem de Desktopda. Hicbirseyi hesaplamasin gerekmiyorsa").**
+  - The kept counts (cache/) are no longer deleted on a new version. Each is kept with the database's stamp and
+    counted again only when the database changes; its name carries how it is counted (grade-counts-4, books-3), so a
+    change to a count changes its name. Half of the first start after 0.8.58's update went on counting again what
+    0.8.57 had kept.
+  - core/ready.py names what the pages count over the whole database: the grades, each hadith's grade codes, the
+    books and works, the verses the translations mark, each book's chain figures, the narrators identified book by
+    book, the narrators' overview, the family edges, the Sira's events, the written sources, the narrator pairs of
+    the isnad trees and every prophet's hadith. When any is missing (a new database, an import, an update of the
+    data) the window counts them in a process of its own right after it opens (stats_jobs task "ready", about 40 s on
+    a full database); the pages drawn ahead wait for it instead of counting in the window, the start page draws its
+    grades when they are ready, and a search's cards show their verses once counted, never waiting for them.
+  - The pack of ready counts: tools/build_packs.py puts these counts of the ready database into pack-counts.zip (a
+    table "desktop", about 4 MB); a desktop whose database holds what the ready one holds (the same stamp) takes them
+    into cache/ and counts nothing (core.packs.ready_counts). It comes with the next publication of isnady-data; a
+    database of other books counts its own, as before. A kept file is read by its stamp alone, not by the path of
+    the database it was counted on.
+  - Measured on a full database (4.8 GB, 448 books): with the counts kept, the window 1.3 s, Books 0.6 s, Chains
+    0.1 s, Narrators 0.3 s, the Genealogies 0.1 s, a search 0.02 s.
+- isnady.net 0.0.80: DESKTOP_VERSION 0.8.59. Released with isnady-rs 0.8.59 and isnady-mobile 0.4.43.
+
 ## [0.8.58] — 2027-01-01
 
 - **Every book with its work in openislamicrepo (Bayram, 2026-12-27: "tum kitaplari/datalari OIR ID ile beraber

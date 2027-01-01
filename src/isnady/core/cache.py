@@ -146,7 +146,9 @@ def _lookup(conn: sqlite3.Connection, name: str, disk: bool):
     if path is not None:
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-            if data.get("stamp") == now and data.get("database") == db:
+            # the stamp says what the database holds; a file made for another copy of the same database (the pack of
+            # ready counts isnady-data publishes, core.packs.ready_counts, 0.8.59) fits as well
+            if data.get("stamp") == now:
                 value = _unpack(data["value"])
                 _MEMORY[key] = (now, value)
                 return value

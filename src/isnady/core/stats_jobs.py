@@ -131,7 +131,16 @@ def _task_pairs(conn, progress, *args):
     core_isnad.pair_counts(conn)
 
 
-TASKS = {"pairs": _task_pairs, "sahifa": _task_sahifa, "prophets": _task_prophets, "catchup": _task_catchup, "takhrij": _task_takhrij, "learn": _task_learn,
+def _task_ready(conn, progress, *args):
+    """What the pages count over the whole database (core.ready), kept in cache/ for the window (0.8.59)."""
+    from isnady.core import packs, ready
+
+    # the counts of the ready database first, when this database is that one (ready_counts never raises)
+    packs.ready_counts(conn, progress)
+    return ready.make(conn, progress)
+
+
+TASKS = {"ready": _task_ready, "pairs": _task_pairs, "sahifa": _task_sahifa, "prophets": _task_prophets, "catchup": _task_catchup, "takhrij": _task_takhrij, "learn": _task_learn,
          "meaning": _task_meaning}
 
 

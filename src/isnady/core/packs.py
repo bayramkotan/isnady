@@ -548,6 +548,64 @@ def takhrij(conn: sqlite3.Connection, progress=None, again: bool = True) -> int 
     return n
 
 
+READY_MARK = "counts_pack"
+
+
+def ready_counts(conn: sqlite3.Connection, progress=None, again: bool = False) -> int | None:
+    """The desktop's kept counts (core.ready, 0.8.59) from pack-counts.zip, counted where isnady-data is published
+    over the ready database (tools/build_packs._desktop_counts): those made over a database holding what this one
+    holds (the same stamp, core.cache) go into cache/, so nothing is counted here (Bayram, 2027-01-01: "Hicbirseyi
+    hesaplamasin gerekmiyorsa"). How many were taken, or None when there was nothing to do or the pack could not be
+    had (never an error): a database of other books or another date counts its own, as before. again=False: not when
+    the pack of this date was read already."""
+    if mode() != "packs":
+        return None
+    try:
+        mark = conn.execute("SELECT value FROM core_meta WHERE key = ?", (READY_MARK,)).fetchone()
+    except sqlite3.OperationalError:
+        mark = None
+    data = info()
+    entry = (data or {}).get("counts")
+    if not isinstance(entry, dict) or not entry.get("desktop"):      # a pack of before 0.8.59 has none
+        return None
+    if not again and mark and mark[0] == str(data.get("date")):
+        return None
+    from isnady.core import cache
+
+    try:
+        pack_db = _fetch(data, entry, progress)
+        src = sqlite3.connect(f"file:{pack_db}?mode=ro", uri=True)
+        try:
+            rows = src.execute("SELECT name, stamp, value FROM desktop").fetchall()
+        finally:
+            src.close()
+        now = cache.stamp(conn)
+        folder = cache.folder()
+        taken = 0
+        if folder is not None:
+            folder.mkdir(parents=True, exist_ok=True)
+            for name, stamp, value in rows:
+                if json.loads(stamp) != now:
+                    continue
+                path = cache._file(name)
+                if path is None:
+                    continue
+                tmp = path.with_suffix(".tmp")
+                tmp.write_text('{"database": "", "stamp": ' + stamp + ', "value": ' + value + "}", encoding="utf-8")
+                tmp.replace(path)
+                taken += 1
+        with conn:
+            conn.execute("CREATE TABLE IF NOT EXISTS core_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+            conn.execute("INSERT OR REPLACE INTO core_meta (key, value) VALUES (?, ?)", (READY_MARK, str(data.get("date"))))
+    except Exception as exc:  # noqa: BLE001 — no counts from the pack: core.ready counts them, as before
+        from isnady.core import log
+
+        log.get("import").warning("⚠ pack-counts: %s", exc)
+        return None
+    cache.forget()
+    return taken
+
+
 IDS_MARK = "ids_pack"
 
 

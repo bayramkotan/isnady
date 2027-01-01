@@ -1311,12 +1311,30 @@ class SearchPage(QWidget):
                 try:
                     from isnady.gui.grade_band import GradeCounts
 
-                    box.addSpacing(18)
-                    box.addWidget(GradeCounts(core_grades.counts(self._conn)))
+                    from isnady.core import cache
+
+                    # read when kept; else counted beside the window (core.ready, 0.8.59) and drawn when it is
+                    counted = cache.ready(self._conn, "grade-counts-4")
+                    if counted is None:
+                        self._grades_later(0)
+                    else:
+                        box.addSpacing(18)
+                        box.addWidget(GradeCounts(counted))
                 except Exception:  # noqa: BLE001 — the start page is drawn without it
                     pass
         self.body_layout.addWidget(hero)
         self.body_layout.addStretch(1)
+
+    def _grades_later(self, tries: int) -> None:
+        """The start page drawn again once the grades are counted beside the window (every 2 s, two minutes)."""
+        from isnady.core import cache
+
+        if tries > 60 or not self._conn:
+            return
+        if cache.ready(self._conn, "grade-counts-4") is None:
+            QTimer.singleShot(2000, lambda: self._grades_later(tries + 1))
+        elif self._at_start:
+            self._show_start()
 
     FAVOURITES = 8
 
@@ -1699,7 +1717,7 @@ class SearchPage(QWidget):
             people.update(self._people(c))
         from isnady.core import quran as core_quran
 
-        verses = core_quran.verses_of(self._conn, result.hadith_id) if core_quran.available() else []
+        verses = core_quran.verses_of(self._conn, result.hadith_id, wait=False) if core_quran.available() else []
         verdict = core_grades.verdict(result.grades, core_grades.tradition_of(self._conn, result.collection_key),
                                       result.collection_key)
         card = ResultCard(result, chain, self.open_chain.emit, people, score, self._related(result.hadith_id),

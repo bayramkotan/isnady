@@ -1,4 +1,4 @@
 """isnady — hadith search built around the isnad."""
 
-__version__ = "0.8.58"
+__version__ = "0.8.59"
 APP_NAME = "isnady"

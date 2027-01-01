@@ -442,8 +442,16 @@ def cites(conn: sqlite3.Connection) -> dict:
     return cache.kept(conn, "quran-cites", _cites_counted)
 
 
-def verses_of(conn: sqlite3.Connection, hadith_id: int) -> list[tuple[int, int, int]]:
-    return [tuple(x) for x in cites(conn)["hadith"].get(str(hadith_id), [])]
+def verses_of(conn: sqlite3.Connection, hadith_id: int, wait: bool = True) -> list[tuple[int, int, int]]:
+    """The verses a hadith's translations mark; with wait=False none until they are counted (core.ready counts them
+    beside the window, 0.8.59), so a search's cards never wait for the whole count."""
+    if wait:
+        found = cites(conn)
+    else:
+        from isnady.core import cache
+
+        found = cache.ready(conn, "quran-cites") or {"hadith": {}}
+    return [tuple(x) for x in found["hadith"].get(str(hadith_id), [])]
 
 
 def hadith_of(conn: sqlite3.Connection, sura: int, ayah: int) -> list[int]:

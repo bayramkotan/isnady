@@ -542,6 +542,9 @@ class MainWindow(QMainWindow):
             # a fast start AND instant switching (2026-10-12: drawn only on the first click, switching felt slower)
             from PySide6.QtCore import QTimer
 
+            # what the pages count over the whole database, counted beside the window when not kept yet (0.8.59,
+            # core.ready): the pages drawn ahead wait for it rather than count it here while the window holds
+            self._make_ready()
             QTimer.singleShot(300, self._warm_next)
             # the words of every text (the spellings of a search, 0.5 s) read on their own connection in the
             # background, so the first search does not wait for them (PERF3)
@@ -562,10 +565,11 @@ class MainWindow(QMainWindow):
 
             threading.Thread(target=words, daemon=True).start()
             # the written sources are counted in the background a little later, so their page opens at once
+            # (0.8.59: core.ready counts them too, first; these find them kept and only count what it could not)
             if hasattr(self.sahifa_page, "warm"):
-                QTimer.singleShot(4000, self.sahifa_page.warm)
-            QTimer.singleShot(6000, self._count_prophets)
-            QTimer.singleShot(2500, self._count_pairs)
+                QTimer.singleShot(4000, lambda: self._after_ready(self.sahifa_page.warm))
+            QTimer.singleShot(6000, lambda: self._after_ready(self._count_prophets))
+            QTimer.singleShot(2500, lambda: self._after_ready(self._count_pairs))
             # Windows: shortcuts that start a broken pip launcher (pythonww.exe) written anew to start pythonw.exe
             # -m isnady, quietly, in the background (2026-12-16)
             import os
@@ -629,8 +633,48 @@ class MainWindow(QMainWindow):
 
         threading.Thread(target=run, name="pairs-count", daemon=True).start()
 
+    def _make_ready(self) -> None:
+        """core.ready's counts made in a process of its own when any is missing (after a new database, an import or
+        an update); meanwhile _warm_next waits, at most two minutes."""
+        import threading
+
+        self._ready_busy = True
+        self._ready_since = time.monotonic()
+
+        def run() -> None:
+            try:
+                from isnady.core import ready, stats_jobs
+                from isnady.data import db
+
+                conn = db.connect()
+                try:
+                    if not ready.missing(conn):
+                        return
+                finally:
+                    conn.close()
+                stats_jobs.task("ready")
+            except Exception:  # noqa: BLE001 — each page counts what it needs itself
+                pass
+            finally:
+                self._ready_busy = False
+
+        threading.Thread(target=run, name="ready-counts", daemon=True).start()
+
+    def _after_ready(self, then) -> None:
+        """then() once core.ready's counts are made (at most two minutes after the window opened)."""
+        from PySide6.QtCore import QTimer
+
+        if getattr(self, "_ready_busy", False) and time.monotonic() - self._ready_since < 120:
+            QTimer.singleShot(1000, lambda: self._after_ready(then))
+            return
+        then()
+
     def _warm_next(self) -> None:
         from PySide6.QtCore import QTimer
+
+        if getattr(self, "_ready_busy", False) and time.monotonic() - self._ready_since < 120:
+            QTimer.singleShot(500, self._warm_next)
+            return
 
         # PERF3 (Bayram 2026-12-22, "arama yazarken kasıyor"): a page drawn ahead holds the window for up to a second;
         # while the reader types, clicks or scrolls it waits until they have stopped for a moment

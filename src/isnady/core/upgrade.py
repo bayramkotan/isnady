@@ -7,6 +7,12 @@ gibi, ama kullanıcı bookmark ve diğer bilgileri, tema font.... gibi silinmesi
 command line), what isnady computed and kept for speed is deleted, so nothing an older version worked out is shown by
 a newer one: the kept counts and readings (`cache/`) and files an interrupted write left (`*.tmp`).
 
+The kept counts (`cache/`) are NOT deleted on a new version either since 0.8.59 (Bayram, 2027-01-01, after the
+measurement of 0.8.58, where half of the first start went on counting again what the last version had kept: "sen oyle
+diyorsan tamam … Hicbirseyi hesaplamasin gerekmiyorsa"). Each is kept with the database's stamp (core.cache) and
+counted again when the database changes; the name of each carries its method ("grade-counts-4", "books-3"), so a
+change to how one is counted must change its name, and the old file is then simply no longer read.
+
 The saved statistics (`derived/`) are NOT deleted on a new version (Bayram, 2026-10-25: "neden surekli istatistik
 kismini hesapliyor … eger cok buyuk bir degisiklik yoksa neden surekli bunu yapiyor?"). Each carries the fingerprint
 of what it was computed from — the hadith, the narrators identified in the chains, the verdicts, the grades, the books
@@ -29,7 +35,7 @@ from isnady import __version__
 from isnady.data.paths import data_dir
 
 FILE = "version.json"
-CLEARED = ("cache",)                    # folders of computed files, deleted on a new version (derived/: see above)
+CLEARED: tuple[str, ...] = ()           # folders of computed files deleted on a new version: none since 0.8.59
 
 
 def _path() -> Path:
@@ -80,7 +86,7 @@ def check(version: str = __version__) -> dict | None:
                                       ensure_ascii=False, indent=1), encoding="utf-8")
     except OSError:
         return None
-    if first_time:
+    if first_time or not files:
         return None
     return {"previous": previous, "version": version, "files": files}
 
