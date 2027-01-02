@@ -209,7 +209,16 @@ def year_of_death(note: str, tabaqa: int | None) -> int | None:
     return death_year(words, tabaqa)
 
 
-DEATH_RULE = "5"        # the years read again once when the rule changes (2: the tens said once; 3: the century, BIO2; 5: slips, NR-TQ1)
+DEATH_RULE = "6"        # the years read again once when the rule changes (2: the tens said once; 3: the century, BIO2; 5: slips, NR-TQ1; 6: KNOWN_YEARS)
+
+# Where Ibn Hajar's rule gives the wrong century and the chains show it (the audit of 2027-01-02: each man's
+# teachers and students died a century from the year the rule gives; the histories give the year below)
+KNOWN_YEARS = {
+    "taqrib:3063": 74,      # 'Asim b. Damra al-Saluli, of the third generation, a student of 'Ali (d. 40): not 174
+    "taqrib:2941": 74,      # Safwan b. Muhriz al-Mazini, a student of Ibn 'Umar and Abu Musa: not 174
+    "taqrib:7314": 179,     # Hiql b. Ziyad, al-Awza'i's scribe (al-Awza'i d. 157): not 279
+    "taqrib:3980": 191,     # 'Abd al-Rahman b. al-Qasim al-'Utaqi, Malik's companion: not 291
+}
 
 
 def fix_death_years(conn) -> int:
@@ -219,10 +228,10 @@ def fix_death_years(conn) -> int:
     if row is not None and row[0] == DEATH_RULE:
         return 0
     changes = []
-    for pid, note, tabaqa, year in conn.execute(
-            "SELECT id, death_year_note, tabaqa, death_year_ah FROM persons "
+    for pid, key, note, tabaqa, year in conn.execute(
+            "SELECT id, key, death_year_note, tabaqa, death_year_ah FROM persons "
             "WHERE key LIKE 'taqrib:%' AND death_year_note IS NOT NULL"):
-        new = year_of_death(note, tabaqa)
+        new = KNOWN_YEARS.get(key) or year_of_death(note, tabaqa)
         if new != year:
             changes.append((new, pid))
     conn.executemany("UPDATE persons SET death_year_ah = ? WHERE id = ?", changes)

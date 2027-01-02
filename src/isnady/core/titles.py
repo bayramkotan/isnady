@@ -145,9 +145,12 @@ def edition_titles(conn, collection_id: int, lang: str | None = None) -> dict[in
                JOIN editions e ON e.id = t.edition_id WHERE s.collection_id = ?""", (collection_id,)):
         if not title or not title.strip():
             continue
+        from isnady.core.works import clean_title       # no "PARATEXT|" of OpenITI's text in a chapter's name
+
+        title = clean_title(title.strip())
         if language == "English":
-            english[number] = title.strip()
-        first.setdefault(number, title.strip())
+            english[number] = title
+        first.setdefault(number, title)
         if wanted and language == wanted:
-            own[number] = title.strip()
+            own[number] = title
     return {n: chapter(english.get(n) or first[n], code, own.get(n)) for n in first}

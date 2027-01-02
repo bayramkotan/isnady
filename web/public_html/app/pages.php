@@ -565,7 +565,7 @@ function section_titles(int $collection): array
     $out = [];
     foreach (q("SELECT s.number, e.language, st.title FROM sections s JOIN section_titles st ON st.section_id = s.id
                 JOIN editions e ON e.id = st.edition_id WHERE s.collection_id = ?", [$collection]) as $r) {
-        $out[(int) $r['number']][$r['language']] = $r['title'];
+        $out[(int) $r['number']][$r['language']] = clean_title((string) $r['title']);
     }
     $titles = [];
     foreach ($out as $num => $by) {
@@ -715,6 +715,28 @@ function page_hadith(string $key, string $number): array
     $idline = $iid === '' ? '' : '<p class="hd-id"><a class="iid" href="' . h(url("h/$iid")) . '" title="' . h(t('iid_tip')) . '">'
             . h($iid) . '</a> <a class="iid-what" href="' . h(url('learn/isnady-id')) . '">' . h(t('iid_what')) . '</a></p>';
     $head = '<header class="hd-head">' . $crumb . '<h1><span class="no">' . h($hd['number']) . '</span><span class="bk">' . h($b['name']) . '</span></h1>' . $idline . '</header>';
+    // the few texts of the sources that are no text (0.0.81): a translation that is only its number ("H15"), a dash
+    // where the Arabic should be, a chapter's mark; an Arabic text under a translation's name is the Arabic when the
+    // hadith has no other (as isnady, core.search.stray_text)
+    $hasArabic = false;
+    foreach ($texts as $tx) {
+        if ($tx['language'] === 'Arabic' && stray_text('Arabic', $tx['text']) === '') {
+            $hasArabic = true;
+        }
+    }
+    $kept = [];
+    foreach ($texts as $tx) {
+        $kind = stray_text($tx['language'], $tx['text']);
+        if ($kind === 'arabic' && !$hasArabic) {
+            $tx['language'] = 'Arabic';
+            $tx['direction'] = 'rtl';
+            $hasArabic = true;
+            array_unshift($kept, $tx);
+        } elseif ($kind === '') {
+            $kept[] = $tx;
+        }
+    }
+    $texts = $kept;
     $main = '';
     $shown = 0;
     $rest = '';

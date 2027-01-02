@@ -269,3 +269,38 @@ function latest_release(string $repo): string
     return DESKTOP_VERSION;
 }
 
+// "" for a text to show; "empty" for one that is no text ("H15", "1.", "-", "[chapter=…]"); "arabic" for Arabic kept
+// under another language's name (0.0.81, as isnady's core.search.stray_text)
+function stray_text(string $language, ?string $text): string
+{
+    $t = trim((string) $text);
+    $letters = preg_match_all('/\p{L}/u', $t);
+    if ($letters < 2) {
+        return 'empty';
+    }
+    if ($language === 'Arabic' && str_starts_with($t, '[chapter=')) {
+        return 'empty';
+    }
+    if (!in_array($language, ['Arabic', 'Urdu', 'Persian'], true) && $letters > 20) {
+        $arabic = preg_match_all('/[\x{0600}-\x{06FF}]/u', preg_replace('/[^\p{L}]/u', '', $t));
+        if ($arabic > 0.6 * $letters) {
+            return 'arabic';
+        }
+    }
+    return '';
+}
+
+// a heading without the marks of OpenITI's text ("PARATEXT|", "EDITOR|", "### || CHECK"); only a mark: the introduction
+// (0.0.81, as isnady's core.works.clean_title)
+function clean_title(string $title): string
+{
+    if ($title === '') {
+        return $title;
+    }
+    do {
+        $before = $title;
+        $title = preg_replace('/^(?:\s*(?:PARATEXT|EDITOR)\s*\|+|\s*#+\s*\|*\s*CHECK\b|\s*\|+)\s*/u', '', $title, 1);
+    } while ($title !== $before);
+    $title = trim($title);
+    return $title === '' ? 'مقدمة' : $title;
+}

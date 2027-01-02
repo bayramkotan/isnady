@@ -207,9 +207,28 @@ def _work_key(conn: sqlite3.Connection, work_id: int) -> str | None:
     return _KEYS[work_id]
 
 
+# the marks of OpenITI's text left in a heading ("PARATEXT|", "EDITOR|", "### || CHECK", "| 96 - باب …"): not words of
+# the book (the audit of 2027-01-02: the Fihrist of al-Tusi opened with a chapter called "PARATEXT|")
+_MARKS = re.compile(r"^(?:\s*(?:PARATEXT|EDITOR)\s*\|+|\s*#+\s*\|*\s*CHECK\b|\s*\|+)\s*")
+
+
+def clean_title(title):
+    """A heading without OpenITI's marks; a heading that was only a mark is the book's introduction."""
+    if not title:
+        return title
+    bare = title
+    while True:
+        cut = _MARKS.sub("", bare, count=1)
+        if cut == bare:
+            break
+        bare = cut
+    return bare.strip() or "مقدمة"
+
+
 def _shown(conn: sqlite3.Connection, work_id: int, kind: str, label, title):
     """A chapter's title as shown: in the interface language where isnady has it; the titles isnady writes itself
     ("Chapter 3", "Without a chapter in the source") translated."""
+    title = clean_title(title)
     if kind == "kitab" and label and str(label).startswith(("book:", "par:")):
         from isnady.core import titles as core_titles
 
@@ -242,8 +261,9 @@ def containers(conn: sqlite3.Connection, work_id: int, parent_id: int | None = N
             FROM work_nodes n WHERE n.work_id = ? AND n.parent_id {'IS NULL' if parent_id is None else '= ?'}
               AND n.kind IN ({','.join('?' * len(CONTAINERS))}) ORDER BY n.ordinal""",
         (*LEAVES, *CONTAINERS, work_id, *(() if parent_id is None else (parent_id,)), *CONTAINERS)).fetchall()
+    # a chapter with nothing in it (the empty introduction of a rijal work) is not listed
     return [{"id": r[0], "kind": r[1], "label": r[2], "title": _shown(conn, work_id, r[1], r[2], r[3]), "leaves": r[4],
-             "subchapters": r[5]} for r in rows]
+             "subchapters": r[5]} for r in rows if r[4] or r[5]]
 
 
 def node(conn: sqlite3.Connection, node_id: int) -> dict | None:

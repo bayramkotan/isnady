@@ -685,6 +685,26 @@ def grade_filter(conn: sqlite3.Connection, query: SearchQuery) -> set[int] | Non
     return allowed
 
 
+# The few texts of the sources that are no text (the audit of 2027-01-02): a translation that is only its number
+# ("H15", "1."), a dash or a letter where the Arabic should be ("-", "s"), a chapter's mark kept as a hadith
+# ("[chapter=…]"), and an Arabic text kept under a translation's name (al-Saduq's Amali 838, Thawab al-A'mal 703).
+_RIGHT_TO_LEFT_OWN = ("Arabic", "Urdu", "Persian")
+
+
+def stray_text(language: str, text: str | None) -> str:
+    """"" for a text to show; "empty" for one that is no text; "arabic" for Arabic kept under another language."""
+    t = (text or "").strip()
+    letters = [c for c in t if c.isalpha()]
+    if len(letters) < 2:
+        return "empty"
+    if language == "Arabic" and t.startswith("[chapter="):
+        return "empty"
+    if language not in _RIGHT_TO_LEFT_OWN and len(letters) > 20 and \
+            sum("\u0600" <= c <= "\u06ff" for c in letters) > 0.6 * len(letters):
+        return "arabic"
+    return ""
+
+
 def _load_result(conn: sqlite3.Connection, hadith_id: int, terms: list[str], query: SearchQuery) -> SearchResult:
     """A hadith with its texts (the matched words marked): kept per hadith, words and languages (core.cache) —
     a book read again, a search repeated, draw from memory."""
@@ -707,12 +727,19 @@ def _load_result_counted(conn: sqlite3.Connection, hadith_id: int, terms: list[s
         lang_filter = f" AND e.language IN ({','.join('?' * len(query.languages))})"
         params.extend(query.languages)
     texts = []
+    stray = []                            # an Arabic text kept under another language's name (see stray_text)
     for r in conn.execute(
         f"""SELECT e.key, e.language, e.direction, t.text FROM texts t JOIN editions e ON e.id = t.edition_id
             WHERE t.hadith_id = ?{lang_filter}
             ORDER BY CASE e.language WHEN 'Arabic' THEN 0 ELSE 1 END, e.language, e.key""",
         params,
     ):
+        kind = stray_text(r[1] or "", r[3])
+        if kind == "arabic":
+            stray.append(r)
+            continue
+        if kind:
+            continue
         if not terms:                     # nothing to mark (a book being read): no need to fold the text
             texts.append(TextHit(r[0], r[1] or "", r[2] or "ltr", r[3], [], False))
             continue
@@ -720,6 +747,9 @@ def _load_result_counted(conn: sqlite3.Connection, hadith_id: int, terms: list[s
         spans = _spans(norm, terms, query.whole_words, query.mode)
         texts.append(TextHit(r[0], r[1] or "", r[2] or "ltr", r[3],
                              _to_original(spans, index_map, len(r[3])), bool(spans)))
+    if stray and not any(t.language == "Arabic" for t in texts) and (not query.languages or "Arabic" in query.languages):
+        r = stray[0]                      # the hadith's only Arabic, kept under a translation's name: shown as Arabic
+        texts.insert(0, TextHit(r[0], "Arabic", "rtl", r[3], [], False))
     grades = [(g[0], g[1]) for g in conn.execute(
         "SELECT grader_name, grade FROM grades WHERE hadith_id = ? ORDER BY grader_name", (hadith_id,)
     )]

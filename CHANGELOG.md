@@ -3,6 +3,39 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [Unreleased]
+
+- **The audit of every book, narrator and page (Bayram, 2027-01-02: "Nerede ne var, ne hata var tek tek dolas, kitaplar
+  orjinalleri ile ayni mi yanlis bir eslesme var mi yok mu kontrol et. Bir hata varsa duzelt").** What was checked,
+  on the full database (448 books, 778,815 hadith, 3.8 million links of the chains): every translation against the
+  Arabic beside it (the Companions named in both, the lengths of the texts with the hadith before and after them);
+  the count and the numbers of every book against its catalog and the well-known counts; every chain's teacher and
+  student by their years and generations; every book's work in openislamicrepo by its title and its author's death;
+  every page of the window, of isnady-rs, of the phone and of isnady.net. No translation stands beside the wrong
+  hadith and the six books, the Muwatta, the Musnad and al-Darimi keep their usual numbers. What was wrong:
+- **Chapters named by the marks of OpenITI's text.** al-Tusi's Fihrist, al-Kashshi, Siyar A'lam al-Nubala', al-Isaba,
+  Usd al-Ghaba and the Musannaf of Ibn Abi Shayba had chapters called "PARATEXT|", "EDITOR|" or "### || CHECK …":
+  core.works.clean_title takes the marks away (a heading that was only a mark is the book's introduction, مقدمة), in
+  the books' chapters and in the chapter names of the search. The empty introductions of the rijal works (al-Najashi,
+  al-Tusi's Rijal) are no longer listed as chapters with nothing in them.
+- **Texts that are no text.** A few translations of the Shia books are only their number ("H15", "H9", "1.") and a few
+  Arabic texts a dash, a letter or a chapter's mark ("-", "s", "[chapter=…]"): core.search.stray_text leaves them out
+  of the hadith. An Arabic text kept under a translation's name (Thawab al-A'mal 703) is shown as the Arabic when the
+  hadith has no other.
+- **Four years of death a century off.** Ibn Hajar's rule for the century he leaves out gave 'Asim b. Damra and Safwan
+  b. Muhriz 174 (they died in 74, students of 'Ali and Ibn 'Umar), Hiql b. Ziyad 279 (179, al-Awza'i's scribe) and
+  'Abd al-Rahman b. al-Qasim 291 (191, Malik's companion): their teachers and students died a century from those years.
+  core.rijal.KNOWN_YEARS gives their years; an existing database is corrected once at start (death rule 6).
+- **Three dates and a title of the catalog.** Sa'id b. Mansur died in 227 (not 220), Yahya b. Sallam in 200 (not 240),
+  al-Sahmi, the author of Tarikh Jurjan, in 427 (not 345); al-Daraqutni's book is al-Ru'ya, الرؤية, on seeing God, not
+  al-Ru'ya, الرؤيا, the dreams (tools/build_data_repo.py and the catalog shipped with isnady).
+- Found and left as their sources have them, in the handoff: Mishkat al-Masabih is 4,428 of its 6,285 hadith (its
+  source is partial); the Musannaf of Ibn Abi Shayba jumps from 16347 to 16438 in its numbers; about 0.6% of the
+  links of the chains pair a teacher and a student whose years or generations cannot meet — mostly a narrator of the
+  same name taken for another, or a name the chain leaves out — to be weighed one by one.
+- isnady.net 0.0.81: the same clean chapter names and the same texts left out on the hadith pages. Pushed with the
+  same corrections in isnady-rs and isnady-mobile, without a new version.
+
 ## [0.8.59] — 2027-01-01
 
 - **Ready counts: the window no longer counts while the reader waits (Bayram, 2027-01-01, after the measurement of
