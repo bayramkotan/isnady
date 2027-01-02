@@ -5,6 +5,9 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **tools/publish_database.py reads the years of death again on the copy** (core.rijal.fix_death_years, rule 6):
+  the ready database, its packs and the phones get the four years corrected in the audit (74, 74, 179, 191) even
+  when the isnady of the publishing computer is older than the code of the folder.
 - **Kotan Tech's new logo (Bayram, 2027-01-02: "Kotan.tech ikonunun tümünde güncelle, desktopda da").** The icon
   beside Kotan Tech in About (assets/icons/kotan-tech.png and @2x) and on isnady.net is the new one, the logo of
   isnady.net's family row.

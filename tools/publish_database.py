@@ -231,6 +231,13 @@ def main() -> int:
         conn.commit()
         db.cleanup(conn)
         conn.execute("VACUUM")
+    # the years of death by the latest rule (core.rijal.DEATH_RULE, 2027-01-02: four of them a century off), on the
+    # copy itself: this computer's isnady may be older than the code of this folder and not have read them again
+    from isnady.core import rijal
+
+    changed = rijal.fix_death_years(conn)
+    if changed:
+        print(f"years of death read again (rule {rijal.DEATH_RULE}): {changed:,} narrator(s)")
     # the isnady IDs (isnady.core.ids, 2026-12-20): the new hadith given theirs in isnady-data's ids/, none lost,
     # then every hadith's into the ready database (hadith_refs, 'isnady') and so into every pack cut from it
     from isnady.core import ids
