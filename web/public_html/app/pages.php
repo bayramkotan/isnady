@@ -264,7 +264,7 @@ function page_home(): array
           . '<h1>' . h(t('hero_title')) . '</h1>'
           . '<p class="hero-text">' . h(t('hero_text')) . '</p>'
           . store_buttons()
-          . '<p class="hero-free">' . h(t('free_line')) . '</p>'
+          . '<p class="hero-free"><a href="#support">' . h(t('free_line')) . '</a></p>'
           . '<p class="hero-legal"><a href="/privacy">' . h(t('privacy')) . '</a><a href="/terms">' . h(t('terms_of_service')) . '</a></p>'
           . '<p class="hero-desk"><a href="/desktop">' . h(t('desktop_now')) . '</a></p>'
           . '</div>'
@@ -292,8 +292,26 @@ function page_home(): array
           . $share
           . '<section class="store-sec" id="store"><div class="wrap store-in"><img src="/assets/icon-192.png" alt="" width="96" height="96" class="app-icon" loading="lazy">'
           . '<h2>' . h(t('store_title_live')) . '</h2><p>' . h(t('store_text_live')) . '</p>' . store_buttons() . '</div></section>'
+          . support_band()
           . '<section class="faq" id="faq"><div class="wrap faq-in"><h2>' . h(t('faq_title')) . '</h2><div class="qa">' . $faq . '</div></div></section>';
     return ['', $html, 'home'];
+}
+
+/** The support band of the home page (0.0.82): a heart, the words of the app's support page and the button to the app
+ * on Google Play, where the support is made; the App Store to come. */
+function support_band(): string
+{
+    $tiers = '';
+    foreach ([['✦', 'الدالّ على الخير'], ['✦✦', 'خدمةً للعلم'], ['✦✦✦', 'وفاءً للسنّة']] as [$gem, $ar]) {
+        $tiers .= '<li><span class="sg">' . $gem . '</span><span lang="ar" dir="rtl">' . $ar . '</span></li>';
+    }
+    return '<section class="support-band" id="support"><div class="wrap"><div class="support-in">'
+        . '<div class="sup-heart" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.2-7.5 10.2z"/></svg></div>'
+        . '<div class="sup-copy"><h2>' . h(t('sup_title')) . '</h2><p>' . h(t('sup_text')) . '</p>'
+        . '<ul class="sup-tiers">' . $tiers . '</ul>'
+        . '<p class="sup-acts"><a class="btn sup-btn" href="' . h(PLAY_URL) . '" target="_blank" rel="noopener">' . h(t('sup_btn')) . '</a>'
+        . '<span class="sup-soon">' . h(t('sup_apple')) . '</span></p></div>'
+        . '<span class="sup-ar" lang="ar" dir="rtl" aria-hidden="true">إسنادي</span></div></div></section>';
 }
 
 /** The band of the home page (0.0.30): the roads of a hadith weighed — Chain, Years, Roads and the isnad tree, four phones. */

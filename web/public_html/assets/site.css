@@ -1492,3 +1492,28 @@ code.adm-act-announce, code.adm-act-mfa { background: var(--gold-soft); }
   border: 1px solid var(--line, rgba(0,0,0,.12)); color: inherit; font-size: .86rem; font-variant-numeric: tabular-nums; }
 .oir-chip .oir-mark { font-size: .68rem; font-weight: 700; letter-spacing: .04em; padding: 3px 7px; border-radius: 999px; background: #1C3A6B; color: #E9C46A; }
 .oir-chip a:hover { border-color: currentColor; }
+
+/* 0.0.82: the support band — a warm card with a heart, the three amounts of the app in Arabic, the way to the app */
+.support-band { padding: 56px 0; }
+.support-in { position: relative; overflow: hidden; display: flex; gap: 22px; align-items: flex-start; padding: 30px 32px;
+  border-radius: 30px; background: linear-gradient(135deg, var(--gold-soft), var(--panel)); box-shadow: var(--shadow);
+  border: 2px dashed color-mix(in srgb, var(--gold) 30%, transparent); }
+.sup-heart { flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--panel);
+  color: var(--gold); box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--gold) 60%, transparent); }
+.sup-copy { position: relative; z-index: 1; max-width: 64ch; }
+.sup-copy h2 { font-family: var(--serif); font-size: 2rem; margin: 4px 0 10px; }
+.sup-copy p { color: var(--muted); line-height: 1.65; margin: 0 0 14px; }
+.sup-tiers { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0 0 18px; }
+.sup-tiers li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: var(--panel);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--gold) 20%, transparent); }
+.sup-tiers .sg { color: var(--gold); font-size: .8em; letter-spacing: 1px; }
+.sup-tiers [lang="ar"] { font-family: var(--ar); color: var(--gold); font-size: 1.15rem; }
+.sup-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 0; }
+.btn.sup-btn { background: var(--gold); color: #fff; box-shadow: 0 4px 0 color-mix(in srgb, #000 20%, var(--gold)); }
+:root[data-theme="dark"] .btn.sup-btn { color: #1d1405; }
+.sup-soon { color: var(--muted); font-size: .92rem; }
+.sup-ar { position: absolute; inset-inline-end: 18px; bottom: -22px; font-family: var(--ar); font-size: 6rem; line-height: 1;
+  color: color-mix(in srgb, var(--gold) 14%, transparent); pointer-events: none; }
+.hero-free a { color: inherit; text-decoration: none; }
+.hero-free a:hover { text-decoration: underline; }
+@media (max-width: 640px) { .support-in { flex-direction: column; padding: 24px 20px; } .sup-copy h2 { font-size: 1.6rem; } }

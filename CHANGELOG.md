@@ -5,6 +5,13 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **Kotan Tech's new logo (Bayram, 2027-01-02: "Kotan.tech ikonunun tümünde güncelle, desktopda da").** The icon
+  beside Kotan Tech in About (assets/icons/kotan-tech.png and @2x) and on isnady.net is the new one, the logo of
+  isnady.net's family row.
+- **isnady.net 0.0.82: a support band on the home page ("Websitesine de ... support u koy").** A warm card with a
+  heart, the words of the app's support page, the three amounts in Arabic and a button to isnady on Google Play, where
+  the support is made (Google Play Billing cannot be used from a web page); the App Store to come. 19 languages. The
+  line "isnady is free for everyone …" under the store buttons leads to it.
 - **The audit of every book, narrator and page (Bayram, 2027-01-02: "Nerede ne var, ne hata var tek tek dolas, kitaplar
   orjinalleri ile ayni mi yanlis bir eslesme var mi yok mu kontrol et. Bir hata varsa duzelt").** What was checked,
   on the full database (448 books, 778,815 hadith, 3.8 million links of the chains): every translation against the
