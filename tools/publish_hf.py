@@ -30,7 +30,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 REPO = "isnady/isnady-data"
-KEEP = {"README.md", ".gitattributes"}          # on Hugging Face and never deleted: the card, the storage rules
+KEEP = {"README.md", ".gitattributes"}
+PART_MB = 400                                   # a part sent in one commit
+PART_MINUTES = 25                               # at most, then the part is sent again
+TRIES = 4          # on Hugging Face and never deleted: the card, the storage rules
 
 # catalog languages → the codes of the dataset card
 LANG = {"ara": "ar", "eng": "en", "tur": "tr", "urd": "ur", "ind": "id", "ben": "bn", "fra": "fr", "rus": "ru",
@@ -107,7 +110,52 @@ def local_files(repo: Path, release: bool) -> set[str]:
     return out
 
 
+def _same(remote, path: Path) -> bool:
+    """Whether Hugging Face already has this content: a large file by its sha256, a small one by its git blob."""
+    import hashlib
+
+    if remote is None or remote.size != path.stat().st_size:
+        return False
+    lfs = getattr(remote, "lfs", None)
+    if lfs:
+        h = hashlib.sha256()
+        with path.open("rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        sha = lfs.get("sha256") if isinstance(lfs, dict) else getattr(lfs, "sha256", None)
+        return h.hexdigest() == sha
+    data = path.read_bytes()
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() == remote.blob_id
+
+
+def _send(repo_id: str, repo: Path, part: list[str], message: str) -> bool:
+    """One part sent by a process of its own, stopped after PART_MINUTES (a connection that hangs never returns)."""
+    import subprocess
+
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as fh:
+        json.dump({"repo_id": repo_id, "folder": str(repo), "files": part, "message": message}, fh)
+    try:
+        done = subprocess.run([sys.executable, __file__, "--part", fh.name], timeout=PART_MINUTES * 60, check=False)
+        return done.returncode == 0
+    except subprocess.TimeoutExpired:
+        print(f"    no answer for {PART_MINUTES} minutes: sent again", flush=True)
+        return False
+    finally:
+        Path(fh.name).unlink(missing_ok=True)
+
+
+def _part(spec: str) -> int:
+    from huggingface_hub import HfApi
+
+    job = json.loads(Path(spec).read_text(encoding="utf-8"))
+    HfApi().upload_folder(repo_id=job["repo_id"], repo_type="dataset", folder_path=job["folder"],
+                          allow_patterns=job["files"], commit_message=job["message"])
+    return 0
+
+
 def main() -> int:
+    if len(sys.argv) == 3 and sys.argv[1] == "--part":          # a part, in the process _send starts
+        return _part(sys.argv[2])
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("repo", help="the isnady-data folder (its release/ made by tools/publish_database.py)")
     ap.add_argument("--repo-id", default=REPO, help=f"the dataset on Hugging Face (default {REPO})")
@@ -132,34 +180,46 @@ def main() -> int:
     who = api.whoami()
     print(f"signed in as {who['name']}")
     api.create_repo(a.repo_id, repo_type="dataset", exist_ok=True, private=False)
-    # one commit per top folder (the books, ids/, derived/, release/ …), each made the same as the folder here:
-    # what is there and not here goes in the same commit (delete_patterns); a run stopped half way is run again, and
-    # what was sent already is not sent twice (the files are stored by their content)
-    tops = sorted({f.split("/", 1)[0] for f in files if "/" in f})
-    for top in tops:
-        inside = sorted(f.split("/", 1)[1] for f in files if f.startswith(top + "/"))
-        print(f"  {top}/ … {len(inside):,} files", flush=True)
-        api.upload_folder(repo_id=a.repo_id, repo_type="dataset", folder_path=str(repo / top), path_in_repo=top,
-                          allow_patterns=inside, delete_patterns=None if a.no_delete else "*",
-                          commit_message=f"{top}/ as in isnady-data")
-    roots = sorted(f for f in files if "/" not in f)
-    if roots:
-        api.upload_folder(repo_id=a.repo_id, repo_type="dataset", folder_path=str(repo), allow_patterns=roots,
-                          commit_message="The files at the top of isnady-data")
+    # only what differs from what Hugging Face has (the same content: the same git blob, or for a large file the
+    # same sha256), sent in parts of about PART_MB each in a process of its own that may take PART_MINUTES at most:
+    # a part sent is committed and kept, a connection that hangs (2027-01-01: release/ stood at 0 B/s for hours)
+    # costs only that part, which is sent again, up to TRIES times
+    remote = {f.path: f for f in api.list_repo_tree(a.repo_id, recursive=True, repo_type="dataset")
+              if hasattr(f, "blob_id")}
+    todo = [f for f in sorted(files) if not _same(remote.get(f), repo / f)]
+    print(f"{len(files) - len(todo):,} files already there, {len(todo):,} to send "
+          f"({sum((repo / f).stat().st_size for f in todo) / 1e9:,.2f} GB)", flush=True)
+    parts, part, weight = [], [], 0
+    for f in todo:
+        size_f = (repo / f).stat().st_size
+        if part and weight + size_f > PART_MB * 1_000_000:
+            parts.append(part)
+            part, weight = [], 0
+        part.append(f)
+        weight += size_f
+    if part:
+        parts.append(part)
+    for n, part in enumerate(parts, 1):
+        mb = sum((repo / f).stat().st_size for f in part) / 1e6
+        for attempt in range(1, TRIES + 1):
+            print(f"  part {n}/{len(parts)}: {len(part)} files, {mb:,.0f} MB (try {attempt})", flush=True)
+            if _send(a.repo_id, repo, part, f"isnady-data, part {n} of {len(parts)}"):
+                break
+        else:
+            print(f"part {n} could not be sent {TRIES} times: run it again later", file=sys.stderr)
+            return 1
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "README.md"
         path.write_text(text, encoding="utf-8")
         api.upload_file(path_or_fileobj=str(path), path_in_repo="README.md", repo_id=a.repo_id, repo_type="dataset",
                         commit_message="The dataset card: the books, their licences and their OIR IDs")
     if not a.no_delete:
-        # a top folder or file gone from isnady-data altogether (inside each folder, upload_folder has done it)
-        there = set(api.list_repo_files(a.repo_id, repo_type="dataset"))
-        gone = sorted(f for f in there - files - KEEP
-                      if f.split("/", 1)[0] not in tops and not (a.no_release and f.startswith("release/")))
+        # what Hugging Face has and isnady-data no longer has (an older release, a book removed)
+        gone = sorted(f for f in set(remote) - files - KEEP if not (a.no_release and f.startswith("release/")))
         for i in range(0, len(gone), 500):
-            part = gone[i:i + 500]
-            api.create_commit(a.repo_id, repo_type="dataset", operations=[CommitOperationDelete(f) for f in part],
-                              commit_message=f"Files no longer in isnady-data ({len(part)})")
+            chunk = gone[i:i + 500]
+            api.create_commit(a.repo_id, repo_type="dataset", operations=[CommitOperationDelete(f) for f in chunk],
+                              commit_message=f"Files no longer in isnady-data ({len(chunk)})")
         print(f"{len(gone)} files no longer in isnady-data deleted on Hugging Face")
     there = set(api.list_repo_files(a.repo_id, repo_type="dataset"))
     missing = files - there
