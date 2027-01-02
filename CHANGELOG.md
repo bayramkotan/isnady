@@ -5,6 +5,11 @@ is taken from its section here.
 
 ## [Unreleased]
 
+- **isnady.net 0.0.83: all the data on the download page ("Butun datayi burada sunabilir miyiz? Github (kotan-tech)
+  ve HuggingFace deki linkleri").** The ready database, the book packs and the whole isnady-data repository with its
+  raw sources, each from Kotan Tech's GitHub, Hugging Face and isnady.net, as small cards side by side; every address,
+  date and size read from the latest database.json and packs.json, so the page follows each publication by itself (the
+  old button named a fixed Release). A zip in parts lists its parts, with the whole zip on isnady.net. 19 languages.
 - **tools/publish_database.py reads the years of death again on the copy** (core.rijal.fix_death_years, rule 6):
   the ready database, its packs and the phones get the four years corrected in the audit (74, 74, 179, 191) even
   when the isnady of the publishing computer is older than the code of the folder.

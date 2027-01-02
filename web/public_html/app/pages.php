@@ -1064,25 +1064,93 @@ function page_download(): array
 {
     $d = database_info();
     $html = '<header class="page-head"><h1>' . h(t('download')) . '</h1><p class="lead">' . h(t('portable')) . '</p></header>' . install_block()
-          . '<section class="card"><h2>' . h(t('ready_db')) . '</h2><p>' . h(t('ready_db_text')) . '</p>';
+          . data_downloads($d)
+          . '<section class="card"><h2>' . h(t('source_code')) . '</h2><ul class="links">'
+          . '<li><a href="https://github.com/kotan-tech/isnady">github.com/kotan-tech/isnady</a> — Python</li>'
+          . '<li><a href="https://github.com/kotan-tech/isnady-rs">github.com/kotan-tech/isnady-rs</a> — Rust</li>'
+          . '<li><a href="https://github.com/kotan-tech/isnady-data">github.com/kotan-tech/isnady-data</a> — data</li></ul></section>';
+    return [t('download'), $html, 'download'];
+}
+
+/** The data of the download page (0.0.83; Bayram, 2027-01-02: "Butun datayi burada sunabilir miyiz? Github
+ * (kotan-tech) ve HuggingFace deki linkleri (datalari) burada sunabilir miyiz?"): the ready database, the packs and
+ * the whole repository, each from Kotan Tech's GitHub, Hugging Face and isnady.net — every address and size read
+ * from the database.json and packs.json of the latest publication, so the page follows each new one by itself. */
+function data_downloads(?array $d): string
+{
+    $hf = 'https://huggingface.co/datasets/isnady/isnady-data';
+    $kt = 'https://github.com/kotan-tech/isnady-data';
+    $mb = fn($bytes) => number_format($bytes / 1048576, 0, ',', '.') . ' MB';
+    $src = fn($name, $href, $note = '') => '<a class="dl-src" href="' . h($href) . '" rel="noopener"><b>' . h($name) . '</b>'
+        . ($note !== '' ? '<span>' . h($note) . '</span>' : '') . '</a>';
+    $html = '<section class="card dl-data"><h2>' . h(t('dl_data')) . '</h2>';
+    // the ready database
+    $html .= '<div class="dl-item"><h3>' . h(t('ready_db')) . '</h3><p>' . h(t('dl_ready_sub')) . '</p>';
     if ($d) {
-        $mb = number_format(($d['size'] ?? 0) / 1048576, 0, ',', '.');
-        $html .= '<dl class="facts"><div><dt>' . h(t('date')) . '</dt><dd>' . h($d['date'] ?? '') . '</dd></div>'
-               . '<div><dt>' . h(t('size')) . '</dt><dd>' . $mb . ' MB</dd></div>'
+        $date = (string) ($d['date'] ?? '');
+        $file = (string) ($d['file'] ?? '');
+        $parts = $d['parts'] ?? [];
+        $html .= '<dl class="facts"><div><dt>' . h(t('date')) . '</dt><dd>' . h($date) . '</dd></div>'
+               . '<div><dt>' . h(t('size')) . '</dt><dd>' . $mb((int) ($d['size'] ?? 0)) . '</dd></div>'
                . '<div><dt>' . h(t('books')) . '</dt><dd>' . n($d['books'] ?? 0) . '</dd></div>'
                . '<div><dt>' . h(t('hadiths')) . '</dt><dd>' . n($d['hadith'] ?? 0) . '</dd></div>'
-               . '<div><dt>' . h(t('narrators')) . '</dt><dd>' . n($d['narrators'] ?? 0) . '</dd></div></dl>'
-               . '<p><a class="button" href="' . h($d['url'] ?? 'https://github.com/kotan-tech/isnady-data/releases') . '">⬇ ' . h($d['file'] ?? t('download')) . '</a></p>'
-               . '<p class="muted mono">sha256 ' . h($d['sha256'] ?? '') . '</p>';
+               . '<div><dt>' . h(t('narrators')) . '</dt><dd>' . n($d['narrators'] ?? 0) . '</dd></div></dl>';
+        $rel = "$kt/releases/download/db-$date/";
+        if ($parts) {
+            // GitHub and Hugging Face keep the zip in parts (at most 2 GiB a file); isnady.net keeps it whole
+            $html .= '<div class="dl-srcs">' . $src('isnady.net', "https://isnady.net/data/$file", $file) . '</div>'
+                   . '<p class="muted">' . h(t('dl_parts')) . '</p><div class="dl-srcs">';
+            foreach ($parts as $p) {
+                $html .= $src('GitHub · ' . $p['file'], $rel . $p['file'], $mb((int) $p['size']))
+                       . $src('Hugging Face · ' . $p['file'], "$hf/resolve/main/release/" . $p['file'], $mb((int) $p['size']));
+            }
+            $html .= '</div>';
+        } else {
+            $html .= '<div class="dl-srcs">' . $src('Kotan Tech GitHub', $rel . $file, $file)
+                   . $src('Hugging Face', "$hf/resolve/main/release/$file", $file)
+                   . $src('isnady.net', "https://isnady.net/data/$file", $file) . '</div>';
+        }
+        $html .= '<p class="muted mono">sha256 ' . h($d['sha256'] ?? '') . '</p>';
     } else {
-        $html .= '<p><a class="button" href="https://github.com/kotan-tech/isnady-data/releases">⬇ isnady-data Releases</a></p>';
+        $html .= '<div class="dl-srcs">' . $src('Kotan Tech GitHub', "$kt/releases") . $src('Hugging Face', "$hf/tree/main/release") . '</div>';
     }
-    $html .= '<p>' . h(t('or_in_app')) . ':</p><pre><code>iy database download</code></pre></section>'
-           . '<section class="card"><h2>' . h(t('source_code')) . '</h2><ul class="links">'
-           . '<li><a href="https://github.com/kotan-tech/isnady">github.com/kotan-tech/isnady</a> — Python</li>'
-           . '<li><a href="https://github.com/kotan-tech/isnady-rs">github.com/kotan-tech/isnady-rs</a> — Rust</li>'
-           . '<li><a href="https://github.com/kotan-tech/isnady-data">github.com/kotan-tech/isnady-data</a> — data</li></ul></section>';
-    return [t('download'), $html, 'download'];
+    $html .= '<p>' . h(t('or_in_app')) . ':</p><pre><code>iy database download</code></pre></div>';
+    // the packs
+    $packs = null;
+    $pj = dirname(__DIR__) . '/data/packs.json';
+    if (is_file($pj)) {
+        $packs = json_decode((string) file_get_contents($pj), true);
+    }
+    $html .= '<div class="dl-item"><h3>' . h(t('dl_packs')) . '</h3><p>' . h(t('dl_packs_text')) . '</p>';
+    if (is_array($packs) && isset($packs['books'])) {
+        $count = 1;
+        $size = (int) ($packs['core']['size'] ?? 0);
+        foreach ($packs['books'] as $b) {
+            $count += 1 + count($b['languages'] ?? []);
+            $size += (int) ($b['size'] ?? 0);
+            foreach (($b['languages'] ?? []) as $x) {
+                $size += (int) ($x['size'] ?? 0);
+            }
+        }
+        $html .= '<dl class="facts"><div><dt>' . h(t('date')) . '</dt><dd>' . h((string) ($packs['date'] ?? '')) . '</dd></div>'
+               . '<div><dt>' . h(t('books')) . '</dt><dd>' . n(count($packs['books'])) . '</dd></div>'
+               . '<div><dt>' . h(t('dl_packs')) . '</dt><dd>' . n($count) . '</dd></div>'
+               . '<div><dt>' . h(t('size')) . '</dt><dd>' . $mb($size) . '</dd></div></dl>';
+        $tag = 'db-' . ($packs['date'] ?? '');
+        $html .= '<div class="dl-srcs">' . $src('Kotan Tech GitHub', "$kt/releases/tag/$tag", $tag)
+               . $src('Hugging Face', "$hf/tree/main/release/packs", 'release/packs/')
+               . $src('isnady.net', 'https://isnady.net/data/packs.json', 'packs.json') . '</div>';
+    } else {
+        $html .= '<div class="dl-srcs">' . $src('Kotan Tech GitHub', "$kt/releases") . $src('Hugging Face', "$hf/tree/main/release/packs") . '</div>';
+    }
+    $html .= '</div>';
+    // the whole repository
+    $html .= '<div class="dl-item"><h3>' . h(t('dl_whole')) . '</h3><p>' . h(t('dl_whole_text')) . '</p>'
+           . '<div class="dl-srcs">' . $src('Kotan Tech GitHub', $kt, 'github.com/kotan-tech/isnady-data')
+           . $src('Hugging Face', $hf, 'huggingface.co/datasets/isnady/isnady-data') . '</div>'
+           . '<pre><code>git clone https://github.com/kotan-tech/isnady-data.git' . "\n"
+           . 'huggingface-cli download isnady/isnady-data --repo-type dataset --local-dir isnady-data</code></pre></div>';
+    return $html . '</section>';
 }
 
 

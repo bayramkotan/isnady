@@ -1517,3 +1517,14 @@ code.adm-act-announce, code.adm-act-mfa { background: var(--gold-soft); }
 .hero-free a { color: inherit; text-decoration: none; }
 .hero-free a:hover { text-decoration: underline; }
 @media (max-width: 640px) { .support-in { flex-direction: column; padding: 24px 20px; } .sup-copy h2 { font-size: 1.6rem; } }
+
+/* 0.0.83: the data of the download page — each item with its sources as small cards side by side */
+.dl-data .dl-item { padding: 18px 0 8px; border-top: 1px solid var(--line); }
+.dl-data .dl-item:first-of-type { border-top: 0; padding-top: 4px; }
+.dl-data h3 { margin: 0 0 6px; font-size: 1.15rem; }
+.dl-srcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+.dl-src { display: flex; flex-direction: column; gap: 3px; padding: 12px 16px; border-radius: 16px; background: var(--panel);
+  border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
+.dl-src:hover { border-color: var(--brand); transform: translateY(-1px); text-decoration: none; }
+.dl-src b::before { content: "⬇ "; color: var(--brand); }
+.dl-src span { color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }
