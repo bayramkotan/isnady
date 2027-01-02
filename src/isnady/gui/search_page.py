@@ -171,7 +171,7 @@ class SaidPanel(QFrame):
     said", his words alone as the text gives them, in a larger reading type, on a gilt-washed leaf with a gold rule on
     the side the words start. A click opens the whole hadith under it."""
 
-    def __init__(self, said: core_said.Said, on_click=None, parent=None) -> None:
+    def __init__(self, said: core_said.Said, on_click=None, parent=None, on_share=None) -> None:
         super().__init__(parent)
         from isnady.gui.ornaments import Rosette
 
@@ -211,6 +211,23 @@ class SaidPanel(QFrame):
             body = TextBlock(f"<div style='{style}'>{words}</div>", font)
         body.setObjectName("SaidWords")
         box.addWidget(body)
+        if on_share is not None:
+            # Share under his words: the share window on them, from the list, the card left as it is (0.8.61; Bayram,
+            # 2027-01-02: "aramada Peygamber sav'in soylediklerinin asagisinda paylas butonu olacak sirin bir sekilde,
+            # direk oradan o sozu paylasacak … icine girmesine gerek kalmadan")
+            share = QPushButton("⤴  " + tr("Share"))
+            share.setObjectName("SaidShare")
+            share.setCursor(Qt.CursorShape.PointingHandCursor)
+            share.setToolTip(tr("Share as a picture…"))
+            share.clicked.connect(lambda _c=False: on_share())
+            foot = QHBoxLayout()
+            if rtl:
+                foot.addWidget(share)
+                foot.addStretch(1)
+            else:
+                foot.addStretch(1)
+                foot.addWidget(share)
+            box.addLayout(foot)
 
     def mousePressEvent(self, event) -> None:  # noqa: N802 (Qt name)
         if self._on_click is not None and event.button() == Qt.MouseButton.LeftButton:
@@ -486,7 +503,7 @@ class ResultCard(QFrame):
             holder.setVisible(not holder.isVisible())
             more.setText(("▾  " if holder.isVisible() else "▸  ") + more.text()[3:])
         more.clicked.connect(flip)
-        box.addWidget(SaidPanel(said, on_click=flip))
+        box.addWidget(SaidPanel(said, on_click=flip, on_share=self._on_share))
         row = QHBoxLayout()
         if said.direction == "rtl":
             row.addStretch(1)
@@ -1316,11 +1333,11 @@ class SearchPage(QWidget):
         self._update_summary()
         self._read_ahead(page)
 
-    @staticmethod
-    def _said_first(page) -> None:
-        """The results of a page with the Prophet's words before the others, each group in the order found (0.8.60;
-        Bayram, 2027-01-02: "once o zaman peygamber sav'in sozu varsa oncelik verelim"); by the texts its card shows.
-        A search by meaning keeps its order of closeness."""
+    def _said_first(self, page) -> None:
+        """The results of a page in four groups, each in the order found: the Prophet's words in a sahih hadith, his
+        words, a sahih hadith, the rest (0.8.60, 0.8.61; Bayram, 2027-01-02: "oncelik olarak peygamberin soyledikleri
+        ve sahih hadis, sonra peygamber sav soyledikleri yoksa sahih hadis"); by the texts its card shows and the
+        verdict at its head. A search by meaning keeps its order of closeness."""
         if page.query.mode == "meaning" or not page.results:
             return
         from isnady.core import i18n as core_i18n
@@ -1329,7 +1346,15 @@ class SearchPage(QWidget):
         def shown(r):
             kept = [t for t in r.texts if language.shows(t.language) or t.spans]
             return kept or r.texts
-        page.results[:] = core_said.first(page.results, core_i18n.language(), texts=shown)
+        traditions: dict = {}
+
+        def sahih(r):
+            key = r.collection_key
+            if key not in traditions:
+                traditions[key] = core_grades.tradition_of(self._conn, key)
+            v = core_grades.verdict(r.grades, traditions[key], key)
+            return v["codes"] == ["sahih"]
+        page.results[:] = core_said.first(page.results, core_i18n.language(), texts=shown, sahih=sahih)
 
     # -------------------------------------------------------------- render
     def _clear_body(self) -> None:

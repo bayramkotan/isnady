@@ -3,8 +3,23 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
-## [Unreleased]
+## [0.8.61] — 2027-01-02
 
+- **The Prophet's words in the reader's own language alone (Bayram, 2027-01-02: "turkce meal ve arayuz kullanmama
+  ragmen turkce aradim ve ingilizce (baska dilde olabilir) cikti ki Turkcesi var zaten icinde").** When the hadith has
+  a translation in the interface language, his words are taken from it alone; a Turkish text that gives none shows
+  the hadith as before, no English words beside it (al-Bukhari 46). The English only when there is no text in the
+  reader's language, the others only when there is neither. And "The Prophet (ﷺ) said" at the head of a sentence
+  is his: the English name was matched in lower case only, so most of al-Bukhari in English gave no words (al-Bukhari
+  8, 9, 10, 13, 15, 16 …). In a sample of 30,000 hadith: 5,462 for a Turkish reader, 5,163 for an English reader, 3,890
+  for an Arabic reader, the same words as isnady-rs and isnady-mobile letter for letter.
+- **First on every page: his words in a sahih hadith, then his words, then a sahih hadith, then the rest (Bayram,
+  2027-01-02: "anasayfada ve aramada oncelik olarak peygamberin soyledikleri ve sahih hadis, sonra peygamber sav
+  soyledikleri yoksa sahih hadis").** Sahih as the verdict at the head of the card says it, alone (al-Bukhari's and
+  Muslim's by their compilers' condition); each group in the order found.
+- **Share under his words (Bayram, 2027-01-02: "aramada Peygamber sav'in soylediklerinin asagisinda paylas butonu
+  olacak sirin bir sekilde, direk oradan o sozu paylasacak … icine girmesine gerek kalmadan").** A gilt "⤴ Share" at
+  the foot of the words opens the share window on them, from the list.
 - **The screenshots again (Bayram, 2027-01-02: "simdi tum readme leri, isnady.net ve kotan.tech deki ekran
   goruntulerini ve detaylari (gerekiyorsa) degistirir misin?").** The README's 41 window screenshots taken again with
   0.8.60 (tools/make_screenshots.py; the search waits for its result before the grab), share.png with the Prophet's
@@ -12,6 +27,7 @@ is taken from its section here.
   (it said closed testing). isnady.net 0.0.85: the 141 phone screens from isnady-mobile 0.4.47, the 22 desktop screens
   from 0.8.60 and the share cards 1, 2, 3, 5 and 6 with the Prophet's words of Sahih al-Bukhari 1; a first line under
   Share, the Prophet's words on their own, in the 19 languages. kotan.tech gets the same screens.
+- isnady.net 0.0.86: DESKTOP_VERSION 0.8.61. Released together with isnady-rs 0.8.61 and isnady-mobile 0.4.48.
 
 ## [0.8.60] — 2027-01-02
 

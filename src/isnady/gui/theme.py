@@ -445,6 +445,9 @@ def _sheet(t: Tokens) -> str:
     QFrame#SaidPanel:hover, QFrame#SaidPanelRtl:hover {{ background: {_mix(t.surface, t.gold, 0.13)}; }}
     QFrame#SaidPanel QLabel, QFrame#SaidPanelRtl QLabel {{ background: transparent; border: none; }}
     QLabel#SaidWho {{ color: {t.gold}; }}
+    QPushButton#SaidShare {{ color: {t.gold}; background: {_mix(t.surface, t.gold, 0.16)}; border: 1px solid {_mix(t.surface, t.gold, 0.32)};
+                        border-radius: 14px; padding: 4px 14px; font-weight: 600; }}
+    QPushButton#SaidShare:hover {{ background: {_mix(t.surface, t.gold, 0.26)}; }}
     QLabel#TranslationText {{ color: {t.ink}; }}
     QLabel#Caption {{ color: {t.muted}; font-size: 8.5pt; }}
 

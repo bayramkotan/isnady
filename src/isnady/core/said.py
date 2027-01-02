@@ -24,7 +24,7 @@ from dataclasses import dataclass
 _L = r"[^\W\d_]"                     # a letter (\p{L})
 
 NAMES = {
-    "English": r"(?:the Prophet|Allah'?s (?:Messenger|Apostle)|Messenger of Allah|Apostle of Allah|Allah's Messenger)",
+    "English": r"(?:[Tt]he Prophet|Allah'?s (?:Messenger|Apostle)|Messenger of Allah|Apostle of Allah|Allah's Messenger)",
     "Turkish": r"(?:Peygamber|Res[uû]lull[aâ]h|Ras[uû]lull[aâ]h|Neb[iî]yy-i M[üu]kerrem|Neb[iî]|Hz\. Muhammed|"
                r"All[aâ]h Res[uû]l[üu]|All[aâ]h['`’][ıi]n Res[uû]l[üu]|All[aâ]h['`’][ıi]n El[çc]isi)",
     "French": r"(?:Proph[eè]te|Messager d'Allah|Envoy[ée] d'Allah)",
@@ -244,9 +244,9 @@ READER = {"tr": "Turkish", "en": "English", "fr": "French", "de": "German", "es"
 
 def of(texts, ui_language: str = "en") -> Said | None:
     """The Prophet's words of a hadith for a reader of ui_language: from the Arabic for an Arabic reader, else from
-    the translations — the one in the reader's own language first, then the English; the others, in the order given,
-    only when it has neither (a Turkish reader is not shown his words in Russian beside a Turkish text that gives
-    none); None when the text gives none with a message of its own."""
+    the translations — the one in the reader's own language alone when the hadith has it, else the English, else the
+    others in the order given (a Turkish reader is not shown his words in English or Russian beside a Turkish text
+    that gives none); None when the text gives none with a message of its own."""
     code = (ui_language or "").split("-")[0]
     if code == "ar":
         return from_arabic(texts)
@@ -254,8 +254,12 @@ def of(texts, ui_language: str = "en") -> Said | None:
     rank = {own: 0, "English": 1}
     shown = [x for x in texts or [] if getattr(x, "language", "") != "Arabic"]
     shown.sort(key=lambda x: rank.get(getattr(x, "language", ""), 2))
-    if any(getattr(x, "language", "") in rank for x in shown):
-        shown = [x for x in shown if getattr(x, "language", "") in rank]
+    # 0.8.61 (Bayram, 2027-01-02: "turkce aradim ve ingilizce … cikti ki Turkcesi var zaten icinde"): the reader's
+    # own language alone when the hadith has it — no English words beside a Turkish text that gives none
+    if shown:
+        best = rank.get(getattr(shown[0], "language", ""), 2)
+        if best < 2:
+            shown = [x for x in shown if rank.get(getattr(x, "language", ""), 2) == best]
     for x in shown:                   # the first translation whose words carry a message of their own
         said = message_of(_from_translation([x]))
         if said is not None:
@@ -263,8 +267,14 @@ def of(texts, ui_language: str = "en") -> Said | None:
     return None
 
 
-def first(results: list, ui_language: str = "en", texts=lambda r: r.texts) -> list:
-    """The results with his words before the others, each group in the order found (Bayram, 2027-01-02: "once o zaman
-    peygamber sav'in sozu varsa oncelik verelim")."""
-    flags = [of(texts(r), ui_language) is not None for r in results]
-    return [r for r, f in zip(results, flags) if f] + [r for r, f in zip(results, flags) if not f]
+def tier(has_words: bool, sahih: bool) -> int:
+    """0 his words in a sahih hadith, 1 his words, 2 a sahih hadith, 3 the rest (0.8.61; Bayram, 2027-01-02: "oncelik
+    olarak peygamberin soyledikleri ve sahih hadis, sonra peygamber sav soyledikleri yoksa sahih hadis")."""
+    return (0 if sahih else 1) if has_words else (2 if sahih else 3)
+
+
+def first(results: list, ui_language: str = "en", texts=lambda r: r.texts, sahih=lambda r: False) -> list:
+    """The results in four groups, each in the order found: his words in a sahih hadith, his words, a sahih hadith,
+    the rest (Bayram, 2027-01-02: "once o zaman peygamber sav'in sozu varsa oncelik verelim"; 0.8.61 with sahih)."""
+    keys = [tier(of(texts(r), ui_language) is not None, bool(sahih(r))) for r in results]
+    return [r for _, r in sorted(zip(keys, results), key=lambda p: p[0])]
