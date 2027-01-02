@@ -62,7 +62,7 @@ def card(repo: Path) -> str:
     hadith = sum(int(b.get("hadith") or 0) for b in books if b["shelf"] == "hadith")
     licences = sorted({b.get("license") or "as its source gives" for b in books})
     yaml = ["---", "pretty_name: isnady-data", "license: other",
-            "license_name: each book under its own licence (see the table)", "language:"]
+            "license_name: per-book-licences", "language:"]
     yaml += [f"- {code}" for code in langs]
     yaml += ["tags:", "- hadith", "- isnad", "- rijal", "- islamic-studies", "- classical-arabic", "- arabic",
              "task_categories:", "- text-retrieval", "- translation", "size_categories:", "- 100K<n<1M",
