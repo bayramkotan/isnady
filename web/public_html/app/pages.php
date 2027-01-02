@@ -226,7 +226,7 @@ function page_home(): array
 
     // sharing (isnady-mobile 0.4.1): the sheet on the phone, two cards fanned behind it, and a wall of cards under it
     $ticks = '';
-    foreach (['sh_b1', 'sh_b2', 'sh_b3'] as $k) {
+    foreach (['sh_b0', 'sh_b1', 'sh_b2', 'sh_b3'] as $k) {
         $ticks .= '<li>' . h(t($k)) . '</li>';
     }
     $wall = '';

@@ -3,6 +3,16 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
+## [Unreleased]
+
+- **The screenshots again (Bayram, 2027-01-02: "simdi tum readme leri, isnady.net ve kotan.tech deki ekran
+  goruntulerini ve detaylari (gerekiyorsa) degistirir misin?").** The README's 41 window screenshots taken again with
+  0.8.60 (tools/make_screenshots.py; the search waits for its result before the grab), share.png with the Prophet's
+  words; the README names the Prophet's words first in Search and in Share, and the phone app free and on Google Play
+  (it said closed testing). isnady.net 0.0.85: the 141 phone screens from isnady-mobile 0.4.47, the 22 desktop screens
+  from 0.8.60 and the share cards 1, 2, 3, 5 and 6 with the Prophet's words of Sahih al-Bukhari 1; a first line under
+  Share, the Prophet's words on their own, in the 19 languages. kotan.tech gets the same screens.
+
 ## [0.8.60] — 2027-01-02
 
 - **Share: the Prophet's words by default (Bayram, 2027-01-02: "Paylaş da (hem desktop hem mobil) de bu kısımları test

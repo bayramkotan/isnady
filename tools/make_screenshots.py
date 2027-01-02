@@ -77,7 +77,7 @@ p = w.search_page
 p.book_combo._chosen = {"bukhari"}
 p.book_combo._label()
 p.search_for("النيات")
-settle()
+settle(9000)                                     # the result and its words in place before the grab (2027-01-02)
 w.grab().save(D + "search-arabic.png")
 p.book_combo._chosen = {"abudawud"}
 p.book_combo._label()

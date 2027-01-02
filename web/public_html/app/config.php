@@ -9,7 +9,7 @@ define('ISNADY_DATA', getenv('ISNADY_WEB_DATA') ?: dirname(__DIR__, 2) . '/isnad
 define('ISNADY_DB', ISNADY_DATA . '/isnady.db');
 define('SITE_DB', ISNADY_DATA . '/site.db');
 define('DATABASE_JSON', ISNADY_DATA . '/database.json');
-define('SITE_VERSION', '0.0.84');
+define('SITE_VERSION', '0.0.85');
 // the site's clock in Istanbul's time: the year at the foot of every page turns at midnight there, not at 03:00
 // (the server keeps UTC; Bayram 2027-01-01 00:08: "isnady.net'in sonundaki 2026 neden 2027 ye donmedi?")
 date_default_timezone_set('Europe/Istanbul');

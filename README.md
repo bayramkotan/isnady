@@ -49,7 +49,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/search-arabic.png" alt="Searching النيات finds بالنيات in Sahih al-Bukhari 1, with the chain above the text" width="850">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/search-arabic.png" alt="Searching النيات finds Sahih al-Bukhari 1: the Prophet's words ﷺ alone at the head of the card, under The Prophet ﷺ said, the whole hadith with its Arabic and translation a click away" width="850">
 </p>
 
 > **Pre-alpha (0.8.60).** Search, chains of transmission, narrators, books, scholars, statistics and
@@ -114,7 +114,8 @@ window) or ready to run from its [Releases](https://github.com/bayramkotan/isnad
 
 **isnady for the phone** is the same engine (isnady-rs's core) in a phone app: the books download once, each on its
 own, and then search, the chains, the narrators and the grades work on the phone without the network — in 18
-interface languages, light and dark. It is in closed testing on Google Play; the App Store follows. **[isnady.net](https://isnady.net)** is its
+interface languages, light and dark. It is free for everyone, with no ads and no locked features (a one-time support is
+optional), and it is [on Google Play](https://play.google.com/store/apps/details?id=tech.kotan.isnady); the App Store follows. **[isnady.net](https://isnady.net)** is its
 site, with the desktop editions and the ready database beside it; the hadith counts there are the ones the app shows.
 
 ---
@@ -593,6 +594,7 @@ the `D` ID stays valid.
 | **Misspellings** | A search that finds nothing as typed is tried again with each word one letter away — a letter more, less or different, in as many words as needed: `لا يمن احدكم حتى يحب لاخبه` finds `لا يؤمن أحدكم حتى يحب لأخيه`. The spellings used are named on the result line |
 | **Pasted passages** | Punctuation and quotation marks clinging to the words do not matter |
 | **Books** | All books, all Sunni, all Shia (and the Zaydi and Ibadi hadith), every shelf of works at once or one shelf — tafsir, fiqh, zuhd … — or any few ticked one by one |
+| **The Prophet's words first** | Where a hadith's text gives the words of the Prophet ﷺ, the card shows them alone at its head under *The Prophet ﷺ said*, in larger type, above the Arabic and the translation; the hadith that carry his words come first on every page. They are taken as the text gives them, not a letter changed — from the translation in the interface language, then the English, and in Arabic between the quotation marks after قال رسول الله ﷺ — and only where it is plain: not when he is spoken to or asked, not when a Companion speaks, not for a greeting, an answer that needs its question or words to one person there. The same words in isnady, isnady-rs and on the phone, letter for letter |
 | **Hadith or athar** | **Hadith**: the words of the Prophet ﷺ in whatever book they stand — a hadith collection, a tafsir, a book of fiqh or zuhd (marfu' and qudsi, and every report of a book that does not mark whose word it is). **Athar**: the words of the Companions and the Followers (mawquf, maqtu'). `iy search الصلاة --words-of hadith --shelf fiqh` |
 | **Order** | Book by book in the order of the book lists — Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud … then the Shia books — and within a book by its numbering |
 | **Language** | One language or several to search in — tick them in the list (Arabic and Turkish, say); the languages you do not read are folded behind an arrow on each hadith, a click opens them. The list holds the languages imported; the languages the same books have in isnady-data (Urdu, Indonesian, Bengali, French, Russian, Tamil) are named at its end — choosing them opens **File → Data Sources** to import them |
@@ -632,6 +634,9 @@ Results appear at once and fill in as you read; the window never waits for them.
 - **Every size a platform asks for:** square, portrait 4:5, story 9:16, wide 16:9, link 1.91:1, pin 2:3.
 - **Thirteen backgrounds** drawn from a seed, no living being among them: dawn over the mountains, a night of
   domes, the sea, tulips, blossom, dunes, a misty valley; girih, Iznik tile, zellige, rosettes, emerald, plain.
+- **The Prophet's words first:** a hadith whose text gives his words opens the share window on them — *The
+  Prophet's words* first under Length: *The Prophet ﷺ said* in gold over his words in larger type between quotation
+  marks, with the book, the number and the grade; *Copy the text* gives the same words.
 - **What it says:** the hadith whole without its chain, or only the words you mark; the Arabic and a translation,
   or one of them; its grade as a coloured pill, the book and number, and the isnady mark. The chain card draws the
   narrators from the compiler to the Prophet ﷺ.
@@ -642,7 +647,7 @@ The same seed gives the same picture in the desktop, in isnady-rs and on the pho
 alike.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/share.png" alt="Share — Sahih al-Bukhari 1 drawn on a square card over dawn in the mountains: the Arabic, the English, its grade, the book and the isnady mark; beside it the sizes, the backgrounds and what the card shows" width="850">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/share.png" alt="Share — the Prophet's words of Sahih al-Bukhari 1 drawn on a square card over dawn in the mountains: The Prophet ﷺ said in gold, his words in larger type, its grade, the book and the isnady mark; beside it the sizes, the backgrounds and what the card shows" width="850">
 </p>
 <p align="center">
   <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/share-chain.png" alt="Share — the chain of Sahih al-Bukhari 1 on a card over a night of domes, narrator by narrator from al-Bukhari to the Prophet" width="850">
