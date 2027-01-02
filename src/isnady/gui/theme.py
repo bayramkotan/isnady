@@ -437,6 +437,14 @@ def _sheet(t: Tokens) -> str:
                    padding: 2px 10px; font-size: 8.5pt; }}
     QLabel#ArabicText {{ color: {t.ink}; }}
     QFrame#Translation {{ border: none; border-left: 3px solid {t.gold}; background: transparent; }}
+    /* the Prophet's words at the head of a card (0.8.60): a gilt-washed leaf, a gold rule where the words start */
+    QFrame#SaidPanel, QFrame#SaidPanelRtl {{ background: {_mix(t.surface, t.gold, 0.085)};
+                        border: 1px solid {_mix(t.surface, t.gold, 0.22)}; border-radius: 14px; }}
+    QFrame#SaidPanel {{ border-left: 4px solid {t.gold}; }}
+    QFrame#SaidPanelRtl {{ border-right: 4px solid {t.gold}; }}
+    QFrame#SaidPanel:hover, QFrame#SaidPanelRtl:hover {{ background: {_mix(t.surface, t.gold, 0.13)}; }}
+    QFrame#SaidPanel QLabel, QFrame#SaidPanelRtl QLabel {{ background: transparent; border: none; }}
+    QLabel#SaidWho {{ color: {t.gold}; }}
     QLabel#TranslationText {{ color: {t.ink}; }}
     QLabel#Caption {{ color: {t.muted}; font-size: 8.5pt; }}
 

@@ -1248,16 +1248,23 @@ def footer(ctx, ink, x, y, w, u, spec) -> None:
 
 
 def hadith_layout(ctx, spec, cw, max_h, u) -> dict:
-    h = spec.get("hadith") or {}
+    """The Prophet's words alone (0.8.60, as share.js; Bayram, 2027-01-02: "Paylaş da … bu kısımları test et … Bunu
+    paylaşsın default olarak"): spec.hadith.said = {label, words, rtl} — under the star "The Prophet ﷺ said" in gold,
+    then his words in larger type between quotation marks, the source and the footer as on every card."""
+    h0 = spec.get("hadith") or {}
+    said = h0.get("said") if (h0.get("said") or {}).get("words") else None
+    h = dict(h0, arabic="", translation=(f"«{said['words']}»" if said.get("rtl") else f"“{said['words']}”"),
+             rtl=bool(said.get("rtl"))) if said else h0
     has_ar = bool((h.get("arabic") or "").strip())
     has_tr = bool((h.get("translation") or "").strip())
     tr_rtl = is_arabic(h.get("translation")) or bool(h.get("rtl"))
     foot = footer_height(u)
-    fixed = u * 0.05 + u * 0.06 + foot + u * 0.03  # the star on top, the source line, the footer
+    label = u * 0.055 if said else 0
+    fixed = u * 0.05 + u * 0.06 + foot + u * 0.03 + label  # the star on top, the source line, the footer
     best: dict = {}
     k = 1.0
     while k >= 0.42:
-        ar_size, tr_size = u * 0.05 * k, u * 0.038 * k
+        ar_size, tr_size = u * 0.05 * k, u * ((0.058 if tr_rtl else 0.05) if said else 0.038) * k
         ctx.font = f"400 {ar_size}px {FONTS['arabic']}"
         ctx.direction = "rtl"
         ar = wrap(ctx, h["arabic"], cw) if has_ar else []
@@ -1290,6 +1297,14 @@ def hadith_layout(ctx, spec, cw, max_h, u) -> dict:
         yy += u * 0.045
         ctx.textAlign = "center"
         ctx.textBaseline = "alphabetic"
+        if said:
+            said_y = yy + label
+            rtl_label = is_arabic(said.get("label"))
+            ctx.direction = "rtl" if rtl_label else "ltr"
+            ctx.fillStyle = ink["gold"]
+            ctx.font = f"600 {u * (0.036 if rtl_label else 0.03)}px {FONTS['arabic'] if rtl_label else FONTS['ui']}"
+            ctx.fillText(said.get("label") or "", cx, said_y - label * 0.35)
+            yy = said_y
         if best["ar"]:
             ctx.direction = "rtl"
             ctx.fillStyle = ink["arabic"]

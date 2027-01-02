@@ -95,8 +95,14 @@ def hadith_for_share(result, chains: list | None, people: dict | None, verdict: 
     if codes and codes[0] in GRADE_OF:
         label, tone = GRADE_OF[codes[0]]
         grade = {"label": tr(label), "tone": tone}
+    # the Prophet's words its text gives (core.said, 0.8.60): the dialog opens on them (Bayram, 2027-01-02: "Paylaş da (hem
+    # desktop hem mobil) de bu kısımları test et. Hata çıkmasın. Çünkü paylaştı bu yoktu. Bunu paylaşsın default olarak")
+    from isnady.core import said as core_said
+
+    words = core_said.of(result.texts, code)
+    said = {"text": words.text, "rtl": words.direction == "rtl"} if words else None
     return {"id": result.hadith_id, "key": result.collection_key, "number": result.number, "book": book,
-            "texts": unique, "matn": matn, "grade": grade, "chain": chain}
+            "texts": unique, "matn": matn, "grade": grade, "chain": chain, "said": said}
 
 
 class _Seg(QWidget):
@@ -140,8 +146,10 @@ class ShareDialog(QDialog):
             self.c["kind"] = "invite"
         elif self.c["kind"] == "chain" and not hadith.get("chain"):
             self.c["kind"] = "card"
-        if self.c["part"] == "pick":
+        if self.c["part"] in ("pick", "said"):
             self.c["part"] = "all"
+        if hadith and hadith.get("said"):
+            self.c["part"] = "said"
         self.pick = {"ar": "", "tr": ""}
         self.image: QImage | None = None
         self._redraw = QTimer(self, singleShot=True, interval=40)
@@ -228,7 +236,7 @@ class ShareDialog(QDialog):
     # ---------------------------------------------------------------- the choices
     def _set(self, key: str, value, rebuild: bool = True) -> None:
         self.c[key] = value
-        _KEPT.update({k: v for k, v in self.c.items() if k != "part" or v != "pick"})
+        _KEPT.update({k: v for k, v in self.c.items() if k != "part" or v not in ("pick", "said")})
         if rebuild:
             self._build()
         else:
@@ -248,16 +256,17 @@ class ShareDialog(QDialog):
             self._row(tr("Share"), _Seg(kinds, c["kind"], lambda v: self._set("kind", v)))
         textual = bool(h) and c["kind"] == "card"
         if textual:
-            parts = [("all", tr("Whole"))] + ([("matn", tr("Without the chain"))] if h.get("matn") else []) \
-                + [("pick", tr("A part I mark"))]
+            parts = ([("said", tr("The Prophet's words"))] if h.get("said") else []) + [("all", tr("Whole"))] \
+                + ([("matn", tr("Without the chain"))] if h.get("matn") else []) + [("pick", tr("A part I mark"))]
             if c["part"] not in [p for p, _ in parts]:
                 c["part"] = "all"
             self._row(tr("Length"), _Seg(parts, c["part"], lambda v: self._set("part", v)))
             if c["part"] == "pick":
                 self._pick_boxes()
             contents = [("both", tr("Arabic + translation")), ("tr", tr("Translation")), ("ar", tr("Arabic"))]
-            self._row(tr("Show"), _Seg(contents, c["content"], lambda v: self._set("content", v)))
-            if c["content"] != "ar" and len(self.others) > 1:
+            if c["part"] != "said":
+                self._row(tr("Show"), _Seg(contents, c["content"], lambda v: self._set("content", v)))
+            if c["part"] != "said" and c["content"] != "ar" and len(self.others) > 1:
                 combo = QComboBox()
                 for x in self.others:
                     combo.addItem(tr(x["language"]), x["language"])
@@ -391,6 +400,9 @@ class ShareDialog(QDialog):
             s = self._texts()
             spec["hadith"] = {"arabic": s["arabic"], "translation": s["translation"], "rtl": s["rtl"],
                               "source": f"{h['book']} {h['number']}", "grade": h.get("grade")}
+            if kind == "hadith" and c["part"] == "said" and h.get("said"):
+                spec["hadith"]["said"] = {"label": tr("The Prophet ﷺ said"), "words": h["said"]["text"],
+                                          "rtl": h["said"]["rtl"]}
             if kind == "chain":
                 spec["chain"] = h.get("chain")
                 spec["title"] = tr("Chain")
@@ -406,7 +418,11 @@ class ShareDialog(QDialog):
         if not h or c["kind"] == "invite":
             return tr("isnady: the hadith with their chains and narrators, in Arabic and in your language. {u}", u=SITE)
         s = self._texts()
-        parts = [x for x in (s["arabic"], s["translation"]) if x]
+        w = h.get("said") if c["part"] == "said" else None
+        if w:
+            parts = [tr("The Prophet ﷺ said") + ":\n" + (f"«{w['text']}»" if w["rtl"] else f"“{w['text']}”")]
+        else:
+            parts = [x for x in (s["arabic"], s["translation"]) if x]
         g = h.get("grade")
         parts.append(f"— {h['book']} {h['number']}" + (f" ({g['label']})" if g else ""))
         if c["link"]:

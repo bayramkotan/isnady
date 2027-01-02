@@ -32,6 +32,7 @@ from isnady.core import isnad as core_isnad
 from isnady.core import narrators as core_narrators
 from isnady.core import recent as core_recent
 from isnady.core import repeats as core_repeats
+from isnady.core import said as core_said
 from isnady.core import search as core
 from isnady.data import db
 from isnady.gui import theme
@@ -163,16 +164,74 @@ def _chain_parts(result, chains, people) -> list:
     return out
 
 
+class SaidPanel(QFrame):
+    """The Prophet's words at the head of a card (0.8.60; isnady-mobile 0.4.46; Bayram, 2027-01-02: "Bir sayfaki gibi Hz
+    Peygam sav buyurdu:.... gibi olacak hepsi. Basinca normal bizim arapca ve cevirisi (yani full, tam) gelecek";
+    "peki desktop icinde aynisini yapabilir miyiz?" … "cok guzel gosterelim"): under a gilt rosette and "The Prophet ﷺ
+    said", his words alone as the text gives them, in a larger reading type, on a gilt-washed leaf with a gold rule on
+    the side the words start. A click opens the whole hadith under it."""
+
+    def __init__(self, said: core_said.Said, on_click=None, parent=None) -> None:
+        super().__init__(parent)
+        from isnady.gui.ornaments import Rosette
+
+        rtl = said.direction == "rtl"
+        self.setObjectName("SaidPanelRtl" if rtl else "SaidPanel")
+        self._on_click = on_click
+        if on_click is not None:
+            self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setToolTip(tr("His words as this hadith's text gives them, not a letter changed.") + "\n"
+                        + tr("Click: the whole hadith, its Arabic and its translation"))
+        box = QVBoxLayout(self)
+        box.setContentsMargins(22, 14, 22, 16)
+        box.setSpacing(8)
+        head = QHBoxLayout()
+        head.setSpacing(8)
+        who = _label(tr("The Prophet ﷺ said"), "SaidWho")
+        who.setFont(theme.reading_font(12.5, bold=True, scaled=True))
+        if rtl:
+            head.addStretch(1)
+            head.addWidget(who)
+            head.addWidget(Rosette(), 0, Qt.AlignmentFlag.AlignVCenter)
+        else:
+            head.addWidget(Rosette(), 0, Qt.AlignmentFlag.AlignVCenter)
+            head.addWidget(who)
+            head.addStretch(1)
+        box.addLayout(head)
+        script = config.script_for_language(said.language, said.direction)
+        words = html.escape(said.text)
+        words = f"«{words}»" if rtl else f"“{words}”"
+        # the larger type needs less room between its lines than the texts (a share of the face's own line spacing)
+        lead = theme.script_line_height(script) if script == "arabic" else 100
+        style = f"line-height:{lead}%;color:{theme.script_color(script)}"
+        font = theme.script_font(script, factor=1.15 if script == "arabic" else 1.42)
+        if rtl:
+            body = TextBlock(f"<div dir='rtl' align='right' style='{style}'>{words}</div>", font, rtl=True)
+        else:
+            body = TextBlock(f"<div style='{style}'>{words}</div>", font)
+        body.setObjectName("SaidWords")
+        box.addWidget(body)
+
+    def mousePressEvent(self, event) -> None:  # noqa: N802 (Qt name)
+        if self._on_click is not None and event.button() == Qt.MouseButton.LeftButton:
+            self._on_click()
+            event.accept()
+            return
+        super().mousePressEvent(event)
+
+
 class ResultCard(QFrame):
     def __init__(self, result: core.SearchResult, chain: dict | None = None, open_chain=None,
                  people: dict | None = None, score: float | None = None, related: list | None = None,
                  open_book=None, folded: list | None = None, chains: list | None = None,
                  on_person=None, on_name=None, on_end=None, on_languages=None, on_export=None,
                  verses: list | None = None, on_verse=None, verdict: dict | None = None, on_share=None,
-                 on_ref=None, on_listen=None, on_listen_chain=None, on_say=None, on_pane=None) -> None:
+                 on_ref=None, on_listen=None, on_listen_chain=None, on_say=None, on_pane=None,
+                 said: core_said.Said | None = None) -> None:
         """on_listen: the card's speaker (the whole card); on_listen_chain: its chain's; on_say(text): one text's
         (0.8.23, read aloud each in its own). on_pane(kind): the card's Chain, Years or Roads pane, made when it is
-        first opened (gui.hadith_panes)."""
+        first opened (gui.hadith_panes). said: the Prophet's words the text gives (core.said, 0.8.60): shown alone at
+        the head of the text, the whole hadith under them opened on a click."""
         super().__init__()
         self.setObjectName("Card")
         # kept for the right-click menu (CTX1): the same actions as the links of the card
@@ -287,6 +346,8 @@ class ResultCard(QFrame):
             box.addWidget(VerdictBand(verdict))
         if drawn and on_pane is not None:
             box = self._add_panes(box, drawn, on_pane)
+        if said is not None:
+            box = self._add_said(box, said)
         if related:
             # other narrations of the same hadith (YZ2, takhrij); each number opens that hadith's chain
             groups: dict = {}
@@ -405,6 +466,38 @@ class ResultCard(QFrame):
             row.addWidget(settings_link)
             row.addStretch(1)
             box.addLayout(row)
+
+    def _add_said(self, box: QVBoxLayout, said: core_said.Said) -> QVBoxLayout:
+        """His words alone, then the whole hadith (the other narrations, the chain, the grades, the Arabic and the
+        translations) folded under a link, opened by it or by a click on the words. Returns the layout the rest of the
+        card is filled in."""
+        holder = QWidget()
+        inner = QVBoxLayout(holder)
+        inner.setContentsMargins(0, 4, 0, 0)
+        inner.setSpacing(10)
+        holder.hide()
+        more = QPushButton(tr("▸  The whole hadith: its Arabic and its translation"))
+        more.setObjectName("Link")
+        more.setCursor(Qt.CursorShape.PointingHandCursor)
+        more.setToolTip(tr("The text of the hadith as the book gives it: the Arabic and the translations, with its "
+                           "chain and its grades"))
+
+        def flip(_c=False) -> None:
+            holder.setVisible(not holder.isVisible())
+            more.setText(("▾  " if holder.isVisible() else "▸  ") + more.text()[3:])
+        more.clicked.connect(flip)
+        box.addWidget(SaidPanel(said, on_click=flip))
+        row = QHBoxLayout()
+        if said.direction == "rtl":
+            row.addStretch(1)
+            row.addWidget(more)
+        else:
+            row.addWidget(more)
+            row.addStretch(1)
+        box.addLayout(row)
+        box.addWidget(holder)
+        self._said_holder = holder
+        return inner
 
     def _add_panes(self, box: QVBoxLayout, drawn: list, on_pane) -> QVBoxLayout:
         """Text, Chain, Years, Roads: the panes of the card, as isnady-mobile has them (2026-12-18: "mobil deki gibi
@@ -1165,6 +1258,7 @@ class SearchPage(QWidget):
             timer.note = "nothing"
             timer.__exit__(None, None, None)
             return
+        self._said_first(page)
         self._page = page
         self._results = list(self._page.results)
         timer.note = f"{getattr(page, 'total', len(self._results))} hadith"
@@ -1215,11 +1309,27 @@ class SearchPage(QWidget):
     def _more_came(self, page) -> None:
         if page is None:
             return
+        self._said_first(page)
         self._page = page
         self._results.extend(page.results)
         self._append_cards(page.results)
         self._update_summary()
         self._read_ahead(page)
+
+    @staticmethod
+    def _said_first(page) -> None:
+        """The results of a page with the Prophet's words before the others, each group in the order found (0.8.60;
+        Bayram, 2027-01-02: "once o zaman peygamber sav'in sozu varsa oncelik verelim"); by the texts its card shows.
+        A search by meaning keeps its order of closeness."""
+        if page.query.mode == "meaning" or not page.results:
+            return
+        from isnady.core import i18n as core_i18n
+        from isnady.core import language
+
+        def shown(r):
+            kept = [t for t in r.texts if language.shows(t.language) or t.spans]
+            return kept or r.texts
+        page.results[:] = core_said.first(page.results, core_i18n.language(), texts=shown)
 
     # -------------------------------------------------------------- render
     def _clear_body(self) -> None:
@@ -1720,6 +1830,10 @@ class SearchPage(QWidget):
         verses = core_quran.verses_of(self._conn, result.hadith_id, wait=False) if core_quran.available() else []
         verdict = core_grades.verdict(result.grades, core_grades.tradition_of(self._conn, result.collection_key),
                                       result.collection_key)
+        # the Prophet's words at its head (0.8.60): not in the reader of its book, which reads the whole of each
+        from isnady.core import i18n as core_i18n
+
+        said = None if in_book else core_said.of(result.texts, core_i18n.language())
         card = ResultCard(result, chain, self.open_chain.emit, people, score, self._related(result.hadith_id),
                           None if in_book else self.open_book.emit, folded, chains,
                           on_person=self.open_narrator.emit, on_name=self.find_narrator.emit,
@@ -1730,7 +1844,7 @@ class SearchPage(QWidget):
                           on_ref=self._open_ref, on_listen=lambda: self._listen(result, chains, people),
                           on_listen_chain=lambda: self._listen_chain(result, chains, people),
                           on_say=lambda x: self._say(result, x, chains),
-                          on_pane=lambda kind, hid=result.hadith_id: self._pane(kind, hid))
+                          on_pane=lambda kind, hid=result.hadith_id: self._pane(kind, hid), said=said)
         card.setProperty("hadith_id", result.hadith_id)
         return card
 

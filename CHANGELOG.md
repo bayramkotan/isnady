@@ -3,7 +3,37 @@
 Every release of isnady carries one version number on GitHub, PyPI and npm. The text of each GitHub Release
 is taken from its section here.
 
-## [Unreleased]
+## [0.8.60] — 2027-01-02
+
+- **Share: the Prophet's words by default (Bayram, 2027-01-02: "Paylaş da (hem desktop hem mobil) de bu kısımları test
+  et. Hata çıkmasın. Çünkü paylaştı bu yoktu. Bunu paylaşsın default olarak").** A hadith whose text gives his words
+  opens the Share dialog on them: "The Prophet's words" first under Length, the picture with the star, "The Prophet ﷺ
+  said" in gold and his words in larger type between quotation marks, the source and its grade; the text copied the
+  same. Whole, Without the chain and A part I mark as before. The cards of the reader of a book share his words too.
+  Tried in every size (square, portrait, story, wide, link, pin), in Turkish, English and Arabic, light and dark.
+- **The Prophet's words in Arabic, al-Bukhari 1 too:** the Arabic text's only quotation mark opened and never closed
+  gives his words to its end ("يَقُولُ : " إِنَّمَا الْأَعْمَالُ …"); a book that closes them with "}" (Bulugh al-Maram)
+  ends them there. Not words to one person there ("يا عائشة …", but "يا أيها الناس" stays) nor an answer "لا ." that
+  needs its question. The same rules as isnady-rs and the phone, letter for letter.
+- isnady.net 0.0.84: DESKTOP_VERSION 0.8.60.
+- **The Prophet's words first in the results, as on the phone (Bayram, 2027-01-02: "peki desktop icinde aynisini
+  yapabilir miyiz? Bu hadis gosterme seklini" … "cok guzel gosterelim").** A hadith whose text gives his words shows
+  them alone at the head of its card, under a gilt rosette and "The Prophet ﷺ said", in a larger reading type on a
+  gilt-washed leaf with a gold rule on the side the words start; a click on them, or "The whole hadith: its Arabic and
+  its translation", opens the card as it was, with its chain, grades, Arabic and translations. The results with his
+  words come first on every page of a search; a search by meaning keeps its order of closeness, and the reader of a
+  book reads the whole of each hadith.
+- **core/said.py: the words as the text gives them, not a letter changed,** the rules of isnady-mobile 0.4.46: his
+  name, a verb of saying and the words in quotation marks or after the colon; for an Arabic reader from the Arabic
+  itself, between its quotation marks, harakat and all. Nothing when he is spoken to or asked, when a Companion speaks,
+  when the words bless him; nothing for a greeting or a salam, an answer that needs its question, a question, words
+  to one person there, a few words, or words the translator cut short ("the rest of the hadith is the same"). Read
+  from the translation in the reader's own language first, then the English; the others only when the hadith has
+  neither.
+- **Words the phone did not read yet:** "I heard Allah's Messenger saying", "dire", "decir", "sagen"; the Turkish
+  genitive of his name ("Allah Resulü'nün … söylediğini duydum"), which names the speaker; a quotation mark opened and
+  never closed, al-Bukhari 1 in Turkish and in English. In a sample of 30,000 hadith with translations: words for 6,141
+  for a Turkish reader, 3,890 for an Arabic reader (with the Arabic rules above); the same words in isnady-rs, letter for letter.
 
 - **isnady.net 0.0.83: all the data on the download page ("Butun datayi burada sunabilir miyiz? Github (kotan-tech)
   ve HuggingFace deki linkleri").** The ready database, the book packs and the whole isnady-data repository with its
